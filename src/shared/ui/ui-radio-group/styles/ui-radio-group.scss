@@ -107,8 +107,22 @@
     color: color(text-muted);
   }
 
+  // Locked: the chosen option stays fully visible; the others step back and do not react.
   &:has(:disabled) {
-    cursor: not-allowed;
-    opacity: 0.6;
+    cursor: default;
+
+    &:not(.is-checked) {
+      opacity: 0.55;
+    }
+
+    &:hover {
+      background: color(surface);
+      border-color: color(border);
+    }
+
+    &.is-checked:hover {
+      background: color(primary-soft);
+      border-color: color(primary);
+    }
   }
 }

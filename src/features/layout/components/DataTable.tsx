@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
 import { storage } from '../../../core/appearance/services/storage.service';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { UiTable, UiTableView, type UiTableColumn } from '../../../shared/ui';
+import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
+import { UiTable, UiTableView, type UiTableColumn, type UiTableViewLabels } from '../../../shared/ui';
+
+// One row per label the table needs: its field, and the text key that fills it.
+const LABELS: [keyof UiTableViewLabels, TranslationKey][] = [
+  ['group', 'view.group'], ['table', 'view.table'], ['cards', 'view.cards'], ['columns', 'view.columns'], ['columnsHint', 'view.columnsHint'],
+  ['sortBy', 'view.sortBy'], ['ascending', 'view.ascending'], ['descending', 'view.descending'], ['search', 'view.search'],
+  ['searchPlaceholder', 'view.searchPlaceholder'], ['clearSearch', 'view.clearSearch'], ['advanced', 'view.advanced'], ['byColumn', 'view.byColumn'],
+  ['byValue', 'view.byValue'], ['clearFilters', 'view.clearFilters'], ['results', 'view.results'], ['noResults', 'view.noResults'],
+];
 
 interface DataTableProps<T> {
   caption: string;
@@ -19,5 +28,6 @@ export function DataTable<T>(props: DataTableProps<T>) {
     setView(next);
     storage.write(StorageKey.TableView, next);
   };
-  return <UiTable<T> {...props} view={view} onViewChange={change} viewLabels={{ group: t('view.group'), table: t('view.table'), cards: t('view.cards'), columns: t('view.columns'), columnsHint: t('view.columnsHint'), sortBy: t('view.sortBy'), ascending: t('view.ascending'), descending: t('view.descending') }} />;
+  const labels = Object.fromEntries(LABELS.map(([field, key]) => [field, t(key)])) as unknown as UiTableViewLabels;
+  return <UiTable<T> {...props} view={view} onViewChange={change} viewLabels={labels} />;
 }

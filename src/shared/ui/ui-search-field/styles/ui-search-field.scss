@@ -1,0 +1,56 @@
+@use 'abstracts' as *;
+
+.ui-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+
+  &__icon {
+    position: absolute;
+    inset-inline-start: space(3);
+    color: color(text-muted);
+    pointer-events: none;
+  }
+
+  &__input {
+    inline-size: 100%;
+    min-block-size: size(tap);
+    padding-inline: calc(#{space(3)} * 2 + 1.25rem) calc(#{space(3)} * 2 + 1.25rem);
+    color: color(text);
+    font: inherit;
+    background: color(surface);
+    border: var(--border-width) solid color(border-strong);
+    border-radius: radius(pill);
+    @include transition(border-color, box-shadow);
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: color(primary);
+      box-shadow: 0 0 0 var(--focus-width) color(focus-halo);
+    }
+  }
+
+  &__clear {
+    @include reset-button;
+    @include focus-visible;
+    position: absolute;
+    inset-inline-end: space(2);
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: color(text-muted);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover {
+      background: color(surface-2);
+      color: color(text);
+    }
+  }
+}

@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.ui-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  margin: 0;
+  padding: 4px;
+  min-inline-size: 0;
+  background: color(surface-2);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(pill);
+  isolation: isolate;
+
+  // The sliding pill: it moves by whole option widths, on the reading-start edge (so it mirrors in Arabic).
+  &__thumb {
+    position: absolute;
+    z-index: -1;
+    inset-block: 4px;
+    inset-inline-start: calc(4px + (100% - 8px) / var(--count) * var(--index));
+    inline-size: calc((100% - 8px) / var(--count));
+    background: color(primary);
+    border-radius: radius(pill);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    transition: inset-inline-start calc(var(--motion, 1) * 0.3s) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.5rem;
+    padding-inline: space(4);
+    cursor: pointer;
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__label {
+    @include text(14, 600);
+    color: color(text-muted);
+    white-space: nowrap;
+    transition: color calc(var(--motion, 1) * 0.3s);
+  }
+
+  &__input:checked + &__label {
+    color: color(primary-text);
+  }
+
+  &__option:hover &__label {
+    color: color(text);
+  }
+
+  &__input:checked:hover + &__label {
+    color: color(primary-text);
+  }
+
+  &__option:has(:focus-visible) {
+    outline: var(--focus-width) solid color(focus);
+    outline-offset: 2px;
+    border-radius: radius(pill);
+  }
+}

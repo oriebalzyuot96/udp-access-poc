@@ -16,6 +16,7 @@ import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page, PageSplit } from '../../layout/components/Page';
 import {
 IconName,
+UiEmptyState,
 UiBadge,
 UiButton,
 UiButtonVariant,
@@ -84,6 +85,20 @@ export function RoleBuilderPage() {
     notify(t('builder.submitted', { name: local(role.name) }), UiTone.Success);
     navigate(RoutePath.Approvals);
   };
+
+  // Nothing to show on a blank form the reader may not fill: say so, and say what to ask for.
+  if (isNew && !canManage) {
+    return (
+      <Page title={t('builder.newTitle')} lead={t('builder.lead')} source="Wireframe B-13">
+        <UiEmptyState
+          icon={IconName.Lock}
+          title={t('builder.noCreate.title')}
+          text={t('builder.noCreate.text', { permission: PERM_MANAGE_ROLES })}
+          action={<UiButton to={RoutePath.Roles} variant={UiButtonVariant.Secondary}>{t('builder.noCreate.back')}</UiButton>}
+        />
+      </Page>
+    );
+  }
 
   return (
     <Page

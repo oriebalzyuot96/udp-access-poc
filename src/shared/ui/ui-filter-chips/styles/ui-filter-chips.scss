@@ -1,0 +1,43 @@
+@use 'abstracts' as *;
+
+.ui-chips {
+  @include stack(2);
+  min-inline-size: 0;
+
+  &__label {
+    @include text(13, 600);
+    color: color(text-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+  }
+
+  &__chip {
+    @include reset-button;
+    @include focus-visible;
+    @include transition(background-color, border-color, color);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    min-block-size: 2.25rem;
+    padding-inline: space(3);
+    @include text(13, 600);
+    background: color(surface);
+    border: var(--border-width) solid color(border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+      background: color(surface-2);
+    }
+
+    &[aria-pressed='true'] {
+      color: color(primary-soft-text);
+      background: color(primary-soft);
+      border-color: color(primary);
+    }
+  }
+}

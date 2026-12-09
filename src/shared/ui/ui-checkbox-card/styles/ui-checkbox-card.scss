@@ -21,8 +21,19 @@
     border-color: color(primary);
   }
 
+  // Locked (read-only): still easy to read, ticked ones stay bold, the rest step back and do not react.
   &:has(input:disabled) {
-    cursor: not-allowed;
+    cursor: default;
+    background: color(surface-2);
+
+    &:not(:has(input:checked)) {
+      opacity: 0.6;
+    }
+
+    &:has(input:checked) {
+      background: color(primary-soft);
+      border-color: color(primary);
+    }
   }
 
   input {

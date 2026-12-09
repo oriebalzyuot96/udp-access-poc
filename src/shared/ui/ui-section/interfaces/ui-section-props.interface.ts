@@ -15,6 +15,9 @@ export interface UiSectionProps {
   collapsible?: boolean;
   /** Starts open (default). Only used with collapsible. */
   defaultOpen?: boolean;
+  /** Controlled: the parent decides whether it is open (for "open all" / "close all"). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Names the open/close button for screen readers: "Show" / "Hide" followed by the title. */
   toggleLabel?: (open: boolean) => string;
   children: ReactNode;

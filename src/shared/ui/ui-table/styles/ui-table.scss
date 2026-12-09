@@ -49,29 +49,132 @@
   @include stack(3);
   min-inline-size: 0;
 
-  &__tools {
+  // The view changes: the content rises in, row after row (cards and table rows get --i).
+  &__content {
+    animation: ui-rise calc(var(--motion, 1) * 0.35s) ease-out both;
+  }
+}
+
+.ui-cards__card,
+.ui-table__table tbody tr {
+  animation: ui-rise calc(var(--motion, 1) * 0.4s) ease-out both;
+  animation-delay: calc(var(--i, 0) * 35ms * var(--motion, 1));
+}
+
+.ui-toolbar {
+  @include stack(3);
+  min-inline-size: 0;
+
+  &__row {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
+    align-items: center;
     gap: space(3);
   }
 
-  &__switch {
-    inline-size: min(100%, 16rem);
-    margin-inline-start: auto;
+  &__search {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+  }
 
-    // Two short options side by side, smaller than a form choice.
-    .ui-radio {
-      flex: 1 1 0;
-      min-inline-size: 0;
-      min-block-size: 2.5rem;
-      padding-block: space(1);
-      align-items: center;
+  &__switch {
+    inline-size: min(100%, 15rem);
+  }
+
+  &__button {
+    @include reset-button;
+    @include focus-visible;
+    @include transition(border-color, background-color);
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    min-block-size: size(tap);
+    padding-inline: space(3);
+    @include text(14, 600);
+    background: color(surface);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(md);
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background: color(surface-2);
+      border-color: color(primary);
     }
 
-    .ui-radios__options {
-      flex-wrap: nowrap;
+    &[aria-expanded='true'] .ui-toolbar__chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__count {
+    padding-inline: space(2);
+    @include text(12, 700);
+    color: color(primary-text);
+    background: color(primary);
+    border-radius: 999px;
+  }
+
+  &__chevron {
+    color: color(text-muted);
+    @include transition(transform);
+  }
+
+  &__panel {
+    @include stack(4);
+    padding: space(4);
+    background: color(surface-2);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(lg);
+    animation: ui-rise calc(var(--motion, 1) * 0.3s) ease-out both;
+  }
+
+  &__fields {
+    @include auto-grid(12rem, 3);
+  }
+
+  &__field {
+    @include stack(1);
+    @include text(13, 600);
+    color: color(text-muted);
+
+    input {
+      min-block-size: size(tap);
+      padding-inline: space(3);
+      color: color(text);
+      font: inherit;
+      background: color(surface);
+      border: var(--border-width) solid color(border-strong);
+      border-radius: radius(md);
+
+      &:focus-visible {
+        outline: var(--focus-width) solid color(focus);
+        outline-offset: 1px;
+      }
+    }
+  }
+
+  &__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space(3);
+    @include text(13);
+    color: color(text-muted);
+  }
+
+  &__reset {
+    @include reset-button;
+    @include focus-visible;
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    color: color(link);
+    @include text(13, 600);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 }
@@ -217,30 +320,13 @@
   @include focus-visible;
   display: inline-flex;
   align-items: center;
-  gap: space(1);
+  gap: space(2);
   color: inherit;
   font: inherit;
   cursor: pointer;
 
-  .ui-icon {
-    transition: transform calc(var(--motion, 1) * 0.15s);
-
-    &.is-idle {
-      opacity: 0.3;
-    }
-
-    &.is-asc {
-      color: color(primary);
-      transform: rotate(180deg);
-    }
-
-    &.is-desc {
-      color: color(primary);
-    }
-  }
-
-  &:hover .is-idle {
-    opacity: 0.7;
+  &:hover {
+    color: color(text);
   }
 }
 
@@ -275,8 +361,5 @@
       border-color: color(primary);
     }
 
-    .is-asc {
-      transform: rotate(180deg);
-    }
   }
 }

@@ -1,5 +1,5 @@
 export interface UiTableViewLabels {
-  /** Names the switch for screen readers. */
+  /** Names the table / cards switch for screen readers. */
   group: string;
   table: string;
   cards: string;
@@ -10,4 +10,15 @@ export interface UiTableViewLabels {
   sortBy: string;
   ascending: string;
   descending: string;
+  /** Search and filters. */
+  search: string;
+  searchPlaceholder: string;
+  clearSearch: string;
+  advanced: string;
+  byColumn: string;
+  byValue: string;
+  clearFilters: string;
+  /** "Showing {shown} of {total}". */
+  results: string;
+  noResults: string;
 }

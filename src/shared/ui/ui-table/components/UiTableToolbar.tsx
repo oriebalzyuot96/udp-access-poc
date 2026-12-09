@@ -1,0 +1,63 @@
+import { useId, useState } from 'react';
+import { UiFilterChips } from '../../ui-filter-chips/components/UiFilterChips';
+import { UiIcon } from '../../ui-icon/components/UiIcon';
+import { IconName } from '../../ui-icon/enums/icon-name.enum';
+import { UiSearchField } from '../../ui-search-field/components/UiSearchField';
+import { UiSwitch } from '../../ui-switch/components/UiSwitch';
+import { UiTableView } from '../enums/ui-table-view.enum';
+import { UiColumnPicker } from './UiColumnPicker';
+import type { UiTableToolbarProps } from '../interfaces/ui-table-toolbar-props.interface';
+
+const EMPTY: ReadonlySet<string> = new Set();
+
+/** Search, advanced filters (per column and per value), the column picker and the table / cards switch. */
+export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
+  const { labels } = p;
+  const panelId = useId();
+  const [advanced, setAdvanced] = useState(false);
+  return (
+    <div className="ui-toolbar">
+      <div className="ui-toolbar__row">
+        <div className="ui-toolbar__search"><UiSearchField label={labels.search} placeholder={labels.searchPlaceholder} clearLabel={labels.clearSearch} value={p.search} onChange={p.onSearch} /></div>
+        <button type="button" className="ui-toolbar__button" aria-expanded={advanced} aria-controls={panelId} onClick={() => setAdvanced((a) => !a)}>
+          <UiIcon name={IconName.Filter} />
+          <span>{labels.advanced}</span>
+          {p.advancedCount > 0 && <span className="ui-toolbar__count">{p.advancedCount}</span>}
+          <UiIcon name={IconName.ChevronDown} className="ui-toolbar__chevron" />
+        </button>
+        {p.showColumnPicker && <UiColumnPicker label={labels.columns} hint={labels.columnsHint} columns={p.columns} hidden={p.hidden} onToggle={p.onToggleColumn} />}
+        {p.onViewChange && (
+          <div className="ui-toolbar__switch">
+            <UiSwitch label={labels.group} value={p.view} onChange={p.onViewChange} options={[{ value: UiTableView.Table, label: labels.table }, { value: UiTableView.Cards, label: labels.cards }]} />
+          </div>
+        )}
+      </div>
+
+      {advanced && (
+        <div id={panelId} className="ui-toolbar__panel">
+          <div className="ui-toolbar__fields">
+            {p.columns.map((c) => (
+              <label key={c.id} className="ui-toolbar__field">
+                <span>{c.header}</span>
+                <input type="search" value={p.columnText[c.id] ?? ''} placeholder={labels.byColumn} onChange={(e) => p.onColumnText(c.id, e.target.value)} />
+              </label>
+            ))}
+          </div>
+          {p.valueFilters.map((f) => (
+            <UiFilterChips key={f.columnId} label={`${labels.byValue}: ${f.header}`} options={f.values.map((v) => ({ value: v, label: v }))} selected={p.values[f.columnId] ?? EMPTY} onToggle={(v) => p.onToggleValue(f.columnId, v)} />
+          ))}
+        </div>
+      )}
+
+      <p className="ui-toolbar__status" role="status">
+        <span>{labels.results.replace('{shown}', String(p.shown)).replace('{total}', String(p.total))}</span>
+        {p.filtered && (
+          <button type="button" className="ui-toolbar__reset" onClick={p.onClear}>
+            <UiIcon name={IconName.Rotate} />
+            {labels.clearFilters}
+          </button>
+        )}
+      </p>
+    </div>
+  );
+}

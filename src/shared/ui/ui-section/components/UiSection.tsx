@@ -10,10 +10,15 @@ import type { UiSectionProps } from '../interfaces/ui-section-props.interface';
  * A titled region of a page; the heading names the region for screen readers.
  * With `collapsible` the heading is a button that opens and closes the body (aria-expanded).
  */
-export function UiSection({ title, icon, level: Heading = UiHeadingLevel.H2, card = false, actions, lead, live, collapsible = false, defaultOpen = true, toggleLabel, children }: UiSectionProps) {
+export function UiSection({ title, icon, level: Heading = UiHeadingLevel.H2, card = false, actions, lead, live, collapsible = false, defaultOpen = true, open: controlled, onOpenChange, toggleLabel, children }: UiSectionProps) {
   const id = useId();
   const bodyId = `${id}-body`;
-  const [open, setOpen] = useState(defaultOpen);
+  const [inner, setInner] = useState(defaultOpen);
+  const open = controlled ?? inner;
+  const setOpen = (next: boolean): void => {
+    setInner(next);
+    onOpenChange?.(next);
+  };
   const shown = !collapsible || open;
   const label = (
     <>
@@ -26,7 +31,7 @@ export function UiSection({ title, icon, level: Heading = UiHeadingLevel.H2, car
       <div className="ui-section__head">
         <Heading id={id} className="ui-section__title">
           {collapsible ? (
-            <button type="button" className="ui-section__toggle" aria-expanded={open} aria-controls={bodyId} aria-label={toggleLabel ? `${toggleLabel(open)} ${title}` : undefined} onClick={() => setOpen((o) => !o)}>
+            <button type="button" className="ui-section__toggle" aria-expanded={open} aria-controls={bodyId} aria-label={toggleLabel ? `${toggleLabel(open)} ${title}` : undefined} onClick={() => setOpen(!open)}>
               {label}
               <UiIcon name={IconName.ChevronDown} className="ui-section__chevron" />
             </button>
