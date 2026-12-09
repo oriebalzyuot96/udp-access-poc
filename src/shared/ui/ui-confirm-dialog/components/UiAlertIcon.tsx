@@ -44,6 +44,11 @@ const GLYPH: Record<UiSwalVariant, ReactNode> = {
       <g className="swal-ico__hop"><path className="swal-ico__stroke swal-ico__stroke--late" d="M24.5 24h11.5M31 18.5l5.5 5.5-5.5 5.5" pathLength={100} /></g>
     </g>
   ),
+  [UiSwalVariant.Reject]: (
+    <g className="swal-ico__glyph">
+      <path className="swal-ico__stroke" d="M16.5 16.5l15 15M31.5 16.5l-15 15" pathLength={100} />
+    </g>
+  ),
   [UiSwalVariant.Success]: (
     <g className="swal-ico__glyph">
       <path className="swal-ico__stroke" d="M14.5 25l6.5 6.5 12.5-14" pathLength={100} />
@@ -57,7 +62,7 @@ const GLYPH: Record<UiSwalVariant, ReactNode> = {
  * glyph drawn stroke by stroke, and a few sparks. With loop it plays again every few seconds.
  */
 export function UiAlertIcon({ variant, loop = true }: UiAlertIconProps) {
-  const sparks = variant !== UiSwalVariant.Danger;
+  const sparks = variant !== UiSwalVariant.Danger && variant !== UiSwalVariant.Reject;
   return (
     <span className={`swal-ico${loop ? ' swal-ico--loop' : ''}`} data-variant={variant} aria-hidden="true">
       <span className="swal-ico__halo" />

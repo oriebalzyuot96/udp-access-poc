@@ -19,8 +19,9 @@ IconName,
 UiBadge,
 UiButton,
 UiButtonVariant,
-UiDialog,
-UiDialogPlacement,
+UiConfirmDialog,
+UiConfirmTone,
+UiSwalVariant,
 UiEmptyState,
 UiInlineAlert,
 UiKeyValue,
@@ -126,23 +127,20 @@ export function ApprovalDetailPage() {
         )}
       </UiSection>
 
-      <UiDialog
+      <UiConfirmDialog
         open={confirm !== null}
-        onClose={closeConfirm}
-        placement={UiDialogPlacement.Center}
         title={t(rejecting ? 'approval.confirmReject' : 'approval.confirmApprove')}
-        subtitle={local(approval.title)}
-        footer={
-          <>
-            <UiButton variant={UiButtonVariant.Ghost} onClick={closeConfirm}>{t('common.cancel')}</UiButton>
-            <UiButton variant={rejecting ? UiButtonVariant.Danger : UiButtonVariant.Primary} onClick={() => decide(!rejecting)}>
-              {t(rejecting ? 'approval.reject' : 'approval.approve')}
-            </UiButton>
-          </>
-        }
+        message={t(rejecting ? 'approval.confirmReject.text' : 'approval.confirmApprove.text')}
+        confirmLabel={t(rejecting ? 'approval.reject' : 'approval.approve')}
+        cancelLabel={t('common.cancel')}
+        confirmIcon={rejecting ? IconName.Close : IconName.Check}
+        tone={rejecting ? UiConfirmTone.Danger : UiConfirmTone.Success}
+        variant={rejecting ? UiSwalVariant.Reject : UiSwalVariant.Success}
+        onConfirm={() => decide(!rejecting)}
+        onCancel={closeConfirm}
       >
-        <p>{t(rejecting ? 'approval.confirmReject.text' : 'approval.confirmApprove.text')}</p>
-      </UiDialog>
+        <strong>{local(approval.title)}</strong>
+      </UiConfirmDialog>
     </Page>
   );
 }

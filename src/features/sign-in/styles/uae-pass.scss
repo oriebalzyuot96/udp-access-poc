@@ -21,7 +21,7 @@ $uae-line: #00a36a;
   text-decoration: none;
   background: #ffffff;
   border: 1.5px solid #1e1e1e;
-  border-radius: 14px;
+  border-radius: radius(btn);
 
   &:hover {
     background: #f3f4f6;
@@ -150,7 +150,7 @@ $uae-line: #00a36a;
     font-size: 1.25rem;
     text-align: center;
     background: $uae-grey;
-    border-radius: 12px;
+    border-radius: radius(btn);
     cursor: pointer;
 
     &:hover {

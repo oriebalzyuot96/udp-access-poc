@@ -43,8 +43,13 @@ $expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ico: #{tone(success)};
   }
 
-  &[data-variant='danger'] {
+  &[data-variant='danger'],
+  &[data-variant='reject'] {
     --ico: #{tone(danger)};
+  }
+
+  &[data-variant='reject'] {
+    --swal-cycle: 3.6s;
   }
 
   &[data-variant='warning'],
@@ -235,6 +240,11 @@ $expo: cubic-bezier(0.16, 1, 0.3, 1);
     animation-name: swal-shimmer;
   }
 
+  &[data-variant='reject'] .swal-ico__glyph {
+    transform-origin: 24px 24px;
+    animation-name: swal-wiggle;
+  }
+
   &[data-variant='warning'] .swal-ico__glyph {
     transform-origin: 24px 8px;
     animation-name: swal-bell;
@@ -310,6 +320,13 @@ $expo: cubic-bezier(0.16, 1, 0.3, 1);
 @keyframes swal-shimmer {
   0% { stroke-dashoffset: 16; }
   34%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes swal-wiggle {
+  0%, 26%, 100% { transform: none; }
+  5% { transform: rotate(-10deg) scale(0.96); }
+  10% { transform: rotate(8deg) scale(0.98); }
+  15% { transform: rotate(-5deg); }
+  20% { transform: rotate(2deg); }
 }
 @keyframes swal-bell {
   0%, 40%, 100% { transform: none; }

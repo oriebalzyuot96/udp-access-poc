@@ -6,14 +6,14 @@
   box-sizing: border-box;
 }
 
+// Thin, quiet scrollbars everywhere (no arrows, no grey track): the page, dialogs, menus and tables.
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, #{color(text)} 26%, transparent) transparent;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
-  // A dialog is open: the page behind it does not scroll. The scrollbar's width (measured when the dialog
-  // opens) becomes padding on the same side, so the page does not jump sideways.
-  &:has(dialog[open]) {
-    overflow: hidden;
-    padding-inline-end: var(--scrollbar-width, 0px);
-  }
 }
 
 body {

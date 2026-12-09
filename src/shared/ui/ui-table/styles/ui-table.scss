@@ -93,7 +93,7 @@
     @include text(14, 600);
     background: color(surface);
     border: var(--border-width) solid color(border);
-    border-radius: radius(md);
+    border-radius: radius(btn);
     cursor: pointer;
 
     &:hover,
@@ -194,7 +194,7 @@
     @include text(14, 600);
     background: color(surface);
     border: var(--border-width) solid color(border);
-    border-radius: radius(md);
+    border-radius: radius(btn);
     cursor: pointer;
 
     &:hover,
@@ -352,7 +352,7 @@
     @include text(13, 600);
     background: color(surface);
     border: var(--border-width) solid color(border);
-    border-radius: 999px;
+    border-radius: radius(btn);
     cursor: pointer;
 
     &[aria-pressed='true'] {

@@ -93,12 +93,14 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
         <a href={`#${RoutePath.SignIn}`} className="brand">
           <img src="./brand/adafsa-logo.png" alt={t('app.org')} className="brand__logo" width="106" height="40" />
+          <span className="brand__divider" aria-hidden="true" />
           <span className="brand__text">
             <span className="brand__name">{t('app.name')}</span>
             <span className="brand__sub">{t('app.subtitle')}</span>
           </span>
         </a>
         <div className="topbar__actions">
+          <div className="topbar__tools" role="group" aria-label={t('shell.tools')}>
           <UiIconButton icon={IconName.Globe} label={t('shell.language')} text={otherLang === Language.Arabic ? 'عربي' : 'EN'} lang={otherLang} onClick={() => setLang(otherLang)} />
           <UiIconButton
             icon={isDark ? IconName.Sun : IconName.Moon}
@@ -111,11 +113,17 @@ export function Shell({ children }: { children: ReactNode }) {
           {settings.features.accessibilityPanel && (
             <UiIconButton icon={IconName.Accessibility} label={t('a11y.title')} aria-haspopup="dialog" onClick={() => setPanelOpen(true)} />
           )}
+          </div>
           {person && (
             <div className="topbar__user">
-              <UiAvatar name={local(person.name)} src={person.avatar} />
-              <span className="topbar__user-name">{local(person.name)}</span>
-              <UiIconButton icon={IconName.Logout} label={t('shell.signOut')} onClick={() => setSignOutAsk(true)} />
+              <span className="topbar__avatar">
+                <UiAvatar name={local(person.name)} src={person.avatar} />
+              </span>
+              <span className="topbar__user-text">
+                <span className="topbar__user-name">{local(person.name)}</span>
+                <span className="topbar__user-role">{local(person.title)}</span>
+              </span>
+              <UiIconButton icon={IconName.Logout} label={t('shell.signOut')} className="topbar__logout" onClick={() => setSignOutAsk(true)} />
             </div>
           )}
         </div>

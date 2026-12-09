@@ -10,6 +10,8 @@ export enum UiSwalVariant {
   Success = 'success',
   /** An "i" whose dot hops. */
   Info = 'info',
+  /** A cross that shakes its head: turning something down. */
+  Reject = 'reject',
   /** A door with an arrow stepping out. */
   Logout = 'logout',
 }

@@ -40,6 +40,8 @@ $space: (
 
 $radius: (
   sm: 0.375rem,
+  // Every button in the project, of every kind, uses this one small radius.
+  btn: 0.5rem,
   md: 0.75rem,
   lg: 1.25rem,
   pill: 999px,

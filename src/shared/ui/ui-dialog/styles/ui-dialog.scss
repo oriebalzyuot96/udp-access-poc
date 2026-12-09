@@ -8,6 +8,9 @@
   color: color(text);
   max-inline-size: 100vw;
   max-block-size: 100dvh;
+  // The browser lets a dialog box scroll; while it pops or slides in, its content is briefly larger than the
+  // box and a scrollbar would flash. Only the content area below scrolls, and only when it needs to.
+  overflow: visible;
 
   &::backdrop {
     background: color(scrim);
@@ -44,7 +47,10 @@
   &__content {
     @include stack(5);
     flex: 1;
+    min-block-size: 0;
     overflow-y: auto;
+    // Scrolling to the end of the dialog does not start scrolling the page behind it.
+    overscroll-behavior: contain;
     padding: space(4);
   }
 
@@ -193,7 +199,7 @@
       min-inline-size: 8.5rem;
       min-block-size: 3rem;
       justify-content: center;
-      border-radius: 999px;
+      border-radius: radius(btn);
     }
   }
 

@@ -40,7 +40,7 @@ export function UiConfirmDialog({ open, title, message, children, confirmLabel, 
       hero={<UiAlertIcon variant={variant ?? DEFAULT_VARIANT[tone]} />}
       footer={
         <>
-          <UiButton variant={UiButtonVariant.Secondary} onClick={onCancel} autoFocus>{cancelLabel}</UiButton>
+          <UiButton variant={UiButtonVariant.Secondary} onClick={onCancel} data-autofocus>{cancelLabel}</UiButton>
           <UiButton
             icon={confirmIcon}
             className={tone === UiConfirmTone.Danger ? 'ui-confirm__danger' : undefined}

@@ -31,6 +31,7 @@ const T = [
 ['nav.waitingCount','{count} waiting','{count} بانتظار الإجراء'],
 ['shell.skip','Skip to main content','الانتقال إلى المحتوى الرئيسي'],
 ['shell.menu','Open the menu','فتح القائمة'],
+['shell.tools','Display settings','إعدادات العرض'],
 ['shell.navigation','Main menu','القائمة الرئيسية'],
 ['shell.language','Switch language','تغيير اللغة'],
 ['shell.lightTheme','Switch to light theme','التبديل إلى المظهر الفاتح'],

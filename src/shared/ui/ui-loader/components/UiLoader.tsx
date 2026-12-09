@@ -9,11 +9,13 @@ import type { UiLoaderProps } from '../interfaces/ui-loader-props.interface';
 import type { UiLoaderErrorProps } from '../interfaces/ui-loader-error-props.interface';
 
 const LOGO = './brand/adafsa-logo.png';
+const EMBLEM = './brand/favicon.png';
 
 /**
- * The brand loader: the logo's royal and deep blues as two arcs turning in opposite directions round
- * a shield, with a progress bar under the text. One status region reads the text once; after a
- * while it says loading is slow. With reduced motion everything stands still.
+ * The brand loader: the ADAFSA emblem on a white disc, slowly turning, inside a glowing halo and a
+ * gradient ring that sweeps round it with an orbiting dot; on the full screen the logo, the text and a
+ * shimmering bar follow. One status region reads the text once; after a while it says loading is slow.
+ * With reduced motion everything stands still.
  */
 export function UiLoader({ label, slowLabel, slowAfterMs = 4000, mode = UiLoaderMode.Inline }: UiLoaderProps) {
   const [slow, setSlow] = useState(false);
@@ -26,13 +28,17 @@ export function UiLoader({ label, slowLabel, slowAfterMs = 4000, mode = UiLoader
 
   return (
     <div className={cx('ui-loader', `ui-loader--${mode}`)} role="status" aria-live="polite" aria-busy="true">
-      {mode === UiLoaderMode.Screen && <img className="ui-loader__logo" src={LOGO} alt="" width="212" height="80" />}
-      <div className="ui-loader__mark" aria-hidden="true">
-        <span className="ui-loader__arc ui-loader__arc--outer" />
-        <span className="ui-loader__arc ui-loader__arc--inner" />
-        <UiIcon name={IconName.Shield} size={UiIconSize.Lg} className="ui-loader__icon" />
+      <div className="ui-loader__orb" aria-hidden="true">
+        <span className="ui-loader__halo" />
+        <span className="ui-loader__track" />
+        <span className="ui-loader__ring" />
+        <span className="ui-loader__orbit"><i /></span>
+        <span className="ui-loader__disc">
+          <img className="ui-loader__emblem" src={EMBLEM} alt="" width="64" height="64" />
+        </span>
       </div>
-      <p className="ui-loader__text">{label}</p>
+      {mode === UiLoaderMode.Screen && <img className="ui-loader__logo" src={LOGO} alt="" width="212" height="80" />}
+      <p className="ui-loader__text">{label}<span className="ui-loader__dots" aria-hidden="true"><i /><i /><i /></span></p>
       <div className="ui-loader__bar" aria-hidden="true"><span /></div>
       {slow && slowLabel && <p className="ui-loader__slow">{slowLabel}</p>}
     </div>

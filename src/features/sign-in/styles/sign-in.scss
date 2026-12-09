@@ -95,7 +95,7 @@
       padding-inline: space(5);
       min-block-size: 3.5rem;
       justify-content: center;
-      border-radius: 14px;
+      border-radius: radius(btn);
       @include text(16, 700);
     }
 

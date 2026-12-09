@@ -21,10 +21,9 @@ export function UiDialog({ open, onClose, title, subtitle, placement, children, 
     if (!dialog) return;
     if (open && !dialog.open) {
       opener.current = document.activeElement;
-      // The page stops scrolling behind the dialog; keep the scrollbar's width so nothing moves sideways.
-      const root = document.documentElement;
-      root.style.setProperty('--scrollbar-width', `${window.innerWidth - root.clientWidth}px`);
       dialog.showModal();
+      // The browser focuses the first button (the close cross); a dialog can name a better one.
+      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     } else if (!open && dialog.open) {
       dialog.close();
     }
