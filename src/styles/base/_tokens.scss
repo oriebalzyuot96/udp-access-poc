@@ -1,0 +1,49 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Turns the maps in abstracts/_variables.scss into the custom properties the app reads.
+:root {
+  @include custom-props($brand, 'brand');
+
+  @each $name, $stack in $fonts {
+    --font-#{$name}: #{$stack};
+  }
+
+  --text-scale: 1;
+  @each $size, $value in $font-sizes {
+    --fs-#{$size}: calc(#{$value} * var(--text-scale));
+  }
+  --line: 1.55;
+  --letter: normal;
+  --word: normal;
+
+  @include custom-props($space, 'space');
+  @include custom-props($radius, 'radius');
+  @include custom-props($sizes);
+
+  --motion: 1;
+  @each $name, $ms in $durations {
+    --duration-#{$name}: calc(#{$ms} * var(--motion));
+  }
+
+  --border-width: 1px;
+  --focus-width: 3px;
+
+  @include custom-props(map.get($themes, light));
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  @include custom-props(map.get($themes, dark));
+  color-scheme: dark;
+}
+
+@each $surface, $colors in $dark-surfaces {
+  :root[data-theme='dark'][data-dark-surface='#{$surface}'] {
+    @include custom-props($colors);
+  }
+}
+
+:root[data-theme='mixed'] {
+  @include custom-props(map.get($themes, mixed));
+}

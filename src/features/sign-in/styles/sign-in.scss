@@ -1,0 +1,253 @@
+@use 'abstracts' as *;
+
+// ---------- Hero: walk the real sign-in ----------
+
+.sign-in-hero {
+  position: relative;
+  display: grid;
+  gap: space(5);
+  padding: space(5);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: radius(lg);
+  box-shadow: color(shadow-lg);
+  @include brand-gradient;
+
+  // Soft rings in the corner, echoing the logo's curves.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset-block-start: -40%;
+    inset-inline-end: -12%;
+    inline-size: 28rem;
+    block-size: 28rem;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 65%);
+  }
+
+  &::after {
+    inset-block-end: -55%;
+    inset-inline-start: 30%;
+    inline-size: 22rem;
+    block-size: 22rem;
+    border: 2.5rem solid rgba(255, 255, 255, 0.06);
+  }
+
+  @include desktop-up {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    padding: space(6) space(6);
+  }
+
+  &__text {
+    @include stack(3);
+    align-items: flex-start;
+  }
+
+  &__eyebrow {
+    @include cluster(1);
+    @include text(12, 700);
+    padding: space(1) space(2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: radius(pill);
+  }
+
+  &__title {
+    @include text(30, 800);
+    line-height: 1.2;
+    max-inline-size: 22ch;
+  }
+
+  &__lead {
+    @include text(16);
+    max-inline-size: 52ch;
+    opacity: 0.9;
+  }
+
+  &__actions {
+    @include cluster(2);
+    margin-block-start: space(2);
+
+    // The UAE PASS button keeps its own look (white, dark outline, coloured fingerprint), at its natural width.
+    .uae-btn {
+      inline-size: auto;
+      padding-inline: space(5);
+    }
+
+    // On the blue band: a white main button and an outlined second one.
+    .ui-btn--primary {
+      color: brand(deep);
+      background: #ffffff;
+      border-color: #ffffff;
+
+      &:hover {
+        background: brand(mist);
+      }
+    }
+
+    .ui-btn--secondary {
+      color: #ffffff;
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.6);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+  }
+
+  &__steps {
+    @include reset-list;
+    display: grid;
+    gap: space(2);
+    counter-reset: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: space(3);
+      padding: space(2) space(3);
+      @include text(14, 600);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: radius(md);
+      backdrop-filter: blur(6px);
+      @include animate(ui-rise);
+
+      @for $i from 1 through 4 {
+        &:nth-child(#{$i}) {
+          animation-delay: calc(#{$i * 70ms} * var(--motion, 1));
+          animation-fill-mode: both;
+        }
+      }
+    }
+
+    span {
+      @include flex-center;
+      flex: none;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      color: brand(deep);
+      font-weight: 800;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+  }
+
+  // High contrast and yellow: no gradient, plain strong colours.
+  @include strong-contrast {
+    background: color(surface);
+    color: color(text);
+    border: 2px solid color(text);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    &__steps li {
+      background: transparent;
+      border-color: color(text);
+    }
+  }
+}
+
+// ---------- Persona cards ----------
+
+.persona-grid {
+  @include reset-list;
+  @include auto-grid(17rem, 4);
+}
+
+.persona {
+  @include card-surface(4);
+  @include stack(3);
+  @include transition(transform, box-shadow, border-color);
+  position: relative;
+  overflow: hidden;
+
+  // A thin brand line on top.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 3px;
+    @include brand-gradient;
+    opacity: 0;
+    @include transition(opacity);
+  }
+
+  &:hover,
+  &:focus-within {
+    border-color: color(border-strong);
+    box-shadow: color(shadow-lg);
+    transform: translateY(calc(-2px * var(--motion, 1)));
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+  }
+
+  &__who {
+    @include stack(1);
+    min-inline-size: 0;
+  }
+
+  &__name {
+    @include text(16, 700);
+  }
+
+  &__role {
+    @include text(14);
+    color: color(text-muted);
+  }
+
+  &__meta {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: space(2);
+    padding-block-start: space(3);
+    border-block-start: 1px dashed color(border);
+    @include text(14, 600);
+  }
+
+  &__go {
+    margin-block-start: auto;
+  }
+
+  .ui-avatar {
+    box-shadow: 0 0 0 3px color(surface), 0 0 0 5px color(primary-soft);
+  }
+}
+
+.claims {
+  @include stack(2);
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-block-size: size(control-sm);
+    color: color(link);
+    @include text(14, 600);
+    cursor: pointer;
+
+    @include touch {
+      min-block-size: size(tap);
+    }
+  }
+}

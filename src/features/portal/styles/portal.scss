@@ -1,0 +1,44 @@
+@use 'abstracts' as *;
+
+.portal-hero {
+  @include stack(1);
+  @include brand-gradient;
+  padding: space(5);
+  border-radius: radius(lg);
+
+  &__label {
+    @include text(14);
+    opacity: 0.9;
+  }
+
+  &__value {
+    @include text(24, 700);
+  }
+
+  @include strong-contrast {
+    background: color(surface);
+    color: color(text);
+    border: var(--border-width) solid color(border);
+  }
+}
+
+.portal-records {
+  @include auto-grid(19rem, 4);
+
+  &__head {
+    @include flex-between(flex-start);
+    gap: space(2);
+  }
+
+  &__title {
+    @include text(16, 700);
+  }
+}
+
+.masked {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  color: color(text-muted);
+  font-style: italic;
+}

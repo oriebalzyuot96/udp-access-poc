@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.page {
+  @include stack(5);
+  @include page-gutter;
+
+  &--wide {
+    @include content-rail(page-max);
+  }
+
+  &--narrow {
+    @include content-rail(page-narrow);
+  }
+}
+
+.page-split {
+  display: grid;
+  gap: space(5);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include desktop-up {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  &--main-first > :last-child {
+    @include mq-max(lg) {
+      order: -1;
+    }
+  }
+}
+
+.page-grid {
+  @include auto-grid(17rem, 4);
+}

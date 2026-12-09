@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "workforce-sign-in",
+    "group": "sign-in",
+    "srs": "SRS-SS-IAMAUTH 5.1 · 10.1",
+    "icon": "fingerprint",
+    "title": "دخول الموظفين عبر DGE Entra ID",
+    "summary": "تدفق رمز التفويض مع PKCE والتحقق متعدد العوامل والوصول المشروط في مستأجر DGE.",
+    "variants": [
+      {
+        "id": "mfa",
+        "label": "جهاز مُدار، تحقق متعدد العوامل",
+        "outcome": {
+          "tone": "success",
+          "text": "تم الدخول بالتحقق متعدد العوامل. الإجراءات الحساسة مسموحة دون سؤال جديد."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "info",
+            "text": "يفتح بوابة الإدارة ويختار تسجيل الدخول."
+          },
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "info",
+            "text": "يحوّل إلى مستأجر DGE بطلب رمز تفويض وتحدٍّ من نوع PKCE.",
+            "data": {
+              "response_type": "code",
+              "code_challenge_method": "S256",
+              "scope": "openid profile offline_access api://udp-admin"
+            }
+          },
+          {
+            "from": "user",
+            "to": "entra",
+            "kind": "check",
+            "text": "يُدخل حساب العمل وكلمة المرور."
+          },
+          {
+            "from": "entra",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يطلب الوصول المشروط التحقق متعدد العوامل: مطابقة الرقم في Microsoft Authenticator.",
+            "data": {
+              "number": "42"
+            }
+          },
+          {
+            "from": "phone",
+            "to": "entra",
+            "kind": "ok",
+            "text": "يكتب الشخص 42 على الهاتف ويوافق."
+          },
+          {
+            "from": "entra",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يعيد الرمز، ويستبدله الخادم الخلفي مع مُحقِّق الرمز برموز الهوية والوصول والتجديد.",
+            "data": {
+              "amr": "pwd, mfa",
+              "acr": "mfa",
+              "oid": "7f3c…",
+              "tid": "DGE"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/oauth2/token",
+              "anonymous": true,
+              "body": {
+                "grant_type": "authorization_code",
+                "subject": "p-fatima",
+                "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+                "code_challenge_method": "S256"
+              }
+            }
+          },
+          {
+            "from": "bff",
+            "to": "bff",
+            "kind": "check",
+            "text": "يتحقق من رمز الهوية: التوقيع والمُصدِر والجمهور والانتهاء والـ nonce والمستأجر."
+          },
+          {
+            "from": "bff",
+            "to": "portal",
+            "kind": "ok",
+            "text": "يفتح جلسة على الخادم ويضع ملف تعريف HttpOnly وSecure وSameSite. لا يصل أي رمز إلى المتصفح."
+          }
+        ]
+      },
+      {
+        "id": "step-up",
+        "label": "كلمة مرور فقط، ثم رفع المستوى",
+        "outcome": {
+          "tone": "warning",
+          "text": "القراءة تعمل بكلمة المرور، والإجراء الحساس يطلب التحقق متعدد العوامل أولًا (step_up_required)."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "entra",
+            "kind": "check",
+            "text": "يدخل من شبكة موثوقة بكلمة مرور، والرمز يقول amr = pwd.",
+            "data": {
+              "amr": "pwd"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "ok",
+            "text": "يفتح سجلات المزارع: حساسية منخفضة، مسموح."
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "fail",
+            "text": "يحاول اعتماد تطعيم (حساسية عالية). تفشل الخطوة 0: step_up_required.",
+            "data": {
+              "reason": "step_up_required"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/authz/v1/decide",
+              "body": {
+                "personId": "p-hamad",
+                "permission": "ah:vaccination:approve",
+                "recordId": "VAC-0415",
+                "actingFor": ""
+              }
+            }
+          },
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "wait",
+            "text": "يعيد الشخص إلى Entra ID بطلب إضافي يشترط التحقق متعدد العوامل.",
+            "data": {
+              "claims": "acrs: c1 (mfa)"
+            }
+          },
+          {
+            "from": "phone",
+            "to": "entra",
+            "kind": "ok",
+            "text": "يوافق على الهاتف."
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "ok",
+            "text": "يعيد محاولة الاعتماد بالرمز الجديد، فتنجح الخطوة 0."
+          }
+        ]
+      },
+      {
+        "id": "blocked",
+        "label": "جهاز غير مُدار محظور",
+        "outcome": {
+          "tone": "danger",
+          "text": "يرفض الوصول المشروط الجهاز. لا يتلقى UDP أي رمز."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "entra",
+            "kind": "check",
+            "text": "يدخل من حاسوب شخصي غير مسجّل."
+          },
+          {
+            "from": "entra",
+            "to": "user",
+            "kind": "fail",
+            "text": "سياسة الوصول المشروط: بوابات الإدارة تحتاج جهازًا متوافقًا. يُحظر الدخول."
+          },
+          {
+            "from": "entra",
+            "to": "soc",
+            "kind": "info",
+            "text": "تُسجَّل المحاولة المحظورة في سجل الدخول الذي يراقبه مركز العمليات الأمنية."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customer-sign-in",
+    "group": "sign-in",
+    "srs": "SRS-SS-IAMAUTH 4.4 · 5.3 · 10.2",
+    "icon": "user",
+    "title": "دخول المتعاملين عبر UAE PASS والتصنيف",
+    "summary": "الدخول عبر UAE PASS من خلال مستأجر External ID للهيئة؛ يأتي نوع المتعامل من البيانات الموثّقة، لا مما يكتبه الشخص.",
+    "variants": [
+      {
+        "id": "citizen",
+        "label": "مواطن، SOP3",
+        "outcome": {
+          "tone": "success",
+          "text": "صُنِّف مواطنًا. جميع الخدمات الفردية، ومنها البرامج الخاصة بالمواطنين."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "info",
+            "text": "يختار الدخول عبر UAE PASS."
+          },
+          {
+            "from": "bff",
+            "to": "extid",
+            "kind": "info",
+            "text": "يبدأ تدفق الرمز مع PKCE في مستأجر المتعاملين للهيئة، المرتبط بـ UAE PASS."
+          },
+          {
+            "from": "uaepass",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يرسل إشعارًا إلى تطبيق UAE PASS على الهاتف."
+          },
+          {
+            "from": "phone",
+            "to": "uaepass",
+            "kind": "ok",
+            "text": "يؤكد الشخص برمزه أو ببصمة الوجه ويوافق على مشاركة بياناته."
+          },
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "ok",
+            "text": "يعيد البيانات الموثّقة.",
+            "data": {
+              "userType": "SOP3",
+              "idn": "784-…",
+              "nationality": "ARE"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "icp",
+            "kind": "check",
+            "text": "يتحقق من الجنسية لدى ICP باستخدام الهوية الإماراتية."
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يصنّف: SOP2/3 + هوية إماراتية + جنسية إماراتية = مواطن. يُصدر udp_cid وcustomer_type.",
+            "data": {
+              "customer_type": "citizen",
+              "loa": "SOP3",
+              "udp_cid": "C-000184"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/identity/classify",
+              "anonymous": true,
+              "body": {
+                "idp": "uaepass",
+                "userType": "SOP3",
+                "idn": "784-1990-1234567-1",
+                "nationality": "ARE"
+              }
+            }
+          },
+          {
+            "from": "bff",
+            "to": "portal",
+            "kind": "ok",
+            "text": "يفتح الجلسة ويعرض خدمات المواطن."
+          }
+        ]
+      },
+      {
+        "id": "resident",
+        "label": "مقيم، SOP2",
+        "outcome": {
+          "tone": "success",
+          "text": "صُنِّف مقيمًا. جميع الخدمات الفردية المتاحة للمقيمين."
+        },
+        "steps": [
+          {
+            "from": "phone",
+            "to": "uaepass",
+            "kind": "ok",
+            "text": "يؤكد الدخول في تطبيق UAE PASS."
+          },
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "ok",
+            "text": "يعيد SOP2 وهوية إماراتية وجنسية غير إماراتية.",
+            "data": {
+              "userType": "SOP2",
+              "nationality": "IND"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يصنّف مقيمًا.",
+            "data": {
+              "customer_type": "resident",
+              "loa": "SOP2"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/identity/classify",
+              "anonymous": true,
+              "body": {
+                "idp": "uaepass",
+                "userType": "SOP2",
+                "idn": "784-1988-7654321-2",
+                "nationality": "IND"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "visitor",
+        "label": "زائر",
+        "outcome": {
+          "tone": "info",
+          "text": "صُنِّف زائرًا. فقط الخدمات التي تفتحها الهيئة للزوار، مثل استيراد الحيوانات الأليفة الشخصي."
+        },
+        "steps": [
+          {
+            "from": "phone",
+            "to": "uaepass",
+            "kind": "ok",
+            "text": "يدخل بملف زائر في UAE PASS."
+          },
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "ok",
+            "text": "يعيد رقمًا موحّدًا دون هوية إماراتية.",
+            "data": {
+              "userType": "SOP2",
+              "uuid": "UN-…",
+              "idn": "—"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يصنّف زائرًا.",
+            "data": {
+              "customer_type": "visitor"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/identity/classify",
+              "anonymous": true,
+              "body": {
+                "idp": "uaepass",
+                "userType": "SOP2",
+                "uuid": "UN-55120934"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "basic",
+        "label": "حساب أساسي، SOP1",
+        "outcome": {
+          "tone": "warning",
+          "text": "صُنِّف أساسيًا: يستطيع التصفح والاستفسار وحفظ المسودات؛ التقديم يحتاج ترقية في UAE PASS (upgrade_required)."
+        },
+        "steps": [
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "check",
+            "text": "يعيد SOP1: هوية غير موثّقة.",
+            "data": {
+              "userType": "SOP1"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يصنّف أساسيًا.",
+            "data": {
+              "customer_type": "basic",
+              "loa": "SOP1"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/identity/classify",
+              "anonymous": true,
+              "body": {
+                "idp": "uaepass",
+                "userType": "SOP1"
+              }
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "fail",
+            "text": "يحاول تقديم تصريح. تفشل الخطوة 0: upgrade_required.",
+            "call": {
+              "method": "POST",
+              "path": "/authz/v1/decide",
+              "body": {
+                "personId": "p-sara",
+                "permission": "lic:permit:submit",
+                "recordId": "PRM-2207",
+                "actingFor": ""
+              }
+            }
+          },
+          {
+            "from": "portal",
+            "to": "user",
+            "kind": "info",
+            "text": "يعرض كيفية ترقية الحساب في أحد أجهزة UAE PASS أو بالتحقق بالوجه في التطبيق. تُحفظ المسودة."
+          }
+        ]
+      },
+      {
+        "id": "tamm",
+        "label": "قادم من TAMM",
+        "outcome": {
+          "tone": "success",
+          "text": "لا دخول ثانٍ: تُستخدم جلسة UAE PASS القائمة."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "tamm",
+            "kind": "info",
+            "text": "مسجّل الدخول في TAMM عبر UAE PASS ويفتح خدمة للهيئة."
+          },
+          {
+            "from": "tamm",
+            "to": "portal",
+            "kind": "info",
+            "text": "يوجّه مباشرة إلى خدمة UDP."
+          },
+          {
+            "from": "bff",
+            "to": "uaepass",
+            "kind": "ok",
+            "text": "يجد تدفق الرمز جلسة UAE PASS ويعود دون سؤال الشخص."
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يُعاد التصنيف كما في كل دخول."
+          }
+        ]
+      },
+      {
+        "id": "cancelled",
+        "label": "الشخص يلغي في UAE PASS",
+        "outcome": {
+          "tone": "danger",
+          "text": "لا تُفتح جلسة. تقول البوابة إن الدخول أُلغي وتعرض المحاولة مجددًا."
+        },
+        "steps": [
+          {
+            "from": "uaepass",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يطلب التأكيد على الهاتف."
+          },
+          {
+            "from": "phone",
+            "to": "uaepass",
+            "kind": "fail",
+            "text": "يرفض الشخص."
+          },
+          {
+            "from": "extid",
+            "to": "bff",
+            "kind": "fail",
+            "text": "يعيد error=access_denied، ولا يُخزَّن شيء."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "local-account",
+    "group": "sign-in",
+    "srs": "SRS-SS-IAMAUTH 5.14",
+    "icon": "lock",
+    "title": "المستخدمون الحاليون والشركاء التجاريون الأجانب (حسابات محلية)",
+    "summary": "يحتفظ مستخدمو التطبيقات العامة الأربعة القديمة بمعرّفهم وكلمة مرورهم، وتنتقل كلمة المرور عند أول دخول.",
+    "variants": [
+      {
+        "id": "first",
+        "label": "أول دخول، تنتقل كلمة المرور",
+        "outcome": {
+          "tone": "success",
+          "text": "حساب واحد وudp_cid واحد؛ لا تُخزَّن كلمة المرور القديمة كنص صريح أبدًا."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "extid",
+            "kind": "check",
+            "text": "يدخل بالبريد وكلمة المرور المستخدمَين في تطبيق التدريب."
+          },
+          {
+            "from": "extid",
+            "to": "legacy",
+            "kind": "check",
+            "text": "يتحقق من كلمة المرور مقابل المخزن القديم (ترحيل عند الحاجة)."
+          },
+          {
+            "from": "legacy",
+            "to": "extid",
+            "kind": "ok",
+            "text": "مطابقة. يخزّن المستأجر تجزئته الخاصة، وتُعلَّم التجزئة القديمة بأنها رُحّلت."
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يُصدر رمزًا بمزوّد محلي، مع خدمات التجارة أو التدريب فقط.",
+            "data": {
+              "idp": "local",
+              "customer_type": "trade-partner"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/legacy/sign-in",
+              "anonymous": true,
+              "body": {
+                "email": "trainee@example.com",
+                "password": "Legacy#2024"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "reset",
+        "label": "لا يمكن التحقق، إعادة تعيين",
+        "outcome": {
+          "tone": "warning",
+          "text": "يضع الشخص كلمة مرور جديدة عبر رمز لمرة واحدة إلى بريده أو هاتفه الموثّق."
+        },
+        "steps": [
+          {
+            "from": "extid",
+            "to": "legacy",
+            "kind": "fail",
+            "text": "لا يملك المخزن القديم تجزئة صالحة لهذا المستخدم.",
+            "call": {
+              "method": "POST",
+              "path": "/api/legacy/sign-in",
+              "anonymous": true,
+              "body": {
+                "email": "inspector.self@example.com",
+                "password": "anything"
+              }
+            }
+          },
+          {
+            "from": "extid",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يرسل رمزًا لمرة واحدة برسالة نصية."
+          },
+          {
+            "from": "user",
+            "to": "extid",
+            "kind": "ok",
+            "text": "يُدخل الرمز وكلمة مرور جديدة."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokens",
+    "group": "runtime",
+    "srs": "SRS-SS-IAMAUTH 5.7 · 10.6",
+    "icon": "shield",
+    "title": "الرموز والجلسات",
+    "summary": "رموز الهوية والوصول والتجديد؛ تدوير رمز التجديد، وكشف إعادة استخدامه، والمهل، وتسجيل الخروج.",
+    "variants": [
+      {
+        "id": "refresh",
+        "label": "تجديد صامت",
+        "outcome": {
+          "tone": "success",
+          "text": "يواصل الشخص العمل، وتسري الأدوار التي تغيّرت في Saviynt عند هذا التجديد."
+        },
+        "steps": [
+          {
+            "from": "bff",
+            "to": "bff",
+            "kind": "check",
+            "text": "رمز الوصول قارب على الانتهاء (مدته 60 دقيقة).",
+            "data": {
+              "exp": "+3 دقائق"
+            }
+          },
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "info",
+            "text": "يستخدم رمز التجديد. يتوقف رمز التجديد القديم عن العمل (تدوير)."
+          },
+          {
+            "from": "entra",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يعيد رمز وصول جديدًا ورمز تجديد جديدًا، ويُعاد فحص حالة الحساب."
+          }
+        ]
+      },
+      {
+        "id": "reuse",
+        "label": "إعادة استخدام رمز تجديد مسروق",
+        "outcome": {
+          "tone": "danger",
+          "text": "يُكتشف الاستخدام المكرر: تُلغى عائلة الرموز كلها، ويجب على الشخص الدخول مجددًا."
+        },
+        "steps": [
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "ok",
+            "text": "الجلسة الحقيقية تتجدد: RT-2 يحل محل RT-1."
+          },
+          {
+            "from": "user",
+            "to": "entra",
+            "kind": "fail",
+            "text": "يقدّم مهاجم رمز RT-1 القديم.",
+            "call": {
+              "method": "POST",
+              "path": "/oauth2/token",
+              "anonymous": true,
+              "body": {
+                "grant_type": "refresh_token",
+                "refresh_token": "rt-demo-already-used"
+              }
+            }
+          },
+          {
+            "from": "entra",
+            "to": "bff",
+            "kind": "fail",
+            "text": "RT-1 استُخدم من قبل: تُلغى كل رموز العائلة ومنها RT-2."
+          },
+          {
+            "from": "entra",
+            "to": "soc",
+            "kind": "info",
+            "text": "يُرفع حدث خطر."
+          }
+        ]
+      },
+      {
+        "id": "idle",
+        "label": "انتهاء المهلة بسبب الخمول",
+        "outcome": {
+          "tone": "warning",
+          "text": "بعد حد الخمول تنتهي الجلسة، ويُحفظ العمل الجاري كمسودة."
+        },
+        "steps": [
+          {
+            "from": "portal",
+            "to": "user",
+            "kind": "wait",
+            "text": "قبل دقيقتين من حد الخمول، ينبّه ويعرض البقاء متصلًا."
+          },
+          {
+            "from": "bff",
+            "to": "bff",
+            "kind": "fail",
+            "text": "لا رد: تُزال الجلسة من الخادم."
+          },
+          {
+            "from": "portal",
+            "to": "user",
+            "kind": "info",
+            "text": "يعرض صفحة الدخول، وتبقى المسودة بعد الدخول."
+          }
+        ]
+      },
+      {
+        "id": "sign-out",
+        "label": "تسجيل الخروج من كل مكان",
+        "outcome": {
+          "tone": "success",
+          "text": "تنتهي جلسة UDP ورموز التجديد وجلسة مزوّد الهوية جميعًا."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "info",
+            "text": "يختار تسجيل الخروج."
+          },
+          {
+            "from": "bff",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يحذف الجلسة ويلغي رمز التجديد."
+          },
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "ok",
+            "text": "يستدعي نقطة إنهاء الجلسة."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "joiner-mover-leaver",
+    "group": "lifecycle",
+    "srs": "SRS-SS-IAMAUTH 4.1 · 10.5",
+    "icon": "users",
+    "title": "الانضمام والانتقال والمغادرة",
+    "summary": "تبدأ دورة الحياة في الموارد البشرية وتنتهي في UDP دون أن يعدّل أحد في UDP.",
+    "variants": [
+      {
+        "id": "joiner",
+        "label": "منضم جديد",
+        "outcome": {
+          "tone": "success",
+          "text": "في يوم العمل نفسه: يدخل الشخص ويرى مساحة العمل الافتراضية لمسمّاه."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "entra",
+            "kind": "info",
+            "text": "تسجّل الموارد البشرية الموظف الجديد، وينشئ DGE الحساب."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يطبّق قواعد الأدوار التلقائية للمسمّى والوحدة، ويضيف التعيينات.",
+            "data": {
+              "source": "birthright",
+              "scope": "وحدته فقط"
+            }
+          },
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "ok",
+            "text": "يدخل لأول مرة."
+          }
+        ]
+      },
+      {
+        "id": "extra",
+        "label": "طلب وصول إضافي",
+        "outcome": {
+          "tone": "success",
+          "text": "يسري الدور عند الدخول التالي أو تجديد الرمز، خلال ساعة من الموافقة."
+        },
+        "steps": [
+          {
+            "from": "manager",
+            "to": "saviynt",
+            "kind": "info",
+            "text": "يطلب دورًا في UDP للشخص."
+          },
+          {
+            "from": "approver",
+            "to": "saviynt",
+            "kind": "ok",
+            "text": "يوافق مالك الدور."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يضيف التعيين."
+          }
+        ]
+      },
+      {
+        "id": "mover",
+        "label": "منتقل",
+        "outcome": {
+          "tone": "success",
+          "text": "أدوار الوحدة الجديدة سارية دون فجوة؛ بيانات الوحدة القديمة لم تعد متاحة."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "entra",
+            "kind": "info",
+            "text": "تتغيّر الوحدة من العين إلى الظفرة."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "check",
+            "text": "يُنهي كل الأدوار التلقائية للوحدة القديمة ويمنح أدوار الجديدة، ويعلّق الأدوار المطلوبة المحددة بالعين."
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "fail",
+            "text": "يفتح مزرعة في العين: out_of_scope."
+          }
+        ]
+      },
+      {
+        "id": "leaver",
+        "label": "مغادر",
+        "outcome": {
+          "tone": "danger",
+          "text": "لا تقبل أي قناة في UDP الشخص، وتنتهي الجلسات المفتوحة خلال 45 دقيقة حسب التصميم."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "entra",
+            "kind": "info",
+            "text": "تُسجَّل المغادرة، ويعطّل DGE الحساب ويلغي الجلسات."
+          },
+          {
+            "from": "entra",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يرسل حدث تعطيل الحساب (التقييم المستمر للوصول)."
+          },
+          {
+            "from": "bff",
+            "to": "entra",
+            "kind": "fail",
+            "text": "يُرفض التجديد التالي وتنتهي الجلسة."
+          }
+        ]
+      },
+      {
+        "id": "rehire",
+        "label": "إعادة توظيف",
+        "outcome": {
+          "tone": "info",
+          "text": "يُعامَل كمنضم جديد: لا تُستعاد الأدوار السابقة تلقائيًا."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "entra",
+            "kind": "info",
+            "text": "يعود الشخص ويُفعَّل الحساب."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "الأدوار التلقائية فقط، وأي شيء آخر يُطلب من جديد."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "role-governance",
+    "group": "governance",
+    "srs": "SRS-SS-IAMAUTH 4.2 · 5.2",
+    "icon": "layers",
+    "title": "حوكمة الأدوار مع DGE عبر Saviynt",
+    "summary": "الإعلان، التعريف، الاعتماد، النشر، التعيين، التطبيق، المطابقة.",
+    "variants": [
+      {
+        "id": "loop",
+        "label": "الدورة كاملة",
+        "outcome": {
+          "tone": "success",
+          "text": "لا حاجة لإصدار برمجي: يسري الدور بمجرد أن يضيفه Saviynt."
+        },
+        "steps": [
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "info",
+            "text": "تعلن خدمة التطعيم مواردها وإجراءاتها عند النشر.",
+            "data": {
+              "resource": "ah:vaccination",
+              "actions": "قراءة، تسجيل، موافقة"
+            }
+          },
+          {
+            "from": "admin",
+            "to": "authz",
+            "kind": "info",
+            "text": "يعرّف دورًا من مهام العمل مع نطاق (الوحدة، المنطقة، القطاع أو الكل)."
+          },
+          {
+            "from": "approver",
+            "to": "authz",
+            "kind": "ok",
+            "text": "يعتمده مدير ثانٍ (المُعِدّ والمُعتمِد)."
+          },
+          {
+            "from": "authz",
+            "to": "saviynt",
+            "kind": "ok",
+            "text": "ينشر الدور كاستحقاق مع المالك ومستوى الخطورة والصلاحيات المتعارضة."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يجري الطلب والاعتماد والمراجعة في Saviynt، ويُضاف التعيين."
+          },
+          {
+            "from": "authz",
+            "to": "saviynt",
+            "kind": "check",
+            "text": "ليلًا: يجب أن يدعم Saviynt كل تعيين، وما لا يدعمه يُعلَّق. تُرسل تواريخ آخر استخدام لمراجعات الوصول."
+          }
+        ]
+      },
+      {
+        "id": "unbacked",
+        "label": "تعيين غير موجود في Saviynt",
+        "outcome": {
+          "tone": "danger",
+          "text": "يُعلَّق عند الفحص الليلي: لا يمنح UDP وصولًا لا يملكه Saviynt."
+        },
+        "steps": [
+          {
+            "from": "admin",
+            "to": "authz",
+            "kind": "check",
+            "text": "أُنشئ تعيين مؤقت أثناء تفعيل الوضع المؤقت."
+          },
+          {
+            "from": "authz",
+            "to": "saviynt",
+            "kind": "fail",
+            "text": "عند التحويل: لا تجد المطابقة سجلًا مقابلًا في Saviynt."
+          },
+          {
+            "from": "authz",
+            "to": "admin",
+            "kind": "info",
+            "text": "يُعلَّق التعيين ويُبلَّغ المالك."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "privileged-access",
+    "group": "governance",
+    "srs": "SRS-SS-IAMAUTH 4.3",
+    "icon": "alert",
+    "title": "الوصول المميّز (عند الحاجة)",
+    "summary": "لا صلاحيات إدارية دائمة: طلب، اعتماد، تفعيل، انتهاء.",
+    "variants": [
+      {
+        "id": "activation",
+        "label": "تفعيل محدود المدة",
+        "outcome": {
+          "tone": "success",
+          "text": "تنتهي الصلاحيات تلقائيًا، ويُسجَّل كل تفعيل ويُنبَّه عنه."
+        },
+        "steps": [
+          {
+            "from": "admin",
+            "to": "pim",
+            "kind": "info",
+            "text": "يطلب دور مدير الهويات لمدة ساعتين مع السبب ورقم التذكرة.",
+            "data": {
+              "duration": "2h",
+              "ticket": "INC-4821"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/pim/v1/activations",
+              "body": {
+                "role": "Identity Administrator",
+                "hours": 2,
+                "reason": "إصلاح عملية منح صلاحيات فاشلة",
+                "ticket": "INC-4821"
+              }
+            }
+          },
+          {
+            "from": "approver",
+            "to": "pim",
+            "kind": "ok",
+            "text": "يوافق المعتمد."
+          },
+          {
+            "from": "pim",
+            "to": "soc",
+            "kind": "info",
+            "text": "يُسجَّل التفعيل ويُنبَّه عنه."
+          },
+          {
+            "from": "pim",
+            "to": "admin",
+            "kind": "check",
+            "text": "بعد ساعتين يُزال الدور دون تدخّل أحد."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "establishment",
+    "group": "runtime",
+    "srs": "SRS-SS-IAMAUTH 4.5 · 5.4",
+    "icon": "building",
+    "title": "التصرّف عن منشأة",
+    "summary": "المنشأة ليست حسابًا أبدًا؛ يتصرّف عنها شخص موثّق، ويُفحص ذلك في كل طلب.",
+    "variants": [
+      {
+        "id": "select",
+        "label": "الاختيار والتبديل",
+        "outcome": {
+          "tone": "success",
+          "text": "تحمل الجلسة المنشأة ودور الشخص فيها، والتبديل لا يحتاج دخولًا جديدًا."
+        },
+        "steps": [
+          {
+            "from": "ias",
+            "to": "registry",
+            "kind": "check",
+            "text": "يعرض المنشآت المرتبط بها الشخص كمالك أو شريك أو مفوَّض."
+          },
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "info",
+            "text": "يختار مزرعة العين للتمور ذ.م.م."
+          },
+          {
+            "from": "bff",
+            "to": "api",
+            "kind": "ok",
+            "text": "يحمل كل طلب acting_for، وتفحص الخطوة 3 التفويض في الحال.",
+            "data": {
+              "acting_for": "est-01",
+              "capacity": "المفوَّض بالتوقيع"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/authz/v1/decide",
+              "body": {
+                "personId": "p-ahmed",
+                "permission": "lic:permit:read",
+                "recordId": "PRM-2207",
+                "actingFor": "est-01"
+              }
+            }
+          },
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "ok",
+            "text": "يعود إلى سياقه الفردي."
+          }
+        ]
+      },
+      {
+        "id": "revoked",
+        "label": "إلغاء التفويض أثناء الجلسة",
+        "outcome": {
+          "tone": "danger",
+          "text": "يُرفض الطلب التالي مباشرة: establishment_not_delegated."
+        },
+        "steps": [
+          {
+            "from": "registry",
+            "to": "authz",
+            "kind": "info",
+            "text": "يزيل المالك تفويض الوكيل."
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "fail",
+            "text": "يقدّم الوكيل تصريحًا للمنشأة. تفشل الخطوة 3.",
+            "call": {
+              "method": "POST",
+              "path": "/authz/v1/decide",
+              "body": {
+                "personId": "p-sara",
+                "permission": "ah:farm:read",
+                "recordId": "FARM-305",
+                "actingFor": "est-02"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "licence",
+        "label": "انتهاء الرخصة",
+        "outcome": {
+          "tone": "warning",
+          "text": "ينتهي وصول المنشأة أو يصبح للقراءة فقط، حسب قواعد العمل."
+        },
+        "steps": [
+          {
+            "from": "registry",
+            "to": "ias",
+            "kind": "info",
+            "text": "تُلغى الرخصة في السجل."
+          },
+          {
+            "from": "authz",
+            "to": "authz",
+            "kind": "check",
+            "text": "تُنهى تفويضات المنشأة أو تُجعل للقراءة فقط."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "service-to-service",
+    "group": "runtime",
+    "srs": "SRS-SS-IAMAUTH 4.6 · 5.5 · 10.3 · 10.4",
+    "icon": "link",
+    "title": "الاتصال بين الخدمات",
+    "summary": "تصريح لكل وجهة: النيابة عن المستخدم (OBO)، وهوية التشغيل للمهام.",
+    "variants": [
+      {
+        "id": "obo",
+        "label": "نيابة عن المستخدم",
+        "outcome": {
+          "tone": "success",
+          "text": "ترى الخدمة التالية المستخدم والتطبيق المتصل والنطاق الضيق؛ لا تكبر صلاحيات المستخدم عبر السلسلة."
+        },
+        "steps": [
+          {
+            "from": "bff",
+            "to": "api",
+            "kind": "ok",
+            "text": "يستدعي واجهة التصاريح برمز جمهوره تلك الواجهة فقط.",
+            "data": {
+              "aud": "api://permits"
+            }
+          },
+          {
+            "from": "api",
+            "to": "entra",
+            "kind": "info",
+            "text": "يحتاج خدمة الرسوم: يطلب رمز نيابة لها، ولا يمرّر الرمز الذي استلمه."
+          },
+          {
+            "from": "entra",
+            "to": "api",
+            "kind": "ok",
+            "text": "يعيد رمزًا جديدًا أضيق، ما زال باسم المستخدم.",
+            "data": {
+              "aud": "api://fees",
+              "scp": "fees.read",
+              "azp": "permits"
+            }
+          },
+          {
+            "from": "api2",
+            "to": "authz",
+            "kind": "check",
+            "text": "يقرّر بصلاحيات المستخدم نفسه ويسجّل المستخدم والتطبيق والنطاق."
+          }
+        ]
+      },
+      {
+        "id": "workload",
+        "label": "دون مستخدم: هوية التشغيل",
+        "outcome": {
+          "tone": "success",
+          "text": "تستخدم المهمة صلاحياتها الضيقة، دون أسرار مخزّنة، ويُحفظ مرجع المستخدم الأصلي للتدقيق فقط."
+        },
+        "steps": [
+          {
+            "from": "job",
+            "to": "entra",
+            "kind": "info",
+            "text": "تطلب مهمة تحديث الحالة في TAMM رمزًا بهويتها المُدارة (اعتماد اتحادي، دون سر)."
+          },
+          {
+            "from": "entra",
+            "to": "job",
+            "kind": "ok",
+            "text": "يعيد رمزًا خاصًا بالتطبيق بدوره الخاص.",
+            "data": {
+              "roles": "tamm.status.write",
+              "sub": "svc-tamm-sync"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/oauth2/token",
+              "anonymous": true,
+              "body": {
+                "grant_type": "client_credentials",
+                "client_id": "svc-tamm-sync",
+                "client_assertion": "federated-k8s-token"
+              }
+            }
+          },
+          {
+            "from": "job",
+            "to": "tamm",
+            "kind": "ok",
+            "text": "يرسل تحديث الحالة، ويحتفظ التدقيق بمقدّم الطلب الأصلي."
+          }
+        ]
+      },
+      {
+        "id": "forwarded",
+        "label": "تمرير الرمز (خطأ)",
+        "outcome": {
+          "tone": "danger",
+          "text": "مرفوض: الجمهور لا يطابق. لا تقبل الرموز إلا الواجهة التي صدرت لها."
+        },
+        "steps": [
+          {
+            "from": "api",
+            "to": "api2",
+            "kind": "fail",
+            "text": "يمرّر الرمز الذي استلمه إلى خدمة الرسوم.",
+            "data": {
+              "aud": "api://permits"
+            }
+          },
+          {
+            "from": "api2",
+            "to": "api",
+            "kind": "fail",
+            "text": "401: الجمهور api://permits، والمتوقع api://fees.",
+            "call": {
+              "method": "GET",
+              "path": "/api/fees"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assisted-service",
+    "group": "operations",
+    "srs": "SRS-SS-IAMAUTH 5.9",
+    "icon": "user",
+    "title": "الخدمة بالمساعدة (موظف يتصرّف عن متعامل)",
+    "summary": "متعامل واحد مسمّى في كل مرة، ضمن نطاق ملكية ذلك المتعامل.",
+    "variants": [
+      {
+        "id": "uae-pass-confirm",
+        "label": "المتعامل يؤكد عبر UAE PASS",
+        "outcome": {
+          "tone": "success",
+          "text": "يسجّل كل إجراء الموظف والمتعامل معًا، ويراه المتعامل في بوابته."
+        },
+        "steps": [
+          {
+            "from": "agent",
+            "to": "portal",
+            "kind": "info",
+            "text": "يبدأ جلسة مساعدة لمتعامل حاضر."
+          },
+          {
+            "from": "uaepass",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يتلقى المتعامل طلب تأكيد على هاتفه."
+          },
+          {
+            "from": "phone",
+            "to": "uaepass",
+            "kind": "ok",
+            "text": "يؤكد المتعامل."
+          },
+          {
+            "from": "agent",
+            "to": "api",
+            "kind": "ok",
+            "text": "يتصرّف في سجلات ذلك المتعامل فقط، بالخدمات المسموحة في وضع المساعدة.",
+            "data": {
+              "act": "agent: p-…",
+              "sub": "customer: C-000184"
+            },
+            "call": {
+              "method": "POST",
+              "path": "/api/assisted-sessions",
+              "body": {
+                "udpCid": "UDP-C-100245",
+                "method": "uae-pass"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "otp",
+        "label": "متصل هاتفي، رمز لمرة واحدة",
+        "outcome": {
+          "tone": "success",
+          "text": "يُتحقق من الهوية بالهوية الإماراتية ورمز إلى الهاتف المسجّل."
+        },
+        "steps": [
+          {
+            "from": "agent",
+            "to": "ias",
+            "kind": "check",
+            "text": "يُدخل الهوية الإماراتية للمتصل."
+          },
+          {
+            "from": "ias",
+            "to": "phone",
+            "kind": "wait",
+            "text": "يرسل رمزًا لمرة واحدة إلى الهاتف المسجّل.",
+            "call": {
+              "method": "POST",
+              "path": "/api/assisted-sessions/otp",
+              "body": {
+                "udpCid": "UDP-C-100245"
+              }
+            }
+          },
+          {
+            "from": "agent",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يقرأ المتصل الرمز فتبدأ الجلسة.",
+            "call": {
+              "method": "POST",
+              "path": "/api/assisted-sessions",
+              "body": {
+                "udpCid": "UDP-C-100245",
+                "method": "otp",
+                "otp": "246810"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "break-glass",
+    "group": "operations",
+    "srs": "SRS-SS-IAMAUTH 5.10",
+    "icon": "alert",
+    "title": "الوصول الطارئ (كسر الزجاج)",
+    "summary": "حسابات مسمّاة مختومة، شخصان، تنبيه فوري، انتهاء، مراجعة وتدوير.",
+    "variants": [
+      {
+        "id": "use",
+        "label": "الدخول العادي متوقف",
+        "outcome": {
+          "tone": "warning",
+          "text": "وصول خلال 4 ساعات، يُراجَع خلال يوم عمل، وتُدوَّر بيانات الاعتماد."
+        },
+        "steps": [
+          {
+            "from": "admin",
+            "to": "infosec",
+            "kind": "info",
+            "text": "Saviynt وخدمة التفويض غير متاحين بعد المدة المتفق عليها؛ يطلب وصولًا طارئًا."
+          },
+          {
+            "from": "infosec",
+            "to": "admin",
+            "kind": "ok",
+            "text": "يوافق ويفتح بيانات الاعتماد المختومة (شخصان).",
+            "call": {
+              "method": "POST",
+              "path": "/api/break-glass",
+              "anonymous": true,
+              "body": {
+                "approvers": [
+                  "p-fatima",
+                  "p-khalid"
+                ],
+                "reason": "نظام Saviynt وخدمة التفويض متوقفان"
+              }
+            }
+          },
+          {
+            "from": "entra",
+            "to": "soc",
+            "kind": "info",
+            "text": "ينبّه الدخول الطارئ مركز العمليات فورًا."
+          },
+          {
+            "from": "entra",
+            "to": "admin",
+            "kind": "check",
+            "text": "ينتهي الوصول بعد 4 ساعات."
+          },
+          {
+            "from": "infosec",
+            "to": "infosec",
+            "kind": "ok",
+            "text": "مراجعة بعد الحدث، وتُدوَّر كلمة المرور ويُختم الحساب مجددًا."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contractors",
+    "group": "lifecycle",
+    "srs": "SRS-SS-IAMAUTH 5.11",
+    "icon": "users",
+    "title": "المتعاقدون والحسابات المكفولة",
+    "summary": "راعٍ وتاريخ انتهاء قبل أي دور؛ وينتهي الوصول تلقائيًا.",
+    "variants": [
+      {
+        "id": "end",
+        "label": "بلوغ تاريخ الانتهاء",
+        "outcome": {
+          "tone": "info",
+          "text": "ينتهي الوصول تلقائيًا ما لم يمدّده الراعي في Saviynt."
+        },
+        "steps": [
+          {
+            "from": "manager",
+            "to": "saviynt",
+            "kind": "info",
+            "text": "يكفل مدققًا حتى 31 مارس.",
+            "data": {
+              "sponsor": "p-khalid",
+              "end": "2027-03-31"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "يمنح أدوار قراءة فقط، دون أي دور إداري أو اعتماد في بيئة الإنتاج."
+          },
+          {
+            "from": "saviynt",
+            "to": "manager",
+            "kind": "wait",
+            "text": "قبل أسبوعين من الانتهاء، يسأل الراعي إن كان سيمدّد أم يترك الوصول ينتهي."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "fail",
+            "text": "لا تمديد: تُزال التعيينات في تاريخ الانتهاء."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "identity-changes",
+    "group": "lifecycle",
+    "srs": "SRS-SS-IAMAUTH 5.12",
+    "icon": "fingerprint",
+    "title": "تغيّرات هوية المتعامل",
+    "summary": "زائر يصبح مقيمًا؛ ومستوى UAE PASS ينخفض.",
+    "variants": [
+      {
+        "id": "visitor-to-resident",
+        "label": "زائر يصبح مقيمًا",
+        "outcome": {
+          "tone": "success",
+          "text": "تُربط الهوية الجديدة بسجل المتعامل نفسه، وتُحفظ السجلات والملكية والتاريخ."
+        },
+        "steps": [
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "info",
+            "text": "يعيد هوية إماراتية لشخص معروف برقم موحّد."
+          },
+          {
+            "from": "ias",
+            "to": "ias",
+            "kind": "check",
+            "text": "يطابق على الرقم الموحّد ويربط الهوية بالـ udp_cid القائم."
+          },
+          {
+            "from": "ias",
+            "to": "bff",
+            "kind": "ok",
+            "text": "يصنّفه مقيمًا من الآن."
+          }
+        ]
+      },
+      {
+        "id": "level-drop",
+        "label": "انخفاض مستوى UAE PASS",
+        "outcome": {
+          "tone": "warning",
+          "text": "تُرفض الخدمات التي تحتاج SOP2 حتى يُستعاد المستوى، وتُحفظ السجلات القائمة."
+        },
+        "steps": [
+          {
+            "from": "uaepass",
+            "to": "extid",
+            "kind": "check",
+            "text": "يعيد SOP1 لشخص كان SOP2."
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "fail",
+            "text": "يفشل تقديم التصريح عند الخطوة 0: upgrade_required.",
+            "call": {
+              "method": "POST",
+              "path": "/authz/v1/decide",
+              "body": {
+                "personId": "p-sara",
+                "permission": "lic:permit:submit",
+                "recordId": "PRM-2207",
+                "actingFor": ""
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "offline-inspection",
+    "group": "operations",
+    "srs": "SRS-SS-IAMAUTH 5.13",
+    "icon": "flask",
+    "title": "التفتيش الميداني دون اتصال",
+    "summary": "العمل دون اتصال لمدة محددة؛ القرارات القانونية تنتظر؛ ويُعاد فحص كل شيء عند المزامنة.",
+    "variants": [
+      {
+        "id": "sync",
+        "label": "دون اتصال ثم مزامنة",
+        "outcome": {
+          "tone": "warning",
+          "text": "تُقبل الملاحظات، وينتظر الإيقاف قرارًا عند الاتصال، ويُرفض الإجراء غير المسموح ويُبلَّغ عنه."
+        },
+        "steps": [
+          {
+            "from": "device",
+            "to": "entra",
+            "kind": "ok",
+            "text": "يدخل المفتش في المكتب، ويمكن للتطبيق العمل دون اتصال 8 ساعات.",
+            "data": {
+              "offline_window": "8h"
+            }
+          },
+          {
+            "from": "user",
+            "to": "device",
+            "kind": "ok",
+            "text": "يسجّل الملاحظات في مزرعة بلا تغطية."
+          },
+          {
+            "from": "user",
+            "to": "device",
+            "kind": "wait",
+            "text": "يختار إيقاف الرخصة: يُوضع في قائمة الانتظار ولا يُنفَّذ دون اتصال."
+          },
+          {
+            "from": "device",
+            "to": "api",
+            "kind": "check",
+            "text": "عند عودة الاتصال: يُعاد فحص كل إجراء منتظر مقابل صلاحيات المفتش الحالية.",
+            "call": {
+              "method": "POST",
+              "path": "/api/offline/sync",
+              "body": {
+                "actions": [
+                  {
+                    "type": "finding",
+                    "recordId": "FARM-101"
+                  },
+                  {
+                    "type": "suspend-licence",
+                    "recordId": "PRM-2207"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "from": "api",
+            "to": "device",
+            "kind": "fail",
+            "text": "انتقل المفتش إلى وحدة أخرى صباحًا: يُرفض الإيقاف ويُبلَّغ بذلك."
+          }
+        ]
+      },
+      {
+        "id": "window",
+        "label": "انتهاء مدة العمل دون اتصال",
+        "outcome": {
+          "tone": "danger",
+          "text": "بعد 8 ساعات يُقفل التطبيق حتى يدخل المفتش مجددًا."
+        },
+        "steps": [
+          {
+            "from": "device",
+            "to": "user",
+            "kind": "wait",
+            "text": "ينبّه قبل ساعة من انتهاء المدة."
+          },
+          {
+            "from": "device",
+            "to": "user",
+            "kind": "fail",
+            "text": "يُقفل، وتبقى البيانات مشفّرة على الجهاز."
+          }
+        ]
+      }
+    ]
+  }
+]

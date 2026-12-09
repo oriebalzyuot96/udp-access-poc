@@ -1,0 +1,30 @@
+{
+  "name": "udp-access-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/build-icons.cjs",
+    "i18n": "node scripts/i18n-source.cjs",
+    "predev": "npm run icons",
+    "dev": "vite",
+    "start": "npm run dev",
+    "prebuild": "npm run icons",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "sass-embedded": "^1.109.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.2.0"
+  }
+}

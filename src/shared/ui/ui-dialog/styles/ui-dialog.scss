@@ -1,0 +1,114 @@
+@use 'abstracts' as *;
+
+// Phones: bottom sheets (end, center) and a start drawer. Tablet up: side panel and centred dialog.
+.ui-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: color(text);
+  max-inline-size: 100vw;
+  max-block-size: 100dvh;
+
+  &::backdrop {
+    background: color(scrim);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    max-block-size: inherit;
+    background: color(surface);
+    box-shadow: color(shadow-lg);
+  }
+
+  &[open] &__body {
+    @include animate(ui-rise, slow);
+  }
+
+  &__header {
+    @include flex-between(flex-start);
+    gap: space(3);
+    padding: space(4);
+    border-block-end: var(--border-width) solid color(border);
+  }
+
+  &__title {
+    @include text(20, 700);
+  }
+
+  &__subtitle {
+    @include text(14);
+    color: color(text-muted);
+  }
+
+  &__content {
+    @include stack(5);
+    flex: 1;
+    overflow-y: auto;
+    padding: space(4);
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: space(2);
+    padding: space(3) space(4) calc(#{space(3)} + env(safe-area-inset-bottom));
+    border-block-start: var(--border-width) solid color(border);
+  }
+
+  &--end,
+  &--center {
+    margin: auto 0 0;
+    inline-size: 100vw;
+
+    .ui-dialog__body {
+      max-block-size: 88dvh;
+      border-start-start-radius: radius(lg);
+      border-start-end-radius: radius(lg);
+    }
+  }
+
+  &--start {
+    margin: 0;
+    margin-inline-end: auto;
+    block-size: 100dvh;
+    inline-size: min(20rem, 86vw);
+
+    .ui-dialog__body {
+      block-size: 100%;
+    }
+
+    &[open] .ui-dialog__body {
+      animation-name: ui-in-start;
+
+      @include rtl {
+        animation-name: ui-in-start-rtl;
+      }
+    }
+  }
+
+  @include tablet-up {
+    &--end {
+      margin: 0;
+      margin-inline-start: auto;
+      block-size: 100dvh;
+      inline-size: min(26rem, 100vw);
+
+      .ui-dialog__body {
+        block-size: 100%;
+        max-block-size: 100dvh;
+        border-radius: 0;
+      }
+    }
+
+    &--center {
+      margin: auto;
+      inline-size: min(34rem, 92vw);
+
+      .ui-dialog__body {
+        max-block-size: 86dvh;
+        border-radius: radius(lg);
+      }
+    }
+  }
+}

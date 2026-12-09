@@ -1,0 +1,84 @@
+[
+  {
+    "id": "ah.view-farm",
+    "domain": "ah",
+    "name": "View a farm",
+    "requires": [
+      "ah:farm:read"
+    ]
+  },
+  {
+    "id": "ah.record-vaccination",
+    "domain": "ah",
+    "name": "Record a vaccination",
+    "requires": [
+      "ah:farm:read",
+      "ah:vaccination:read",
+      "ah:vaccination:record"
+    ]
+  },
+  {
+    "id": "ah.approve-vaccination",
+    "domain": "ah",
+    "name": "Approve a vaccination",
+    "requires": [
+      "ah:farm:read",
+      "ah:vaccination:read",
+      "ah:vaccination:approve"
+    ]
+  },
+  {
+    "id": "ah.manage-farm",
+    "domain": "ah",
+    "name": "Manage my farm",
+    "requires": [
+      "ah:farm:read",
+      "ah:farm:update",
+      "ah:farm:transfer"
+    ]
+  },
+  {
+    "id": "lic.submit-permit",
+    "domain": "lic",
+    "name": "Apply for a permit",
+    "requires": [
+      "lic:permit:read",
+      "lic:permit:submit"
+    ]
+  },
+  {
+    "id": "lic.approve-permit",
+    "domain": "lic",
+    "name": "Approve a permit",
+    "requires": [
+      "lic:permit:read",
+      "lic:permit:approve"
+    ]
+  },
+  {
+    "id": "ins.conduct-inspection",
+    "domain": "ins",
+    "name": "Conduct an inspection",
+    "requires": [
+      "ah:farm:read",
+      "ins:inspection:conduct",
+      "ins:inspection:submit"
+    ]
+  },
+  {
+    "id": "platform.manage-roles",
+    "domain": "platform",
+    "name": "Manage roles",
+    "requires": [
+      "platform:role:manage"
+    ]
+  },
+  {
+    "id": "platform.approve-roles",
+    "domain": "platform",
+    "name": "Approve role changes",
+    "requires": [
+      "platform:role:approve"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+@use 'abstracts' as *;
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: 0.1rem 0.6rem;
+  border: var(--border-width) solid currentColor;
+  border-radius: radius(pill);
+  @include text(12, 700);
+  white-space: nowrap;
+}
+
+@include each-tone('.ui-badge');

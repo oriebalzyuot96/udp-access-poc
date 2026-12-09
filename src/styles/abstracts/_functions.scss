@@ -1,0 +1,72 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'variables' as v;
+
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+@function _pick($map, $key, $name) {
+  @if not map.has-key($map, $key) {
+    @error 'Unknown #{$name} `#{$key}`. Known: #{map.keys($map)}.';
+  }
+  @return map.get($map, $key);
+}
+
+/// A breakpoint width from $breakpoints.
+@function bp($name) {
+  @return _pick(v.$breakpoints, $name, 'breakpoint');
+}
+
+/// A z-index from $z-layers.
+@function z($name) {
+  @return _pick(v.$z-layers, $name, 'z-layer');
+}
+
+/// A spacing step, read through its custom property.
+@function space($step) {
+  $_: _pick(v.$space, $step, 'space step');
+  @return var(--space-#{$step});
+}
+
+@function radius($name) {
+  $_: _pick(v.$radius, $name, 'radius');
+  @return var(--radius-#{$name});
+}
+
+/// A font size, scaled by the accessibility panel.
+@function fs($size) {
+  $_: _pick(v.$font-sizes, $size, 'font size');
+  @return var(--fs-#{$size});
+}
+
+@function size($name) {
+  $_: _pick(v.$sizes, $name, 'size');
+  @return var(--#{$name});
+}
+
+/// A theme colour. Every theme sets the same names, so any key of the light theme is valid.
+@function color($name) {
+  $_: _pick(map.get(v.$themes, light), $name, 'colour');
+  @return var(--#{$name});
+}
+
+/// A tone's strong or soft colour: tone(success), tone(danger, soft).
+@function tone($tone, $part: strong) {
+  @if $part == soft {
+    @return color(#{$tone}-soft);
+  }
+  @return color($tone);
+}
+
+@function brand($name) {
+  $_: _pick(v.$brand, $name, 'brand colour');
+  @return var(--brand-#{$name});
+}
+
+/// A duration that drops to 0 when motion is reduced.
+@function duration($name: base) {
+  $_: _pick(v.$durations, $name, 'duration');
+  @return var(--duration-#{$name});
+}

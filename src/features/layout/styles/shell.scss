@@ -1,0 +1,218 @@
+@use 'abstracts' as *;
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: space(3);
+  inset-block-start: -10rem;
+  z-index: z(skip-link);
+  padding: space(2) space(4);
+  border-radius: radius(sm);
+  background: color(primary);
+  color: color(primary-text);
+
+  &:focus {
+    inset-block-start: space(3);
+  }
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: color(frame);
+
+  &__body {
+    flex: 1;
+    display: flex;
+    min-block-size: 0;
+  }
+
+  &__main {
+    flex: 1;
+    min-inline-size: 0;
+    background: color(page);
+    outline: none;
+
+    @include when-root(theme, mixed) {
+      border-start-start-radius: radius(lg);
+    }
+  }
+}
+
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: z(sticky);
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: size(topbar);
+  padding: space(2) space(3);
+  border-block-end: var(--border-width) solid color(frame-border);
+  background: color(frame);
+  color: color(frame-text);
+
+  @include tablet-up {
+    padding-inline: space(5);
+  }
+
+  .ui-icon-btn {
+    @include hover-focus {
+      background: color(frame-hover);
+    }
+  }
+
+  &__menu {
+    @include desktop-up {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: space(1);
+    margin-inline-start: auto;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    margin-inline-start: space(1);
+    padding-inline-start: space(2);
+    border-inline-start: var(--border-width) solid color(frame-border);
+  }
+
+  &__user-name {
+    display: none;
+    @include text(14, 600);
+
+    @include desktop-up {
+      display: inline;
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  min-inline-size: 0;
+  color: inherit;
+
+  @include hover-focus {
+    text-decoration: none;
+  }
+
+  &__logo {
+    block-size: 2.5rem;
+    inline-size: auto;
+    padding: 0.2rem 0.4rem;
+    border-radius: radius(sm);
+    background: color(logo-chip);
+  }
+
+  &__text {
+    display: none;
+    flex-direction: column;
+    min-inline-size: 0;
+    line-height: 1.2;
+
+    @include tablet-up {
+      display: flex;
+    }
+  }
+
+  &__name {
+    @include text(16, 700);
+  }
+
+  &__sub {
+    @include text(12);
+    opacity: 0.85;
+  }
+}
+
+.nav {
+  &--rail {
+    display: none;
+
+    @include desktop-up {
+      display: block;
+      flex: none;
+      position: sticky;
+      inset-block-start: size(topbar);
+      align-self: flex-start;
+      inline-size: size(rail);
+      max-block-size: calc(100dvh - #{size(topbar)});
+      overflow-y: auto;
+      padding: space(4) space(3);
+    }
+  }
+
+  &__list {
+    @include stack(1);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    min-block-size: size(tap);
+    padding-inline: space(3);
+    border-radius: radius(md);
+    color: color(frame-text);
+    font-weight: 500;
+    @include transition(background);
+
+    @include hover-focus {
+      background: color(frame-hover);
+      text-decoration: none;
+    }
+
+    &.active {
+      background: color(frame-active);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 color(primary);
+
+      @include rtl {
+        box-shadow: inset -3px 0 0 color(primary);
+      }
+    }
+
+    // Inside the phone drawer the links sit on a plain surface.
+    .ui-dialog & {
+      color: color(text);
+
+      @include hover-focus {
+        background: color(surface-2);
+      }
+
+      &.active {
+        background: color(primary-soft);
+        color: color(primary-soft-text);
+      }
+    }
+  }
+
+  &__text {
+    flex: 1;
+  }
+
+  &__count {
+    min-inline-size: 1.5rem;
+    padding-inline: space(2);
+    border-radius: radius(pill);
+    background: color(primary);
+    color: color(primary-text);
+    @include text(12, 700);
+    text-align: center;
+  }
+}
+
+@include when-root(theme, mixed) {
+  .nav--rail .nav__link.active {
+    box-shadow: inset 3px 0 0 brand(on-brand);
+  }
+}

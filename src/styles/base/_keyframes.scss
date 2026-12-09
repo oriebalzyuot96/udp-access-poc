@@ -1,0 +1,47 @@
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(16px * var(--motion)));
+  }
+}
+
+@keyframes ui-in-start {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-24px * var(--motion)));
+  }
+}
+
+@keyframes ui-in-start-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(calc(24px * var(--motion)));
+  }
+}
+
+@keyframes ui-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ui-spin-back {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ui-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "key": "ah:farm:read",
+    "resource": "ah:farm",
+    "action": "read",
+    "name": "عرض المزارع",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:update",
+    "resource": "ah:farm",
+    "action": "update",
+    "name": "تحديث مزرعة",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:transfer",
+    "resource": "ah:farm",
+    "action": "transfer",
+    "name": "نقل ملكية مزرعة",
+    "sensitivity": "high",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:read-contact",
+    "resource": "ah:farm",
+    "action": "read-contact",
+    "name": "عرض هاتف التواصل",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:farm:read-owner-id",
+    "resource": "ah:farm",
+    "action": "read-owner-id",
+    "name": "عرض الهوية الإماراتية للمالك",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:vaccination:read",
+    "resource": "ah:vaccination",
+    "action": "read",
+    "name": "عرض التطعيمات",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:vaccination:record",
+    "resource": "ah:vaccination",
+    "action": "record",
+    "name": "تسجيل تطعيم",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:vaccination:approve",
+    "resource": "ah:vaccination",
+    "action": "approve",
+    "name": "اعتماد تطعيم",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "lic:permit:read",
+    "resource": "lic:permit",
+    "action": "read",
+    "name": "عرض التصاريح",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "lic:permit:submit",
+    "resource": "lic:permit",
+    "action": "submit",
+    "name": "تقديم طلب تصريح",
+    "sensitivity": "medium",
+    "exposure": [
+      "external"
+    ]
+  },
+  {
+    "key": "lic:permit:approve",
+    "resource": "lic:permit",
+    "action": "approve",
+    "name": "اعتماد تصريح",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ins:inspection:conduct",
+    "resource": "ins:inspection",
+    "action": "conduct",
+    "name": "إجراء تفتيش",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ins:inspection:submit",
+    "resource": "ins:inspection",
+    "action": "submit",
+    "name": "تقديم نتيجة تفتيش",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "platform:role:manage",
+    "resource": "platform:role",
+    "action": "manage",
+    "name": "تعريف الأدوار وتعديلها",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "platform:role:approve",
+    "resource": "platform:role",
+    "action": "approve",
+    "name": "اعتماد تغييرات الأدوار",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  }
+]

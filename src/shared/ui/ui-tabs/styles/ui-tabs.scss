@@ -1,0 +1,58 @@
+@use 'abstracts' as *;
+
+.ui-tabs {
+  @include stack(4);
+
+  &__list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: space(1);
+    padding: space(1);
+    background: color(surface-2);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(md);
+  }
+
+  &__tab {
+    @include reset-button;
+    @include flex-center;
+    @include text(14, 600);
+    @include transition(background-color, color, box-shadow);
+    @include focus-visible;
+    gap: space(2);
+    min-block-size: size(tap);
+    padding-inline: space(2);
+    color: color(text-muted);
+    border: var(--border-width) solid transparent;
+    border-radius: radius(sm);
+    cursor: pointer;
+
+    &:hover {
+      color: color(text);
+      background: color(surface);
+    }
+
+    &.is-selected {
+      color: color(primary-soft-text);
+      background: color(surface);
+      border-color: color(border);
+      box-shadow: color(shadow);
+    }
+
+    @include strong-contrast {
+      &.is-selected {
+        color: color(primary-text);
+        background: color(primary);
+      }
+    }
+  }
+
+  &__panel {
+    @include stack(5);
+    @include animate(ui-rise);
+    border-radius: radius(sm);
+
+    @include focus-visible;
+  }
+}

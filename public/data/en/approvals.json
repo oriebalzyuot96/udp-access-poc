@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CR-1042",
+    "kind": "role-change",
+    "subjectId": "r-ah-senior-vet",
+    "title": "New role: Senior Veterinarian",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-07",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Adds the task \"Record a vaccination\"",
+      "Adds the task \"Approve a vaccination\"",
+      "Conflict rule AH-SOD-01 applies to holders: they cannot approve their own records"
+    ]
+  },
+  {
+    "id": "CR-1039",
+    "kind": "interim-assignment",
+    "subjectId": "p-mariam",
+    "title": "Interim: FS Inspector for Mariam Khalifa Al Shamsi, Al Ain",
+    "submittedBy": "p-khalid",
+    "submittedAt": "2026-12-05",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Role FS Inspector, scope Al Ain, until 31 Jan 2027",
+      "Cut-over: ends when Saviynt is live for Food Safety"
+    ]
+  },
+  {
+    "id": "CR-1031",
+    "kind": "policy",
+    "subjectId": "LIC-POL-01",
+    "title": "Policy LIC-POL-01, version 2",
+    "submittedBy": "p-khalid",
+    "submittedAt": "2026-11-28",
+    "risk": "medium",
+    "status": "approved",
+    "decidedBy": "p-fatima",
+    "changes": [
+      "Approve only permits in status Submitted"
+    ]
+  }
+]

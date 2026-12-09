@@ -1,0 +1,114 @@
+@use 'abstracts' as *;
+
+.ui-radios {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__legend {
+    @include text(14, 600);
+    padding: 0;
+    margin-block-end: space(2);
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &--inline &__options {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.ui-radio {
+  @include transition(border-color, background-color, box-shadow);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  min-block-size: size(tap);
+  padding: space(2) space(3);
+  background: color(surface);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(md);
+  cursor: pointer;
+
+  .ui-radios--inline & {
+    align-items: center;
+    flex: 1 1 auto;
+    min-inline-size: 8rem;
+  }
+
+  &:hover {
+    border-color: color(border-strong);
+    background: color(surface-2);
+  }
+
+  &.is-checked {
+    background: color(primary-soft);
+    border-color: color(primary);
+    box-shadow: 0 0 0 1px color(primary);
+  }
+
+  // The input stays in the page (for keyboard and screen readers), drawn as the dot.
+  &__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__dot {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.1rem;
+    background: color(surface);
+    border: 2px solid color(border-strong);
+    border-radius: 50%;
+    @include transition(border-color, background-color, box-shadow);
+
+    .ui-radios--inline & {
+      margin-block-start: 0;
+    }
+  }
+
+  &.is-checked &__dot {
+    border-color: color(primary);
+    background: radial-gradient(circle, color(primary) 0 42%, color(surface) 46%);
+  }
+
+  &__input:focus-visible ~ &__dot {
+    box-shadow: 0 0 0 3px color(focus-halo);
+    outline: 2px solid color(focus);
+    outline-offset: 2px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+
+  &__label {
+    @include text(14, 600);
+  }
+
+  &__hint {
+    @include text(12);
+    color: color(text-muted);
+  }
+
+  &:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>UDP Access Management POC</title>
+    <link rel="icon" href="./brand/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./brand/favicon.png" />
+    <script>
+      (function () {
+        var html = document.documentElement;
+        function read(key) {
+          try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+        }
+        var theme = read('udp-theme') || 'system';
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        html.dataset.theme = theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+        var lang = read('udp-lang') === 'ar' ? 'ar' : 'en';
+        html.lang = lang;
+        html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        var display = read('udp-display');
+        if (display && typeof display === 'object') {
+          for (var k in display) {
+            if (Object.prototype.hasOwnProperty.call(display, k) && typeof display[k] === 'string') html.dataset[k] = display[k];
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

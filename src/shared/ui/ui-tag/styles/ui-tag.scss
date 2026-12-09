@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.ui-tag {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: var(--border-width) solid color(border);
+  border-radius: radius(sm);
+  background: color(surface-2);
+  @include mono(12);
+  overflow-wrap: anywhere;
+}

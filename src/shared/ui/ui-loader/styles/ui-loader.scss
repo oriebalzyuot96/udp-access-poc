@@ -1,0 +1,111 @@
+@use 'abstracts' as *;
+
+$mark: 4.5rem;
+$stroke: 4px;
+
+.ui-loader {
+  @include flex-center(column);
+  gap: space(4);
+  padding: space(7) space(4);
+  text-align: center;
+  color: color(text);
+
+  &--screen {
+    position: fixed;
+    inset: 0;
+    z-index: z(loader);
+    background: color(page);
+  }
+
+  &__logo {
+    block-size: 5rem;
+    inline-size: auto;
+    padding: space(2) space(3);
+    border-radius: radius(md);
+    background: color(logo-chip);
+  }
+
+  &__mark {
+    position: relative;
+    @include flex-center;
+    inline-size: $mark;
+    block-size: $mark;
+  }
+
+  &__arc {
+    position: absolute;
+    border-radius: 50%;
+    border: $stroke solid transparent;
+
+    &--outer {
+      inset: 0;
+      border-block-start-color: brand(royal);
+      border-inline-end-color: brand(royal);
+      animation: ui-spin calc(1.1s * var(--motion)) linear infinite;
+    }
+
+    &--inner {
+      inset: 0.7rem;
+      border-block-end-color: brand(deep);
+      border-inline-start-color: brand(deep);
+      animation: ui-spin-back calc(1.6s * var(--motion)) linear infinite;
+    }
+
+    @include strong-contrast {
+      border-block-start-color: color(primary);
+      border-inline-end-color: color(primary);
+      border-block-end-color: color(primary);
+      border-inline-start-color: color(primary);
+    }
+  }
+
+  &__icon {
+    color: color(primary);
+  }
+
+  &__text {
+    @include text(16, 600);
+  }
+
+  &__title {
+    @include text(20, 700);
+  }
+
+  &__bar {
+    position: relative;
+    inline-size: min(14rem, 70vw);
+    block-size: 4px;
+    overflow: hidden;
+    border-radius: radius(pill);
+    background: color(surface-3);
+
+    span {
+      position: absolute;
+      inset-block: 0;
+      inline-size: 40%;
+      border-radius: inherit;
+      background: color(primary);
+      animation: ui-progress calc(1.3s * var(--motion)) ease-in-out infinite;
+    }
+  }
+
+  &__slow {
+    @include text(14);
+    color: color(text-muted);
+  }
+
+  &__error-icon {
+    color: color(danger);
+  }
+}
+
+// Reduced motion: the arcs become a full still ring and the bar a full still line.
+:root[data-motion='reduce'] .ui-loader__bar span {
+  inline-size: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .ui-loader__bar span {
+    inline-size: 100%;
+  }
+}

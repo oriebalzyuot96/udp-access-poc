@@ -1,0 +1,16 @@
+[
+  {
+    "id": "AH-POL-02",
+    "permission": "ah:vaccination:approve",
+    "name": "اعتماد التطعيمات المقدَّمة فقط",
+    "requiresStatus": "submitted",
+    "message": "لا يمكن اعتماد التطعيم إلا بعد تقديمه."
+  },
+  {
+    "id": "LIC-POL-01",
+    "permission": "lic:permit:approve",
+    "name": "اعتماد التصاريح المقدَّمة فقط",
+    "requiresStatus": "submitted",
+    "message": "لا يمكن اعتماد التصريح إلا بعد تقديمه."
+  }
+]

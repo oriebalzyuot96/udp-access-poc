@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CR-1042",
+    "kind": "role-change",
+    "subjectId": "r-ah-senior-vet",
+    "title": "دور جديد: طبيب بيطري أول",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-07",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يضيف المهمة «تسجيل تطعيم»",
+      "يضيف المهمة «اعتماد تطعيم»",
+      "تنطبق قاعدة التعارض AH-SOD-01 على حاملي الدور: لا يمكنهم اعتماد سجلاتهم"
+    ]
+  },
+  {
+    "id": "CR-1039",
+    "kind": "interim-assignment",
+    "subjectId": "p-mariam",
+    "title": "إسناد مؤقت: مفتش السلامة الغذائية لمريم خليفة الشامسي، العين",
+    "submittedBy": "p-khalid",
+    "submittedAt": "2026-12-05",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "الدور مفتش السلامة الغذائية، النطاق العين، حتى 31 يناير 2027",
+      "التحويل: ينتهي عند تشغيل Saviynt لنطاق السلامة الغذائية"
+    ]
+  },
+  {
+    "id": "CR-1031",
+    "kind": "policy",
+    "subjectId": "LIC-POL-01",
+    "title": "السياسة LIC-POL-01، الإصدار 2",
+    "submittedBy": "p-khalid",
+    "submittedAt": "2026-11-28",
+    "risk": "medium",
+    "status": "approved",
+    "decidedBy": "p-fatima",
+    "changes": [
+      "اعتماد التصاريح في حالة «مقدَّم» فقط"
+    ]
+  }
+]

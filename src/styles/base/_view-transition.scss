@@ -1,0 +1,103 @@
+// Whole-page changes (core/appearance/services/view-transition.service.ts), as in Digital.Contracts.UI.
+// Switching theme reveals the new one in a circle that grows from the button pressed (--vt-x/--vt-y),
+// dimming the old page towards dark and brightening it towards light. Contrast changes reveal too;
+// other display changes cross-fade with a slight blur. Reduced motion skips the transition entirely
+// (the service applies the change at once), so no animation here needs its own reduced-motion case.
+
+$vt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+$vt-reveal: 0.9s;
+$vt-fade: 0.36s;
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@property --vt-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+html[data-vt='reveal']::view-transition-old(root) {
+  animation: ui-vt-recede $vt-reveal $vt-ease both;
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 0%);
+}
+
+html[data-vt='reveal'][data-vt-to='dark']::view-transition-old(root) {
+  animation-name: ui-vt-dusk;
+}
+
+html[data-vt='reveal'][data-vt-to='light']::view-transition-old(root) {
+  animation-name: ui-vt-dawn;
+}
+
+// The mask's black and transparent are alpha stops, not colours.
+html[data-vt='reveal']::view-transition-new(root) {
+  animation:
+    ui-vt-reveal $vt-reveal cubic-bezier(0.65, 0, 0.2, 1) both,
+    ui-vt-settle $vt-reveal $vt-ease both;
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 0%);
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 0%), #000 calc(var(--vt-r) - 90px), transparent var(--vt-r));
+  mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 0%), #000 calc(var(--vt-r) - 90px), transparent var(--vt-r));
+}
+
+html[data-vt='fade']::view-transition-old(root) {
+  animation: ui-vt-fade-out $vt-fade ease-out both;
+}
+
+html[data-vt='fade']::view-transition-new(root) {
+  animation: ui-vt-fade-in $vt-fade ease-out both;
+}
+
+@keyframes ui-vt-reveal {
+  from {
+    --vt-r: 0px;
+  }
+
+  to {
+    --vt-r: 170vmax;
+  }
+}
+
+@keyframes ui-vt-settle {
+  from {
+    scale: 1.015;
+  }
+}
+
+@keyframes ui-vt-recede {
+  to {
+    scale: 0.985;
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes ui-vt-dusk {
+  to {
+    scale: 0.975;
+    filter: brightness(0.62) saturate(0.85);
+  }
+}
+
+@keyframes ui-vt-dawn {
+  to {
+    scale: 1.02;
+    filter: brightness(1.25) saturate(1.1) blur(1px);
+  }
+}
+
+@keyframes ui-vt-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes ui-vt-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}

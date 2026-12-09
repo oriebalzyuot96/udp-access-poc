@@ -1,0 +1,144 @@
+[
+  {
+    "id": "r-ah-officer",
+    "domain": "ah",
+    "name": "AH Officer",
+    "version": 3,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ah.record-vaccination"
+    ],
+    "extra": [
+      "ah:farm:read-contact"
+    ],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-ah-approver",
+    "domain": "ah",
+    "name": "AH Approver",
+    "version": 2,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ah.approve-vaccination"
+    ],
+    "extra": [],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-ah-admin",
+    "domain": "ah",
+    "name": "AH Domain Administrator",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "platform.manage-roles",
+      "ah.view-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-ah-owner",
+    "domain": "ah",
+    "name": "AH Domain Owner",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "platform.approve-roles",
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-fs-inspector",
+    "domain": "ins",
+    "name": "FS Inspector",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ins.conduct-inspection"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-permit-approver",
+    "domain": "lic",
+    "name": "Permit Approver",
+    "version": 4,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "lic.approve-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-customer",
+    "domain": "platform",
+    "name": "Customer",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.manage-farm",
+      "lic.submit-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-est-signatory",
+    "domain": "platform",
+    "name": "Establishment signatory",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.manage-farm",
+      "lic.submit-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-est-farm-manager",
+    "domain": "platform",
+    "name": "Farm manager",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:farm:update"
+    ],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-ah-senior-vet",
+    "domain": "ah",
+    "name": "Senior Veterinarian",
+    "version": 1,
+    "status": "submitted",
+    "population": "staff",
+    "tasks": [
+      "ah.record-vaccination",
+      "ah.approve-vaccination"
+    ],
+    "extra": [],
+    "createdBy": "p-fatima"
+  }
+]

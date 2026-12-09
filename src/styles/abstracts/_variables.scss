@@ -1,0 +1,221 @@
+// Design maps. Every size, layer, colour and theme comes from one of these maps;
+// base/_tokens.scss turns them into CSS custom properties and components read them through functions.
+
+// Brand, taken from the ADAFSA logo.
+$brand: (
+  royal: #0050d0,
+  deep: #0038b0,
+  ink: #303030,
+  sky: #8ba5d9,
+  mist: #e8eefb,
+  on-brand: #ffffff,
+);
+
+// Mobile first: phone below md, tablet below lg, desktop from lg.
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 992px,
+  xl: 1280px,
+);
+
+$z-layers: (
+  base: 1,
+  sticky: 20,
+  dropdown: 30,
+  skip-link: 50,
+  toast: 60,
+  loader: 1000,
+);
+
+$space: (
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+);
+
+$radius: (
+  sm: 0.375rem,
+  md: 0.75rem,
+  lg: 1.25rem,
+  pill: 999px,
+);
+
+// Text sizes in rem at 100%; the accessibility panel scales them through --text-scale.
+$font-sizes: (
+  12: 0.75rem,
+  13: 0.8125rem,
+  14: 0.875rem,
+  16: 1rem,
+  18: 1.125rem,
+  20: 1.25rem,
+  24: 1.5rem,
+  30: 1.875rem,
+);
+
+$fonts: (
+  body: ('Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', 'Noto Sans', sans-serif),
+  readable: (Verdana, 'Atkinson Hyperlegible', Tahoma, 'Noto Sans Arabic', sans-serif),
+  cairo: (Cairo, 'Noto Kufi Arabic', 'Segoe UI', sans-serif),
+  mono: (Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace),
+);
+
+$sizes: (
+  tap: 2.75rem,
+  control-sm: 2rem,
+  rail: 15.5rem,
+  topbar: 4rem,
+  page-max: 78rem,
+  page-narrow: 64rem,
+);
+
+// Durations are multiplied by --motion, which is 0 when motion is reduced.
+$durations: (
+  fast: 120ms,
+  base: 180ms,
+  slow: 280ms,
+);
+
+$tones: (neutral, info, success, warning, danger);
+
+// Colour themes. `light` is complete; the others only list what they change.
+$themes: (
+  light: (
+    page: #f4f7fd,
+    surface: #ffffff,
+    surface-2: #eef3fc,
+    surface-3: #e1e9f8,
+    frame: #ffffff,
+    frame-text: #303030,
+    frame-border: #d5ddee,
+    frame-hover: #eef3fc,
+    frame-active: #e8eefb,
+    text: #1f2430,
+    text-muted: #5a6275,
+    border: #d5ddee,
+    border-strong: #a9b6d3,
+    primary: #0050d0,
+    primary-hover: #0038b0,
+    primary-text: #ffffff,
+    primary-soft: #e8eefb,
+    primary-soft-text: #0038b0,
+    link: #0050d0,
+    focus: #0050d0,
+    focus-halo: rgba(0, 80, 208, 0.28),
+    neutral: #5a6275,
+    neutral-soft: #eef3fc,
+    success: #137a3e,
+    success-soft: #e3f4ea,
+    warning: #8a5a00,
+    warning-soft: #fdf1d8,
+    danger: #b42318,
+    danger-soft: #fdeceb,
+    info: #0038b0,
+    info-soft: #e8eefb,
+    code-bg: #eef3fc,
+    shadow: (0 1px 2px rgba(0, 32, 96, 0.06), 0 6px 20px rgba(0, 32, 96, 0.07)),
+    shadow-lg: 0 18px 50px rgba(0, 24, 72, 0.22),
+    scrim: rgba(8, 18, 40, 0.5),
+    logo-chip: transparent,
+    skeleton: #e1e9f8,
+    skeleton-shine: #f4f7fd,
+  ),
+  dark: (
+    page: #07112a,
+    surface: #0e1b3d,
+    surface-2: #14244d,
+    surface-3: #1c2f5f,
+    frame: #0a1534,
+    frame-text: #e6ecfa,
+    frame-border: #26386a,
+    frame-hover: #14244d,
+    frame-active: #1a2d63,
+    text: #e8edf9,
+    text-muted: #a8b4d0,
+    border: #26386a,
+    border-strong: #4a5f96,
+    primary: #5b8dff,
+    primary-hover: #86abff,
+    primary-text: #05102b,
+    primary-soft: #1a2d63,
+    primary-soft-text: #c7d7ff,
+    link: #8fb1ff,
+    focus: #9dbcff,
+    focus-halo: rgba(157, 188, 255, 0.35),
+    neutral: #a8b4d0,
+    neutral-soft: #14244d,
+    success: #6fd49a,
+    success-soft: #10372a,
+    warning: #f3c060,
+    warning-soft: #3a2c0c,
+    danger: #ff8f86,
+    danger-soft: #431a1a,
+    info: #a9c3ff,
+    info-soft: #1a2d63,
+    code-bg: #14244d,
+    shadow: (0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3)),
+    shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.6),
+    scrim: rgba(0, 0, 0, 0.6),
+    logo-chip: #ffffff,
+    skeleton: #1c2f5f,
+    skeleton-shine: #26386a,
+  ),
+  // Mixed: light pages inside the logo's deep-blue frame.
+  mixed: (
+    frame: #0038b0,
+    frame-text: #ffffff,
+    frame-border: rgba(255, 255, 255, 0.16),
+    frame-hover: rgba(255, 255, 255, 0.12),
+    frame-active: rgba(255, 255, 255, 0.2),
+    logo-chip: #ffffff,
+  ),
+);
+
+// Surfaces the dark theme can use instead of navy.
+$dark-surfaces: (
+  'graphite': (
+    page: #121417,
+    surface: #1b1e23,
+    surface-2: #23272e,
+    surface-3: #2c313a,
+    frame: #16181c,
+    frame-border: #353b46,
+    frame-hover: #23272e,
+    border: #353b46,
+    border-strong: #565f70,
+    primary-soft: #1d2a4a,
+    neutral-soft: #23272e,
+    code-bg: #23272e,
+    skeleton: #2c313a,
+    skeleton-shine: #353b46,
+  ),
+  'black': (
+    page: #000000,
+    surface: #0b0b0d,
+    surface-2: #141417,
+    surface-3: #1d1d22,
+    frame: #000000,
+    frame-border: #2a2a31,
+    frame-hover: #141417,
+    border: #2a2a31,
+    border-strong: #50505c,
+    primary-soft: #14213f,
+    neutral-soft: #141417,
+    code-bg: #141417,
+    skeleton: #1d1d22,
+    skeleton-shine: #2a2a31,
+  ),
+);
+
+// Contrast modes from the accessibility panel: (background, text, accent, focus, link, danger, success).
+$contrast-modes: (
+  'high': (bg: #000000, raised: #1a1a1a, active: #333333, text: #ffffff, accent: #ffffff, focus: #ffd400, link: #8fd3ff, danger: #ff9a92, success: #7dffb0, warning: #ffd400, info: #8fd3ff),
+  'yellow': (bg: #000000, raised: #1f1f00, active: #333300, text: #ffe600, accent: #ffe600, focus: #ffffff, link: #ffffff, danger: #ffffff, success: #ffe600, warning: #ffe600, info: #ffe600),
+);
+
+// Text sizes the panel offers, as a scale on every font size.
+$text-scales: (s: 0.9, l: 1.15, xl: 1.3);

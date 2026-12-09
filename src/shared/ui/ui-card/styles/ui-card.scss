@@ -1,0 +1,25 @@
+@use 'abstracts' as *;
+
+.ui-card {
+  @include card-surface(4);
+  @include stack(3);
+  min-inline-size: 0;
+
+  &--interactive {
+    @include transition(border-color, box-shadow);
+
+    &:hover,
+    &:focus-within {
+      border-color: color(primary);
+    }
+  }
+
+  &--flush {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  @include strong-contrast {
+    box-shadow: none;
+  }
+}

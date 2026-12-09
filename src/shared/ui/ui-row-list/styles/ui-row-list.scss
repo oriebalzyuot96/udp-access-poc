@@ -1,0 +1,41 @@
+@use 'abstracts' as *;
+
+.ui-rows {
+  @include stack(2);
+}
+
+.ui-row {
+  @include cluster(3);
+  padding: space(3) space(4);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(md);
+  background: color(surface);
+
+  &--link {
+    @include transition(border-color);
+
+    &:hover,
+    &:focus-within {
+      border-color: color(primary);
+    }
+  }
+
+  &__main {
+    @include stack(1);
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__meta {
+    @include text(14);
+    color: color(text-muted);
+  }
+
+  &__end {
+    @include cluster(1);
+  }
+}

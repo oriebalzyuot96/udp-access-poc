@@ -1,0 +1,9 @@
+[
+  {
+    "id": "AH-SOD-01",
+    "name": "تسجيل التطعيم نفسه واعتماده",
+    "first": "ah:vaccination:record",
+    "second": "ah:vaccination:approve",
+    "message": "يجب أن يعتمد شخص آخر التطعيم الذي سجّلته."
+  }
+]

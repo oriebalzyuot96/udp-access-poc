@@ -1,0 +1,16 @@
+[
+  {
+    "id": "AH-POL-02",
+    "permission": "ah:vaccination:approve",
+    "name": "Approve only submitted vaccinations",
+    "requiresStatus": "submitted",
+    "message": "Only a submitted vaccination can be approved."
+  },
+  {
+    "id": "LIC-POL-01",
+    "permission": "lic:permit:approve",
+    "name": "Approve only submitted permits",
+    "requiresStatus": "submitted",
+    "message": "Only a submitted permit can be approved."
+  }
+]

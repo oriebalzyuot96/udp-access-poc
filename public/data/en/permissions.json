@@ -1,0 +1,157 @@
+[
+  {
+    "key": "ah:farm:read",
+    "resource": "ah:farm",
+    "action": "read",
+    "name": "View farms",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:update",
+    "resource": "ah:farm",
+    "action": "update",
+    "name": "Update a farm",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:transfer",
+    "resource": "ah:farm",
+    "action": "transfer",
+    "name": "Transfer a farm",
+    "sensitivity": "high",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:farm:read-contact",
+    "resource": "ah:farm",
+    "action": "read-contact",
+    "name": "See contact phone",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:farm:read-owner-id",
+    "resource": "ah:farm",
+    "action": "read-owner-id",
+    "name": "See owner's Emirates ID",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:vaccination:read",
+    "resource": "ah:vaccination",
+    "action": "read",
+    "name": "View vaccinations",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "ah:vaccination:record",
+    "resource": "ah:vaccination",
+    "action": "record",
+    "name": "Record a vaccination",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ah:vaccination:approve",
+    "resource": "ah:vaccination",
+    "action": "approve",
+    "name": "Approve a vaccination",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "lic:permit:read",
+    "resource": "lic:permit",
+    "action": "read",
+    "name": "View permits",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ]
+  },
+  {
+    "key": "lic:permit:submit",
+    "resource": "lic:permit",
+    "action": "submit",
+    "name": "Submit a permit",
+    "sensitivity": "medium",
+    "exposure": [
+      "external"
+    ]
+  },
+  {
+    "key": "lic:permit:approve",
+    "resource": "lic:permit",
+    "action": "approve",
+    "name": "Approve a permit",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ins:inspection:conduct",
+    "resource": "ins:inspection",
+    "action": "conduct",
+    "name": "Conduct an inspection",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "ins:inspection:submit",
+    "resource": "ins:inspection",
+    "action": "submit",
+    "name": "Submit an inspection",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "platform:role:manage",
+    "resource": "platform:role",
+    "action": "manage",
+    "name": "Define and change roles",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  },
+  {
+    "key": "platform:role:approve",
+    "resource": "platform:role",
+    "action": "approve",
+    "name": "Approve role changes",
+    "sensitivity": "high",
+    "exposure": [
+      "internal"
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+.ui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  padding: space(3) space(4);
+  border: var(--border-width) solid color(border);
+  border-inline-start-width: 4px;
+  border-radius: radius(md);
+  color: color(text);
+
+  > .ui-icon {
+    margin-block-start: 0.15em;
+  }
+
+  &__body {
+    @include stack(1);
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  @each $tone in $tones {
+    &--#{$tone} {
+      background: tone($tone, soft);
+      border-inline-start-color: tone($tone);
+
+      > .ui-icon {
+        color: tone($tone);
+      }
+    }
+  }
+}

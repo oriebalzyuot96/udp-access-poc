@@ -1,0 +1,58 @@
+@use 'sass:meta';
+@use 'functions' as fn;
+
+@function _width($query) {
+  @if meta.type-of($query) == string {
+    @return fn.bp($query);
+  }
+  @return $query;
+}
+
+@mixin mq-min($query) {
+  @media (min-width: _width($query)) {
+    @content;
+  }
+}
+
+@mixin mq-max($query) {
+  @media (max-width: (_width($query) - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin mq-between($from, $to) {
+  @media (min-width: _width($from)) and (max-width: (_width($to) - 0.02px)) {
+    @content;
+  }
+}
+
+/// Phone: below 768px.
+@mixin phone {
+  @include mq-max(md) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @include mq-min(md) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @include mq-min(lg) {
+    @content;
+  }
+}
+
+@mixin touch {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin hover-capable {
+  @media (hover: hover) {
+    @content;
+  }
+}

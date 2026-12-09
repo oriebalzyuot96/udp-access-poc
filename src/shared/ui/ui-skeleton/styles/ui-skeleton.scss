@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+.ui-skeleton {
+  @include stack(4);
+  @include page-gutter;
+  @include content-rail;
+
+  &__line,
+  &__card {
+    display: block;
+    border-radius: radius(md);
+    @include shimmer;
+  }
+
+  &__line {
+    block-size: 1rem;
+    inline-size: min(36rem, 90%);
+
+    &--title {
+      block-size: 2rem;
+      inline-size: min(22rem, 70%);
+    }
+  }
+
+  &__grid {
+    @include auto-grid(16rem, 4);
+  }
+
+  &__card {
+    block-size: 8rem;
+    border-radius: radius(lg);
+  }
+}

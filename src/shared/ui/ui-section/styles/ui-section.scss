@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+.ui-section {
+  @include stack(3);
+  min-inline-size: 0;
+
+  &--card {
+    @include card-surface(4);
+  }
+
+  &__head {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: space(2);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    @include text(18, 700);
+
+    > .ui-icon {
+      color: color(primary);
+    }
+  }
+
+  &__body {
+    @include stack(3);
+    min-inline-size: 0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Collapsible: the whole heading is the button, in a card.
+  &--collapsible {
+    @include card-surface(3);
+  }
+
+  &__toggle {
+    @include reset-button;
+    @include focus-visible;
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    inline-size: 100%;
+    min-block-size: size(tap);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  &__chevron {
+    margin-inline-start: auto;
+    color: color(text-muted);
+    @include transition(transform);
+  }
+
+  &--collapsible.is-open &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &--collapsible &__head {
+    flex-wrap: nowrap;
+  }
+
+  &--collapsible &__title {
+    flex: 1;
+  }
+
+  &__actions {
+    @include cluster(2);
+  }
+
+  &__lead {
+    @include text(14);
+    color: color(text-muted);
+  }
+}

@@ -1,0 +1,246 @@
+@use 'sass:map';
+@use 'abstracts' as *;
+
+// ---------- Layout ----------
+
+.a11y-panel {
+  @include stack(5);
+}
+
+.a11y-group {
+  @include stack(3);
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__title {
+    @include text(14, 700);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: color(text-muted);
+  }
+
+  &__hint {
+    @include text(13);
+    color: color(text-muted);
+  }
+}
+
+.a11y-switches {
+  @include stack(2);
+}
+
+.a11y-stepper {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(2);
+  background: color(surface-2);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(md);
+
+  &__value {
+    flex: 1;
+    @include text(20, 700);
+    text-align: center;
+  }
+}
+
+// ---------- Preview (top of the panel) ----------
+
+.a11y-preview {
+  @include stack(2);
+
+  &__eyebrow {
+    @include text(12, 700);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: color(text-muted);
+  }
+
+  &__card {
+    display: flex;
+    gap: space(3);
+    padding: space(4);
+    background: color(surface);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(lg);
+    box-shadow: color(shadow);
+  }
+
+  &__icon {
+    @include flex-center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: color(primary-text);
+    @include brand-gradient;
+    border-radius: radius(md);
+  }
+
+  &__body {
+    @include stack(2);
+    align-items: flex-start;
+  }
+
+  &__heading {
+    @include text(16, 700);
+  }
+
+  &__text {
+    @include text(14);
+    color: color(text-muted);
+  }
+
+  &__button {
+    @include text(13, 700);
+    padding: space(1) space(3);
+    color: color(primary-text);
+    background: color(primary);
+    border-radius: radius(pill);
+  }
+}
+
+// ---------- Theme and dark-surface thumbnails ----------
+// Each thumbnail is drawn in its theme's own colours, whatever theme is on, so people see where they go.
+
+$_light: map.get($themes, light);
+$_dark: map.merge($_light, map.get($themes, dark));
+$_mixed: map.merge($_light, map.get($themes, mixed));
+
+@function _arts() {
+  $arts: (
+    'theme-light': $_light,
+    'theme-dark': $_dark,
+    'theme-mixed': $_mixed,
+    'dark-navy': $_dark,
+  );
+  @each $name, $colors in $dark-surfaces {
+    $arts: map.set($arts, 'dark-#{$name}', map.merge($_dark, $colors));
+  }
+  @return $arts;
+}
+
+.theme-art {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  grid-template-rows: 22% 1fr;
+  block-size: 3.5rem;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: radius(sm);
+
+  i,
+  b {
+    display: block;
+  }
+
+  &__bar {
+    grid-column: 1 / -1;
+  }
+
+  &__card {
+    @include stack(1);
+    margin: 6px 8px;
+    padding: 5px;
+    gap: 3px;
+    border-radius: 4px;
+
+    b {
+      block-size: 3px;
+      border-radius: 2px;
+    }
+
+    b:last-child {
+      inline-size: 60%;
+    }
+  }
+
+  @each $name, $c in _arts() {
+    &--#{$name} {
+      background: map.get($c, page);
+      outline: 1px solid map.get($c, frame-border);
+      outline-offset: -1px;
+
+      .theme-art__bar,
+      .theme-art__side {
+        background: map.get($c, frame);
+        border-block-end: 1px solid map.get($c, frame-border);
+      }
+
+      .theme-art__card {
+        background: map.get($c, surface);
+        border: 1px solid map.get($c, border);
+
+        b {
+          background: map.get($c, primary);
+        }
+
+        b:last-child {
+          background: map.get($c, text-muted);
+        }
+      }
+    }
+  }
+
+  // System: half light, half dark.
+  &--theme-system {
+    background: linear-gradient(135deg, map.get($_light, page) 50%, map.get($_dark, page) 50%);
+    outline: 1px solid map.get($_light, border);
+    outline-offset: -1px;
+
+    .theme-art__bar,
+    .theme-art__side {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .theme-art__card {
+      background: linear-gradient(135deg, map.get($_light, surface) 50%, map.get($_dark, surface) 50%);
+
+      b {
+        background: map.get($_light, primary);
+      }
+    }
+  }
+}
+
+// ---------- Contrast swatches ----------
+
+$_high: map.get($contrast-modes, 'high');
+$_yellow: map.get($contrast-modes, 'yellow');
+
+.contrast-art {
+  @include flex-center;
+  @include text(24, 700);
+  block-size: 3.5rem;
+  border-radius: radius(sm);
+
+  &--normal {
+    color: map.get($_light, primary);
+    background: linear-gradient(135deg, map.get($_light, surface-2), map.get($_light, surface-3));
+  }
+
+  &--high {
+    color: map.get($_high, text);
+    background: map.get($_high, bg);
+    outline: 2px solid map.get($_high, accent);
+    outline-offset: -4px;
+  }
+
+  &--yellow {
+    color: map.get($_yellow, text);
+    background: map.get($_yellow, bg);
+    outline: 2px solid map.get($_yellow, accent);
+    outline-offset: -4px;
+  }
+
+  &--greyscale {
+    color: #ffffff;
+    background: linear-gradient(135deg, #8a8a8a, #3d3d3d);
+  }
+}

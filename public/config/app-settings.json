@@ -1,0 +1,31 @@
+{
+  "today": "2026-12-09",
+  "dataVersion": "2026.12.09",
+  "defaultLanguage": "en",
+  "loader": {
+    "minimumMs": 600,
+    "slowAfterMs": 4000
+  },
+  "features": {
+    "accessibilityPanel": true,
+    "sound": true,
+    "simulator": true,
+    "customerPortal": true,
+    "audit": true,
+    "scenarios": true,
+    "apiConsole": true
+  },
+  "decision": {
+    "policyBundle": "v42",
+    "stalenessMinutes": 15
+  },
+  "api": {
+    "latencyMs": {
+      "fast": 80,
+      "normal": 350,
+      "slow": 1600
+    },
+    "defaultLatency": "normal",
+    "tokenLifetimeMinutes": 60
+  }
+}

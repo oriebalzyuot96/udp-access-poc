@@ -1,0 +1,20 @@
+[
+  {
+    "id": "d-1",
+    "personId": "p-ahmed",
+    "establishmentId": "est-01",
+    "capacity": "Signatory",
+    "roleId": "r-est-signatory",
+    "status": "active",
+    "validUntil": "2027-03-31"
+  },
+  {
+    "id": "d-2",
+    "personId": "p-sara",
+    "establishmentId": "est-02",
+    "capacity": "Farm manager",
+    "roleId": "r-est-farm-manager",
+    "status": "ended",
+    "validUntil": "2026-10-01"
+  }
+]

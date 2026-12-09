@@ -1,0 +1,50 @@
+[
+  {
+    "key": "ah:farm",
+    "domain": "ah",
+    "name": "Farm",
+    "owned": true,
+    "fields": [
+      {
+        "name": "ownerEmiratesId",
+        "label": "Owner Emirates ID",
+        "fieldClass": "sensitive",
+        "permission": "ah:farm:read-owner-id"
+      },
+      {
+        "name": "contactPhone",
+        "label": "Contact phone",
+        "fieldClass": "personal",
+        "permission": "ah:farm:read-contact"
+      }
+    ]
+  },
+  {
+    "key": "ah:vaccination",
+    "domain": "ah",
+    "name": "Vaccination",
+    "owned": false,
+    "fields": []
+  },
+  {
+    "key": "lic:permit",
+    "domain": "lic",
+    "name": "Permit",
+    "owned": true,
+    "fields": []
+  },
+  {
+    "key": "ins:inspection",
+    "domain": "ins",
+    "name": "Inspection",
+    "owned": false,
+    "fields": []
+  },
+  {
+    "key": "platform:role",
+    "domain": "platform",
+    "name": "Role",
+    "owned": false,
+    "fields": []
+  }
+]

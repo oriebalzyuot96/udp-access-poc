@@ -1,0 +1,21 @@
+@use 'abstracts' as *;
+
+.ui-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: space(2) space(4);
+  @include text(14);
+
+  &__row {
+    display: contents;
+  }
+
+  dt {
+    color: color(text-muted);
+  }
+
+  dd {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,68 @@
+@use 'abstracts' as *;
+
+.ui-field {
+  @include stack(1);
+
+  &__label {
+    @include text(14, 600);
+  }
+
+  &__hint {
+    @include text(13);
+    color: color(text-muted);
+  }
+
+  &__control {
+    position: relative;
+  }
+
+  &__input {
+    @include control-surface;
+    inline-size: 100%;
+    // 16px at least, so phones do not zoom in on focus.
+    font-size: max(16px, #{fs(16)});
+  }
+
+  // Room for the show/hide button of a password field.
+  &__control:has(.ui-field__reveal) &__input {
+    padding-inline-end: size(tap);
+  }
+
+  &__reveal {
+    @include reset-button;
+    @include flex-center;
+    @include focus-visible;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: size(tap);
+    color: color(text-muted);
+    border-radius: radius(sm);
+    cursor: pointer;
+
+    &:hover {
+      color: color(text);
+    }
+  }
+
+  &__error {
+    @include text(13, 600);
+    color: color(danger);
+
+    &::before {
+      content: '⚠ ';
+    }
+  }
+}
+
+.ui-field__input--area {
+  min-block-size: size(tap);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ui-field__input--code {
+  @include mono;
+  font-size: max(14px, #{fs(14)});
+  text-align: start;
+}

@@ -1,0 +1,75 @@
+@use '../abstracts' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background: color(frame);
+  color: color(text);
+  font-family: var(--font-body);
+  font-size: fs(16);
+  line-height: var(--line);
+  letter-spacing: var(--letter);
+  word-spacing: var(--word);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  @include reset-list;
+}
+
+a {
+  color: color(link);
+  text-decoration: none;
+
+  @include hover-focus {
+    text-decoration: underline;
+  }
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+code {
+  @include mono(13);
+  padding: 0.05em 0.35em;
+  border-radius: radius(sm);
+  background: color(code-bg);
+}
+
+img {
+  max-inline-size: 100%;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+fieldset {
+  margin: 0;
+  min-inline-size: 0;
+}

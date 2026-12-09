@@ -1,0 +1,144 @@
+[
+  {
+    "id": "r-ah-officer",
+    "domain": "ah",
+    "name": "موظف صحة الحيوان",
+    "version": 3,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ah.record-vaccination"
+    ],
+    "extra": [
+      "ah:farm:read-contact"
+    ],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-ah-approver",
+    "domain": "ah",
+    "name": "معتمِد صحة الحيوان",
+    "version": 2,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ah.approve-vaccination"
+    ],
+    "extra": [],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-ah-admin",
+    "domain": "ah",
+    "name": "مدير نطاق صحة الحيوان",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "platform.manage-roles",
+      "ah.view-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-ah-owner",
+    "domain": "ah",
+    "name": "مالك نطاق صحة الحيوان",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "platform.approve-roles",
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
+    "createdBy": "p-fatima"
+  },
+  {
+    "id": "r-fs-inspector",
+    "domain": "ins",
+    "name": "مفتش السلامة الغذائية",
+    "version": 1,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "ins.conduct-inspection"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-permit-approver",
+    "domain": "lic",
+    "name": "معتمِد التصاريح",
+    "version": 4,
+    "status": "published",
+    "population": "staff",
+    "tasks": [
+      "lic.approve-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-customer",
+    "domain": "platform",
+    "name": "المتعامل",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.manage-farm",
+      "lic.submit-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-est-signatory",
+    "domain": "platform",
+    "name": "المفوَّض بالتوقيع عن المنشأة",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.manage-farm",
+      "lic.submit-permit"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-est-farm-manager",
+    "domain": "platform",
+    "name": "مدير المزرعة",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:farm:update"
+    ],
+    "createdBy": "p-khalid"
+  },
+  {
+    "id": "r-ah-senior-vet",
+    "domain": "ah",
+    "name": "طبيب بيطري أول",
+    "version": 1,
+    "status": "submitted",
+    "population": "staff",
+    "tasks": [
+      "ah.record-vaccination",
+      "ah.approve-vaccination"
+    ],
+    "extra": [],
+    "createdBy": "p-fatima"
+  }
+]

@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.ui-toasts {
+  position: fixed;
+  inset-block-start: calc(#{size(topbar)} + #{space(2)});
+  inset-inline: space(3);
+  z-index: z(toast);
+  @include flex-center(column);
+  gap: space(2);
+  pointer-events: none;
+}
+
+.ui-toast {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  inline-size: min(30rem, 100%);
+  padding: space(2);
+  padding-inline-start: space(3);
+  border: var(--border-width) solid color(border-strong);
+  border-inline-start-width: 4px;
+  border-radius: radius(md);
+  background: color(surface);
+  box-shadow: color(shadow-lg);
+  pointer-events: auto;
+  @include animate(ui-rise);
+
+  &__text {
+    flex: 1;
+    @include text(14);
+  }
+
+  @each $tone in $tones {
+    &--#{$tone} {
+      border-inline-start-color: tone($tone);
+
+      > .ui-icon:first-child {
+        color: tone($tone);
+      }
+    }
+  }
+}

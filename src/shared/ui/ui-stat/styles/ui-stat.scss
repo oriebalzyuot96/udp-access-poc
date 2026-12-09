@@ -1,0 +1,21 @@
+@use 'abstracts' as *;
+
+.ui-stat-grid {
+  @include auto-grid(11rem, 3);
+}
+
+.ui-stat {
+  @include card-surface(4);
+  @include stack(1);
+
+  &__value {
+    @include text(30, 700);
+    line-height: 1.1;
+    color: color(primary-soft-text);
+  }
+
+  &__label {
+    @include text(14);
+    color: color(text-muted);
+  }
+}

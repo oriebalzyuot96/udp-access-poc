@@ -1,0 +1,19 @@
+@use 'abstracts' as *;
+
+.ui-empty {
+  @include card-surface(null);
+  @include flex-center(column);
+  gap: space(2);
+  padding: space(6) space(4);
+  text-align: center;
+  color: color(text-muted);
+
+  > .ui-icon {
+    color: color(primary);
+  }
+
+  &__title {
+    @include text(18, 700);
+    color: color(text);
+  }
+}

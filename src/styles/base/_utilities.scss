@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+.u-muted {
+  color: color(text-muted);
+  font-size: fs(14);
+}
+
+.u-stack {
+  @include stack(3);
+}
+
+.u-cluster {
+  @include cluster(2);
+}
+
+.u-mono {
+  @include mono(13);
+}

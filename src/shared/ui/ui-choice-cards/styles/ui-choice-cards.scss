@@ -1,0 +1,76 @@
+@use 'abstracts' as *;
+
+.ui-choice-cards {
+  display: grid;
+  // As many columns as fit, never more than asked for.
+  grid-template-columns: repeat(auto-fill, minmax(max(6.5rem, calc((100% - (var(--choice-columns, 3) - 1) * #{space(2)}) / var(--choice-columns, 3))), 1fr));
+  gap: space(2);
+}
+
+.ui-choice-card {
+  @include reset-button;
+  @include transition(border-color, box-shadow, transform);
+  @include focus-visible;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  padding: space(1);
+  text-align: start;
+  background: color(surface);
+  border: 2px solid color(border);
+  border-radius: radius(md);
+  cursor: pointer;
+
+  &:hover {
+    border-color: color(border-strong);
+    transform: translateY(calc(-1px * var(--motion)));
+  }
+
+  &.is-checked {
+    border-color: color(primary);
+    box-shadow: 0 0 0 3px color(focus-halo);
+  }
+
+  &__art {
+    display: block;
+    overflow: hidden;
+    border-radius: radius(sm);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 space(1) space(1);
+  }
+
+  &__label {
+    @include text(13, 700);
+  }
+
+  &__hint {
+    @include text(12);
+    color: color(text-muted);
+  }
+
+  &__check {
+    @include flex-center;
+    position: absolute;
+    inset-block-start: space(2);
+    inset-inline-end: space(2);
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: color(primary-text);
+    background: color(primary);
+    border-radius: radius(pill);
+    opacity: 0;
+    transform: scale(0.6);
+    @include transition(opacity, transform);
+  }
+
+  &.is-checked &__check {
+    opacity: 1;
+    transform: none;
+  }
+}

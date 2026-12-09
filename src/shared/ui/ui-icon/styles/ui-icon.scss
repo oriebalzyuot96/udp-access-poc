@@ -1,0 +1,29 @@
+@use 'abstracts' as *;
+
+$icon-sizes: (sm: 1em, md: 1.25em, lg: 1.75em);
+
+.ui-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: inherit;
+  overflow: visible;
+
+  @each $name, $size in $icon-sizes {
+    &--#{$name} {
+      inline-size: $size;
+      block-size: $size;
+    }
+  }
+
+  &--directional {
+    @include rtl {
+      transform: scaleX(-1);
+    }
+  }
+}
+
+// The UAE PASS fingerprint (coloured, cut from the partner image): the same box as a symbol.
+.ui-icon--mark {
+  background: url('/uaepass/self_service.png') no-repeat 51.3% 0 / auto 100%;
+}

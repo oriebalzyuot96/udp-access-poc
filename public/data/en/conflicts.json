@@ -1,0 +1,9 @@
+[
+  {
+    "id": "AH-SOD-01",
+    "name": "Record and approve the same vaccination",
+    "first": "ah:vaccination:record",
+    "second": "ah:vaccination:approve",
+    "message": "Another person must approve a vaccination you recorded."
+  }
+]

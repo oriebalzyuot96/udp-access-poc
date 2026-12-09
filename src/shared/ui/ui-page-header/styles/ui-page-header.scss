@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+.ui-page-header {
+  @include cluster(4, flex-end);
+  justify-content: space-between;
+
+  &__text {
+    @include stack(1);
+    min-inline-size: 0;
+  }
+
+  &__source {
+    @include text(12, 700);
+    color: color(primary-soft-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__title {
+    @include text(24, 700);
+    line-height: 1.25;
+
+    @include tablet-up {
+      font-size: fs(30);
+    }
+  }
+
+  &__lead {
+    max-inline-size: 60ch;
+    color: color(text-muted);
+  }
+
+  &__actions {
+    @include cluster(2);
+  }
+}

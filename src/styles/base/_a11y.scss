@@ -1,0 +1,116 @@
+@use 'sass:map';
+@use 'sass:list';
+@use '../abstracts' as *;
+
+// The accessibility panel's choices arrive as data attributes on <html>.
+// They change tokens only; nothing here filters <html> itself.
+
+@each $name, $scale in $text-scales {
+  :root[data-text-size='#{$name}'] {
+    --text-scale: #{$scale};
+  }
+}
+
+:root[data-readable-font='on'] {
+  --font-body: var(--font-readable);
+  --letter: 0.01em;
+}
+
+:root[data-cairo-font='on']:not([data-readable-font='on']) {
+  --font-body: var(--font-cairo);
+}
+
+:root[data-spacing='relaxed'] {
+  --line: 1.9;
+  --letter: 0.04em;
+  --word: 0.12em;
+}
+
+:root[data-underline-links='on'] a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+// Large pointers drawn as data URIs (no files to load).
+$cursors: (
+  large: (40, 'M4 2l26 18-12 2-6 12z', 2, 4 2),
+  xl: (64, 'M6 3l42 29-19 3-10 19z', 3, 6 3),
+);
+
+@each $name, $cursor in $cursors {
+  $size: list.nth($cursor, 1);
+  $svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="#{$size}" height="#{$size}"><path d="#{list.nth($cursor, 2)}" fill="black" stroke="white" stroke-width="#{list.nth($cursor, 3)}"/></svg>';
+
+  :root[data-cursor='#{$name}'],
+  :root[data-cursor='#{$name}'] * {
+    cursor: url($svg) list.nth($cursor, 4), auto;
+  }
+}
+
+// Contrast modes: each builds the whole colour set from a few colours.
+@each $mode, $c in $contrast-modes {
+  $bg: map.get($c, bg);
+  $text: map.get($c, text);
+  $accent: map.get($c, accent);
+
+  :root[data-contrast='#{$mode}'] {
+    @include custom-props((
+      page: $bg,
+      surface: $bg,
+      surface-2: $bg,
+      surface-3: map.get($c, raised),
+      frame: $bg,
+      frame-text: $text,
+      frame-border: $accent,
+      frame-hover: map.get($c, raised),
+      frame-active: map.get($c, active),
+      text: $text,
+      text-muted: $text,
+      border: $accent,
+      border-strong: $accent,
+      primary: $accent,
+      primary-hover: $accent,
+      primary-text: $bg,
+      primary-soft: $bg,
+      primary-soft-text: $text,
+      link: map.get($c, link),
+      focus: map.get($c, focus),
+      focus-halo: transparent,
+      neutral: $text,
+      neutral-soft: $bg,
+      success: map.get($c, success),
+      success-soft: $bg,
+      warning: map.get($c, warning),
+      warning-soft: $bg,
+      danger: map.get($c, danger),
+      danger-soft: $bg,
+      info: map.get($c, info),
+      info-soft: $bg,
+      code-bg: $bg,
+      shadow: none,
+      shadow-lg: none,
+      logo-chip: #ffffff,
+      skeleton: map.get($c, raised),
+      skeleton-shine: map.get($c, active),
+      border-width: 2px,
+      focus-width: 4px,
+    ));
+    color-scheme: dark;
+  }
+}
+
+// Greyscale drops colour from the page body, not from <html>.
+:root[data-contrast='greyscale'] body {
+  filter: grayscale(1);
+}
+
+// Motion: the system preference, unless the panel says otherwise.
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --motion: 0;
+  }
+}
+
+:root[data-motion='reduce'] {
+  --motion: 0;
+}

@@ -1,0 +1,63 @@
+@use 'abstracts' as *;
+
+$track: 3rem;
+$thumb: 1.2rem;
+$gap: 0.15rem;
+
+.ui-toggle {
+  @include flex-between;
+  gap: space(3);
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    @include text(14, 600);
+  }
+
+  &__hint {
+    @include text(12);
+    color: color(text-muted);
+  }
+
+  &__switch {
+    @include reset-button;
+    position: relative;
+    flex: none;
+    inline-size: $track;
+    block-size: 1.75rem;
+    border: 2px solid color(border-strong);
+    border-radius: radius(pill);
+    background: color(surface-3);
+
+    // The whole row height is the touch target.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem;
+    }
+
+    &[aria-checked='true'] {
+      background: color(primary);
+      border-color: color(primary);
+
+      .ui-toggle__thumb {
+        inset-inline-start: calc(#{$track} - #{$thumb} - #{$gap} * 2 - 4px + #{$gap});
+        background: color(primary-text);
+      }
+    }
+  }
+
+  &__thumb {
+    position: absolute;
+    inset-block-start: $gap;
+    inset-inline-start: $gap;
+    inline-size: $thumb;
+    block-size: $thumb;
+    border-radius: 50%;
+    background: color(text-muted);
+    @include transition(inset-inline-start);
+  }
+}

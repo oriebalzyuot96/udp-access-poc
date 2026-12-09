@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.ui-check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  padding: space(3);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(md);
+  background: color(surface);
+  cursor: pointer;
+  @include transition(border-color, background);
+
+  &:hover,
+  &:focus-within {
+    border-color: color(primary);
+  }
+
+  &:has(input:checked) {
+    background: color(primary-soft);
+    border-color: color(primary);
+  }
+
+  &:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  input {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: color(primary);
+  }
+
+  &__text {
+    @include stack(1);
+    min-inline-size: 0;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__meta {
+    @include text(13);
+    color: color(text-muted);
+  }
+}

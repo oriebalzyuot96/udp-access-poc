@@ -1,0 +1,62 @@
+[
+  {
+    "id": "uap-ahmed",
+    "personId": "p-ahmed",
+    "emiratesId": "784-1985-4412378-2",
+    "unifiedNumber": null,
+    "email": "ahmed.aldhaheri@example.ae",
+    "mobile": "971501112233",
+    "nationality": "ARE",
+    "userType": "SOP2",
+    "label": "مواطن",
+    "firstSignIn": false
+  },
+  {
+    "id": "uap-yousef",
+    "personId": "p-yousef",
+    "emiratesId": "784-1999-7781203-5",
+    "unifiedNumber": null,
+    "email": "yousef.almarri@example.ae",
+    "mobile": "971502223344",
+    "nationality": "ARE",
+    "userType": "SOP3",
+    "label": "مواطن، أول دخول إلى UDP",
+    "firstSignIn": true
+  },
+  {
+    "id": "uap-sara",
+    "personId": "p-sara",
+    "emiratesId": "784-1990-3356710-4",
+    "unifiedNumber": null,
+    "email": "sara.haddad@example.com",
+    "mobile": "971503334455",
+    "nationality": "JOR",
+    "userType": "SOP2",
+    "label": "مقيم",
+    "firstSignIn": false
+  },
+  {
+    "id": "uap-rajesh",
+    "personId": "p-rajesh",
+    "emiratesId": null,
+    "unifiedNumber": "UN-11290045",
+    "email": "rajesh.menon@example.com",
+    "mobile": "971504445566",
+    "nationality": "IND",
+    "userType": "SOP2",
+    "label": "زائر (دون هوية إماراتية)",
+    "firstSignIn": false
+  },
+  {
+    "id": "uap-layla",
+    "personId": "p-layla",
+    "emiratesId": "784-2001-9012345-6",
+    "unifiedNumber": null,
+    "email": "layla.mazrouei@example.ae",
+    "mobile": "971505556677",
+    "nationality": "ARE",
+    "userType": "SOP1",
+    "label": "حساب أساسي، SOP1",
+    "firstSignIn": false
+  }
+]

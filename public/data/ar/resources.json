@@ -1,0 +1,50 @@
+[
+  {
+    "key": "ah:farm",
+    "domain": "ah",
+    "name": "المزرعة",
+    "owned": true,
+    "fields": [
+      {
+        "name": "ownerEmiratesId",
+        "label": "الهوية الإماراتية للمالك",
+        "fieldClass": "sensitive",
+        "permission": "ah:farm:read-owner-id"
+      },
+      {
+        "name": "contactPhone",
+        "label": "هاتف التواصل",
+        "fieldClass": "personal",
+        "permission": "ah:farm:read-contact"
+      }
+    ]
+  },
+  {
+    "key": "ah:vaccination",
+    "domain": "ah",
+    "name": "التطعيم",
+    "owned": false,
+    "fields": []
+  },
+  {
+    "key": "lic:permit",
+    "domain": "lic",
+    "name": "التصريح",
+    "owned": true,
+    "fields": []
+  },
+  {
+    "key": "ins:inspection",
+    "domain": "ins",
+    "name": "التفتيش",
+    "owned": false,
+    "fields": []
+  },
+  {
+    "key": "platform:role",
+    "domain": "platform",
+    "name": "الدور",
+    "owned": false,
+    "fields": []
+  }
+]
