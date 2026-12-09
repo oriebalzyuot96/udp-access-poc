@@ -165,11 +165,10 @@ module.exports = [
 
 ['saviynt.recon.title','Last nightly reconciliation','آخر مطابقة ليلية'],
 ['saviynt.recon.lead','UDP compared with Saviynt; Saviynt wins.','مقارنة UDP مع Saviynt؛ والمرجع هو Saviynt.'],
-['saviynt.recon.lastRun','Run on {date}','نُفّذت في {date}'],
+['saviynt.recon.lastRun','Last run: {date}, compared with Saviynt','آخر تشغيل: {date}، مقارنةً مع Saviynt'],
 ['saviynt.recon.counts','Reconciliation counts','أرقام المطابقة'],
-['saviynt.recon.compared','Assignments compared','إسنادات تمت مقارنتها'],
-['saviynt.recon.matched','Matching','متطابقة'],
-['saviynt.recon.suspended','Suspended (not in Saviynt)','موقوفة (غير موجودة في Saviynt)'],
-['saviynt.recon.restored','Restored (missing in UDP)','مُستعادة (ناقصة في UDP)'],
-['saviynt.recon.updated','Updated','مُحدَّثة'],
+['saviynt.recon.matched','Matched','متطابقة'],
+['saviynt.recon.suspended','Suspended','موقوفة'],
+['saviynt.recon.restored','Restored','مُستعادة'],
+['saviynt.recon.failed','Failed to apply','فشل التطبيق'],
 ];

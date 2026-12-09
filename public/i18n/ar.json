@@ -79,15 +79,29 @@
     "findingsLead": "كل ليلة تُقارن UDP مع Saviynt، والمرجع هو Saviynt.",
     "noFindings": "UDP مطابقة لـ Saviynt.",
     "finding": {
-      "notInSaviynt": "موجود في UDP وغير موجود في Saviynt",
-      "added": "موجود في Saviynt وناقص في UDP",
+      "notInSaviynt": "غير موجود في Saviynt",
+      "added": "ناقص في UDP",
       "endDateChanged": "تاريخ الانتهاء تغيّر في Saviynt"
     },
     "outcome": {
       "suspended": "موقوف",
-      "added": "أُضيف",
+      "restored": "استُعيد",
+      "failed": "فشل التطبيق",
       "updated": "حُدِّث"
     },
+    "followUp": {
+      "checkDge": "التحقق مع DGE",
+      "none": "لا شيء",
+      "retry": "يُعاد الليلة"
+    },
+    "col": {
+      "person": "الشخص",
+      "role": "الدور",
+      "difference": "الفرق",
+      "action": "الإجراء المتخذ",
+      "followUp": "المتابعة"
+    },
+    "findingsFoot": "كل سطر يفتح الشخص والدور، وقيود التدقيق في سجل الشخص.",
     "published": "نُشرت {date}",
     "waiting": "بانتظار مُعتمِد ثانٍ",
     "runs": "آخر العمليات",
@@ -108,13 +122,12 @@
     "recon": {
       "title": "آخر مطابقة ليلية",
       "lead": "مقارنة UDP مع Saviynt؛ والمرجع هو Saviynt.",
-      "lastRun": "نُفّذت في {date}",
+      "lastRun": "آخر تشغيل: {date}، مقارنةً مع Saviynt",
       "counts": "أرقام المطابقة",
-      "compared": "إسنادات تمت مقارنتها",
       "matched": "متطابقة",
-      "suspended": "موقوفة (غير موجودة في Saviynt)",
-      "restored": "مُستعادة (ناقصة في UDP)",
-      "updated": "مُحدَّثة"
+      "suspended": "موقوفة",
+      "restored": "مُستعادة",
+      "failed": "فشل التطبيق"
     }
   },
   "shell": {

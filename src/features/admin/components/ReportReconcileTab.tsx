@@ -22,7 +22,7 @@ export function ReportReconcileTab({ canExport }: { canExport: boolean }) {
       <UiSection card icon={IconName.Rotate} title={t('saviynt.recon.title')} lead={t('saviynt.recon.lead')}>
         <ReconcileSummary runs={saviynt.runs} findings={findings} />
       </UiSection>
-      <ReconcileFindings findings={findings} />
+      <ReconcileFindings findings={findings} canExport={canExport} />
       <ReconcileRuns runs={saviynt.runs.filter((r) => r.kind === SaviyntRunKind.Reconcile)} title={t('reports.reconcile.runs')} canExport={canExport} />
     </div>
   );

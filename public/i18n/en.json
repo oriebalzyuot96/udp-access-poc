@@ -79,15 +79,29 @@
     "findingsLead": "Every night UDP is compared with Saviynt, and Saviynt wins.",
     "noFindings": "UDP matches Saviynt.",
     "finding": {
-      "notInSaviynt": "Held in UDP, not in Saviynt",
-      "added": "In Saviynt, missing in UDP",
+      "notInSaviynt": "Not held in Saviynt",
+      "added": "Missing in UDP",
       "endDateChanged": "End date changed in Saviynt"
     },
     "outcome": {
       "suspended": "Suspended",
-      "added": "Added",
+      "restored": "Restored",
+      "failed": "Failed to apply",
       "updated": "Updated"
     },
+    "followUp": {
+      "checkDge": "Check with DGE",
+      "none": "None",
+      "retry": "Retried tonight"
+    },
+    "col": {
+      "person": "Person",
+      "role": "Role",
+      "difference": "Difference",
+      "action": "Action taken",
+      "followUp": "Follow-up"
+    },
+    "findingsFoot": "Each line links to the person and the role; the audit entries are on the person’s history.",
     "published": "Published {date}",
     "waiting": "Waiting for a second approver",
     "runs": "Recent runs",
@@ -108,13 +122,12 @@
     "recon": {
       "title": "Last nightly reconciliation",
       "lead": "UDP compared with Saviynt; Saviynt wins.",
-      "lastRun": "Run on {date}",
+      "lastRun": "Last run: {date}, compared with Saviynt",
       "counts": "Reconciliation counts",
-      "compared": "Assignments compared",
-      "matched": "Matching",
-      "suspended": "Suspended (not in Saviynt)",
-      "restored": "Restored (missing in UDP)",
-      "updated": "Updated"
+      "matched": "Matched",
+      "suspended": "Suspended",
+      "restored": "Restored",
+      "failed": "Failed to apply"
     }
   },
   "shell": {
