@@ -517,9 +517,9 @@
   },
   {
     "id": "AC-17",
-    "status": "partial",
-    "where": "/admin/roles/new",
-    "note": "منشئ الأدوار يرفض تعارض الحامل الواحد، لكن قاعدة \"submit مع approve\" للتصاريح غير معرّفة فيرفضها."
+    "status": "done",
+    "where": "/admin/roles/new · role-same-holder-conflicts",
+    "note": "قاعدة SOD-LIC-01 (تقديم التصاريح واعتمادها) من نوع الحامل نفسه؛ إضافة \"approve\" إلى دور فيه \"submit\" على التصاريح تُرفض في منشئ الأدوار."
   },
   {
     "id": "AC-18",

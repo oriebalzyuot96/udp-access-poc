@@ -13,6 +13,7 @@ import { Page } from '../../layout/components/Page';
 import { ResourceFieldMask } from '../enums/resource-field-mask.enum';
 import { useServiceCatalogue } from '../hooks/use-service-catalogue.hook';
 import type { ServicePermission } from '../interfaces/service-permission.interface';
+import { ResourceConflicts } from './ResourceConflicts';
 import '../styles/service-registry.scss';
 
 /**
@@ -150,6 +151,8 @@ export function ResourcePage() {
           />
         )}
       </UiSection>
+
+      <ResourceConflicts actions={actions.map((p) => p.key)} />
     </Page>
   );
 }

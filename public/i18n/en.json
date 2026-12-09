@@ -1784,7 +1784,18 @@
     "mask": {
       "full": "Fully masked",
       "last4": "Last 4 digits shown"
-    }
+    },
+    "conflicts": {
+      "_": "Conflicting actions",
+      "rule": "Rule",
+      "pair": "Actions",
+      "mode": "Mode",
+      "message": "What the person is told",
+      "sameHolder": "Same holder: never in one role or person",
+      "sameRecord": "Same record: not twice on one record"
+    },
+    "conflictsLead": "Declared with the resource; the role builder and the decision use them (AS-CAT-06).",
+    "conflictsNone": "No conflicting actions are declared for this resource."
   },
   "tasks": {
     "title": "Business tasks",

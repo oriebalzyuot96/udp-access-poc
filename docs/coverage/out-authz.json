@@ -31,9 +31,9 @@
   },
   {
     "id": "AS-CAT-06",
-    "status": "partial",
-    "where": "src/features/admin/constants/role-same-holder-conflicts.constants.ts",
-    "note": "قواعد التعارض موجودة وتُستخدم في منشئ الأدوار والقرار، لكن صفحة المورد لا تعرض أزواج التعارض ونمط كل زوج."
+    "status": "done",
+    "where": "/admin/services/resources/:key",
+    "note": "قسم \"الإجراءات المتعارضة\" في صفحة المورد: كل زوج متعارض مع نمطه (الحامل نفسه أو السجل نفسه) ورسالته."
   },
   {
     "id": "AS-CAT-07",

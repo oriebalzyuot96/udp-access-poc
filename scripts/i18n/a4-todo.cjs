@@ -217,4 +217,13 @@ module.exports = [
 ['person.grade','Grade','الدرجة'],
 ['person.sponsor','ADAFSA sponsor','الراعي في الهيئة'],
 ['person.contractEnd','Contract ends','ينتهي العقد'],
+['resource.conflicts','Conflicting actions','الإجراءات المتعارضة'],
+['resource.conflictsLead','Declared with the resource; the role builder and the decision use them (AS-CAT-06).','تُعلن مع المورد، ويستخدمها منشئ الأدوار والقرار (AS-CAT-06).'],
+['resource.conflictsNone','No conflicting actions are declared for this resource.','لا إجراءات متعارضة معلنة لهذا المورد.'],
+['resource.conflicts.rule','Rule','القاعدة'],
+['resource.conflicts.pair','Actions','الإجراءان'],
+['resource.conflicts.mode','Mode','النمط'],
+['resource.conflicts.message','What the person is told','ما يُقال للشخص'],
+['resource.conflicts.sameHolder','Same holder: never in one role or person','الحامل نفسه: لا يجتمعان في دور أو شخص'],
+['resource.conflicts.sameRecord','Same record: not twice on one record','السجل نفسه: لا يجتمعان على سجل واحد'],
 ];

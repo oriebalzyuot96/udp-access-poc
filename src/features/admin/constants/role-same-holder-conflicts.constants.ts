@@ -12,4 +12,12 @@ export const ROLE_SAME_HOLDER_CONFLICTS: ConflictRule[] = [
     second: 'platform:role:approve',
     message: { en: 'The person who prepares a role cannot approve it.', ar: 'من يُعِدّ الدور لا يعتمده.' },
   },
+  {
+    // AC-17: a role edited to add "approve" next to "submit" on permits is refused.
+    id: 'SOD-LIC-01',
+    name: { en: 'Submit and approve import permits', ar: 'تقديم تصاريح الاستيراد واعتمادها' },
+    first: 'lic:permit:submit',
+    second: 'lic:permit:approve',
+    message: { en: 'One role may not both submit and approve permits.', ar: 'لا يجمع دور واحد بين تقديم التصاريح واعتمادها.' },
+  },
 ];
