@@ -8,6 +8,7 @@ import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useVisibleRecords } from '../hooks/use-visible-records.hook';
 import { customerStatus } from '../utils/customer-status.util';
+import { PortalIdentityCard } from './PortalIdentityCard';
 import { PortalRecords } from './PortalRecords';
 import '../styles/portal.scss';
 
@@ -27,13 +28,10 @@ export function LocalAppPage() {
   return (
     <Page title={t('localApp.title', { app })} lead={t('localApp.lead', { app })} source="UC-14 · FR-LOC-06 · UM-FR-059 · AS-APP-03" help={<p>{t('localApp.help', { app })}</p>}>
       <AidLabel kind={AidKind.Simulation} />
-      <div className="portal-hero">
-        <p className="portal-hero__label">{t('localApp.signedInWith')}</p>
-        <p className="portal-hero__value">{t('localApp.account', { app })}</p>
-      </div>
+      <PortalIdentityCard person={person} status={status} actingAs={t('portal.self')} />
 
       <UiSection title={t('localApp.records')} icon={IconName.Layers} lead={t('localApp.recordsLead', { app })}>
-        <PortalRecords items={records} />
+        <PortalRecords items={records} caption={t('localApp.records')} />
       </UiSection>
 
       <UiSection title={t('localApp.portal.title')} icon={IconName.Building}>

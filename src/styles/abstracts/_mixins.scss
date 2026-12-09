@@ -191,11 +191,12 @@
 
 // ---------- Surfaces ----------
 
+// Cards follow the SRS-SS-AUTHZ Appendix B wireframes: flat, a thin grey border, a small radius, no shadow.
 @mixin card-surface($pad: 4) {
   background: fn.color(surface);
   border: var(--border-width) solid fn.color(border);
-  border-radius: fn.radius(lg);
-  box-shadow: fn.color(shadow);
+  border-radius: fn.radius(md);
+  box-shadow: none;
   @if $pad {
     padding: fn.space($pad);
   }

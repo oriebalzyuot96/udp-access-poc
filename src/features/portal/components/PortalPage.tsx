@@ -11,6 +11,7 @@ import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook
 import { customerStatus } from '../utils/customer-status.util';
 import { useVisibleRecords } from '../hooks/use-visible-records.hook';
 import { LocalAccountRefusal } from './LocalAccountRefusal';
+import { PortalIdentityCard } from './PortalIdentityCard';
 import { PortalRecords } from './PortalRecords';
 import { PortalServices } from './PortalServices';
 import { PublicAccessSummary } from './PublicAccessSummary';
@@ -46,19 +47,19 @@ export function PortalPage() {
       source="SRS-SS-AUTHZ 5.4 · steps 3, 6, 9"
       help={status ? <PublicAccessSummary person={person} status={status} inDrawer /> : undefined}
     >
-      <div className="portal-hero">
-        <p className="portal-hero__label">{t('portal.actingAs')}</p>
-        <p className="portal-hero__value">{establishment ? local(establishment.name) : t('portal.self')}</p>
-      </div>
+      {status && (
+        <PortalIdentityCard
+          person={person}
+          status={status}
+          actingAs={establishment ? `${local(establishment.name)}${actingRole ? ` (${actingRole})` : ''}` : t('portal.self')}
+          action={status.standing === CustomerStanding.Verified && linked.length > 0 ? (
+            <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Building} to={RoutePath.ChooseEstablishment}>{t('portal.changeContext')}</UiButton>
+          ) : undefined}
+        />
+      )}
 
       {signInMemory.sessionOf(person.id)?.channel === SignInChannel.Tamm && <UiInlineAlert icon={IconName.Link}>{t('portal.fromTamm')}</UiInlineAlert>}
 
-      {status?.standing === CustomerStanding.Verified && linked.length > 0 && (
-        <div className="portal-acting">
-          <p className="portal-acting__text">{establishment ? t('portal.actingRole', { role: actingRole }) : t('portal.actingSelf', { count: String(linked.length) })}</p>
-          <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Building} to={RoutePath.ChooseEstablishment}>{t('portal.changeContext')}</UiButton>
-        </div>
-      )}
       {actingFor && !linked.some((l) => l.establishment.id === actingFor) && (
         <UiInlineAlert tone={UiTone.Warning}>{t('portal.delegationEnded')}</UiInlineAlert>
       )}
@@ -69,7 +70,7 @@ export function PortalPage() {
       {status && <PortalServices status={status} establishments={linked.length} />}
 
       <UiSection title={t('portal.records')} icon={IconName.Layers} lead={t('portal.recordsLead')}>
-        <PortalRecords items={visible} />
+        <PortalRecords items={visible} caption={t('portal.records')} />
       </UiSection>
     </Page>
   );

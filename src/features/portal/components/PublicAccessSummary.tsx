@@ -8,16 +8,9 @@ import type { TranslationKey } from '../../../core/i18n/types/translation-key.ty
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { IconName, UiBadge, UiButton, UiButtonVariant, UiIcon, UiSection, UiTag, UiTone } from '../../../shared/ui';
 import type { CustomerStatus } from '../interfaces/customer-status.interface';
+import { PUBLIC_TYPE_LABEL as TYPE_LABEL } from '../constants/public-type-label.constants';
 import { publicUserType } from '../utils/public-user-type.util';
 
-const TYPE_LABEL: Record<PublicUserType, TranslationKey> = {
-  [PublicUserType.Citizen]: 'publicType.citizen',
-  [PublicUserType.Resident]: 'publicType.resident',
-  [PublicUserType.Visitor]: 'publicType.visitor',
-  [PublicUserType.Basic]: 'publicType.basic',
-  [PublicUserType.TradePartner]: 'publicType.tradePartner',
-  [PublicUserType.AppUser]: 'publicType.appUser',
-};
 const TYPE_TEXT: Record<PublicUserType, TranslationKey> = {
   [PublicUserType.Citizen]: 'publicType.citizenText',
   [PublicUserType.Resident]: 'publicType.residentText',

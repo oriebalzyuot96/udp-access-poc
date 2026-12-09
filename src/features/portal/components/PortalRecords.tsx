@@ -3,43 +3,52 @@ import type { Decision } from '../../../core/authz/interfaces/decision.interface
 import type { UdpRecord } from '../../../core/data/interfaces/udp-record.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { IconName, maskEmiratesIdsIn, UiBadge, UiCard, UiCardElement, UiEmptyState, UiIcon, UiKeyValue, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, maskEmiratesIdsIn, UiEmptyState, UiIcon, UiTag } from '../../../shared/ui';
+import { DataTable } from '../../layout/components/DataTable';
 
-/** The records a customer may read, masked fields shown as hidden (FR-DP-02, steps 3, 6, 9). */
-export function PortalRecords({ items }: { items: { record: UdpRecord; decision: Decision }[] }) {
+interface Row { record: UdpRecord; decision: Decision }
+
+/**
+ * The records a customer may read, as a table like the assignment table of wireframe B-05. A field the person may not
+ * read shows as hidden on screen and in the export alike (FR-DP-02, AS-FLD-03); an Emirates ID shows its last 4 digits (NFR-09).
+ */
+export function PortalRecords({ items, caption }: { items: Row[]; caption: string }) {
   const { t, local } = useI18n();
   const { sel } = useAccessStore();
   if (items.length === 0) return <UiEmptyState icon={IconName.Inbox} text={t('portal.empty')} />;
+
+  const details = ({ record, decision }: Row) => {
+    const masked = new Set(decision.masked.map((f) => f.name));
+    const fields = sel.findResource(record.resource)?.fields ?? [];
+    if (fields.length === 0) return '—';
+    return (
+      <ul className="portal-fields">
+        {fields.map((f) => (
+          <li key={f.name}>
+            <span className="portal-fields__label">{local(f.label)}: </span>
+            {masked.has(f.name) ? (
+              <span className="masked"><UiIcon name={IconName.EyeOff} />{t('portal.hidden')}</span>
+            ) : (
+              <span dir="ltr">{maskEmiratesIdsIn(record.fields[f.name] ?? '—')}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+  };
+
   return (
-    <ul className="portal-records">
-      {items.map(({ record, decision }) => {
-        const resource = sel.findResource(record.resource);
-        const masked = new Set(decision.masked.map((f) => f.name));
-        return (
-          <UiCard key={record.id} as={UiCardElement.Li}>
-            <div className="portal-records__head">
-              <h3 className="portal-records__title">{local(record.title)}</h3>
-              <UiTag>{record.id}</UiTag>
-            </div>
-            <UiKeyValue
-              items={[
-                { id: 'type', label: t('portal.type'), value: resource ? local(resource.name) : record.resource },
-                { id: 'region', label: t('person.region'), value: t(REGION_LABEL[record.region]) },
-                ...(resource?.fields ?? []).map((f) => ({
-                  id: f.name,
-                  label: local(f.label),
-                  value: masked.has(f.name) ? (
-                    <span className="masked"><UiIcon name={IconName.EyeOff} />{t('portal.hidden')}</span>
-                  ) : (
-                    <span dir="ltr">{maskEmiratesIdsIn(record.fields[f.name] ?? '—')}</span>
-                  ),
-                })),
-              ]}
-            />
-            {masked.size > 0 && <UiBadge tone={UiTone.Warning}>{t('portal.maskedNote')}</UiBadge>}
-          </UiCard>
-        );
-      })}
-    </ul>
+    <DataTable<Row>
+      caption={caption}
+      rows={items}
+      rowKey={(r) => r.record.id}
+      columns={[
+        { id: 'record', header: t('portal.col.record'), rowHeader: true, primary: true, cell: (r) => local(r.record.title), sortValue: (r) => local(r.record.title) },
+        { id: 'id', header: t('portal.col.id'), cell: (r) => <UiTag>{r.record.id}</UiTag>, sortValue: (r) => r.record.id },
+        { id: 'type', header: t('portal.type'), cell: (r) => { const res = sel.findResource(r.record.resource); return res ? local(res.name) : r.record.resource; } },
+        { id: 'region', header: t('person.region'), cell: (r) => t(REGION_LABEL[r.record.region]) },
+        { id: 'details', header: t('portal.col.details'), cell: details, unsortable: true },
+      ]}
+    />
   );
 }

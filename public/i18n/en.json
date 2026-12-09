@@ -869,7 +869,7 @@
     "noAccess": "No access",
     "stats": "People by access status",
     "scopeAll": "Identities come from DGE and are read-only. You see every domain.",
-    "scopeDomain": "Identities come from DGE and are read-only. You see people with roles in {domains}, and people with no access at all.",
+    "scopeDomain": "Identities come from DGE and are read-only. You see only people who hold a role, or have a request waiting, in {domains} (AC-UM-12).",
     "domain": "Domain",
     "roleCount": "Roles",
     "lastSignIn": "Last sign-in",
@@ -1496,7 +1496,22 @@
       "permitWhy": "This card is a POC sample; the rule behind it is from the SRS. Each service declares the lowest account level it accepts, checked before the service opens (FR-CU-05). A basic UAE PASS account (SOP1) may browse and save drafts but cannot submit or sign (BR-06, FR-CU-06), so it gets the \"upgrade your UAE PASS account\" message (AC-09). An existing application account is refused here and asked to link UAE PASS (FR-LOC-06, AC-21). Import permits are the SRS’s own example: an owner grants an agent \"import permits only, for 30 days\" (AC-10). The real list of services and the level each needs is not defined yet (Q-05).",
       "establishmentWhy": "After sign-in UDP lists the establishments you are linked to, and you choose one or stay as an individual, switching without signing in again (FR-EST-01, FR-EST-02). What you can do follows your role there: owner, administrator, signatory or agent (FR-EST-03). Only a verified UAE PASS account (SOP2/SOP3) may act for an establishment: SOP1 is asked to upgrade (BR-06) and an existing application account to link UAE PASS (FR-LOC-06). An agent limited to import permits for 30 days loses access on day 31 (AC-10); a revoked delegation stops access within 5 minutes (AC-11)."
     },
-    "fromTamm": "You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here (DR-06)."
+    "fromTamm": "You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here (DR-06).",
+    "id": {
+      "actingAs": "acting as: {who}",
+      "signedIn": "Signed in",
+      "providerUaePass": "Identity: UAE PASS",
+      "providerLocal": "Identity: old application account"
+    },
+    "col": {
+      "record": "Record",
+      "id": "Reference",
+      "details": "Details",
+      "service": "Service",
+      "needs": "Needs",
+      "what": "What it does",
+      "action": "Action"
+    }
   },
   "http": {
     "toast": "{status} · {message}",
