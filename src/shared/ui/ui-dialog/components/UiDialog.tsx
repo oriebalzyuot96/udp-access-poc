@@ -9,7 +9,7 @@ import type { UiDialogProps } from '../interfaces/ui-dialog-props.interface';
  * Built on the native modal <dialog>: it traps focus, closes on Escape and makes the page inert.
  * Focus goes back to whatever opened it.
  */
-export function UiDialog({ open, onClose, title, subtitle, placement, children, footer }: UiDialogProps) {
+export function UiDialog({ open, onClose, title, subtitle, placement, children, footer, hero }: UiDialogProps) {
   const { t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<Element | null>(null);
@@ -41,7 +41,7 @@ export function UiDialog({ open, onClose, title, subtitle, placement, children, 
   return (
     <dialog
       ref={ref}
-      className={`ui-dialog ui-dialog--${placement}`}
+      className={`ui-dialog ui-dialog--${placement}${hero ? ' ui-dialog--alert' : ''}`}
       aria-labelledby={titleId}
       aria-describedby={subtitle ? subtitleId : undefined}
       onClick={(event) => {
@@ -50,15 +50,16 @@ export function UiDialog({ open, onClose, title, subtitle, placement, children, 
     >
       <div className="ui-dialog__body">
         <header className="ui-dialog__header">
-          <div>
+          {hero && <div className="ui-dialog__hero">{hero}</div>}
+          <div className="ui-dialog__heading">
             <h2 id={titleId} className="ui-dialog__title">{title}</h2>
             {subtitle && <p id={subtitleId} className="ui-dialog__subtitle">{subtitle}</p>}
           </div>
-          <button type="button" className="ui-icon-btn" aria-label={t('common.close')} onClick={() => ref.current?.close()}>
+          <button type="button" className="ui-icon-btn ui-dialog__x" aria-label={t('common.close')} onClick={() => ref.current?.close()}>
             <UiIcon name={IconName.Close} />
           </button>
         </header>
-        <div className="ui-dialog__content">{children}</div>
+        {children && <div className="ui-dialog__content">{children}</div>}
         {footer && <footer className="ui-dialog__footer">{footer}</footer>}
       </div>
     </dialog>

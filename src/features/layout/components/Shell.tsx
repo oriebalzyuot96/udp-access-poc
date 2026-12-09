@@ -156,6 +156,7 @@ export function Shell({ children }: { children: ReactNode }) {
         message={t('shell.signOutConfirm.lead')}
         confirmLabel={t('shell.signOut')}
         confirmIcon={IconName.Logout}
+        icon={IconName.Logout}
         cancelLabel={t('common.cancel')}
         tone={UiConfirmTone.Danger}
         onConfirm={() => {

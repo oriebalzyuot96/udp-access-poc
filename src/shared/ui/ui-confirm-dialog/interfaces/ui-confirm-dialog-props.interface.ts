@@ -12,6 +12,8 @@ export interface UiConfirmDialogProps {
   confirmLabel: string;
   cancelLabel: string;
   confirmIcon?: IconName;
+  /** The big picture on top. Defaults to one that fits the tone. */
+  icon?: IconName;
   tone?: UiConfirmTone;
   onConfirm: () => void;
   /** Cancel button, Escape, the close button or a click outside. */

@@ -73,6 +73,7 @@ export function SignInPage() {
         message={t('signIn.confirm.lead')}
         confirmLabel={t('signIn.confirm.yes')}
         confirmIcon={IconName.Key}
+        icon={IconName.Key}
         cancelLabel={t('common.cancel')}
         onConfirm={() => pending && go(pending)}
         onCancel={() => setPending(null)}

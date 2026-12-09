@@ -1,5 +1,10 @@
 export enum UiConfirmTone {
+  /** A plain question. */
   Default = 'default',
-  /** The confirm button is drawn as a warning (sign out, delete). */
+  /** Something that cannot be undone, or takes access away (sign out, delete). */
   Danger = 'danger',
+  /** Be careful, but it can be undone. */
+  Warning = 'warning',
+  /** It worked. */
+  Success = 'success',
 }

@@ -9,4 +9,6 @@ export interface UiDialogProps {
   placement: UiDialogPlacement;
   children: ReactNode;
   footer?: ReactNode;
+  /** An alert-style dialog: a picture on top, then the title and text centred, and centred buttons. */
+  hero?: ReactNode;
 }
