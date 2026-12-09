@@ -25,6 +25,7 @@ import { personAssignmentStatus } from '../utils/person-assignment-status.util';
 import { PersonAccessTabs } from './PersonAccessTabs';
 import { PersonActions } from './PersonActions';
 import { PersonIdentityCard } from './PersonIdentityCard';
+import { PersonProfileSources } from './PersonProfileSources';
 import { PersonNoAccess } from './PersonNoAccess';
 
 const STATUS_ORDER = [PeopleAccessStatus.NoAccess, PeopleAccessStatus.Active, PeopleAccessStatus.Expiring, PeopleAccessStatus.Suspended];
@@ -138,6 +139,7 @@ export function PersonPage() {
       <PageSplit>
         <PersonIdentityCard row={row} />
         {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
+        <PersonProfileSources />
       </PageSplit>
     </Page>
   );

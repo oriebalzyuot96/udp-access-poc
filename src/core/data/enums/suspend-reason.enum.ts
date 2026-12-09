@@ -6,4 +6,6 @@ export enum SuspendReason {
   FormerUnit = 'former-unit',
   /** Interim assignment left unmatched after the cut-over to Saviynt. */
   UnmatchedAtCutover = 'unmatched-at-cutover',
+  /** Suspended by an authorised administrator; it can be restored later (UM-FR-011). */
+  ByAdministrator = 'by-administrator',
 }

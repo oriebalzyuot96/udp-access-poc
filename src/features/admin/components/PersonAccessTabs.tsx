@@ -1,3 +1,4 @@
+import { SuspendReason } from '../../../core/data/enums/suspend-reason.enum';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { DELEGATION_STATUS_LABEL, DOMAIN_LABEL, REGION_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
@@ -99,7 +100,7 @@ export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
                         {status === AssignmentStatus.Suspended && (
                           <span className="u-muted">
                             {a.suspendedReason ? t(PERSON_SUSPEND_REASON[a.suspendedReason]) : ''}
-                            {a.checkedAt ? ` · ${t('person.nightlyCheck', { date: formatDate(a.checkedAt) })}` : ''}
+                            {a.checkedAt ? ` · ${t(a.suspendedReason === SuspendReason.ByAdministrator ? 'person.suspendedOn' : 'person.nightlyCheck', { date: formatDate(a.checkedAt) })}` : ''}
                           </span>
                         )}
                       </span>

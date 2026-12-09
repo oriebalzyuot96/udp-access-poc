@@ -1,3 +1,4 @@
+import { AssignmentStatus } from '../enums/assignment-status.enum';
 import { DelegationStatus } from '../enums/delegation-status.enum';
 import { RoleStatus } from '../enums/role-status.enum';
 import { ScopeKind } from '../enums/scope-kind.enum';
@@ -23,7 +24,8 @@ export function createSelectors(data: AccessData, roles: Role[], today: string) 
   };
 
   const assignmentsOf = (personId: string): Assignment[] => data.assignments.filter((a) => a.personId === personId);
-  const inEffect = (a: Assignment): boolean => a.end === null || a.end >= today;
+  // A suspended assignment grants nothing until it is restored (AS-ASG-03, UM-FR-011).
+  const inEffect = (a: Assignment): boolean => (a.end === null || a.end >= today) && a.status !== AssignmentStatus.Suspended;
   const publishedRole = (id: string): Role | undefined => roles.find((r) => r.id === id && r.status === RoleStatus.Published);
 
   return {

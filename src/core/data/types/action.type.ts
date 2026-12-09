@@ -15,4 +15,6 @@ export type Action =
   | { type: StoreAction.Withdraw; approvalId: string; actorId: string; at: string }
   | { type: StoreAction.NewRoleVersion; roleId: string; newId: string; actorId: string; at: string }
   | { type: StoreAction.RetireRole; approval: Approval }
-  | { type: StoreAction.Audit; event: Omit<AuditEvent, 'id'> };
+  | { type: StoreAction.Audit; event: Omit<AuditEvent, 'id'> }
+  | { type: StoreAction.SuspendPerson; personId: string; actorId: string; at: string; reason: string }
+  | { type: StoreAction.RestorePerson; personId: string; actorId: string; at: string };

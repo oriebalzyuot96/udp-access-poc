@@ -832,7 +832,8 @@
     "withdraw": "Withdraw",
     "retire": "Retire",
     "approveShare": "Approve share",
-    "approveExternal": "Approve external"
+    "approveExternal": "Approve external",
+    "suspend": "Suspend and restore"
   },
   "noAccess": {
     "title": "You have no access to UDP yet",
@@ -922,7 +923,8 @@
     "suspend": {
       "notHeldInSaviynt": "Not held in Saviynt at the nightly check",
       "formerUnit": "Limited to the former unit after a change of position",
-      "unmatchedAtCutover": "Not matched in Saviynt at the cut-over"
+      "unmatchedAtCutover": "Not matched in Saviynt at the cut-over",
+      "byAdministrator": "Suspended by an administrator"
     },
     "nightlyCheck": "Nightly check {date}",
     "requestInSaviynt": "Request in Saviynt",
@@ -971,7 +973,19 @@
       "suspended": "{role} suspended",
       "ended": "{role} ended",
       "signIn": "Signed in"
-    }
+    },
+    "suspendAccess": "Suspend access",
+    "restoreAccess": "Restore access",
+    "suspendTitle": "Suspend the access of {name}?",
+    "restoreTitle": "Restore the access of {name}?",
+    "suspendLead": "Every running assignment is suspended at once and grants nothing until it is restored (UM-FR-011). Saviynt keeps the assignments.",
+    "restoreLead": "The assignments suspended here work again; those that ended meanwhile stay ended.",
+    "suspendReason": "Reason",
+    "suspendReasonPlaceholder": "For example: security investigation, ticket SEC-2291",
+    "suspendReasonRequired": "Give the reason; it goes to the audit trail.",
+    "suspended": "{name}’s access is suspended.",
+    "restored": "{name}’s access is restored.",
+    "suspendedOn": "on {date}"
   },
   "scope": {
     "everywhere": "Everywhere"
@@ -2583,5 +2597,47 @@
     "portal": "ADAFSA portal",
     "scenarios": "Scenarios (reviewer aid)",
     "apiConsole": "API console (reviewer aid)"
+  },
+  "profile": {
+    "title": "Where the profile comes from",
+    "lead": "Each item of profile information, its source, who may change it in UDP and who sees it (FRS 11.2, UM-FR-006).",
+    "col": {
+      "item": "Information",
+      "source": "Source",
+      "changedBy": "Changed in UDP by",
+      "seenBy": "Seen by"
+    },
+    "item": {
+      "name": "Name and identifier",
+      "unit": "Organization unit and job (staff)",
+      "contact": "Contact details for notifications",
+      "preferences": "Language and display preferences",
+      "roles": "UDP roles and assignments",
+      "establishments": "Establishments the person acts for",
+      "applications": "Applications a local account belongs to",
+      "status": "Status of the access to UDP"
+    },
+    "source": {
+      "identity": "Identity service (staff); UAE PASS (external users); the application’s store, then External ID (local accounts)",
+      "hr": "HR source, through the identity service",
+      "user": "The user",
+      "saviynt": "Saviynt; the Admin Portal where the interim mode is on",
+      "delegation": "Delegation service",
+      "migration": "Migration from the applications’ stores, then each application’s owner",
+      "udp": "UDP"
+    },
+    "by": {
+      "nobody": "Nobody in UDP",
+      "user": "The user",
+      "admins": "Authorised administrators only",
+      "delegation": "Nobody in UDP; changed through the Delegation service"
+    },
+    "seen": {
+      "admins": "Administrators within scope",
+      "user": "The user",
+      "userAdmins": "The user; administrators within scope",
+      "userAdminsAuditor": "The user (their own); administrators within scope; auditor",
+      "userOwnerAdmins": "The user; the establishment owner; administrators within scope"
+    }
   }
 }

@@ -28,7 +28,7 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
   ],
   [AdminRole.DomainAdmin]: [
     page(P.AdminHome),
-    page(P.AdminPeople, A.InterimAssign, A.Export),
+    page(P.AdminPeople, A.InterimAssign, A.Suspend, A.Export),
     page(P.AdminApprovals, ...DECIDE, A.Withdraw),
     page(P.AdminRoles, A.Create, A.Edit, A.Retire),
     page(P.AdminPolicies, A.Create, A.Edit, A.Retire),
@@ -54,7 +54,7 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
   ],
   [AdminRole.InfoSec]: [
     page(P.AdminHome),
-    page(P.AdminPeople, A.Export),
+    page(P.AdminPeople, A.Suspend, A.Export),
     page(P.AdminApprovals, ...DECIDE),
     page(P.AdminRoles),
     page(P.AdminPolicies),

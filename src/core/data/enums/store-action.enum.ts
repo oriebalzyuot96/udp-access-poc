@@ -16,4 +16,7 @@ export enum StoreAction {
   /** Sends the retirement of a role with no holders for approval. */
   RetireRole = 'retire-role',
   Audit = 'audit',
+  /** An authorised administrator suspends a person’s access, or restores it (UM-FR-011). */
+  SuspendPerson = 'suspend-person',
+  RestorePerson = 'restore-person',
 }

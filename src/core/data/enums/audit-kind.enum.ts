@@ -15,4 +15,6 @@ export enum AuditKind {
   ApprovalStepApproved = 'Approval.StepApproved',
   ApprovalChangesRequested = 'Approval.ChangesRequested',
   ApprovalWithdrawn = 'Approval.Withdrawn',
+  AccessSuspended = 'Access.Suspended',
+  AccessRestored = 'Access.Restored',
 }

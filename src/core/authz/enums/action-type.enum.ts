@@ -18,4 +18,6 @@ export enum ActionType {
   ApproveShare = 15,
   /** InfoSec approves adding an action to an external portal (B.6.17). */
   ApproveExternal = 16,
+  /** Suspend a person’s access and restore it later (FRS-UDP-UM UM-FR-011). */
+  Suspend = 17,
 }

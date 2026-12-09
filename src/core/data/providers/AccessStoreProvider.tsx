@@ -11,6 +11,7 @@ import { loadAppData } from '../services/access-data.service';
 import type { AccessData } from '../interfaces/access-data.interface';
 import type { AppSettings } from '../interfaces/app-settings.interface';
 import { createSelectors } from '../services/access.selectors';
+import { applySuspensions } from '../services/apply-suspensions.service';
 import { currentStep, mayDecide, mayWithdraw } from '../services/approval-rules.service';
 import { nextStoreId } from '../services/store-id.service';
 import { normalizeApproval, normalizeRole } from '../services/store-normalize.service';
@@ -69,7 +70,7 @@ function closeItem(state: State, approval: Approval, status: ApprovalStatus, eve
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case StoreAction.Load:
-      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: [] };
+      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: [], suspensions: [] };
     case StoreAction.SaveRoleDraft: {
       const existing = state.roles.find((r) => r.id === action.role.id);
       // Only a draft can change; a published role changes through a new version, an item in approval is withdrawn first.
@@ -157,6 +158,14 @@ function reducer(state: State, action: Action): State {
     }
     case StoreAction.Audit:
       return withAudit(state, action.event);
+    case StoreAction.SuspendPerson: {
+      const next = { ...state, suspensions: [...state.suspensions.filter((s) => s.personId !== action.personId), { personId: action.personId, actorId: action.actorId, at: action.at, reason: action.reason }] };
+      return withAudit(next, { at: action.at, kind: AuditKind.AccessSuspended, actorId: action.actorId, subject: action.personId, detail: action.reason });
+    }
+    case StoreAction.RestorePerson: {
+      const next = { ...state, suspensions: state.suspensions.filter((s) => s.personId !== action.personId) };
+      return withAudit(next, { at: action.at, kind: AuditKind.AccessRestored, actorId: action.actorId, subject: action.personId, detail: '' });
+    }
   }
 }
 
@@ -169,7 +178,7 @@ export function AccessStoreProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<LoadStatus>(LoadStatus.Loading);
   const [loaded, setLoaded] = useState<{ settings: AppSettings; data: AccessData } | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [state, dispatch] = useReducer(reducer, { roles: [], approvals: [], audit: [] });
+  const [state, dispatch] = useReducer(reducer, { roles: [], approvals: [], audit: [], suspensions: [] });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -202,7 +211,8 @@ export function AccessStoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue | null>(() => {
     if (!loaded) return null;
-    return { ...state, data: loaded.data, settings: loaded.settings, sel: createSelectors(loaded.data, state.roles, loaded.settings.today), dispatch };
+    const data = applySuspensions(loaded.data, state.suspensions, loaded.settings.today);
+    return { ...state, data, settings: loaded.settings, sel: createSelectors(data, state.roles, loaded.settings.today), dispatch };
   }, [loaded, state]);
 
   if (status === LoadStatus.Failed) {

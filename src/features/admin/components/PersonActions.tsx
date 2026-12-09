@@ -8,6 +8,7 @@ import { IconName, UiButton, UiButtonVariant, UiTone, useToast } from '../../../
 import { PeopleAccessStatus } from '../enums/people-access-status.enum';
 import type { PersonViewProps } from '../interfaces/person-view-props.interface';
 import { personExportCsv } from '../utils/person-export-csv.util';
+import { PersonSuspendAction } from './PersonSuspendAction';
 
 /** B-04 and B-05 actions. Saviynt is simulated; an action the admin may not take is not shown. */
 export function PersonActions({ row, canPropose, onExport }: Pick<PersonViewProps, 'row' | 'canPropose'> & { onExport: () => string[][] }) {
@@ -32,6 +33,7 @@ export function PersonActions({ row, canPropose, onExport }: Pick<PersonViewProp
           {t('person.proposeInterim')}
         </UiButton>
       )}
+      <PersonSuspendAction person={person} />
       {can(PageKey.AdminPeople, ActionType.Export) && (
         <UiButton
           icon={IconName.Download}

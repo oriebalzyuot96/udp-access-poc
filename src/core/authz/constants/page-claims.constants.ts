@@ -47,6 +47,7 @@ export const ACTION_LABEL: Record<ActionType, TranslationKey> = {
   [ActionType.Retire]: 'action.retire',
   [ActionType.ApproveShare]: 'action.approveShare',
   [ActionType.ApproveExternal]: 'action.approveExternal',
+  [ActionType.Suspend]: 'action.suspend',
 };
 
 export const ADMIN_ROLE_LABEL: Record<AdminRole, TranslationKey> = {
