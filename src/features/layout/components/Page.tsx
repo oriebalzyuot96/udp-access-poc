@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
+import { ADMIN_ROLE_LABEL } from '../../../core/authz/constants/page-claims.constants';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
+import { useSession } from '../../../core/session/providers/SessionProvider';
+import { PageBreadcrumb } from './PageBreadcrumb';
 import { cx, UiHelp, UiPageHeader } from '../../../shared/ui';
 import { localizeSource } from '../utils/localize-source.util';
 import '../styles/page.scss';
@@ -9,7 +12,10 @@ import type { PageSplitProps } from '../interfaces/page-split-props.interface';
 
 /** Every page: its gutter, its width and its one h1. */
 export function Page({ title, lead, source, actions, help, helpRefs, width = PageWidth.Wide, children }: PageProps) {
-  const { t } = useI18n();
+  const { t, local } = useI18n();
+  const { person } = useSession();
+  // The right end of the wireframe bar: "Fatima Al Ketbi, domain administrator" (B-02); a customer shows their type.
+  const who = person ? `${local(person.name)}${t('common.listSeparator')}${person.adminRole ? t(ADMIN_ROLE_LABEL[person.adminRole]) : local(person.title)}` : undefined;
   const reference = source ? localizeSource(source, t) : undefined;
   // Every page has help, closed by default: the page's own text, or its purpose and the requirement it follows.
   const helpButton = (
@@ -24,7 +30,7 @@ export function Page({ title, lead, source, actions, help, helpRefs, width = Pag
   );
   return (
     <div className={cx('page', `page--${width}`)}>
-      <UiPageHeader title={title} lead={lead} actions={actions} help={helpButton} documentTitleSuffix={t('app.name')} />
+      <UiPageHeader title={title} lead={lead} actions={actions} help={helpButton} documentTitleSuffix={t('app.name')} breadcrumb={<PageBreadcrumb title={title} />} who={who} />
       {children}
     </div>
   );

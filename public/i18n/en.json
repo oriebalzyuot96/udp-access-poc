@@ -2665,5 +2665,12 @@
       "useUaePass": "Sign in with UAE PASS",
       "back": "Back to {app}"
     }
+  },
+  "crumb": {
+    "label": "You are here",
+    "admin": "Access Management",
+    "portal": "ADAFSA portal",
+    "scenarios": "Scenarios (reviewer aid)",
+    "apiConsole": "API console (reviewer aid)"
   }
 }

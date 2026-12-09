@@ -1,8 +1,32 @@
 @use 'abstracts' as *;
 
+// As in the SRS wireframes: one framed block, a grey bar on top (breadcrumb and signed-in person), the title below.
 .ui-page-header {
-  @include cluster(4, flex-end);
-  justify-content: space-between;
+  background: color(surface);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(md);
+  overflow: hidden;
+
+  &__bar {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: space(2) space(4);
+    padding: space(2) space(4);
+    background: color(surface-2);
+    border-block-end: var(--border-width) solid color(border);
+    @include text(13);
+    color: color(text-muted);
+  }
+
+  &__who {
+    margin-inline-start: auto;
+  }
+
+  &__body {
+    @include cluster(4, flex-end);
+    justify-content: space-between;
+    padding: space(4);
+  }
 
   &__text {
     @include stack(1);
@@ -10,10 +34,8 @@
   }
 
   &__source {
-    @include text(12, 700);
-    color: color(primary-soft-text);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    @include text(12);
+    color: color(text-muted);
   }
 
   &__title-row {
@@ -23,20 +45,63 @@
   }
 
   &__title {
-    @include text(24, 700);
-    line-height: 1.25;
+    @include text(20, 700);
+    line-height: 1.3;
 
     @include tablet-up {
-      font-size: fs(30);
+      font-size: fs(24);
     }
   }
 
   &__lead {
-    max-inline-size: 60ch;
+    max-inline-size: 70ch;
     color: color(text-muted);
   }
 
   &__actions {
     @include cluster(2);
+  }
+
+  @include strong-contrast {
+    border-color: color(border-strong);
+  }
+}
+
+// The breadcrumb inside the bar: "Access Management › People › Omar Al Hammadi".
+.ui-breadcrumb {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+
+    &:not(:last-child)::after {
+      content: '›';
+      color: color(text-muted);
+
+      [dir='rtl'] & {
+        content: '‹';
+      }
+    }
+  }
+
+  &__link {
+    color: color(link);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__current {
+    color: color(text);
   }
 }
