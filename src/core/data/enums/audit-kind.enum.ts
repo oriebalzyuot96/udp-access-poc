@@ -17,6 +17,7 @@ export enum AuditKind {
   ApprovalWithdrawn = 'Approval.Withdrawn',
   AccessSuspended = 'Access.Suspended',
   PortalAction = 'Portal.Action',
+  DataRequest = 'Data.Request',
   Exported = 'Export.Done',
   ExportRefused = 'Export.OverLimit',
   ExportAlert = 'Export.UnusualVolume',

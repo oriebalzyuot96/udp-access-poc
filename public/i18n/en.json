@@ -40,7 +40,8 @@
     "policies": "Policies",
     "birthright": "Birthright rules",
     "portalGroups": "Portal groups",
-    "reports": "Reports"
+    "reports": "Reports",
+    "myData": "My data"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -2674,5 +2675,62 @@
   "export": {
     "overLimit": "This export has {rows} rows; your role may export up to {limit} at once. A larger extract needs approval: ask your domain owner (FR-DP-07).",
     "alert": "{count} exports in 10 minutes: Information Security has been alerted (FR-DP-07)."
+  },
+  "myData": {
+    "title": "My data",
+    "lead": "The personal data UDP holds about you, where it comes from, and who it is shared with.",
+    "held": "What UDP holds about you",
+    "col": {
+      "item": "Information",
+      "value": "Value",
+      "source": "Source",
+      "action": "Action"
+    },
+    "item": {
+      "name": "Name",
+      "cid": "UDP customer number",
+      "type": "Customer type",
+      "loa": "Assurance level",
+      "region": "Region",
+      "establishments": "Establishments you act for"
+    },
+    "source": {
+      "uaePass": "UAE PASS",
+      "you": "You",
+      "delegation": "Delegation service"
+    },
+    "correction": {
+      "button": "Request correction",
+      "elsewhere": "Corrected at the source",
+      "title": "Correct “{item}”",
+      "lead": "Say what is wrong and what it should be. ADAFSA answers within 15 working days.",
+      "field": "What should change",
+      "placeholder": "For example: my region is Al Dhafra, not Al Ain",
+      "required": "Say what should change.",
+      "send": "Send request",
+      "sent": "Correction request {ref} sent."
+    },
+    "deletion": {
+      "button": "Request deletion of my data",
+      "title": "Request deletion of your data?",
+      "lead": "Data is deleted only when its retention period has ended and no legal hold applies; records you must keep by law stay. You are told what was deleted and what was kept, and why.",
+      "send": "Send request",
+      "sent": "Deletion request {ref} sent; it follows the retention rules and legal holds."
+    },
+    "share": {
+      "title": "Who your data is shared with",
+      "lead": "Sharing with a partner or another authority needs a recorded legal basis or your consent (FR-DP-06).",
+      "col": {
+        "partner": "Shared with",
+        "data": "Data",
+        "basis": "Basis"
+      },
+      "consent": "Your consent, given {date}",
+      "withdrawn": "Consent withdrawn",
+      "legal": "Legal basis {ref}",
+      "withdraw": "Withdraw consent",
+      "withdrawnToast": "Consent withdrawn: {partner} no longer receives your data.",
+      "note": "A share on a legal basis cannot be stopped here; ask ADAFSA if you think it is wrong."
+    }
   }
 }
