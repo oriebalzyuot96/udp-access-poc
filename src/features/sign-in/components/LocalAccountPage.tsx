@@ -132,7 +132,7 @@ export function LocalAccountPage() {
   };
 
   return (
-    <FlowFrame look={FlowLook.Adafsa} title={t('account.title')} back={{ to: RoutePath.CustomerSignIn, label: t('account.back') }}>
+    <FlowFrame help={<p>{t('help.flow.local')}</p>} look={FlowLook.Adafsa} title={t('account.title')} back={{ to: RoutePath.CustomerSignIn, label: t('account.back') }}>
       <div className="flow-door flow-door--form">
         <section className="flow-card flow-card--hero" aria-labelledby="account-title">
           <img className="flow-card__logo" src={`${import.meta.env.BASE_URL}brand/adafsa-logo.png`} alt={t('app.org')} />

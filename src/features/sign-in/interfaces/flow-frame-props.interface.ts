@@ -7,5 +7,7 @@ export interface FlowFrameProps {
   title: string;
   /** Where the back link goes, and its text. */
   back: { to: string; label: string };
+  /** What the help drawer explains on this sign-in page. */
+  help?: ReactNode;
   children: ReactNode;
 }

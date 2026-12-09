@@ -99,7 +99,7 @@ export function DgeSignInPage() {
   };
 
   return (
-    <FlowFrame look={FlowLook.Provider} title={t('dge.title')} back={{ to: RoutePath.SignIn, label: t('flow.backToPersonas') }}>
+    <FlowFrame help={<p>{t('help.flow.dge')}</p>} look={FlowLook.Provider} title={t('dge.title')} back={{ to: RoutePath.SignIn, label: t('flow.backToPersonas') }}>
       <div className="dge-page">
         <UiInlineAlert tone={UiTone.Warning} icon={IconName.Flask}>
           <strong>{t('dge.banner.title')}</strong> {t('dge.banner.text')}

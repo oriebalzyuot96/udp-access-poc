@@ -5,5 +5,7 @@ export interface UaePassFrameProps {
   title: string;
   /** Where "back to ADAFSA" goes. */
   backTo: string;
+  /** What the help drawer explains. */
+  help?: ReactNode;
   children: ReactNode;
 }

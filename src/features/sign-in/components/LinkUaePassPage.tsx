@@ -122,7 +122,7 @@ export function LinkUaePassPage() {
   }[refusal];
 
   return (
-    <FlowFrame look={FlowLook.Adafsa} title={t('link.title')} back={{ to: person ? AREA_HOME[RouteArea.Portal] : RoutePath.CustomerSignIn, label: t(person ? 'link.backToPortal' : 'account.back') }}>
+    <FlowFrame help={<p>{t('help.flow.link')}</p>} look={FlowLook.Adafsa} title={t('link.title')} back={{ to: person ? AREA_HOME[RouteArea.Portal] : RoutePath.CustomerSignIn, label: t(person ? 'link.backToPortal' : 'account.back') }}>
       <div className="flow-door flow-door--form">
         <section className="flow-card flow-card--hero" aria-labelledby="link-title">
           <img className="flow-card__logo" src={`${import.meta.env.BASE_URL}brand/adafsa-logo.png`} alt={t('app.org')} />

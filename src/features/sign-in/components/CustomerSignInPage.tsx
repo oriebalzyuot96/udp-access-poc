@@ -17,7 +17,7 @@ export function CustomerSignInPage() {
   const error = query.get('error');
 
   return (
-    <FlowFrame look={FlowLook.Adafsa} title={t('customer.title')} back={{ to: RoutePath.SignIn, label: t('flow.backToPersonas') }}>
+    <FlowFrame help={<p>{t('help.flow.customer')}</p>} look={FlowLook.Adafsa} title={t('customer.title')} back={{ to: RoutePath.SignIn, label: t('flow.backToPersonas') }}>
       <div className="flow-door">
         <section className="flow-card flow-card--hero" aria-labelledby="customer-title">
           <img className="flow-card__logo" src={`${import.meta.env.BASE_URL}brand/adafsa-logo.png`} alt={t('app.org')} />

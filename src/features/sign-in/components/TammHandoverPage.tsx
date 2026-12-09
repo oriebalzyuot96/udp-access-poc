@@ -84,7 +84,7 @@ export function TammHandoverPage() {
   }, [step]);
 
   return (
-    <FlowFrame look={FlowLook.Adafsa} title={t('tamm.title')} back={{ to: RoutePath.CustomerSignIn, label: t('tamm.back') }}>
+    <FlowFrame help={<p>{t('help.flow.tamm')}</p>} look={FlowLook.Adafsa} title={t('tamm.title')} back={{ to: RoutePath.CustomerSignIn, label: t('tamm.back') }}>
       <div className="flow-door">
         <section className="flow-card flow-card--hero" aria-labelledby="tamm-title">
           <div className="flow-card__head">

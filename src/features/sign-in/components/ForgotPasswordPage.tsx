@@ -124,7 +124,7 @@ export function ForgotPasswordPage() {
   }[step];
 
   return (
-    <FlowFrame look={FlowLook.Adafsa} title={t('forgot.title')} back={{ to: RoutePath.LocalAccount, label: t('forgot.back') }}>
+    <FlowFrame help={<p>{t('help.flow.forgot')}</p>} look={FlowLook.Adafsa} title={t('forgot.title')} back={{ to: RoutePath.LocalAccount, label: t('forgot.back') }}>
       <div className="flow-door flow-door--form">
         <section className="flow-card flow-card--hero" aria-labelledby="forgot-title">
           <img className="flow-card__logo" src={`${import.meta.env.BASE_URL}brand/adafsa-logo.png`} alt={t('app.org')} />
