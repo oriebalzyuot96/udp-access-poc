@@ -226,6 +226,20 @@
   &[aria-invalid='true'] {
     border-color: fn.color(danger);
   }
+
+  // The browser paints autofilled fields light blue; keep our surface and text colour instead, in every theme.
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: fn.color(text);
+    caret-color: fn.color(text);
+    box-shadow: 0 0 0 100rem fn.color(surface) inset;
+    transition: background-color 600000s 0s;
+  }
+
+  &:autofill {
+    background: fn.color(surface);
+  }
 }
 
 /// Colours a component in a tone, with the tone's icon colour: @include tone-colors(warning).

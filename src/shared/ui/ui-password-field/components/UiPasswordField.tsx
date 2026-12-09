@@ -8,9 +8,9 @@ import '../styles/ui-password-field.scss';
 import type { UiPasswordFieldProps } from '../interfaces/ui-password-field-props.interface';
 
 /**
- * The project's one password field: a lock at the start, a show/hide button at the end, a warning while
- * Caps Lock is on, and the error tied to the field. A password is always typed left to right, so the
- * whole control is left to right too, on Arabic pages as well; the icons never cover the text. The
+ * The project's one password field: one show/hide button at the end, a warning while
+ * Caps Lock is on, and the error tied to the field. The password itself is typed left to right; the
+ * button follows the page (left on Arabic pages, right on English ones) and the text never runs under it. The
  * browser's own show button is switched off so there is only one.
  */
 export function UiPasswordField({ label, value, onChange, autoComplete, revealLabel, capsLockLabel, error, hint, required, autoFocus }: UiPasswordFieldProps) {
@@ -27,12 +27,12 @@ export function UiPasswordField({ label, value, onChange, autoComplete, revealLa
     <div className="ui-field">
       <label className="ui-field__label" htmlFor={id}>{label}</label>
       {hint && <p id={hintId} className="ui-field__hint">{hint}</p>}
-      <div className="ui-password" dir="ltr">
-        <UiIcon name={IconName.Lock} className="ui-password__lock" />
+      <div className="ui-password">
         <input
           id={id}
           className="ui-field__input ui-password__input"
           type={shown ? 'text' : 'password'}
+          dir="ltr"
           value={value}
           required={required}
           autoComplete={autoComplete}
