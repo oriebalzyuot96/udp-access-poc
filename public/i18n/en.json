@@ -2494,5 +2494,37 @@
     "share": {
       "refusedNote": "The data owner refused the share on the business task page."
     }
+  },
+  "dash": {
+    "title": "Access at a glance",
+    "lead": "Counted from the POC data, only in your domains. Hover or focus a bar for detail, click it to open the page, or open the table under each chart.",
+    "health": "Healthy access",
+    "healthText": "{count} of {total} staff have active access with nothing expiring or suspended.",
+    "people": "Staff by access status",
+    "peopleLead": "Who needs follow-up first: expiring, suspended, then no access.",
+    "approvals": "Waiting approvals by type",
+    "approvalsLead": "Items still on the approval path, in your domains.",
+    "approvalsEmpty": "Nothing is waiting.",
+    "domains": "Active roles by domain",
+    "domainsLead": "Where active role assignments are concentrated.",
+    "denials": "Denials in the last 7 days",
+    "denialsLead": "Refusals per day from the decision log (AS-RPT-03).",
+    "noDenials": "No denials in the last 7 days.",
+    "dormant": "When access was last used",
+    "dormantLead": "Access unused for long is a candidate for review (AS-RPT-02).",
+    "bucket": {
+      "recent": "Last 30 days",
+      "month": "31 to 90 days",
+      "old": "Over 90 days",
+      "never": "Never used"
+    },
+    "noData": "No data in your domains.",
+    "open": "Open",
+    "table": "Show as table",
+    "item": "Item",
+    "count": "Count",
+    "share": "{value} · {pct}%",
+    "total": "Total {count}",
+    "loading": "Loading"
   }
 }

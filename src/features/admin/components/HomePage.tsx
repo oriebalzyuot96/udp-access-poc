@@ -34,6 +34,7 @@ import { SaviyntFindingKind } from '../enums/saviynt-finding-kind.enum';
 import { useHomeRegistrationAlerts } from '../hooks/use-home-registration-alerts.hook';
 import { useSaviynt } from '../hooks/use-saviynt.hook';
 import { personIsExpiring } from '../utils/person-is-expiring.util';
+import { HomeDashboard } from './HomeDashboard';
 
 const START_CARDS: { to: RoutePath; icon: IconName; title: TranslationKey; text: TranslationKey }[] = [
   { to: RoutePath.RoleNew, icon: IconName.Layers, title: 'home.card.role', text: 'home.card.role.text' },
@@ -97,6 +98,7 @@ export function HomePage() {
           { id: 'expiring', value: expiring.length, label: t('home.stat.expiring') },
         ]}
       />
+      <HomeDashboard />
       {domains !== null && <p className="u-muted">{t('home.scopeNote', { domains: domains.map((d) => t(DOMAIN_LABEL[d])).join(t('common.listSeparator')) })}</p>}
 
       <UiSection
