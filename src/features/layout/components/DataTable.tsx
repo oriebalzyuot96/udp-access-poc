@@ -3,6 +3,7 @@ import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
 import { storage } from '../../../core/appearance/services/storage.service';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
+import { useExportGuard } from '../hooks/use-export-guard.hook';
 import { UiTable, UiTableView, type UiTableColumn, type UiTableViewLabels } from '../../../shared/ui';
 
 // One row per label the table needs: its field, and the text key that fills it.
@@ -39,5 +40,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
     },
   } as unknown as UiTableViewLabels;
   const { exportName, ...rest } = props;
-  return <UiTable<T> {...rest} exportName={exportName === null ? undefined : (exportName ?? props.caption)} view={view} onViewChange={change} viewLabels={labels} />;
+  const name = exportName === null ? undefined : (exportName ?? props.caption);
+  const guard = useExportGuard(name ?? props.caption);
+  return <UiTable<T> {...rest} exportName={name} exportGuard={guard} view={view} onViewChange={change} viewLabels={labels} />;
 }

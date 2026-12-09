@@ -50,4 +50,6 @@ module.exports = [
 ['audit.mode.actingFor','For an establishment','عن منشأة'],
 ['audit.mode.assisted','Assisted service','خدمة مساعدة'],
 ['audit.mode.emergency','Emergency access','وصول طارئ'],
+['export.overLimit','This export has {rows} rows; your role may export up to {limit} at once. A larger extract needs approval: ask your domain owner (FR-DP-07).','يحتوي هذا التصدير على {rows} صفًا، ويسمح دورك بتصدير {limit} صف كحد أقصى في المرة الواحدة. الاستخراج الأكبر يحتاج اعتمادًا: اطلبه من مالك النطاق (FR-DP-07).'],
+['export.alert','{count} exports in 10 minutes: Information Security has been alerted (FR-DP-07).','{count} عمليات تصدير خلال 10 دقائق: أُبلغ أمن المعلومات (FR-DP-07).'],
 ];

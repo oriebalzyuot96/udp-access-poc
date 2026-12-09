@@ -2648,5 +2648,9 @@
       "userAdminsAuditor": "The user (their own); administrators within scope; auditor",
       "userOwnerAdmins": "The user; the establishment owner; administrators within scope"
     }
+  },
+  "export": {
+    "overLimit": "This export has {rows} rows; your role may export up to {limit} at once. A larger extract needs approval: ask your domain owner (FR-DP-07).",
+    "alert": "{count} exports in 10 minutes: Information Security has been alerted (FR-DP-07)."
   }
 }

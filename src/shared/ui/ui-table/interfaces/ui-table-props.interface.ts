@@ -13,4 +13,6 @@ export interface UiTableProps<T> {
   viewLabels?: UiTableViewLabels;
   /** When set, the toolbar offers Export: the rows shown now go to <exportName>.csv. */
   exportName?: string;
+  /** Called with the number of rows before the file is written; false stops the export (size limits, FR-DP-07). */
+  exportGuard?: (rows: number) => boolean;
 }
