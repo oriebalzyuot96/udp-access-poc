@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+.ui-help {
+  &__button {
+    color: color(primary);
+  }
+
+  &__body {
+    @include stack(3);
+    @include text(14);
+    line-height: 1.7;
+  }
+
+  &__refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

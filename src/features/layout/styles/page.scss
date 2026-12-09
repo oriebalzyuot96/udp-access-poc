@@ -33,3 +33,8 @@
 .page-grid {
   @include auto-grid(17rem, 4);
 }
+
+.page__help-source {
+  @include text(13);
+  color: color(text-muted);
+}

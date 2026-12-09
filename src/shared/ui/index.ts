@@ -45,6 +45,8 @@ export { UiToggle } from './ui-toggle/components/UiToggle';
 export { UiCheckboxCard } from './ui-checkbox-card/components/UiCheckboxCard';
 export { UiCheckbox } from './ui-checkbox/components/UiCheckbox';
 export { UiDialog } from './ui-dialog/components/UiDialog';
+export { UiHelp } from './ui-help/components/UiHelp';
+export type { UiHelpProps } from './ui-help/interfaces/ui-help-props.interface';
 export { UiSortIcon } from './ui-sort-icon/components/UiSortIcon';
 export { UiSortDirection } from './ui-sort-icon/enums/ui-sort-direction.enum';
 export { UiSearchField } from './ui-search-field/components/UiSearchField';

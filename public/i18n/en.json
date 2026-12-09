@@ -2604,5 +2604,11 @@
       "decide": "TAMM does not decide what you may do: your UAE PASS level and UDP roles do.",
       "others": "Staff and old application accounts do not come through TAMM."
     }
+  },
+  "help": {
+    "title": "Help",
+    "open": "Help: {page}",
+    "source": "From the requirements:",
+    "why": "Where does this come from?"
   }
 }

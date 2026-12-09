@@ -41,7 +41,12 @@ export function PortalPage() {
   const actingRole = current ? local(current.delegation.capacity) : '';
 
   return (
-    <Page title={t('portal.title', { name: local(person.name) })} lead={t('portal.lead')} source="SRS-SS-AUTHZ 5.4 · steps 3, 6, 9">
+    <Page
+      title={t('portal.title', { name: local(person.name) })}
+      lead={t('portal.lead')}
+      source="SRS-SS-AUTHZ 5.4 · steps 3, 6, 9"
+      help={status ? <PublicAccessSummary person={person} status={status} inDrawer /> : undefined}
+    >
       <div className="portal-hero">
         <p className="portal-hero__label">{t('portal.actingAs')}</p>
         <p className="portal-hero__value">{establishment ? local(establishment.name) : t('portal.self')}</p>
@@ -70,7 +75,6 @@ export function PortalPage() {
       {status?.standing === CustomerStanding.LocalLinked && <UiInlineAlert icon={IconName.Link}>{t('portal.localLinked.text', { app: status.app ?? '' })}</UiInlineAlert>}
       {status?.standing === CustomerStanding.Basic && <UiInlineAlert icon={IconName.Info}>{t('portal.basic.text')}</UiInlineAlert>}
 
-      {status && <PublicAccessSummary person={person} status={status} />}
 
       {status && <PortalServices status={status} establishments={linked.length} />}
 

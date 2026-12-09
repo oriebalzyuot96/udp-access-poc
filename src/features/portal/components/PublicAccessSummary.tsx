@@ -98,21 +98,16 @@ function Rules({ title, lines }: { title: string; lines: RuleLine[] }) {
  * After sign-in: who the system takes the customer to be and what that lets them do (SRS-SS-IAMAUTH 4.4,
  * FR-CU-03 to FR-CU-06, FR-LOC-06). Signing in grants nothing by itself; this is the effect of the type.
  */
-export function PublicAccessSummary({ person, status }: { person: Person; status: CustomerStatus }) {
+export function PublicAccessSummary({ person, status, inDrawer }: { person: Person; status: CustomerStatus; inDrawer?: boolean }) {
   const { t } = useI18n();
   const type = publicUserType(person, status);
   const rule = PUBLIC_TYPE_RULES[type];
   const groups = type === PublicUserType.AppUser ? [PublicServiceGroup.OwnApplication] : ALL_PUBLIC_GROUPS;
   const remedy = REMEDY[type];
 
-  return (
-    <UiSection
-      title={t('publicType.title')}
-      icon={IconName.Shield}
-      lead={t('publicType.lead')}
-      actions={<UiBadge tone={UiTone.Info}>{`${t(TYPE_LABEL[type])} · ${status.loa}`}</UiBadge>}
-      card
-    >
+  const badge = <UiBadge tone={UiTone.Info}>{`${t(TYPE_LABEL[type])} · ${status.loa}`}</UiBadge>;
+  const content = (
+    <>
       <p className="public-access__intro">{t(TYPE_TEXT[type], { app: status.app ?? '' })}</p>
       <div className="public-access__grid">
         <div>
@@ -165,6 +160,22 @@ export function PublicAccessSummary({ person, status }: { person: Person; status
       <p className="public-access__note u-muted">
         {t('publicType.note')} {rule.sources.map((s) => <UiTag key={s}>{s}</UiTag>)}
       </p>
+    </>
+  );
+
+  // In the help drawer the drawer gives the heading; on a page it is its own section.
+  if (inDrawer) {
+    return (
+      <div className="public-access u-stack">
+        <p className="u-muted">{t('publicType.lead')}</p>
+        <div>{badge}</div>
+        {content}
+      </div>
+    );
+  }
+  return (
+    <UiSection title={t('publicType.title')} icon={IconName.Shield} lead={t('publicType.lead')} actions={badge} card>
+      {content}
     </UiSection>
   );
 }

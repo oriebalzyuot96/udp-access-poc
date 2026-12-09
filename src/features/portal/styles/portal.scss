@@ -26,8 +26,14 @@
   @include auto-grid(19rem, 4);
 
   &__head {
-    @include flex-between(flex-start);
+    display: flex;
+    align-items: center;
     gap: space(2);
+
+    // The help icon sits beside the title; the level tag goes to the far end.
+    .ui-help__button {
+      margin-inline-end: auto;
+    }
   }
 
   &__title {
@@ -183,9 +189,3 @@
   margin-block-start: space(4);
   > summary { cursor: pointer; font-weight: 600; color: color(warning); }
 }
-.portal-services__why {
-  margin-block: space(2);
-  > summary { cursor: pointer; color: color(link); font-weight: 600; }
-  > p { margin-block: space(2) 0; color: color(text-muted); line-height: 1.6; }
-}
-.portal-services__refs { display: flex; flex-wrap: wrap; gap: space(1); }

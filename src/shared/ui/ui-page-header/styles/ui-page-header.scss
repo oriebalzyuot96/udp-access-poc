@@ -16,6 +16,12 @@
     letter-spacing: 0.06em;
   }
 
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
   &__title {
     @include text(24, 700);
     line-height: 1.25;
