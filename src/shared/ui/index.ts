@@ -45,6 +45,7 @@ export { UiSearchField } from './ui-search-field/components/UiSearchField';
 export { UiFilterChips } from './ui-filter-chips/components/UiFilterChips';
 export { UiSwitch } from './ui-switch/components/UiSwitch';
 export { UiConfirmDialog } from './ui-confirm-dialog/components/UiConfirmDialog';
+export { UiSwalVariant } from './ui-confirm-dialog/enums/ui-swal-variant.enum';
 export { UiConfirmTone } from './ui-confirm-dialog/enums/ui-confirm-tone.enum';
 export { UiDialogPlacement } from './ui-dialog/enums/ui-dialog-placement.enum';
 export { UiToastProvider, useToast } from './ui-toast/components/UiToast';

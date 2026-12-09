@@ -1,7 +1,7 @@
-import type { IconName } from '../../ui-icon/enums/icon-name.enum';
-import type { UiConfirmTone } from '../enums/ui-confirm-tone.enum';
+import type { UiSwalVariant } from '../enums/ui-swal-variant.enum';
 
 export interface UiAlertIconProps {
-  icon: IconName;
-  tone: UiConfirmTone;
+  variant: UiSwalVariant;
+  /** Plays again and again after the first entrance (every few seconds). */
+  loop?: boolean;
 }

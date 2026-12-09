@@ -16,7 +16,7 @@ import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import type { AppRoute } from '../../../core/routes/interfaces/app-route.interface';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiDialog, UiDialogPlacement, UiIcon, UiIconButton } from '../../../shared/ui';
+import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
 import '../styles/shell.scss';
 
@@ -156,7 +156,7 @@ export function Shell({ children }: { children: ReactNode }) {
         message={t('shell.signOutConfirm.lead')}
         confirmLabel={t('shell.signOut')}
         confirmIcon={IconName.Logout}
-        icon={IconName.Logout}
+        variant={UiSwalVariant.Logout}
         cancelLabel={t('common.cancel')}
         tone={UiConfirmTone.Danger}
         onConfirm={() => {

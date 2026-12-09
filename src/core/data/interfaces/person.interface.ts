@@ -19,6 +19,6 @@ export interface Person {
   platformRoles: string[];
   oid: string;
   udpCid: string | null;
-  /** Profile picture under public/, e.g. avatars/memo_20.png. The first letter shows when it is missing. */
+  /** Profile picture under public/, e.g. avatars/uae/fatima.svg. The first letter shows when it is missing. */
   avatar?: string;
 }

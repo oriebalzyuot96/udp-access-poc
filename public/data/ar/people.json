@@ -12,7 +12,7 @@
     "platformRoles": [],
     "oid": "oid:1f2a",
     "udpCid": null,
-    "avatar": "avatars/memo_20.png"
+    "avatar": "avatars/uae/fatima.svg"
   },
   {
     "id": "p-khalid",
@@ -27,7 +27,7 @@
     "platformRoles": [],
     "oid": "oid:4c19",
     "udpCid": null,
-    "avatar": "avatars/memo_13.png"
+    "avatar": "avatars/uae/khalid.svg"
   },
   {
     "id": "p-omar",
@@ -42,7 +42,7 @@
     "platformRoles": [],
     "oid": "oid:7f3c",
     "udpCid": null,
-    "avatar": "avatars/memo_3.png"
+    "avatar": "avatars/uae/omar.svg"
   },
   {
     "id": "p-hamad",
@@ -57,7 +57,7 @@
     "platformRoles": [],
     "oid": "oid:2b77",
     "udpCid": null,
-    "avatar": "avatars/memo_21.png"
+    "avatar": "avatars/uae/hamad.svg"
   },
   {
     "id": "p-mariam",
@@ -72,7 +72,7 @@
     "platformRoles": [],
     "oid": "oid:9d02",
     "udpCid": null,
-    "avatar": "avatars/memo_29.png"
+    "avatar": "avatars/uae/mariam.svg"
   },
   {
     "id": "p-ahmed",
@@ -89,7 +89,7 @@
     ],
     "oid": "oid:c5e1",
     "udpCid": "UDP-C-100245",
-    "avatar": "avatars/memo_34.png"
+    "avatar": "avatars/uae/ahmed.svg"
   },
   {
     "id": "p-sara",
@@ -106,7 +106,7 @@
     ],
     "oid": "oid:a8d4",
     "udpCid": "UDP-C-100311",
-    "avatar": "avatars/memo_31.png"
+    "avatar": "avatars/uae/sara.svg"
   },
   {
     "id": "p-rajesh",
@@ -123,7 +123,7 @@
     ],
     "oid": "oid:b71e",
     "udpCid": "UDP-C-100402",
-    "avatar": "avatars/memo_22.png"
+    "avatar": "avatars/uae/rajesh.svg"
   },
   {
     "id": "p-layla",
@@ -138,7 +138,7 @@
     "platformRoles": [],
     "oid": "oid:d03a",
     "udpCid": "UDP-C-100518",
-    "avatar": "avatars/memo_7.png"
+    "avatar": "avatars/uae/layla.svg"
   },
   {
     "id": "p-yousef",
@@ -155,7 +155,7 @@
     ],
     "oid": "oid:e912",
     "udpCid": "UDP-C-100777",
-    "avatar": "avatars/memo_24.png"
+    "avatar": "avatars/uae/yousef.svg"
   },
   {
     "id": "p-hessa",
@@ -170,7 +170,7 @@
     "platformRoles": [],
     "oid": "oid:f20c",
     "udpCid": "C-200311",
-    "avatar": "avatars/memo_19.png"
+    "avatar": "avatars/uae/hessa.svg"
   },
   {
     "id": "p-iqbal",
@@ -185,7 +185,7 @@
     "platformRoles": [],
     "oid": "oid:f377",
     "udpCid": "C-200412",
-    "avatar": "avatars/memo_9.png"
+    "avatar": "avatars/uae/iqbal.svg"
   },
   {
     "id": "p-aisha",
@@ -200,6 +200,6 @@
     "platformRoles": [],
     "oid": "oid:f4a9",
     "udpCid": "C-200519",
-    "avatar": "avatars/memo_4.png"
+    "avatar": "avatars/uae/aisha.svg"
   }
 ]

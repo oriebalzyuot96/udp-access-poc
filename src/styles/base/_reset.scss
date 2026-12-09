@@ -8,12 +8,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  // The scrollbar's space is always kept, so nothing moves when it goes away.
-  scrollbar-gutter: stable;
-
-  // A dialog is open: the page behind it does not scroll (no second scrollbar, no content jumping).
+  // A dialog is open: the page behind it does not scroll. The scrollbar's width (measured when the dialog
+  // opens) becomes padding on the same side, so the page does not jump sideways.
   &:has(dialog[open]) {
     overflow: hidden;
+    padding-inline-end: var(--scrollbar-width, 0px);
   }
 }
 

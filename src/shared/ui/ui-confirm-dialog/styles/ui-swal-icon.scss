@@ -1,0 +1,349 @@
+@use 'abstracts' as *;
+
+// The animated confirmation picture. Every duration is multiplied by --motion, which is 0 when motion is reduced.
+$spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+$expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+.ui-confirm__danger {
+  color: #ffffff;
+  background: tone(danger);
+  border-color: tone(danger);
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.swal-ico {
+  --ico: #{tone(info)};
+  --swal-size: 6.5rem;
+  --swal-disc: 4.75rem;
+  --swal-cycle: 3.2s;
+  --swal-loop-delay: calc(1.1s * var(--motion, 1));
+  --swal-loop-dur: calc(var(--swal-cycle) * var(--motion, 1));
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--swal-size);
+  block-size: var(--swal-size);
+  perspective: 600px;
+  color: var(--ico);
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  &[data-variant='confirm'] {
+    --ico: #{color(primary)};
+    --swal-cycle: 3.4s;
+  }
+
+  &[data-variant='success'] {
+    --ico: #{tone(success)};
+  }
+
+  &[data-variant='danger'] {
+    --ico: #{tone(danger)};
+  }
+
+  &[data-variant='warning'],
+  &[data-variant='logout'] {
+    --ico: #{tone(warning)};
+    --swal-cycle: 3s;
+  }
+
+  &[data-variant='info'] {
+    --ico: #{tone(info)};
+    --swal-cycle: 2.8s;
+  }
+}
+
+.swal-ico__halo {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ico) 30%, transparent) 55%, transparent);
+  filter: blur(8px);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: swal-fade-in calc(var(--motion, 1) * 0.6s) ease-out both;
+}
+
+.swal-ico__ripple {
+  inline-size: var(--swal-disc);
+  block-size: var(--swal-disc);
+  border: 1.5px solid color-mix(in oklab, var(--ico) 55%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.swal-ico__frame {
+  inline-size: calc(var(--swal-disc) + 1.1rem);
+  block-size: calc(var(--swal-disc) + 1.1rem);
+  overflow: visible;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.swal-ico__track {
+  stroke: color-mix(in oklab, var(--ico) 45%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: swal-draw calc(var(--motion, 1) * 0.7s) $expo calc(var(--motion, 1) * 0.1s) both;
+}
+
+.swal-ico__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--swal-disc);
+  block-size: var(--swal-disc);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.35), transparent 42%),
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--ico) 10%, #{color(surface)}), color-mix(in oklab, var(--ico) 22%, #{color(surface)}));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--ico) 30%, transparent),
+    inset 0 -6px 12px -8px color-mix(in oklab, var(--ico) 45%, transparent),
+    0 14px 24px -16px color-mix(in oklab, var(--ico) 75%, transparent);
+  transform-style: preserve-3d;
+  animation: swal-flip calc(var(--motion, 1) * 0.9s) $spring both;
+}
+
+:root[data-theme='dark'] .swal-ico__disc {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.08), transparent 42%),
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--ico) 16%, #{color(surface)}), color-mix(in oklab, var(--ico) 30%, #{color(surface)}));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--ico) 40%, transparent),
+    0 0 22px -6px color-mix(in oklab, var(--ico) 50%, transparent);
+}
+
+.swal-ico__svg {
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1.5px color-mix(in oklab, var(--ico) 35%, transparent));
+}
+
+.swal-ico__sparks {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+
+  i {
+    --a: calc(var(--k) * 60deg);
+
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 5px;
+    block-size: 5px;
+    margin: -2.5px;
+    border-radius: 2px;
+    background: var(--ico);
+    opacity: 0;
+    animation: swal-spark calc(var(--motion, 1) * 0.9s) $expo calc((0.35s + var(--k) * 20ms) * var(--motion, 1)) both;
+
+    &:nth-child(even) {
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--ico) 55%, #{tone(warning)});
+    }
+  }
+}
+
+.swal-ico__stroke,
+.swal-ico__shine {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.swal-ico__stroke {
+  stroke: currentColor;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: swal-draw calc(var(--motion, 1) * 0.45s) $expo calc(var(--motion, 1) * 0.3s) both;
+}
+
+.swal-ico__stroke--late {
+  animation-delay: calc(var(--motion, 1) * 0.5s);
+}
+
+.swal-ico__dot {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: swal-dot-in calc(var(--motion, 1) * 0.4s) $spring calc(var(--motion, 1) * 0.45s) both;
+}
+
+.swal-ico__shine {
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.6;
+  stroke-dasharray: 16 116;
+  stroke-dashoffset: 16;
+  opacity: 0;
+}
+
+.swal-ico__glyph,
+.swal-ico__hop,
+.swal-ico__lid,
+.swal-ico__can {
+  transform-box: view-box;
+}
+
+.swal-ico__lid {
+  transform-origin: 35px 15px;
+  animation: swal-lid-in calc(var(--motion, 1) * 0.55s) $spring calc(var(--motion, 1) * 0.35s) both;
+}
+
+.swal-ico__can {
+  transform-origin: 24px 36.5px;
+}
+
+// ---------- The loop: after the entrance, the glyph plays its little move again every few seconds ----------
+.swal-ico--loop {
+  .swal-ico__halo {
+    animation:
+      swal-fade-in calc(var(--motion, 1) * 0.6s) ease-out both,
+      swal-breathe calc(var(--motion, 1) * 4s) ease-in-out var(--swal-loop-delay) infinite;
+  }
+
+  .swal-ico__ripple {
+    animation: swal-ripple var(--swal-loop-dur) $expo var(--swal-loop-delay) infinite;
+  }
+
+  .swal-ico__glyph,
+  .swal-ico__hop,
+  .swal-ico__shine {
+    animation-duration: var(--swal-loop-dur);
+    animation-delay: var(--swal-loop-delay);
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  &[data-variant='success'] .swal-ico__shine {
+    opacity: 1;
+    animation-name: swal-shimmer;
+  }
+
+  &[data-variant='warning'] .swal-ico__glyph {
+    transform-origin: 24px 8px;
+    animation-name: swal-bell;
+  }
+
+  &[data-variant='info'] .swal-ico__hop {
+    transform-origin: 24px 16.8px;
+    animation-name: swal-hop;
+  }
+
+  &[data-variant='logout'] .swal-ico__hop {
+    animation-name: swal-exit;
+  }
+
+  &[data-variant='confirm'] .swal-ico__glyph {
+    transform-origin: 24px 37px;
+    animation-name: swal-tilt;
+  }
+
+  &[data-variant='danger'] {
+    .swal-ico__lid {
+      animation:
+        swal-lid-in calc(var(--motion, 1) * 0.55s) $spring calc(var(--motion, 1) * 0.35s) both,
+        swal-lid-lift var(--swal-loop-dur) ease-in-out var(--swal-loop-delay) infinite;
+    }
+
+    .swal-ico__can {
+      animation: swal-can-settle var(--swal-loop-dur) ease-in-out var(--swal-loop-delay) infinite;
+    }
+  }
+}
+
+// High contrast: no glow, a plain ring.
+:root[data-contrast] {
+  .swal-ico__halo,
+  .swal-ico__ripple,
+  .swal-ico__sparks,
+  .swal-ico__shine {
+    display: none;
+  }
+
+  .swal-ico__disc {
+    background: #{color(surface)};
+    box-shadow: inset 0 0 0 2px var(--ico);
+  }
+
+  .swal-ico__svg {
+    filter: none;
+  }
+}
+
+@keyframes swal-draw { to { stroke-dashoffset: 0; } }
+@keyframes swal-dot-in { from { opacity: 0; transform: scale(0.3); } }
+@keyframes swal-fade-in { from { opacity: 0; } }
+@keyframes swal-flip {
+  0% { opacity: 0; transform: translateY(18px) rotateY(-200deg) rotateX(20deg) scale(0.4); }
+  60% { opacity: 1; transform: translateY(-4px) rotateY(20deg) scale(1.08); }
+  100% { transform: none; }
+}
+@keyframes swal-breathe {
+  0%, 100% { opacity: 0.8; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes swal-ripple {
+  0% { opacity: 0.55; transform: scale(1); }
+  40%, 100% { opacity: 0; transform: scale(1.38); }
+}
+@keyframes swal-spark {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-3.4rem) scale(1) rotate(160deg); }
+}
+@keyframes swal-shimmer {
+  0% { stroke-dashoffset: 16; }
+  34%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes swal-bell {
+  0%, 40%, 100% { transform: none; }
+  8% { transform: rotate(9deg); }
+  16% { transform: rotate(-7deg); }
+  24% { transform: rotate(4deg); }
+  32% { transform: rotate(-2deg); }
+}
+@keyframes swal-exit {
+  0%, 40%, 100% { transform: none; }
+  14% { transform: translateX(4px); }
+  24% { transform: translateX(-1px); }
+}
+@keyframes swal-hop {
+  0%, 36%, 100% { transform: none; }
+  9% { transform: translateY(-4px); }
+  17% { transform: translateY(0) scale(1.12, 0.84); }
+  24% { transform: translateY(-1.5px) scale(0.96, 1.04); }
+  30% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes swal-tilt {
+  0%, 44%, 100% { transform: none; }
+  12% { transform: rotate(-10deg); }
+  26% { transform: rotate(6deg); }
+  36% { transform: rotate(-2deg); }
+}
+@keyframes swal-lid-in { from { transform: translateY(-5px) rotate(14deg); } }
+@keyframes swal-lid-lift {
+  0%, 42%, 100% { transform: none; }
+  14% { transform: translateY(-2.5px) rotate(12deg); }
+  26% { transform: translateY(-2px) rotate(9deg); }
+  36% { transform: translateY(0.4px) rotate(-1deg); }
+}
+@keyframes swal-can-settle {
+  0%, 32%, 46%, 100% { transform: none; }
+  38% { transform: scale(1.03, 0.97); }
+}
