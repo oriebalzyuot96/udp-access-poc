@@ -30,6 +30,7 @@ import {
 import { SaviyntFindingKind } from '../enums/saviynt-finding-kind.enum';
 import { useHomeRegistrationAlerts } from '../hooks/use-home-registration-alerts.hook';
 import { useSaviynt } from '../hooks/use-saviynt.hook';
+import { useApprovalText } from '../hooks/use-approval-text.hook';
 import { personIsExpiring } from '../utils/person-is-expiring.util';
 import type { Approval } from '../../../core/data/interfaces/approval.interface';
 import { AidLabel } from '../../layout/components/AidLabel';
@@ -71,7 +72,7 @@ export function HomePage() {
     return r.nav ? [{ path: r.path, label: r.nav.label, icon: r.nav.icon, actions }] : [];
   });
 
-  const name = (id: string): string => local(sel.findPerson(id)?.name ?? { en: id, ar: id });
+  const { personName: name } = useApprovalText();
   const daysWaiting = (a: Approval): number => Math.max(0, Math.floor((Date.parse(sel.today) - Date.parse(a.submittedAt)) / DAY_MS));
   const queue = forMe;
   const canInbox = canSeePage(RoutePath.Approvals, person);
