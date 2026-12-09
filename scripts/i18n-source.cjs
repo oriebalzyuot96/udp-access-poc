@@ -8,7 +8,7 @@ const path = require('path');
 
 const T = [
 ['app.name','UDP Access Management','إدارة الوصول في UDP'],
-['app.subtitle','Proof of concept · SRS-SS-AUTHZ and SRS-SS-IAMAUTH','نموذج تجريبي · SRS-SS-AUTHZ و SRS-SS-IAMAUTH'],
+['app.subtitle','Private portal for ADAFSA staff · proof of concept','البوابة الخاصة لموظفي الهيئة · نموذج تجريبي'],
 ['app.org','Abu Dhabi Agriculture and Food Safety Authority','هيئة أبوظبي للزراعة والسلامة الغذائية'],
 ['common.close','Close','إغلاق'],
 ['common.cancel','Cancel','إلغاء'],
@@ -157,8 +157,8 @@ const T = [
 ['a11y.preview.text','Recorded in Al Ain and waiting for approval by a second vet.','مُسجَّل في العين وبانتظار اعتماد طبيب بيطري ثانٍ.'],
 ['a11y.preview.link','A link looks like this','هكذا يبدو الرابط'],
 ['a11y.preview.button','A button','زر'],
-['signIn.title','Choose who to sign in as','اختر الشخص الذي تريد الدخول باسمه'],
-['signIn.lead','Each person signs in through their own identity provider, with its own assurance level.','يدخل كل شخص عبر مزوّد الهوية الخاص به، وبمستوى الضمان الخاص به.'],
+['signIn.title','Choose the staff member to work as','اختر الموظف الذي تعمل باسمه'],
+['signIn.lead','Each staff member sees only the pages and actions of their admin role (SRS-SS-AUTHZ B.1).','يرى كل موظف الصفحات والإجراءات الخاصة بدوره الإداري فقط (SRS-SS-AUTHZ B.1).'],
 ['signIn.pocNote','This proof of concept calls no identity provider. Choosing a person sets the token claims that the real sign-in would give.','لا يتصل هذا النموذج بأي مزوّد هوية. اختيار الشخص يضبط بيانات الرمز التي يعطيها تسجيل الدخول الحقيقي.'],
 ["signIn.kind.title","Who are you?","من أنت؟"],
 ["signIn.kind.internal","ADAFSA staff (internal)","موظف في الهيئة (داخلي)"],

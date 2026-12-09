@@ -3,8 +3,6 @@ export enum RouteArea {
   Public = 'public',
   /** Staff with an Access Management role (Admin Portal). */
   Admin = 'admin',
-  /** Customers (public portal). */
-  Portal = 'portal',
-  /** Anyone signed in, staff or customer. */
+  /** Anyone signed in (reviewer aids). */
   Shared = 'shared',
 }

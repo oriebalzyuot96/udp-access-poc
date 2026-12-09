@@ -2,10 +2,18 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import { StorageKey } from '../../appearance/enums/storage-key.enum';
 import { storage } from '../../appearance/services/storage.service';
 import { useAccessStore } from '../../data/providers/AccessStoreProvider';
+import { UserTypeEnum } from '../../authz/enums/user-type.enum';
+import type { Person } from '../../data/interfaces/person.interface';
 import type { SessionValue } from '../interfaces/session-value.interface';
 import type { SavedSession } from '../interfaces/saved-session.interface';
 
 const SessionContext = createContext<SessionValue | null>(null);
+
+/**
+ * This project is the private (staff) portal. Both portals are served from the same origin and share the saved
+ * session, so a public user saved by the public portal is not signed in here.
+ */
+const staffOnly = (person: Person | undefined): Person | null => (person?.userTypeId === UserTypeEnum.Internal ? person : null);
 
 /** Sits inside AccessStoreProvider: the people come from public/data/{en,ar}/people.json.
  * A pretend sign-in for the POC: no identity provider is called and nothing is sent anywhere. */
@@ -21,7 +29,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       storage.write(StorageKey.Session, next);
     };
     return {
-      person: sel.findPerson(saved.personId) ?? null,
+      person: staffOnly(sel.findPerson(saved.personId)),
       actingFor: saved.actingFor,
       signIn: (personId) => save({ personId, actingFor: null }),
       signOut: () => save({ personId: null, actingFor: null }),

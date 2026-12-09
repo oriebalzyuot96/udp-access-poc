@@ -135,6 +135,7 @@ const html = `<!DOCTYPE html>
     <thead><tr><th>الوثيقة</th>${USED.map((k) => `<th>${STATUS[k].label}</th>`).join('')}<th>المجموع</th><th>التوزيع</th></tr></thead>
     <tbody>${docs.map((d) => `<tr><td class="doc-name">${docTitle(d)}</td>${USED.map((k) => `<td class="num">${d.c[k]}</td>`).join('')}<td class="num">${d.rows.length}</td><td>${bar(d.c, d.rows.length)}</td></tr>`).join('')}</tbody>
   </table>
+  <p class="muted">النموذج مشروعان: البوابة الخاصة للموظفين (udp-access-poc) والبوابة العامة (udp-public-portal-poc). المسارات التي تبدأ بـ <code dir="ltr">/admin</code> و<code dir="ltr">/scenarios</code> في البوابة الخاصة، والتي تبدأ بـ <code dir="ltr">/portal</code> و<code dir="ltr">/sign-in</code> في البوابة العامة.</p>
   <p class="muted">"خلفي" بند تنفّذه الخدمات الخلفية أو المنصة ولا يظهر في الواجهة؛ و"للعلم" نص وصفي أو قرار لا يتطلب شاشة. نسبة المنفّذ تُحسب من البنود الأخرى فقط.</p>
 </section>
 ${docs.map((d) => `<section class="doc">

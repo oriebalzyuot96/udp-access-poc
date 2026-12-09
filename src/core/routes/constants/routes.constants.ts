@@ -12,12 +12,6 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 
 export const ROUTES: AppRoute[] = [
   { path: RoutePath.SignIn, area: RouteArea.Public, page: page(() => import('../../../features/sign-in/components/SignInPage'), 'SignInPage') },
-  { path: RoutePath.CustomerSignIn, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/CustomerSignInPage'), 'CustomerSignInPage') },
-  { path: RoutePath.UaePass, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/UaePassPage'), 'UaePassPage') },
-  { path: RoutePath.ForgotPassword, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/ForgotPasswordPage'), 'ForgotPasswordPage') },
-  { path: RoutePath.FromTamm, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/TammHandoverPage'), 'TammHandoverPage') },
-  { path: RoutePath.LinkUaePass, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LinkUaePassPage'), 'LinkUaePassPage') },
-  { path: RoutePath.LocalAccount, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LocalAccountPage'), 'LocalAccountPage') },
   {
     path: RoutePath.AdminHome,
     area: RouteArea.Admin,
@@ -101,27 +95,6 @@ export const ROUTES: AppRoute[] = [
     nav: { label: 'nav.reports', icon: IconName.Chart },
   },
   {
-    path: RoutePath.Portal,
-    area: RouteArea.Portal,
-    feature: 'customerPortal',
-    page: page(() => import('../../../features/portal/components/PortalPage'), 'PortalPage'),
-    nav: { label: 'nav.portal', icon: IconName.Building, end: true },
-  },
-  {
-    path: RoutePath.MyData,
-    area: RouteArea.Portal,
-    page: page(() => import('../../../features/portal/components/MyDataPage'), 'MyDataPage'),
-    nav: { label: 'nav.myData', icon: IconName.User },
-  },
-  {
-    path: RoutePath.Representatives,
-    area: RouteArea.Portal,
-    page: page(() => import('../../../features/portal/components/RepresentativesPage'), 'RepresentativesPage'),
-    nav: { label: 'nav.representatives', icon: IconName.Users },
-  },
-  { path: RoutePath.LocalApp, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/LocalAppPage'), 'LocalAppPage') },
-  { path: RoutePath.ChooseEstablishment, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/ChooseEstablishmentPage'), 'ChooseEstablishmentPage') },
-  {
     path: RoutePath.Scenarios,
     area: RouteArea.Shared,
     feature: 'scenarios',
@@ -154,6 +127,5 @@ export function routeTo(path: RoutePath, params: Record<string, string> = {}): s
 export const AREA_HOME: Record<RouteArea, RoutePath> = {
   [RouteArea.Public]: RoutePath.SignIn,
   [RouteArea.Admin]: RoutePath.AdminHome,
-  [RouteArea.Portal]: RoutePath.Portal,
   [RouteArea.Shared]: RoutePath.Scenarios,
 };

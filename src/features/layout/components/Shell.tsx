@@ -20,7 +20,6 @@ import type { AppRoute } from '../../../core/routes/interfaces/app-route.interfa
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton, UiItemButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
-import { ActingForSwitcher } from '../../portal/components/ActingForSwitcher';
 import { useApprovalAccess } from '../../admin/hooks/use-approval-access.hook';
 import '../styles/shell.scss';
 
@@ -70,7 +69,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const area = !person ? null : person.userTypeId === UserTypeEnum.Internal ? RouteArea.Admin : RouteArea.Portal;
+  const area = person?.userTypeId === UserTypeEnum.Internal ? RouteArea.Admin : null;
   // Admin pages follow the SRS screen map (B.1): a page the person's admin role may not see is not in the menu.
   // B-01: a staff member with no Access Management role sees no menu at all.
   const routes = useMemo(
@@ -127,7 +126,6 @@ export function Shell({ children }: { children: ReactNode }) {
             <UiIconButton icon={IconName.Accessibility} label={t('a11y.title')} aria-haspopup="dialog" onClick={() => setPanelOpen(true)} />
           )}
           </div>
-          {person && <ActingForSwitcher />}
           {person && (
             <div className="topbar__user">
               <span className="topbar__avatar">

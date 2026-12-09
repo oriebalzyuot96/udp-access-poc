@@ -4,12 +4,6 @@
  */
 export enum RoutePath {
   SignIn = '/',
-  CustomerSignIn = '/sign-in/customer',
-  UaePass = '/sign-in/uae-pass',
-  FromTamm = '/sign-in/tamm',
-  LocalAccount = '/sign-in/account',
-  ForgotPassword = '/sign-in/account/forgot',
-  LinkUaePass = '/sign-in/link-uae-pass',
   AdminHome = '/admin',
   People = '/admin/people',
   Person = '/admin/people/:id',
@@ -31,12 +25,6 @@ export enum RoutePath {
   Role = '/admin/roles/:id',
   Simulator = '/admin/simulator',
   Delegations = '/admin/delegations',
-  Portal = '/portal',
-  ChooseEstablishment = '/portal/choose',
-  /** UC-14 / FR-LOC-06: a local account lands on a stand-in for its own application. */
-  LocalApp = '/portal/app',
-  MyData = '/portal/my-data',
-  Representatives = '/portal/representatives',
   Scenarios = '/scenarios',
   Scenario = '/scenarios/:id',
   ApiConsole = '/api-console',
