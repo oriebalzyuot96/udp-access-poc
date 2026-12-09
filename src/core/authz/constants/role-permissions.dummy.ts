@@ -25,8 +25,6 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export, A.Reconcile),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Create, A.Edit, A.Retire),
-    page(P.AdminSaviynt, A.Sync, A.Reconcile),
-    page(P.AdminAudit, A.Export),
   ],
   [AdminRole.DomainAdmin]: [
     page(P.AdminHome),
@@ -40,8 +38,6 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Create, A.Edit, A.Retire),
-    page(P.AdminSaviynt),
-    page(P.AdminAudit, A.Export),
   ],
   [AdminRole.DomainOwner]: [
     page(P.AdminHome),
@@ -55,8 +51,6 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright),
-    page(P.AdminSaviynt),
-    page(P.AdminAudit),
   ],
   [AdminRole.InfoSec]: [
     page(P.AdminHome),
@@ -71,8 +65,6 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Approve),
-    page(P.AdminSaviynt),
-    page(P.AdminAudit, A.Export),
   ],
   [AdminRole.Auditor]: [
     page(P.AdminHome),
@@ -87,8 +79,6 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Export),
-    page(P.AdminSaviynt),
-    page(P.AdminAudit, A.Export),
   ],
   [AdminRole.DelegationOfficer]: [
     page(P.AdminHome),

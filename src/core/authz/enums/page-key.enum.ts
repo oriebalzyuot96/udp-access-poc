@@ -12,6 +12,4 @@ export enum PageKey {
   AdminSimulator = 'AdminSimulator',
   AdminDelegations = 'AdminDelegations',
   AdminReports = 'AdminReports',
-  AdminSaviynt = 'AdminSaviynt',
-  AdminAudit = 'AdminAudit',
 }

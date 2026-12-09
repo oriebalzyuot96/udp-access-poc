@@ -102,19 +102,6 @@ export const ROUTES: AppRoute[] = [
     nav: { label: 'nav.reports', icon: IconName.Chart },
   },
   {
-    path: RoutePath.Saviynt,
-    area: RouteArea.Admin,
-    page: page(() => import('../../../features/admin/components/SaviyntPage'), 'SaviyntPage'),
-    nav: { label: 'nav.saviynt', icon: IconName.Rotate },
-  },
-  {
-    path: RoutePath.Audit,
-    area: RouteArea.Admin,
-    feature: 'audit',
-    page: page(() => import('../../../features/admin/components/AuditPage'), 'AuditPage'),
-    nav: { label: 'nav.audit', icon: IconName.List },
-  },
-  {
     path: RoutePath.Portal,
     area: RouteArea.Portal,
     feature: 'customerPortal',
@@ -127,7 +114,6 @@ export const ROUTES: AppRoute[] = [
     area: RouteArea.Shared,
     feature: 'scenarios',
     page: page(() => import('../../../features/scenarios/components/ScenariosPage'), 'ScenariosPage'),
-    nav: { label: 'nav.scenarios', icon: IconName.Play, end: true },
   },
   {
     path: RoutePath.Scenario,
@@ -140,7 +126,6 @@ export const ROUTES: AppRoute[] = [
     area: RouteArea.Shared,
     feature: 'apiConsole',
     page: page(() => import('../../../features/api-console/components/ApiConsolePage'), 'ApiConsolePage'),
-    nav: { label: 'nav.api', icon: IconName.Terminal },
   },
 ];
 
