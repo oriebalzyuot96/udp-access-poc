@@ -81,29 +81,19 @@
     inline-size: min(100%, 15rem);
   }
 
+  // A shared UiButton; here only its open state and the chevron turning.
   &__button {
-    @include reset-button;
-    @include focus-visible;
-    @include transition(border-color, background-color);
-    display: inline-flex;
-    align-items: center;
-    gap: space(2);
-    min-block-size: size(tap);
-    padding-inline: space(3);
-    @include text(14, 600);
-    background: color(surface);
-    border: var(--border-width) solid color(border);
-    border-radius: radius(btn);
-    cursor: pointer;
-
-    &:hover,
-    &[aria-expanded='true'] {
-      background: color(surface-2);
-      border-color: color(primary);
+    > .ui-icon:last-child {
+      color: color(text-muted);
+      @include transition(transform);
     }
 
-    &[aria-expanded='true'] .ui-toolbar__chevron {
-      transform: rotate(180deg);
+    &[aria-expanded='true'] {
+      border-color: color(primary);
+
+      > .ui-icon:last-child {
+        transform: rotate(180deg);
+      }
     }
   }
 
@@ -182,25 +172,19 @@
 .ui-columns {
   position: relative;
 
+  // A shared UiButton; here only its open state and the chevron turning.
   &__button {
-    @include reset-button;
-    @include focus-visible;
-    @include transition(border-color, background-color);
-    display: inline-flex;
-    align-items: center;
-    gap: space(2);
-    min-block-size: size(tap);
-    padding-inline: space(3);
-    @include text(14, 600);
-    background: color(surface);
-    border: var(--border-width) solid color(border);
-    border-radius: radius(btn);
-    cursor: pointer;
+    > .ui-icon:last-child {
+      color: color(text-muted);
+      @include transition(transform);
+    }
 
-    &:hover,
     &[aria-expanded='true'] {
-      background: color(surface-2);
       border-color: color(primary);
+
+      > .ui-icon:last-child {
+        transform: rotate(180deg);
+      }
     }
   }
 
@@ -216,9 +200,6 @@
     color: color(text-muted);
   }
 
-  &__button[aria-expanded='true'] &__chevron {
-    transform: rotate(180deg);
-  }
 
   &__panel {
     position: absolute;

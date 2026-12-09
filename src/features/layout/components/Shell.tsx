@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
+import { useScrolled } from '../hooks/use-scrolled.hook';
 import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
 import { storage } from '../../../core/appearance/services/storage.service';
 import { useAppearance } from '../../../core/appearance/providers/AppearanceProvider';
@@ -16,7 +17,7 @@ import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import type { AppRoute } from '../../../core/routes/interfaces/app-route.interface';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton } from '../../../shared/ui';
+import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton, UiItemButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
 import '../styles/shell.scss';
 
@@ -54,6 +55,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [panelOpen, setPanelOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [signOutAsk, setSignOutAsk] = useState(false);
+  const scrolled = useScrolled();
   const [railOpen, setRailOpen] = useState<boolean>(() => storage.read<boolean>(StorageKey.RailOpen) !== false);
   const toggleRail = (): void => {
     setRailOpen((open) => {
@@ -87,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
         {t('shell.skip')}
       </a>
-      <header className="topbar">
+      <header className={cx('topbar', scrolled && 'topbar--scrolled')}>
         {routes.length > 0 && (
           <UiIconButton icon={IconName.Menu} label={t('shell.menu')} className="topbar__menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)} />
         )}
@@ -142,10 +144,10 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
             )}
             <NavList routes={routes} counts={counts} collapsed={!railOpen} />
-            <button type="button" className="nav__toggle" aria-expanded={railOpen} aria-label={t(railOpen ? 'shell.collapse' : 'shell.expand')} title={t(railOpen ? 'shell.collapse' : 'shell.expand')} onClick={toggleRail}>
+            <UiItemButton className="nav__toggle" aria-expanded={railOpen} aria-label={t(railOpen ? 'shell.collapse' : 'shell.expand')} title={t(railOpen ? 'shell.collapse' : 'shell.expand')} onClick={toggleRail}>
               <UiIcon name={railOpen ? IconName.ArrowStart : IconName.ArrowEnd} />
               <span className="nav__text">{t('shell.collapse')}</span>
-            </button>
+            </UiItemButton>
           </nav>
         )}
         <main id="main" ref={main} className="shell__main" tabIndex={-1}>

@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
 import { UiFilterChips } from '../../ui-filter-chips/components/UiFilterChips';
-import { UiIcon } from '../../ui-icon/components/UiIcon';
+import { UiButton } from '../../ui-button/components/UiButton';
+import { UiButtonVariant } from '../../ui-button/enums/ui-button-variant.enum';
+import { UiButtonSize } from '../../ui-button/enums/ui-button-size.enum';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
 import { UiSearchField } from '../../ui-search-field/components/UiSearchField';
 import { UiSwitch } from '../../ui-switch/components/UiSwitch';
@@ -19,12 +21,10 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
     <div className="ui-toolbar">
       <div className="ui-toolbar__row">
         <div className="ui-toolbar__search"><UiSearchField label={labels.search} placeholder={labels.searchPlaceholder} clearLabel={labels.clearSearch} value={p.search} onChange={p.onSearch} /></div>
-        <button type="button" className="ui-toolbar__button" aria-expanded={advanced} aria-controls={panelId} onClick={() => setAdvanced((a) => !a)}>
-          <UiIcon name={IconName.Filter} />
-          <span>{labels.advanced}</span>
+        <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Filter} iconEnd={IconName.ChevronDown} className="ui-toolbar__button" aria-expanded={advanced} aria-controls={panelId} onClick={() => setAdvanced((a) => !a)}>
+          {labels.advanced}
           {p.advancedCount > 0 && <span className="ui-toolbar__count">{p.advancedCount}</span>}
-          <UiIcon name={IconName.ChevronDown} className="ui-toolbar__chevron" />
-        </button>
+        </UiButton>
         {p.showColumnPicker && <UiColumnPicker label={labels.columns} hint={labels.columnsHint} columns={p.columns} hidden={p.hidden} onToggle={p.onToggleColumn} />}
         {p.onViewChange && (
           <div className="ui-toolbar__switch">
@@ -52,10 +52,9 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
       <p className="ui-toolbar__status" role="status">
         <span>{labels.results.replace('{shown}', String(p.shown)).replace('{total}', String(p.total))}</span>
         {p.filtered && (
-          <button type="button" className="ui-toolbar__reset" onClick={p.onClear}>
-            <UiIcon name={IconName.Rotate} />
+          <UiButton variant={UiButtonVariant.Ghost} size={UiButtonSize.Sm} icon={IconName.Rotate} className="ui-toolbar__reset" onClick={p.onClear}>
             {labels.clearFilters}
-          </button>
+          </UiButton>
         )}
       </p>
     </div>

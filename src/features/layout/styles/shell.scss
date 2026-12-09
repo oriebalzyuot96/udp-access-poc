@@ -50,11 +50,49 @@
   gap: space(3);
   min-block-size: size(topbar);
   padding: space(2) space(3);
-  border-block-end: var(--border-width) solid color(frame-border);
-  background: color-mix(in srgb, #{color(frame)} 86%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  box-shadow: 0 6px 24px -18px rgba(16, 24, 40, 0.45);
+  border-block-end: var(--border-width) solid transparent;
+  background: color(frame);
   color: color(frame-text);
+  @include transition(background-color, box-shadow, border-color);
+
+  // A thin brand line along the bottom, shown once the page scrolls.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 2px;
+    background: linear-gradient(90deg, #{brand(royal)}, #{brand(deep)}, #{brand(royal)});
+    opacity: 0;
+    @include transition(opacity);
+  }
+
+  // Scrolled: frosted and lifted, the subtitle folds away and the logo gets a little smaller.
+  &--scrolled {
+    border-block-end-color: color(frame-border);
+    background: color-mix(in srgb, #{color(frame)} 80%, transparent);
+    backdrop-filter: saturate(1.8) blur(16px);
+    box-shadow: 0 10px 30px -20px rgba(16, 24, 40, 0.55);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .brand__logo {
+      transform: scale(0.86);
+    }
+
+    .brand__sub {
+      max-block-size: 0;
+      opacity: 0;
+    }
+
+    .topbar__tools,
+    .topbar__user {
+      background: color(frame-hover);
+      border-color: transparent;
+    }
+  }
 
   @include tablet-up {
     padding-inline: space(5);
@@ -84,10 +122,12 @@
     display: flex;
     align-items: center;
     gap: 2px;
+    block-size: 2.75rem;
     padding: 3px;
+    @include transition(background-color, border-color);
     border: var(--border-width) solid color(frame-border);
     border-radius: radius(md);
-    background: color-mix(in srgb, #{color(frame-hover)} 55%, transparent);
+    background: color(frame);
 
     .ui-icon-btn {
       min-inline-size: 2.25rem;
@@ -104,15 +144,21 @@
     display: flex;
     align-items: center;
     gap: space(2);
+    block-size: 2.75rem;
     padding: 3px;
     padding-inline-start: 3px;
+    @include transition(background-color, border-color);
     border: var(--border-width) solid color(frame-border);
     border-radius: radius(md);
     background: color(frame);
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 
     @include desktop-up {
       padding-inline-end: 3px;
+    }
+
+    .ui-avatar {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
     }
   }
 
@@ -182,6 +228,8 @@
 
   &__logo {
     block-size: 2.5rem;
+    transform-origin: center;
+    @include transition(transform);
     inline-size: auto;
     padding: 0.2rem 0.4rem;
     border-radius: radius(sm);
@@ -219,7 +267,9 @@
   &__sub {
     @include text(12);
     @include truncate;
+    max-block-size: 1.5em;
     opacity: 0.7;
+    @include transition(opacity, max-block-size);
   }
 }
 

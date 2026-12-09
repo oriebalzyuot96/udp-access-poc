@@ -96,3 +96,15 @@ $button-variants: (
     @include text(13, 700);
   }
 }
+
+// A clickable row or card (UiItemButton): the shared radius, hover and focus; the feature lays out the content.
+.ui-item-btn {
+  @include reset-button;
+  @include focus-visible;
+  @include transition(background-color, border-color, box-shadow);
+  inline-size: 100%;
+  border-radius: radius(btn);
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}

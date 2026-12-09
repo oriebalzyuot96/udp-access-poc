@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { UiIcon } from '../../ui-icon/components/UiIcon';
+import { UiIconButton } from '../../ui-button/components/UiIconButton';
+import { UiButtonSize } from '../../ui-button/enums/ui-button-size.enum';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
 import { UiInputType } from '../enums/ui-input-type.enum';
 import '../styles/ui-field.scss';
@@ -40,9 +41,7 @@ export function UiInput({
           onChange={(e) => onChange(e.target.value)}
         />
         {isPassword && revealLabel && (
-          <button type="button" className="ui-field__reveal" aria-pressed={shown} aria-label={shown ? revealLabel.hide : revealLabel.show} onClick={() => setShown((s) => !s)}>
-            <UiIcon name={shown ? IconName.EyeOff : IconName.Eye} />
-          </button>
+          <UiIconButton icon={shown ? IconName.EyeOff : IconName.Eye} label={shown ? revealLabel.hide : revealLabel.show} size={UiButtonSize.Sm} className="ui-field__reveal" aria-pressed={shown} onClick={() => setShown((s) => !s)} />
         )}
       </div>
       {error && <p id={errorId} className="ui-field__error">{error}</p>}

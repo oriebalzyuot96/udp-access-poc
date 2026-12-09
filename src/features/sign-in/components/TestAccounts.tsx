@@ -1,4 +1,4 @@
-import { UiAvatar, UiAvatarSize } from '../../../shared/ui';
+import { UiAvatar, UiAvatarSize, UiItemButton } from '../../../shared/ui';
 import type { TestAccountsProps } from '../interfaces/test-accounts-props.interface';
 
 /** Test data the tester can click to fill the form. Labelled as such, apart from the real form. */
@@ -10,13 +10,13 @@ export function TestAccounts({ title, lead, accounts }: TestAccountsProps) {
       <ul className="test-accounts__list">
         {accounts.map((a) => (
           <li key={a.id}>
-            <button type="button" className="test-accounts__item" onClick={a.onPick}>
+            <UiItemButton className="test-accounts__item" onClick={a.onPick}>
               {a.avatar !== undefined && <UiAvatar name={a.title} src={a.avatar} size={UiAvatarSize.Sm} />}
               <span className="test-accounts__text">
                 <span className="test-accounts__name">{a.title}</span>
                 <span className="test-accounts__detail" dir="ltr">{a.detail}</span>
               </span>
-            </button>
+            </UiItemButton>
           </li>
         ))}
       </ul>

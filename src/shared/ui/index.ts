@@ -8,6 +8,7 @@ export { UiIconSize } from './ui-icon/enums/ui-icon-size.enum';
 export { UiButton } from './ui-button/components/UiButton';
 export type { UiButtonProps } from './ui-button/types/ui-button-props.type';
 export { UiIconButton } from './ui-button/components/UiIconButton';
+export { UiItemButton } from './ui-button/components/UiItemButton';
 export { UiButtonVariant } from './ui-button/enums/ui-button-variant.enum';
 export { UiButtonSize } from './ui-button/enums/ui-button-size.enum';
 export { UiButtonType } from './ui-button/enums/ui-button-type.enum';

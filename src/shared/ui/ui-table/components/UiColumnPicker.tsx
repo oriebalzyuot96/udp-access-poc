@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { UiIcon } from '../../ui-icon/components/UiIcon';
+import { UiButton } from '../../ui-button/components/UiButton';
+import { UiButtonVariant } from '../../ui-button/enums/ui-button-variant.enum';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
 import type { UiColumnPickerProps } from '../interfaces/ui-column-picker-props.interface';
 
@@ -31,12 +33,10 @@ export function UiColumnPicker<T>({ label, hint, columns, hidden, onToggle }: Ui
   const shown = columns.length - hidden.size;
   return (
     <div className="ui-columns" ref={root}>
-      <button type="button" className="ui-columns__button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-        <UiIcon name={IconName.Layers} />
-        <span>{label}</span>
+      <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Layers} iconEnd={IconName.ChevronDown} className="ui-columns__button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+        {label}
         <span className="ui-columns__count" dir="ltr">{shown}/{columns.length}</span>
-        <UiIcon name={IconName.ChevronDown} className="ui-columns__chevron" />
-      </button>
+      </UiButton>
       {open && (
         <div id={id} className="ui-columns__panel" role="group" aria-label={label}>
           <p className="ui-columns__hint">{hint}</p>

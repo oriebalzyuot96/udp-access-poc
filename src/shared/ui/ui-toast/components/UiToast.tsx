@@ -3,7 +3,8 @@ import { useI18n } from '../../../../core/i18n/providers/I18nProvider';
 import { cx } from '../../utils/cx.util';
 import { UiIcon } from '../../ui-icon/components/UiIcon';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
-import { UiIconSize } from '../../ui-icon/enums/ui-icon-size.enum';
+import { UiIconButton } from '../../ui-button/components/UiIconButton';
+import { UiButtonSize } from '../../ui-button/enums/ui-button-size.enum';
 import { TONE_ICON } from '../../ui-tone/constants/ui-tone.constants';
 import { UiTone } from '../../ui-tone/enums/ui-tone.enum';
 import '../styles/ui-toast.scss';
@@ -51,9 +52,7 @@ export function UiToastProvider({ children }: { children: ReactNode }) {
           <div key={toast.id} className={cx('ui-toast', `ui-toast--${toast.tone}`)}>
             <UiIcon name={TONE_ICON[toast.tone] ?? IconName.Info} />
             <span className="ui-toast__text">{toast.text}</span>
-            <button type="button" className="ui-icon-btn ui-icon-btn--sm" aria-label={t('common.close')} onClick={() => dismiss(toast.id)}>
-              <UiIcon name={IconName.Close} size={UiIconSize.Sm} />
-            </button>
+            <UiIconButton icon={IconName.Close} label={t('common.close')} size={UiButtonSize.Sm} onClick={() => dismiss(toast.id)} />
           </div>
         ))}
       </div>

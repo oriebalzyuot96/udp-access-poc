@@ -1,5 +1,5 @@
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { cx, IconName, UiIcon } from '../../../shared/ui';
+import { cx, IconName, UiIcon, UiItemButton } from '../../../shared/ui';
 import { KIND_ICON, KIND_LABEL, KIND_TONE } from '../constants/scenario.constants';
 import type { ScenarioTimelineProps } from '../interfaces/scenario-timeline-props.interface';
 
@@ -10,7 +10,7 @@ export function ScenarioTimeline({ steps, current, actorName, onSelect }: Scenar
     <ol className="timeline">
       {steps.map((step, i) => (
         <li key={i} className={cx('timeline__item', `timeline__item--${KIND_TONE[step.kind]}`, i < current && 'is-past', i === current && 'is-current')}>
-          <button type="button" className="timeline__button" aria-current={i === current ? 'step' : undefined} onClick={() => onSelect(i)}>
+          <UiItemButton className="timeline__button" aria-current={i === current ? 'step' : undefined} onClick={() => onSelect(i)}>
             <span className="timeline__num" aria-hidden="true">{i + 1}</span>
             <span className="timeline__text">
               <span className="timeline__who">
@@ -27,7 +27,7 @@ export function ScenarioTimeline({ steps, current, actorName, onSelect }: Scenar
               <UiIcon name={KIND_ICON[step.kind]} />
               <span className="u-visually-hidden">{t(KIND_LABEL[step.kind])}</span>
             </span>
-          </button>
+          </UiItemButton>
         </li>
       ))}
     </ol>
