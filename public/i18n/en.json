@@ -991,7 +991,11 @@
     "suspendReasonRequired": "Give the reason; it goes to the audit trail.",
     "suspended": "{name}’s access is suspended.",
     "restored": "{name}’s access is restored.",
-    "suspendedOn": "on {date}"
+    "suspendedOn": "on {date}",
+    "employeeNumber": "Employee number",
+    "grade": "Grade",
+    "sponsor": "ADAFSA sponsor",
+    "contractEnd": "Contract ends"
   },
   "scope": {
     "everywhere": "Everywhere"

@@ -991,7 +991,11 @@
     "suspendReasonRequired": "اكتب السبب، فهو يُحفظ في سجل التدقيق.",
     "suspended": "عُلِّق وصول {name}.",
     "restored": "استُعيد وصول {name}.",
-    "suspendedOn": "في {date}"
+    "suspendedOn": "في {date}",
+    "employeeNumber": "الرقم الوظيفي",
+    "grade": "الدرجة",
+    "sponsor": "الراعي في الهيئة",
+    "contractEnd": "ينتهي العقد"
   },
   "scope": {
     "everywhere": "كل المناطق"

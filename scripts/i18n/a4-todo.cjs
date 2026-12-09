@@ -213,4 +213,8 @@ module.exports = [
 ['pam.markReviewed','Mark reviewed','تمت المراجعة'],
 ['pam.reviewed','Reviewed','رُوجع'],
 ['pam.aid','Not a wireframe of the SRS: it shows FR-WF-06 and BR-12, which the real system does in DGE privileged access','ليست شاشة في SRS: تعرض FR-WF-06 وBR-12 اللذين ينفذهما النظام الحقيقي في الوصول المميّز لدى DGE'],
+['person.employeeNumber','Employee number','الرقم الوظيفي'],
+['person.grade','Grade','الدرجة'],
+['person.sponsor','ADAFSA sponsor','الراعي في الهيئة'],
+['person.contractEnd','Contract ends','ينتهي العقد'],
 ];

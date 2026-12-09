@@ -43,4 +43,11 @@ export interface Person {
   lastSignIn?: string | null;
   /** FRS-UDP-UM 10.1: the identity account in DGE Entra ID. Missing means active. */
   accountStatus?: AccountStatus;
+  /** FR-WF-03: staff claims from DGE (employee number and grade). */
+  employeeNumber?: string;
+  grade?: string;
+  /** FR-CON-01: a contractor, consultant or auditor, with an ADAFSA sponsor and an end date. */
+  workforce?: 'contractor';
+  sponsorId?: string;
+  contractEnd?: string;
 }

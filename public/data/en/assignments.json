@@ -139,5 +139,23 @@
     "status": "active",
     "lastUsed": "2026-12-09T07:10:00+04:00",
     "approvedBy": "p-ali"
+  },
+  {
+    "id": "a-9",
+    "personId": "p-arjun",
+    "roleId": "r-fs-inspector",
+    "scope": {
+      "kind": "region",
+      "regions": [
+        "abu-dhabi"
+      ]
+    },
+    "source": "saviynt",
+    "start": "2026-09-01",
+    "end": "2027-02-28",
+    "roleVersion": 1,
+    "status": "active",
+    "lastUsed": "2026-12-08T09:41:00+04:00",
+    "approvedBy": "p-ali"
   }
 ]

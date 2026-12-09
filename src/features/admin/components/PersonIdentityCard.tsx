@@ -14,7 +14,7 @@ import { personAssignmentStatus } from '../utils/person-assignment-status.util';
 
 /** The identity card (read-only, from DGE) and the three statuses FRS-UDP-UM 10.1 keeps apart. */
 export function PersonIdentityCard({ row }: { row: PeopleRow }) {
-  const { t, local, formatDateTime } = useI18n();
+  const { t, local, formatDate, formatDateTime } = useI18n();
   const { sel } = useAccessStore();
   const { person } = row;
   const accountActive = (person.accountStatus ?? AccountStatus.Active) === AccountStatus.Active;
@@ -41,6 +41,13 @@ export function PersonIdentityCard({ row }: { row: PeopleRow }) {
             { id: 'provider', label: t('person.provider'), value: t(person.provider === IdentityProvider.DgeEntraId ? 'signIn.provider.dge' : 'signIn.provider.local') },
             { id: 'designation', label: t('people.designation'), value: local(person.title) },
             { id: 'unit', label: t('people.unit'), value: person.orgUnit ? local(person.orgUnit) : '—' },
+            ...(person.employeeNumber ? [{ id: 'employee', label: t('person.employeeNumber'), value: <UiTag>{person.employeeNumber}</UiTag> }, { id: 'grade', label: t('person.grade'), value: person.grade ?? '—' }] : []),
+            ...(person.workforce === 'contractor'
+              ? [
+                  { id: 'sponsor', label: t('person.sponsor'), value: local(sel.findPerson(person.sponsorId ?? '')?.name ?? { en: '—', ar: '—' }) },
+                  { id: 'contractEnd', label: t('person.contractEnd'), value: person.contractEnd ? <UiBadge tone={UiTone.Warning}>{formatDate(person.contractEnd)}</UiBadge> : '—' },
+                ]
+              : []),
             { id: 'region', label: t('person.region'), value: person.region ? t(REGION_LABEL[person.region]) : '—' },
             { id: 'oid', label: 'oid', value: <UiTag>{person.oid}</UiTag> },
             { id: 'loa', label: t('person.assurance'), value: <UiTag>{t(assuranceKey(person.assurance))}</UiTag> },

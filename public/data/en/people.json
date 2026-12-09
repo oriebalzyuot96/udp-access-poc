@@ -19,7 +19,9 @@
       "ah"
     ],
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-09T07:52:00+04:00"
+    "lastSignIn": "2026-12-09T07:52:00+04:00",
+    "employeeNumber": "E-104210",
+    "grade": "G12"
   },
   {
     "id": "p-ah-admin-2",
@@ -41,7 +43,9 @@
       "ah"
     ],
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-08T13:20:00+04:00"
+    "lastSignIn": "2026-12-08T13:20:00+04:00",
+    "employeeNumber": "E-104247",
+    "grade": "G11"
   },
   {
     "id": "p-khalid",
@@ -63,7 +67,9 @@
       "ah"
     ],
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-08T15:10:00+04:00"
+    "lastSignIn": "2026-12-08T15:10:00+04:00",
+    "employeeNumber": "E-104284",
+    "grade": "G14"
   },
   {
     "id": "p-noura",
@@ -82,7 +88,9 @@
     "adminRole": "platform-admin",
     "avatar": "avatars/uae/noura.svg",
     "homeDomain": "platform",
-    "lastSignIn": "2026-12-09T08:05:00+04:00"
+    "lastSignIn": "2026-12-09T08:05:00+04:00",
+    "employeeNumber": "E-104321",
+    "grade": "G13"
   },
   {
     "id": "p-saeed",
@@ -101,7 +109,9 @@
     "adminRole": "information-security",
     "avatar": "avatars/uae/saeed.svg",
     "homeDomain": "platform",
-    "lastSignIn": "2026-12-07T11:20:00+04:00"
+    "lastSignIn": "2026-12-07T11:20:00+04:00",
+    "employeeNumber": "E-104358",
+    "grade": "G11"
   },
   {
     "id": "p-maitha",
@@ -120,7 +130,9 @@
     "adminRole": "auditor",
     "avatar": "avatars/uae/maitha.svg",
     "homeDomain": "platform",
-    "lastSignIn": "2026-12-02T09:40:00+04:00"
+    "lastSignIn": "2026-12-02T09:40:00+04:00",
+    "employeeNumber": "E-104395",
+    "grade": "G12"
   },
   {
     "id": "p-salem",
@@ -139,7 +151,9 @@
     "adminRole": "delegation-officer",
     "avatar": "avatars/uae/salem.svg",
     "homeDomain": "platform",
-    "lastSignIn": "2026-12-08T10:00:00+04:00"
+    "lastSignIn": "2026-12-08T10:00:00+04:00",
+    "employeeNumber": "E-104432",
+    "grade": "G9"
   },
   {
     "id": "p-omar",
@@ -157,7 +171,9 @@
     "udpCid": null,
     "avatar": "avatars/uae/omar.svg",
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-09T06:58:00+04:00"
+    "lastSignIn": "2026-12-09T06:58:00+04:00",
+    "employeeNumber": "E-104469",
+    "grade": "G10"
   },
   {
     "id": "p-hamad",
@@ -175,7 +191,9 @@
     "udpCid": null,
     "avatar": "avatars/uae/hamad.svg",
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-06T13:15:00+04:00"
+    "lastSignIn": "2026-12-06T13:15:00+04:00",
+    "employeeNumber": "E-104506",
+    "grade": "G8"
   },
   {
     "id": "p-mariam",
@@ -193,7 +211,9 @@
     "udpCid": null,
     "avatar": "avatars/uae/mariam.svg",
     "homeDomain": "ins",
-    "lastSignIn": "2026-12-08T08:30:00+04:00"
+    "lastSignIn": "2026-12-08T08:30:00+04:00",
+    "employeeNumber": "E-104543",
+    "grade": "G9"
   },
   {
     "id": "p-ahmed",
@@ -364,7 +384,9 @@
       "ins"
     ],
     "homeDomain": "ins",
-    "lastSignIn": "2026-12-09T07:30:00+04:00"
+    "lastSignIn": "2026-12-09T07:30:00+04:00",
+    "employeeNumber": "E-104580",
+    "grade": "G11"
   },
   {
     "id": "p-rashed",
@@ -381,7 +403,9 @@
     "oid": "oid:8b52",
     "udpCid": null,
     "homeDomain": "ah",
-    "lastSignIn": "2026-12-08T09:12:00+04:00"
+    "lastSignIn": "2026-12-08T09:12:00+04:00",
+    "employeeNumber": "E-104617",
+    "grade": "G10"
   },
   {
     "id": "p-shamma",
@@ -398,7 +422,9 @@
     "oid": "oid:8c63",
     "udpCid": null,
     "homeDomain": "ins",
-    "lastSignIn": null
+    "lastSignIn": null,
+    "employeeNumber": "E-104654",
+    "grade": "G8"
   },
   {
     "id": "p-obaid",
@@ -415,6 +441,28 @@
     "oid": "oid:8d74",
     "udpCid": null,
     "homeDomain": "ins",
-    "lastSignIn": "2026-12-09T07:05:00+04:00"
+    "lastSignIn": "2026-12-09T07:05:00+04:00",
+    "employeeNumber": "E-104691",
+    "grade": "G9"
+  },
+  {
+    "id": "p-arjun",
+    "name": "Arjun Nair",
+    "population": "staff",
+    "userTypeId": "1",
+    "provider": "dge-entra-id",
+    "assurance": "mfa",
+    "title": "Food safety consultant (contractor)",
+    "orgUnit": "Inspection, Abu Dhabi",
+    "region": "abu-dhabi",
+    "customerType": null,
+    "platformRoles": [],
+    "oid": "oid:c2e9",
+    "udpCid": null,
+    "homeDomain": "ins",
+    "lastSignIn": "2026-12-08T09:30:00+04:00",
+    "workforce": "contractor",
+    "sponsorId": "p-ali",
+    "contractEnd": "2027-02-28"
   }
 ]
