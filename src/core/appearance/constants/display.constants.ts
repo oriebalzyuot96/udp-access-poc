@@ -13,7 +13,7 @@ export const DEFAULT_DISPLAY: DisplaySettings = {
   motion: MotionPreference.System,
   readableFont: Toggle.Off,
   cairoFont: Toggle.Off,
-  darkSurface: DarkSurface.Navy,
+  darkSurface: DarkSurface.Graphite,
   underlineLinks: Toggle.Off,
   spacing: ReadingSpacing.Normal,
   cursor: CursorSize.Normal,
