@@ -224,5 +224,17 @@
       "internal"
     ],
     "shareable": false
+  },
+  {
+    "key": "platform:reference:read",
+    "resource": "platform:reference",
+    "action": "read",
+    "name": "Read reference data (code lists, species, regions, facility types)",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ],
+    "shareable": true
   }
 ]

@@ -162,7 +162,8 @@
     ],
     "extra": [
       "ah:farm:read-owner-id",
-      "ah:farm:read-contact"
+      "ah:farm:read-contact",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "كل متعامل مسجّل الدخول: مزارعه وتصاريحه.",
@@ -176,6 +177,10 @@
       {
         "permission": "ah:farm:read-contact",
         "note": "يرى المالك هاتف التواصل في سجل مزرعته (FR-DP-05)."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -195,7 +200,8 @@
     ],
     "extra": [
       "ah:farm:read-owner-id",
-      "ah:farm:read-contact"
+      "ah:farm:read-contact",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "يتصرف عن المنشأة بصفته المفوَّض بالتوقيع.",
@@ -209,6 +215,10 @@
       {
         "permission": "ah:farm:read-contact",
         "note": "يرى المالك هاتف التواصل في سجل مزرعته (FR-DP-05)."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -226,7 +236,8 @@
       "ah.view-farm"
     ],
     "extra": [
-      "ah:farm:update"
+      "ah:farm:update",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "يدير مزارع المنشأة.",
@@ -236,6 +247,10 @@
       {
         "permission": "ah:farm:update",
         "note": "يحدّث المدير بيانات المزرعة."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -252,12 +267,19 @@
     "tasks": [
       "ah.view-farm"
     ],
-    "extra": [],
+    "extra": [
+      "platform:reference:read"
+    ],
     "createdBy": "p-khalid",
     "summary": "يعمل في مزارع المنشأة: يطّلع عليها دون أن يعدّلها.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]
@@ -324,13 +346,20 @@
       "ah.view-farm",
       "ah.manage-farm"
     ],
-    "extra": [],
+    "extra": [
+      "platform:reference:read"
+    ],
     "createdBy": "p-noura",
     "baseId": "r-est-farm-manager",
     "summary": "يدير مزارع المنشأة، بما في ذلك نقل الملكية.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]

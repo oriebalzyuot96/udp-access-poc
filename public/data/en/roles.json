@@ -162,7 +162,8 @@
     ],
     "extra": [
       "ah:farm:read-owner-id",
-      "ah:farm:read-contact"
+      "ah:farm:read-contact",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "Every signed-in customer: their own farms and permits.",
@@ -176,6 +177,10 @@
       {
         "permission": "ah:farm:read-contact",
         "note": "The owner sees the contact phone on their own farm record (FR-DP-05)."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -195,7 +200,8 @@
     ],
     "extra": [
       "ah:farm:read-owner-id",
-      "ah:farm:read-contact"
+      "ah:farm:read-contact",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "Acts for an establishment as its signatory.",
@@ -209,6 +215,10 @@
       {
         "permission": "ah:farm:read-contact",
         "note": "The owner sees the contact phone on their own farm record (FR-DP-05)."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -226,7 +236,8 @@
       "ah.view-farm"
     ],
     "extra": [
-      "ah:farm:update"
+      "ah:farm:update",
+      "platform:reference:read"
     ],
     "createdBy": "p-khalid",
     "summary": "Runs the farms of an establishment.",
@@ -236,6 +247,10 @@
       {
         "permission": "ah:farm:update",
         "note": "Managers keep the farm details up to date."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
       }
     ],
     "policies": [
@@ -252,12 +267,19 @@
     "tasks": [
       "ah.view-farm"
     ],
-    "extra": [],
+    "extra": [
+      "platform:reference:read"
+    ],
     "createdBy": "p-khalid",
     "summary": "Works on the farms of an establishment: can view them, not change them.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]
@@ -324,13 +346,20 @@
       "ah.view-farm",
       "ah.manage-farm"
     ],
-    "extra": [],
+    "extra": [
+      "platform:reference:read"
+    ],
     "createdBy": "p-noura",
     "baseId": "r-est-farm-manager",
     "summary": "Runs the farms of an establishment, including transfers.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]

@@ -52,4 +52,6 @@ module.exports = [
 ['audit.mode.emergency','Emergency access','وصول طارئ'],
 ['export.overLimit','This export has {rows} rows; your role may export up to {limit} at once. A larger extract needs approval: ask your domain owner (FR-DP-07).','يحتوي هذا التصدير على {rows} صفًا، ويسمح دورك بتصدير {limit} صف كحد أقصى في المرة الواحدة. الاستخراج الأكبر يحتاج اعتمادًا: اطلبه من مالك النطاق (FR-DP-07).'],
 ['export.alert','{count} exports in 10 minutes: Information Security has been alerted (FR-DP-07).','{count} عمليات تصدير خلال 10 دقائق: أُبلغ أمن المعلومات (FR-DP-07).'],
+['builder.composite.covered','{task} is a composite operation: holding it grants nothing by itself. It needs {needs}, and this role covers them (AS-CMP-03).','{task} عملية مركّبة: امتلاكها لا يمنح شيئًا بذاته. تحتاج {needs}، وهذا الدور يغطيها (AS-CMP-03).'],
+['builder.composite.missing','{task} is a composite operation, but this role does not cover {missing}: the owning domain has not approved sharing it. Holding the operation will not grant it (AS-CMP-03).','{task} عملية مركّبة، لكن هذا الدور لا يغطي {missing}: لم يعتمد النطاق المالك مشاركتها. امتلاك العملية لن يمنحها (AS-CMP-03).'],
 ];

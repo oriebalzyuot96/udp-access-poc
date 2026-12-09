@@ -224,5 +224,17 @@
       "internal"
     ],
     "shareable": false
+  },
+  {
+    "key": "platform:reference:read",
+    "resource": "platform:reference",
+    "action": "read",
+    "name": "قراءة البيانات المرجعية (قوائم الرموز والأنواع والمناطق وأنواع المنشآت)",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ],
+    "shareable": true
   }
 ]

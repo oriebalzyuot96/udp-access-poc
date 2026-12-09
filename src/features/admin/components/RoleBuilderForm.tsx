@@ -1,3 +1,4 @@
+import { RoleCompositeCoverage } from './RoleCompositeCoverage';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAppearance } from '../../../core/appearance/providers/AppearanceProvider';
@@ -308,6 +309,7 @@ export function RoleBuilderForm() {
               disabled={!editable}
             />
             {tried && draft.tasks.length === 0 && <UiInlineAlert tone={UiTone.Danger} live>{t('builder.tasksError')}</UiInlineAlert>}
+            <RoleCompositeCoverage taskIds={draft.tasks} />
           </UiSection>
 
           <RoleOpensSection analysis={analysis} />

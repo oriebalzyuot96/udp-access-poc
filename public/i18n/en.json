@@ -771,7 +771,11 @@
     "makerChecker2": "You prepare the role; a second administrator approves it, and Information Security too when the path needs it. You cannot approve your own role.",
     "openApproval": "Open the approval",
     "changesRequested": "Changes were requested: “{note}”. Change the draft and submit it again.",
-    "newVersionOf": "Version {version}: when approved, it replaces the published version."
+    "newVersionOf": "Version {version}: when approved, it replaces the published version.",
+    "composite": {
+      "covered": "{task} is a composite operation: holding it grants nothing by itself. It needs {needs}, and this role covers them (AS-CMP-03).",
+      "missing": "{task} is a composite operation, but this role does not cover {missing}: the owning domain has not approved sharing it. Holding the operation will not grant it (AS-CMP-03)."
+    }
   },
   "noPage": {
     "title": "Not part of your role",

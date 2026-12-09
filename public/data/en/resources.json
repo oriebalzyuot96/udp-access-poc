@@ -235,5 +235,17 @@
         "policies": []
       }
     ]
+  },
+  {
+    "key": "platform:reference",
+    "domain": "platform",
+    "name": "Reference data",
+    "owned": false,
+    "fields": [],
+    "service": "authorization-svc",
+    "owner": null,
+    "parent": null,
+    "publicReference": true,
+    "attributes": []
   }
 ]
