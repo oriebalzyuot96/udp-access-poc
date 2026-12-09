@@ -70,6 +70,9 @@
 }
 
 .ui-toolbar {
+  // Above the table so the calendar and drop-down lists open over the rows.
+  position: relative;
+  z-index: 5;
   @include stack(3);
   min-inline-size: 0;
 
@@ -157,7 +160,7 @@
     gap: space(2);
     max-inline-size: 34rem;
 
-    > .ui-date {
+    > .ui-dp {
       flex: 1;
     }
   }

@@ -1,0 +1,301 @@
+@use 'abstracts' as *;
+
+// After the mashroo3hub picker: a pill field, then a rounded pop-up with round nav buttons and a day grid.
+.ui-dp {
+  @include stack(1);
+  position: relative;
+  min-inline-size: 0;
+
+  &__label {
+    @include text(13, 600);
+    color: color(text-muted);
+  }
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__trigger {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    inline-size: 100%;
+    min-block-size: size(tap);
+    padding-inline: space(3) calc(#{space(3)} + 1.75rem);
+    color: color(text);
+    text-align: start;
+    background: color(surface);
+    border: var(--border-width) solid color(border-strong);
+    border-radius: radius(pill);
+    cursor: pointer;
+    @include transition(border-color, box-shadow);
+
+    &:hover {
+      border-color: color(primary);
+    }
+
+    &:focus-visible,
+    .ui-dp.is-open & {
+      outline: none;
+      border-color: color(primary);
+      box-shadow: 0 0 0 var(--focus-width) color(focus-halo);
+    }
+
+    &.is-empty .ui-dp__value {
+      color: color(text-muted);
+    }
+  }
+
+  &__icon {
+    flex: none;
+    color: color(primary);
+  }
+
+  &__value {
+    flex: 1;
+    @include truncate;
+  }
+
+  &__chevron {
+    position: absolute;
+    inset-inline-end: space(3);
+    color: color(text-muted);
+  }
+
+  &__clear {
+    @include reset-button;
+    @include flex-center;
+    @include focus-visible;
+    position: absolute;
+    inset-inline-end: space(2);
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: color(text-muted);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover {
+      color: color(danger);
+      background: color(surface-2);
+    }
+  }
+
+  &__panel {
+    @include panel-surface;
+    position: absolute;
+    z-index: 30;
+    inset-block-start: calc(100% + #{space(1)});
+    inset-inline-start: 0;
+    inline-size: 20.75rem;
+    max-inline-size: calc(100vw - 2rem);
+    padding: space(4) space(4) space(3);
+    border-radius: radius(lg);
+    transform-origin: top center;
+    animation: ui-dp-pop calc(180ms * var(--motion, 1)) ease-out;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+    margin-block-end: space(3);
+  }
+
+  &__nav-btn {
+    @include reset-button;
+    @include flex-center;
+    @include focus-visible;
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    color: color(text);
+    border: var(--border-width) solid color(border);
+    border-radius: 50%;
+    cursor: pointer;
+    @include transition(background-color, border-color, color);
+
+    &:hover {
+      color: color(primary);
+      border-color: color(primary);
+      background: color(primary-soft);
+    }
+  }
+
+  &__title {
+    @include reset-button;
+    @include focus-visible;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: space(1);
+    min-block-size: 2.25rem;
+    padding-inline: space(3);
+    @include text(16, 700);
+    color: color(text);
+    border-radius: radius(btn);
+    cursor: pointer;
+
+    &:hover {
+      color: color(primary);
+      background: color(primary-soft);
+    }
+
+    &.is-static {
+      cursor: default;
+
+      &:hover {
+        color: color(text);
+        background: none;
+      }
+    }
+  }
+
+  &__weekdays,
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  &__weekday {
+    padding-block: space(1);
+    @include text(12, 600);
+    text-align: center;
+    color: color(text-muted);
+  }
+
+  &__days {
+    animation: ui-dp-fade calc(160ms * var(--motion, 1)) ease-out;
+  }
+
+  &__day {
+    @include reset-button;
+    @include flex-center;
+    @include focus-visible(-1px);
+    aspect-ratio: 1;
+    @include text(14, 500);
+    color: color(text);
+    border-radius: 50%;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    @include transition(background-color, color);
+
+    &:hover:not(:disabled) {
+      background: color(primary-soft);
+      color: color(primary);
+    }
+
+    &.is-other {
+      color: color(text-muted);
+      opacity: 0.55;
+    }
+
+    &.is-today {
+      box-shadow: inset 0 0 0 1.5px color(primary);
+      color: color(primary);
+      font-weight: 700;
+    }
+
+    &.is-selected,
+    &.is-selected:hover {
+      background: color(primary);
+      color: color(primary-text);
+      opacity: 1;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  &__picks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: space(2);
+    animation: ui-dp-fade calc(160ms * var(--motion, 1)) ease-out;
+  }
+
+  &__pick {
+    @include reset-button;
+    @include focus-visible;
+    min-block-size: 2.75rem;
+    @include text(14, 500);
+    color: color(text);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(btn);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+      color: color(primary);
+      border-color: color(primary);
+      background: color(primary-soft);
+    }
+
+    &.is-current {
+      color: color(primary-text);
+      background: color(primary);
+      border-color: color(primary);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+    margin-block-start: space(3);
+    padding-block-start: space(3);
+    border-block-start: var(--border-width) solid color(border);
+  }
+
+  &__quick {
+    @include reset-button;
+    @include focus-visible;
+    min-block-size: 2rem;
+    padding-inline: space(3);
+    @include text(13, 600);
+    color: color(text-muted);
+    border-radius: radius(btn);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: color(danger);
+      background: color(surface-2);
+    }
+
+    &.is-primary {
+      color: color(primary);
+      background: color(primary-soft);
+
+      &:hover:not(:disabled) {
+        color: color(primary);
+        background: color(primary-soft);
+        filter: brightness(0.97);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@keyframes ui-dp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes ui-dp-fade {
+  from {
+    opacity: 0;
+  }
+}

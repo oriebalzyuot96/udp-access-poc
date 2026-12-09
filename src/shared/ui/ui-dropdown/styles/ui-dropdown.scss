@@ -1,8 +1,8 @@
 @use 'abstracts' as *;
 
-// Shared by the drop-down and the date field: the same height, border and focus as the search field.
 .ui-dropdown {
   @include stack(1);
+  position: relative;
   min-inline-size: 0;
 
   &__label {
@@ -10,41 +10,103 @@
     color: color(text-muted);
   }
 
-  &__control {
-    position: relative;
+  &__button {
+    @include reset-button;
     display: flex;
     align-items: center;
-  }
-
-  &__select {
-    appearance: none;
+    gap: space(2);
     inline-size: 100%;
     min-block-size: size(tap);
-    padding-inline: space(4) calc(#{space(3)} * 2 + 1rem);
+    padding-inline: space(4) space(3);
     color: color(text);
-    font: inherit;
+    text-align: start;
     background: color(surface);
     border: var(--border-width) solid color(border-strong);
     border-radius: radius(pill);
     cursor: pointer;
-    @include truncate;
     @include transition(border-color, box-shadow);
 
     &:hover {
       border-color: color(primary);
     }
 
-    &:focus-visible {
+    &:focus-visible,
+    .ui-dropdown.is-open > & {
       outline: none;
       border-color: color(primary);
       box-shadow: 0 0 0 var(--focus-width) color(focus-halo);
     }
+
+    &.is-empty .ui-dropdown__value {
+      color: color(text-muted);
+    }
+  }
+
+  &__value {
+    flex: 1;
+    @include truncate;
   }
 
   &__chevron {
-    position: absolute;
-    inset-inline-end: space(3);
+    flex: none;
     color: color(text-muted);
-    pointer-events: none;
+    @include transition(transform);
+
+    .ui-dropdown.is-open & {
+      transform: rotate(180deg);
+      color: color(primary);
+    }
+  }
+
+  &__list {
+    @include reset-list;
+    @include panel-surface;
+    position: absolute;
+    z-index: 30;
+    inset-block-start: calc(100% + #{space(1)});
+    inset-inline: 0;
+    max-block-size: 16rem;
+    padding: space(1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: radius(lg);
+    animation: ui-dropdown-in calc(160ms * var(--motion, 1)) ease-out;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    min-block-size: 2.5rem;
+    padding-inline: space(3);
+    @include text(14);
+    color: color(text);
+    border-radius: radius(btn);
+    cursor: pointer;
+
+    &.is-active {
+      background: color(surface-2);
+    }
+
+    &.is-chosen {
+      color: color(primary);
+      font-weight: 600;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    @include truncate;
+  }
+
+  &__tick {
+    flex: none;
+  }
+}
+
+@keyframes ui-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
   }
 }

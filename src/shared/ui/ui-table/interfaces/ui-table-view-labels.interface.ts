@@ -1,3 +1,5 @@
+import type { UiDatePickerLabels } from '../../ui-date-picker/interfaces/ui-date-picker-labels.interface';
+
 export interface UiTableViewLabels {
   /** Names the table / cards switch for screen readers. */
   group: string;
@@ -21,6 +23,10 @@ export interface UiTableViewLabels {
   /** The ends of a date range. */
   from: string;
   to: string;
+  /** The date picker's own texts. */
+  date: UiDatePickerLabels;
+  /** Language for month and day names. */
+  locale: string;
   clearFilters: string;
   /** "Showing {shown} of {total}". */
   results: string;

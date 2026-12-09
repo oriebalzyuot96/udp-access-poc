@@ -441,6 +441,16 @@
     "results": "عرض {shown} من {total}",
     "noResults": "لا توجد نتائج. غيّر البحث أو امسح التصفيات."
   },
+  "date": {
+    "placeholder": "اختر تاريخًا",
+    "calendar": "التقويم",
+    "previous": "السابق",
+    "next": "التالي",
+    "chooseMonth": "اختر شهرًا",
+    "chooseYear": "اختر سنة",
+    "today": "اليوم",
+    "clear": "مسح"
+  },
   "services": {
     "stats": "الخدمات في لمحة",
     "stat": {

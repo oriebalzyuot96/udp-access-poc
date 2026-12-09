@@ -22,12 +22,19 @@ interface DataTableProps<T> {
 
 /** The table every signed-in page uses: the reader picks table or cards once, and it is kept. */
 export function DataTable<T>(props: DataTableProps<T>) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [view, setView] = useState<UiTableView>(() => (storage.read<UiTableView>(StorageKey.TableView) === UiTableView.Cards ? UiTableView.Cards : UiTableView.Table));
   const change = (next: UiTableView): void => {
     setView(next);
     storage.write(StorageKey.TableView, next);
   };
-  const labels = Object.fromEntries(LABELS.map(([field, key]) => [field, t(key)])) as unknown as UiTableViewLabels;
+  const labels = {
+    ...Object.fromEntries(LABELS.map(([field, key]) => [field, t(key)])),
+    locale: lang,
+    date: {
+      placeholder: t('date.placeholder'), calendar: t('date.calendar'), previous: t('date.previous'), next: t('date.next'),
+      chooseMonth: t('date.chooseMonth'), chooseYear: t('date.chooseYear'), today: t('date.today'), clear: t('date.clear'),
+    },
+  } as unknown as UiTableViewLabels;
   return <UiTable<T> {...props} view={view} onViewChange={change} viewLabels={labels} />;
 }

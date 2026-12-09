@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { UiDateField } from '../../ui-date-field/components/UiDateField';
+import { UiDatePicker } from '../../ui-date-picker/components/UiDatePicker';
 import { UiDropdown } from '../../ui-dropdown/components/UiDropdown';
 import { UiButton } from '../../ui-button/components/UiButton';
 import { UiButtonVariant } from '../../ui-button/enums/ui-button-variant.enum';
@@ -45,9 +45,9 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
                   <fieldset key={f.columnId} className="ui-toolbar__field ui-toolbar__field--range">
                     <legend>{f.header}</legend>
                     <div className="ui-toolbar__range">
-                      <UiDateField label={`${f.header}: ${labels.from}`} showLabel={false} value={range.from} max={range.to || undefined} onChange={(from) => p.onDate(f.columnId, { ...range, from })} />
+                      <UiDatePicker label={`${f.header}: ${labels.from}`} showLabel={false} labels={{ ...labels.date, placeholder: labels.from }} locale={labels.locale} value={range.from} max={range.to || undefined} onChange={(from) => p.onDate(f.columnId, { ...range, from })} />
                       <span aria-hidden="true" className="ui-toolbar__dash">–</span>
-                      <UiDateField label={`${f.header}: ${labels.to}`} showLabel={false} value={range.to} min={range.from || undefined} onChange={(to) => p.onDate(f.columnId, { ...range, to })} />
+                      <UiDatePicker label={`${f.header}: ${labels.to}`} showLabel={false} labels={{ ...labels.date, placeholder: labels.to }} locale={labels.locale} value={range.to} min={range.from || undefined} onChange={(to) => p.onDate(f.columnId, { ...range, to })} />
                     </div>
                   </fieldset>
                 );

@@ -441,6 +441,16 @@
     "results": "Showing {shown} of {total}",
     "noResults": "Nothing matches. Change the search or clear the filters."
   },
+  "date": {
+    "placeholder": "Choose a date",
+    "calendar": "Calendar",
+    "previous": "Previous",
+    "next": "Next",
+    "chooseMonth": "choose a month",
+    "chooseYear": "choose a year",
+    "today": "Today",
+    "clear": "Clear"
+  },
   "services": {
     "stats": "Services at a glance",
     "stat": {
