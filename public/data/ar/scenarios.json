@@ -1368,6 +1368,58 @@
             "text": "اليوم 31: ينتهي المنح وتختفي المنشأة من قائمة سارة."
           }
         ]
+      },
+      {
+        "id": "co-owners",
+        "label": "الملاك الشركاء وتغيير الملكية",
+        "outcome": {
+          "tone": "warning",
+          "text": "لا يتغير مالك سجل له عدة ملاك إلا بعد تأكيد كل مالك شريك (AS-OWN-07)."
+        },
+        "steps": [
+          {
+            "from": "registry",
+            "to": "api",
+            "kind": "info",
+            "text": "للسجل FARM-118 مالكان: أحمد ويوسف.",
+            "data": {
+              "owners": "p-ahmed, p-yousef"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "check",
+            "text": "يبدأ أحمد نقل ملكية FARM-118 إلى مشترٍ.",
+            "data": {
+              "action": "ah:farm:transfer"
+            }
+          },
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "check",
+            "text": "الخطوة 6: أحمد مالك فيحق له البدء، وقاعدة العمل تطلب تأكيد كل مالك شريك."
+          },
+          {
+            "from": "api",
+            "to": "user",
+            "kind": "wait",
+            "text": "ينتظر النقل: لم يؤكد يوسف بعد.",
+            "data": {
+              "confirmed": "1 of 2"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "ok",
+            "text": "يؤكد يوسف في UAE PASS: يكتمل النقل ويُسجَّل التأكيدان في التدقيق.",
+            "data": {
+              "confirmed": "2 of 2"
+            }
+          }
+        ]
       }
     ]
   },

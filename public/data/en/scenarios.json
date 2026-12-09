@@ -1368,6 +1368,58 @@
             "text": "Day 31: the grant ends and the establishment disappears from Sara’s list."
           }
         ]
+      },
+      {
+        "id": "co-owners",
+        "label": "Co-owners and an ownership change",
+        "outcome": {
+          "tone": "warning",
+          "text": "A record with several owners changes owner only when every co-owner confirms (AS-OWN-07)."
+        },
+        "steps": [
+          {
+            "from": "registry",
+            "to": "api",
+            "kind": "info",
+            "text": "FARM-118 has two owners: Ahmed and Yousef.",
+            "data": {
+              "owners": "p-ahmed, p-yousef"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "check",
+            "text": "Ahmed starts the transfer of FARM-118 to a buyer.",
+            "data": {
+              "action": "ah:farm:transfer"
+            }
+          },
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "check",
+            "text": "Step 6: Ahmed is an owner, so he may start it; the business rule asks every co-owner to confirm."
+          },
+          {
+            "from": "api",
+            "to": "user",
+            "kind": "wait",
+            "text": "The transfer waits: Yousef has not confirmed yet.",
+            "data": {
+              "confirmed": "1 of 2"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "ok",
+            "text": "Yousef confirms in UAE PASS: the transfer completes and both confirmations are audited.",
+            "data": {
+              "confirmed": "2 of 2"
+            }
+          }
+        ]
       }
     ]
   },

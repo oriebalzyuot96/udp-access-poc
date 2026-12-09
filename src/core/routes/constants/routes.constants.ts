@@ -113,6 +113,12 @@ export const ROUTES: AppRoute[] = [
     page: page(() => import('../../../features/portal/components/MyDataPage'), 'MyDataPage'),
     nav: { label: 'nav.myData', icon: IconName.User },
   },
+  {
+    path: RoutePath.Representatives,
+    area: RouteArea.Portal,
+    page: page(() => import('../../../features/portal/components/RepresentativesPage'), 'RepresentativesPage'),
+    nav: { label: 'nav.representatives', icon: IconName.Users },
+  },
   { path: RoutePath.LocalApp, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/LocalAppPage'), 'LocalAppPage') },
   { path: RoutePath.ChooseEstablishment, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/ChooseEstablishmentPage'), 'ChooseEstablishmentPage') },
   {

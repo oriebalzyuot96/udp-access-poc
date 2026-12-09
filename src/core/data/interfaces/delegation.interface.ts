@@ -10,4 +10,6 @@ export interface Delegation {
   roleId: string;
   status: DelegationStatus;
   validUntil: string;
+  /** The case in the Delegation service (B-17). */
+  caseRef?: string;
 }

@@ -41,7 +41,8 @@
     "birthright": "Birthright rules",
     "portalGroups": "Portal groups",
     "reports": "Reports",
-    "myData": "My data"
+    "myData": "My data",
+    "representatives": "Representatives"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -2731,6 +2732,55 @@
       "withdraw": "Withdraw consent",
       "withdrawnToast": "Consent withdrawn: {partner} no longer receives your data.",
       "note": "A share on a legal basis cannot be stopped here; ask ADAFSA if you think it is wrong."
+    }
+  },
+  "reps": {
+    "title": "Representatives of the establishment",
+    "lead": "Give other verified persons the Agent or Administrator role for this establishment, limited to a service and an end date, and revoke it.",
+    "chooseFirst": "Choose the establishment you act for first.",
+    "choose": "Choose establishment",
+    "for": "For {establishment}",
+    "grantTitle": "Give a role",
+    "grantLead": "Only verified UAE PASS users can be given a role. An Agent is limited to one service; an Administrator may give roles too.",
+    "field": {
+      "who": "Person",
+      "whoEmpty": "Choose a person",
+      "role": "Role",
+      "service": "Limited to",
+      "days": "For"
+    },
+    "days": "{count} days",
+    "role": {
+      "agent": "Agent",
+      "administrator": "Establishment administrator"
+    },
+    "service": {
+      "all": "Every service",
+      "permits": "Import permits",
+      "viewFarm": "View farms",
+      "manageFarm": "Manage farms"
+    },
+    "grant": "Give the role",
+    "error": {
+      "who": "Choose the person."
+    },
+    "granted": {
+      "_": "{name} has the role until {until}.",
+      "title": "Roles given here"
+    },
+    "revoked": "{name} no longer has the role.",
+    "notOwner": "Only the owner (signatory) or an establishment administrator may give roles.",
+    "none": "No role given yet.",
+    "col": {
+      "until": "Until",
+      "action": "Action",
+      "capacity": "Capacity",
+      "case": "Delegation case"
+    },
+    "revoke": "Revoke",
+    "fromService": {
+      "title": "From the Delegation service",
+      "lead": "Read-only here: these come from the Delegation service and are changed there."
     }
   }
 }
