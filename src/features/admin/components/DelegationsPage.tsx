@@ -31,7 +31,7 @@ export function DelegationsPage() {
           },
           { id: 'capacity', header: t('delegations.capacity'), cell: (d) => local(d.capacity) },
           { id: 'role', header: t('delegations.role'), cell: (d) => <UiTag>{d.roleId}</UiTag> },
-          { id: 'until', header: t('delegations.until'), cell: (d) => formatDate(d.validUntil) },
+          { id: 'until', header: t('delegations.until'), dateValue: (d) => d.validUntil, cell: (d) => formatDate(d.validUntil) },
           {
             id: 'status', primary: true,
             header: t('delegations.status'),

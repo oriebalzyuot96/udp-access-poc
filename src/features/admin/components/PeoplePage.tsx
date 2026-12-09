@@ -96,7 +96,7 @@ export function PersonPage() {
                     cell: (a) => (a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(t('common.listSeparator'))),
                   },
                   { id: 'source', header: t('person.source'), cell: (a) => <UiBadge tone={UiTone.Info}>{t(SOURCE_LABEL[a.source])}</UiBadge> },
-                  { id: 'until', header: t('person.until'), cell: (a) => (a.end ? formatDate(a.end) : t('person.noEnd')) },
+                  { id: 'until', header: t('person.until'), dateValue: (a) => a.end, cell: (a) => (a.end ? formatDate(a.end) : t('person.noEnd')) },
                 ]}
               />
             )}

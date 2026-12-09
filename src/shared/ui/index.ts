@@ -31,6 +31,8 @@ export { UiRadioGroup } from './ui-radio-group/components/UiRadioGroup';
 export { UiRadioLayout } from './ui-radio-group/enums/ui-radio-layout.enum';
 export type { UiRadioOption } from './ui-radio-group/interfaces/ui-radio-option.interface';
 export { UiSelect } from './ui-select/components/UiSelect';
+export { UiDropdown } from './ui-dropdown/components/UiDropdown';
+export { UiDateField } from './ui-date-field/components/UiDateField';
 export type { UiSelectOption } from './ui-select/interfaces/ui-select-option.interface';
 export { UiTabs } from './ui-tabs/components/UiTabs';
 export type { UiTab } from './ui-tabs/interfaces/ui-tab.interface';

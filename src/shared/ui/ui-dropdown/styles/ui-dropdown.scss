@@ -1,0 +1,50 @@
+@use 'abstracts' as *;
+
+// Shared by the drop-down and the date field: the same height, border and focus as the search field.
+.ui-dropdown {
+  @include stack(1);
+  min-inline-size: 0;
+
+  &__label {
+    @include text(13, 600);
+    color: color(text-muted);
+  }
+
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__select {
+    appearance: none;
+    inline-size: 100%;
+    min-block-size: size(tap);
+    padding-inline: space(4) calc(#{space(3)} * 2 + 1rem);
+    color: color(text);
+    font: inherit;
+    background: color(surface);
+    border: var(--border-width) solid color(border-strong);
+    border-radius: radius(pill);
+    cursor: pointer;
+    @include truncate;
+    @include transition(border-color, box-shadow);
+
+    &:hover {
+      border-color: color(primary);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: color(primary);
+      box-shadow: 0 0 0 var(--focus-width) color(focus-halo);
+    }
+  }
+
+  &__chevron {
+    position: absolute;
+    inset-inline-end: space(3);
+    color: color(text-muted);
+    pointer-events: none;
+  }
+}

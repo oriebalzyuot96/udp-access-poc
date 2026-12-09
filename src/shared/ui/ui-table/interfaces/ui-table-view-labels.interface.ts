@@ -16,7 +16,11 @@ export interface UiTableViewLabels {
   clearSearch: string;
   advanced: string;
   byColumn: string;
-  byValue: string;
+  /** The empty choice of a drop-down filter. */
+  all: string;
+  /** The ends of a date range. */
+  from: string;
+  to: string;
   clearFilters: string;
   /** "Showing {shown} of {total}". */
   results: string;

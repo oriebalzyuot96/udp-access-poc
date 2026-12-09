@@ -30,7 +30,7 @@ export function ApiLogTable() {
             { id: 'code', header: t('api.col.code'), cell: (e) => (e.code ? <UiTag>{e.code}</UiTag> : '—') },
             { id: 'flags', header: t('api.col.flags'), cell: (e) => [e.request.meta.silent && t('api.flag.silent'), e.request.meta.retried && t('api.flag.retried')].filter(Boolean).join(' · ') || '—' },
             { id: 'ms', header: t('api.col.ms'), cell: (e) => formatNumber(e.durationMs) },
-            { id: 'at', header: t('api.col.at'), cell: (e) => formatDateTime(e.at) },
+            { id: 'at', header: t('api.col.at'), dateValue: (e) => e.at, cell: (e) => formatDateTime(e.at) },
           ]}
         />
       )}

@@ -150,7 +150,7 @@ function SaviyntView({ initial }: { initial: SaviyntData }) {
           rows={runs}
           rowKey={(r) => r.id}
           columns={[
-            { id: 'at', header: t('saviynt.run.at'), rowHeader: true, sortValue: (r) => r.at, cell: (r) => formatDateTime(r.at) },
+            { id: 'at', header: t('saviynt.run.at'), rowHeader: true, dateValue: (r) => r.at, cell: (r) => formatDateTime(r.at) },
             { id: 'kind', primary: true, header: t('saviynt.run.kind'), cell: (r) => t(RUN_KIND[r.kind]) },
             { id: 'received', header: t('saviynt.run.received'), sortValue: (r) => r.received, cell: (r) => r.received },
             { id: 'changed', header: t('saviynt.run.changed'), sortValue: (r) => r.changed, cell: (r) => r.changed },

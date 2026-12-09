@@ -434,7 +434,9 @@
     "clearSearch": "مسح البحث",
     "advanced": "بحث متقدم",
     "byColumn": "يحتوي على…",
-    "byValue": "فقط",
+    "all": "الكل",
+    "from": "من",
+    "to": "إلى",
     "clearFilters": "مسح كل التصفيات",
     "results": "عرض {shown} من {total}",
     "noResults": "لا توجد نتائج. غيّر البحث أو امسح التصفيات."

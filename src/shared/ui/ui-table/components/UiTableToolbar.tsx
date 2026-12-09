@@ -1,18 +1,20 @@
 import { useId, useState } from 'react';
-import { UiFilterChips } from '../../ui-filter-chips/components/UiFilterChips';
+import { UiDateField } from '../../ui-date-field/components/UiDateField';
+import { UiDropdown } from '../../ui-dropdown/components/UiDropdown';
 import { UiButton } from '../../ui-button/components/UiButton';
 import { UiButtonVariant } from '../../ui-button/enums/ui-button-variant.enum';
 import { UiButtonSize } from '../../ui-button/enums/ui-button-size.enum';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
 import { UiSearchField } from '../../ui-search-field/components/UiSearchField';
 import { UiSwitch } from '../../ui-switch/components/UiSwitch';
+import { UiTableFilterKind } from '../enums/ui-table-filter-kind.enum';
 import { UiTableView } from '../enums/ui-table-view.enum';
 import { UiColumnPicker } from './UiColumnPicker';
 import type { UiTableToolbarProps } from '../interfaces/ui-table-toolbar-props.interface';
 
-const EMPTY: ReadonlySet<string> = new Set();
+const NO_RANGE = { from: '', to: '' };
 
-/** Search, advanced filters (per column and per value), the column picker and the table / cards switch. */
+/** Search, advanced filters (one per column: date range, drop-down or text), the column picker and the table / cards switch. */
 export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
   const { labels } = p;
   const panelId = useId();
@@ -36,16 +38,35 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
       {advanced && (
         <div id={panelId} className="ui-toolbar__panel">
           <div className="ui-toolbar__fields">
-            {p.columns.map((c) => (
-              <div key={c.id} className="ui-toolbar__field">
-                <span aria-hidden="true">{c.header}</span>
-                <UiSearchField label={c.header} placeholder={labels.byColumn} clearLabel={labels.clearSearch} value={p.columnText[c.id] ?? ''} onChange={(v) => p.onColumnText(c.id, v)} />
-              </div>
-            ))}
+            {p.filters.map((f) => {
+              if (f.kind === UiTableFilterKind.Date) {
+                const range = p.dates[f.columnId] ?? NO_RANGE;
+                return (
+                  <fieldset key={f.columnId} className="ui-toolbar__field ui-toolbar__field--range">
+                    <legend>{f.header}</legend>
+                    <div className="ui-toolbar__range">
+                      <UiDateField label={`${f.header}: ${labels.from}`} showLabel={false} value={range.from} max={range.to || undefined} onChange={(from) => p.onDate(f.columnId, { ...range, from })} />
+                      <span aria-hidden="true" className="ui-toolbar__dash">–</span>
+                      <UiDateField label={`${f.header}: ${labels.to}`} showLabel={false} value={range.to} min={range.from || undefined} onChange={(to) => p.onDate(f.columnId, { ...range, to })} />
+                    </div>
+                  </fieldset>
+                );
+              }
+              if (f.kind === UiTableFilterKind.Choice) {
+                return (
+                  <div key={f.columnId} className="ui-toolbar__field">
+                    <UiDropdown label={f.header} emptyLabel={labels.all} value={p.choices[f.columnId] ?? ''} options={f.values.map((v) => ({ value: v, label: v }))} onChange={(v) => p.onChoice(f.columnId, v)} />
+                  </div>
+                );
+              }
+              return (
+                <div key={f.columnId} className="ui-toolbar__field">
+                  <span aria-hidden="true">{f.header}</span>
+                  <UiSearchField label={f.header} placeholder={labels.byColumn} clearLabel={labels.clearSearch} value={p.columnText[f.columnId] ?? ''} onChange={(v) => p.onColumnText(f.columnId, v)} />
+                </div>
+              );
+            })}
           </div>
-          {p.valueFilters.map((f) => (
-            <UiFilterChips key={f.columnId} label={`${labels.byValue}: ${f.header}`} options={f.values.map((v) => ({ value: v, label: v }))} selected={p.values[f.columnId] ?? EMPTY} onToggle={(v) => p.onToggleValue(f.columnId, v)} />
-          ))}
         </div>
       )}
 

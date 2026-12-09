@@ -434,7 +434,9 @@
     "clearSearch": "Clear the search",
     "advanced": "Advanced search",
     "byColumn": "Contains…",
-    "byValue": "Only",
+    "all": "All",
+    "from": "From",
+    "to": "To",
     "clearFilters": "Clear all filters",
     "results": "Showing {shown} of {total}",
     "noResults": "Nothing matches. Change the search or clear the filters."

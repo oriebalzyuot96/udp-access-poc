@@ -21,7 +21,7 @@ export function AuditPage() {
           rows={audit}
           rowKey={(e) => e.id}
           columns={[
-            { id: 'at', header: t('audit.at'), rowHeader: true, sortValue: (e) => e.at, cell: (e) => formatDateTime(e.at) },
+            { id: 'at', header: t('audit.at'), rowHeader: true, dateValue: (e) => e.at, cell: (e) => formatDateTime(e.at) },
             { id: 'kind', primary: true, header: t('audit.kind'), cell: (e) => <UiTag>{e.kind}</UiTag> },
             { id: 'actor', header: t('audit.actor'), cell: (e) => local(sel.findPerson(e.actorId)?.name ?? { en: e.actorId, ar: e.actorId }) },
             { id: 'subject', primary: true, header: t('audit.subject'), cell: (e) => <UiTag>{e.subject}</UiTag> },

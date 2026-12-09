@@ -135,7 +135,35 @@
     @include stack(1);
     @include text(13, 600);
     color: color(text-muted);
+    min-inline-size: 0;
+  }
 
+  // A date range takes a whole row: two calendars side by side.
+  &__field--range {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      padding: 0;
+      margin-block-end: space(1);
+    }
+  }
+
+  &__range {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    max-inline-size: 34rem;
+
+    > .ui-date {
+      flex: 1;
+    }
+  }
+
+  &__dash {
+    color: color(text-muted);
   }
 
   &__status {

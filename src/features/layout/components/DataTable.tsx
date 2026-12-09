@@ -10,7 +10,7 @@ const LABELS: [keyof UiTableViewLabels, TranslationKey][] = [
   ['group', 'view.group'], ['table', 'view.table'], ['cards', 'view.cards'], ['columns', 'view.columns'], ['columnsHint', 'view.columnsHint'],
   ['sortBy', 'view.sortBy'], ['ascending', 'view.ascending'], ['descending', 'view.descending'], ['search', 'view.search'],
   ['searchPlaceholder', 'view.searchPlaceholder'], ['clearSearch', 'view.clearSearch'], ['advanced', 'view.advanced'], ['byColumn', 'view.byColumn'],
-  ['byValue', 'view.byValue'], ['clearFilters', 'view.clearFilters'], ['results', 'view.results'], ['noResults', 'view.noResults'],
+  ['all', 'view.all'], ['from', 'view.from'], ['to', 'view.to'], ['clearFilters', 'view.clearFilters'], ['results', 'view.results'], ['noResults', 'view.noResults'],
 ];
 
 interface DataTableProps<T> {
