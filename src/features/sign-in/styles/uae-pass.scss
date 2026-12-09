@@ -194,6 +194,34 @@ $uae-line: #00a36a;
     text-align: center;
   }
 
+  // Number matching: the big number the person taps on the phone.
+  &__match {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(1);
+    padding: space(4);
+    background: #f0fdf4;
+    border: 1px dashed $uae-green;
+    border-radius: 1rem;
+  }
+
+  &__match-label {
+    color: $uae-grey;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__match-code {
+    color: $uae-green;
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    animation: ui-rise calc(var(--motion, 1) * 0.35s) ease-out;
+  }
+
   &__row {
     display: flex;
     justify-content: center;

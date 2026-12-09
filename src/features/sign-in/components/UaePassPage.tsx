@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { prefersReducedMotion } from '../../../core/appearance/services/view-transition.service';
+import { IdentityProvider } from '../../../core/data/enums/identity-provider.enum';
 import { useHttp } from '../../../core/http/providers/HttpProvider';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
@@ -18,6 +19,7 @@ import type { ClassifyResult } from '../interfaces/classify-result.interface';
 import type { ReturnStep } from '../interfaces/return-step.interface';
 import type { UaePassAccount } from '../interfaces/uae-pass-account.interface';
 import { findUaePassAccount } from '../utils/find-uae-pass-account.util';
+import { newNumberChallenge } from '../utils/number-challenge.util';
 import { wait } from '../utils/wait.util';
 import { ReturnSteps } from './ReturnSteps';
 import { TestAccounts } from './TestAccounts';
@@ -27,10 +29,11 @@ import { UaePassPhone } from './UaePassPhone';
 
 const CANCELLED = `${RoutePath.CustomerSignIn}?error=${SignInError.Cancelled}`;
 const TIMED_OUT = `${RoutePath.CustomerSignIn}?error=${SignInError.Timeout}`;
+const WRONG_NUMBER = `${RoutePath.CustomerSignIn}?error=${SignInError.WrongNumber}`;
 
 /**
  * A simulated identity provider page (UAE PASS, SRS-SS-IAMAUTH 5.3): the person types an Emirates ID,
- * email or phone, approves on the phone app and agrees to share data. Back at ADAFSA the real mock API
+ * email or phone, taps on the phone app the number this page shows (number matching), and agrees to share data. Back at ADAFSA the real mock API
  * classifies the customer, then the session opens. No password is ever asked for.
  */
 export function UaePassPage() {
@@ -47,10 +50,25 @@ export function UaePassPage() {
   const [account, setAccount] = useState<UaePassAccount | null>(null);
   const [screen, setScreen] = useState(PhoneScreen.Request);
   const [steps, setSteps] = useState<ReturnStep[]>([]);
+  const [challenge, setChallenge] = useState(newNumberChallenge);
 
   const cancel = useCallback(() => navigate(CANCELLED), [navigate]);
   const timeOut = useCallback(() => navigate(TIMED_OUT), [navigate]);
-  const { left, restart } = useCountdown(APPROVAL_SECONDS, step === UaePassStep.Approve && screen === PhoneScreen.Request, timeOut);
+  const { left, restart: restartCountdown } = useCountdown(APPROVAL_SECONDS, step === UaePassStep.Approve && screen === PhoneScreen.Request, timeOut);
+
+  // Send again: a new number and a fresh countdown.
+  const restart = (): void => {
+    setChallenge(newNumberChallenge());
+    restartCountdown();
+  };
+
+  // The phone: the right number goes on to the consent screen; a wrong one refuses the request.
+  const pickNumber = async (choice: number): Promise<void> => {
+    if (choice === challenge.code) return setScreen(PhoneScreen.Consent);
+    setScreen(PhoneScreen.Wrong);
+    await wait(PHONE_DONE_MS * 2, prefersReducedMotion());
+    navigate(WRONG_NUMBER);
+  };
 
   const person = useMemo(() => (account ? data.people.find((p) => p.id === account.personId) : undefined), [account, data.people]);
 
@@ -61,6 +79,7 @@ export function UaePassPage() {
     if (!found) return setError(t('uaePass.identify.notFound'));
     setError(null);
     setAccount(found);
+    setChallenge(newNumberChallenge());
     setScreen(PhoneScreen.Request);
     setStep(UaePassStep.Approve);
   };
@@ -114,7 +133,7 @@ export function UaePassPage() {
         mark(s.id, ReturnStepState.Done);
       }
       await wait(RETURN_STEP_MS, reduced);
-      if (!stopped) complete(account.personId, `uae-pass ${account.userType}`);
+      if (!stopped) complete(account.personId, `uae-pass ${account.userType}`, { via: IdentityProvider.UaePass, loa: account.userType });
     })();
     return () => {
       stopped = true;
@@ -131,7 +150,19 @@ export function UaePassPage() {
         <div className="uae__step">
           <h1 className="uae__title">{t('uaePass.approve.title')}</h1>
           <p className="uae__lead">{t('uaePass.approve.lead', { phone: `+${account.mobile.slice(0, 3)} ••• ${account.mobile.slice(-4)}` })}</p>
-          <UaePassPhone personName={person ? local(person.name) : ''} screen={screen} seconds={left} onApprove={() => setScreen(PhoneScreen.Consent)} onAllow={() => void allow()} onDecline={cancel} />
+          <div className="uae__match" aria-live="polite">
+            <span className="uae__match-label">{t('uaePass.approve.match')}</span>
+            <span className="uae__match-code" dir="ltr">{challenge.code}</span>
+          </div>
+          <UaePassPhone
+            personName={person ? local(person.name) : ''}
+            screen={screen}
+            seconds={left}
+            choices={challenge.choices}
+            onPick={(n) => void pickNumber(n)}
+            onAllow={() => void allow()}
+            onDecline={cancel}
+          />
           <div className="uae__row">
             <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Rotate} disabled={screen !== PhoneScreen.Request} onClick={restart}>{t('uaePass.approve.resend')}</UiButton>
             <UiButton variant={UiButtonVariant.Ghost} onClick={cancel}>{t('common.cancel')}</UiButton>

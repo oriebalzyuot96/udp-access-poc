@@ -1,31 +1,24 @@
+import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
+import { ActionType } from '../../../core/authz/enums/action-type.enum';
+import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { useState } from 'react';
 import { DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
 import { AssignmentSource } from '../../../core/data/enums/assignment-source.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
-import { IconName, UiBadge, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiKeyValue, UiPageSkeleton, UiRowList, UiSection, UiStatGrid, UiTag, UiTone, useToast } from '../../../shared/ui';
-import { DataTable } from '../../layout/components/DataTable';
+import { IconName, UiBadge, UiButton, UiButtonVariant, UiInlineAlert, UiKeyValue, UiPageSkeleton, UiRowList, UiSection, UiStatGrid, UiTone, useToast } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
 import { BirthrightStatus } from '../enums/birthright-status.enum';
+import { useBirthrightData } from '../hooks/use-birthright-data.hook';
+import { ReconcileFindings } from './ReconcileFindings';
+import { ReconcileRuns } from './ReconcileRuns';
+import { ReconcileSummary } from './ReconcileSummary';
+import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { SaviyntDomainMode } from '../enums/saviynt-domain-mode.enum';
-import { SaviyntFindingKind } from '../enums/saviynt-finding-kind.enum';
 import { SaviyntRunKind } from '../enums/saviynt-run-kind.enum';
 import { useSaviynt } from '../hooks/use-saviynt.hook';
 import type { SaviyntData } from '../interfaces/saviynt-data.interface';
 import type { SaviyntRun } from '../interfaces/saviynt-run.interface';
-
-const FINDING: Record<SaviyntFindingKind, { text: TranslationKey; outcome: TranslationKey; tone: UiTone }> = {
-  [SaviyntFindingKind.NotInSaviynt]: { text: 'saviynt.finding.notInSaviynt', outcome: 'saviynt.outcome.suspended', tone: UiTone.Danger },
-  [SaviyntFindingKind.Added]: { text: 'saviynt.finding.added', outcome: 'saviynt.outcome.added', tone: UiTone.Success },
-  [SaviyntFindingKind.EndDateChanged]: { text: 'saviynt.finding.endDateChanged', outcome: 'saviynt.outcome.updated', tone: UiTone.Info },
-};
-
-const RUN_KIND: Record<SaviyntRunKind, TranslationKey> = {
-  [SaviyntRunKind.Sync]: 'saviynt.kind.sync',
-  [SaviyntRunKind.Reconcile]: 'saviynt.kind.reconcile',
-  [SaviyntRunKind.Birthright]: 'saviynt.kind.birthright',
-};
 
 /**
  * SRS-SS-AUTHZ 5.3, 5.6 and 5.14: DGE Saviynt is the system of record for staff assignments. This page is a
@@ -42,9 +35,11 @@ export function SaviyntPage() {
 }
 
 function SaviyntView({ initial }: { initial: SaviyntData }) {
-  const { t, local, formatDate, formatDateTime } = useI18n();
-  const { data, sel } = useAccessStore();
+  const { t, formatDate, formatDateTime } = useI18n();
+  const { data } = useAccessStore();
+  const birthright = useBirthrightData();
   const { notify } = useToast();
+  const { can } = usePermission();
   const [connector, setConnector] = useState(initial.connector);
   const [runs, setRuns] = useState<SaviyntRun[]>(initial.runs);
 
@@ -64,16 +59,14 @@ function SaviyntView({ initial }: { initial: SaviyntData }) {
     notify(t('saviynt.reconciled'), UiTone.Success);
   };
 
-  const roleName = (id: string): string => { const role = sel.findRole(id); return role ? local(role.name) : id; };
-  const personName = (id: string): string => { const person = sel.findPerson(id); return person ? local(person.name) : id; };
   const live = initial.domains.filter((d) => d.mode === SaviyntDomainMode.Saviynt).length;
 
   return (
     <>
       <UiInlineAlert>{t('saviynt.note')}</UiInlineAlert>
       <div className="u-cluster">
-        <UiButton icon={IconName.Rotate} onClick={syncNow}>{t('saviynt.syncNow')}</UiButton>
-        <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Check} onClick={reconcileNow}>{t('saviynt.reconcileNow')}</UiButton>
+        {can(PageKey.AdminSaviynt, ActionType.Sync) && <UiButton icon={IconName.Rotate} onClick={syncNow}>{t('saviynt.syncNow')}</UiButton>}
+        {can(PageKey.AdminSaviynt, ActionType.Reconcile) && <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Check} onClick={reconcileNow}>{t('saviynt.reconcileNow')}</UiButton>}
       </div>
 
       <UiStatGrid
@@ -81,7 +74,7 @@ function SaviyntView({ initial }: { initial: SaviyntData }) {
         items={[
           { id: 'live', value: `${live} / ${initial.domains.length}`, label: t('saviynt.stat.live') },
           { id: 'assignments', value: data.assignments.filter((a) => a.source === AssignmentSource.Saviynt).length, label: t('saviynt.stat.assignments') },
-          { id: 'birthright', value: initial.birthright.filter((b) => b.status === BirthrightStatus.Published).length, label: t('saviynt.stat.birthright') },
+          { id: 'birthright', value: birthright ? birthright.rules.filter((b) => b.status === BirthrightStatus.Published).length : '–', label: t('saviynt.stat.birthright') },
           { id: 'findings', value: initial.findings.length, label: t('saviynt.stat.findings') },
         ]}
       />
@@ -114,50 +107,19 @@ function SaviyntView({ initial }: { initial: SaviyntData }) {
         />
       </UiSection>
 
-      <UiSection card icon={IconName.Check} title={t('saviynt.findings')} lead={t('saviynt.findingsLead')}>
-        {initial.findings.length === 0 ? (
-          <UiEmptyState icon={IconName.Check} text={t('saviynt.noFindings')} />
-        ) : (
-          <UiRowList
-            rows={initial.findings.map((f) => ({
-              id: f.id,
-              icon: IconName.User,
-              title: `${personName(f.personId)} · ${roleName(f.roleId)}`,
-              meta: t(FINDING[f.kind].text),
-              end: <UiBadge tone={FINDING[f.kind].tone}>{t(FINDING[f.kind].outcome)}</UiBadge>,
-            }))}
-          />
-        )}
+      <UiSection card icon={IconName.Rotate} title={t('saviynt.recon.title')} lead={t('saviynt.recon.lead')}>
+        <ReconcileSummary runs={runs} findings={initial.findings} />
       </UiSection>
+
+      <ReconcileFindings findings={initial.findings} />
 
       <UiSection card icon={IconName.Users} title={t('saviynt.birthright')} lead={t('saviynt.birthrightLead')}>
-        <UiRowList
-          rows={initial.birthright.map((b) => {
-            const published = b.status === BirthrightStatus.Published;
-            return {
-              id: b.id,
-              title: `${local(b.title)} · ${local(b.orgUnit)}`,
-              meta: <>{b.roles.map((r) => <UiTag key={r}>{roleName(r)}</UiTag>)}</>,
-              end: <UiBadge tone={published ? UiTone.Success : UiTone.Warning}>{published ? t('saviynt.published', { date: formatDate(b.date) }) : t('saviynt.waiting')}</UiBadge>,
-            };
-          })}
-        />
+        <div className="u-cluster">
+          <UiButton variant={UiButtonVariant.Secondary} icon={IconName.ArrowEnd} to={RoutePath.Birthright}>{t('saviynt.birthrightLink')}</UiButton>
+        </div>
       </UiSection>
 
-      <UiSection title={t('saviynt.runs')} icon={IconName.Clock}>
-        <DataTable<SaviyntRun>
-          caption={t('saviynt.runs')}
-          rows={runs}
-          rowKey={(r) => r.id}
-          columns={[
-            { id: 'at', header: t('saviynt.run.at'), rowHeader: true, dateValue: (r) => r.at, cell: (r) => formatDateTime(r.at) },
-            { id: 'kind', primary: true, header: t('saviynt.run.kind'), cell: (r) => t(RUN_KIND[r.kind]) },
-            { id: 'received', header: t('saviynt.run.received'), sortValue: (r) => r.received, cell: (r) => r.received },
-            { id: 'changed', header: t('saviynt.run.changed'), sortValue: (r) => r.changed, cell: (r) => r.changed },
-            { id: 'result', header: t('saviynt.run.result'), cell: (r) => <UiBadge tone={r.ok ? UiTone.Success : UiTone.Danger}>{t(r.ok ? 'saviynt.run.ok' : 'saviynt.run.failed')}</UiBadge> },
-          ]}
-        />
-      </UiSection>
+      <ReconcileRuns runs={runs} title={t('saviynt.runs')} />
     </>
   );
 }

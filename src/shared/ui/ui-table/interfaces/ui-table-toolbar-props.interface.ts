@@ -26,4 +26,5 @@ export interface UiTableToolbarProps<T> {
   onViewChange?: (view: UiTableView) => void;
   shown: number;
   total: number;
+  onExport?: () => void;
 }

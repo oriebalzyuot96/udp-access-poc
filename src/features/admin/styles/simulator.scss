@@ -89,3 +89,20 @@ $step-tones: (pass: success, record: info, fail: danger, refuse: warning, mask: 
     color: color(text-muted);
   }
 }
+
+.trace__remedy {
+  @include text(14);
+}
+
+.simulator__note {
+  @include text(14);
+  color: color(text-muted);
+}
+
+.simulator__quote {
+  margin: 0;
+  padding-block: space(2);
+  padding-inline: space(4) 0;
+  border-inline-start: 4px solid tone(info);
+  @include text(16, 600);
+}

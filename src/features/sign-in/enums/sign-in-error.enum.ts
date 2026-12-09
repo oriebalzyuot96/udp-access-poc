@@ -2,4 +2,5 @@
 export enum SignInError {
   Cancelled = 'cancelled',
   Timeout = 'timeout',
+  WrongNumber = 'wrong-number',
 }

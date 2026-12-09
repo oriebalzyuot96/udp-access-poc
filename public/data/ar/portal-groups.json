@@ -1,0 +1,302 @@
+{
+  "portals": [
+    {
+      "id": "admin",
+      "name": "بوابة الإدارة",
+      "external": false
+    },
+    {
+      "id": "public",
+      "name": "البوابة العامة",
+      "external": true
+    },
+    {
+      "id": "inspector-app",
+      "name": "تطبيق المفتش",
+      "external": false
+    },
+    {
+      "id": "training-app",
+      "name": "تطبيق التدريب",
+      "external": false
+    },
+    {
+      "id": "supplier-dashboard",
+      "name": "لوحة الموردين",
+      "external": true
+    },
+    {
+      "id": "customer-app",
+      "name": "تطبيق المتعاملين للهاتف",
+      "external": true
+    }
+  ],
+  "entries": [
+    {
+      "portal": "admin",
+      "permission": "ah:farm:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:farm:update",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:farm:transfer",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:farm:read-contact",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:farm:read-owner-id",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:vaccination:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:vaccination:record",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ah:vaccination:approve",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "lic:permit:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "lic:permit:approve",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "ins:inspection:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "platform:role:manage",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "platform:role:approve",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "lic:owner:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "lic:owner:read-contact",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "admin",
+      "permission": "fs:inspection:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "ah:farm:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "ah:farm:update",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "ah:farm:transfer",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "ah:vaccination:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "lic:permit:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "lic:permit:submit",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "public",
+      "permission": "lic:owner:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "ah:farm:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "ah:farm:read-contact",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "ins:inspection:conduct",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "ins:inspection:submit",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "ins:inspection:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "fs:inspection:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "inspector-app",
+      "permission": "fs:inspection:submit",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "training-app",
+      "permission": "ah:farm:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "training-app",
+      "permission": "ah:vaccination:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "training-app",
+      "permission": "ins:inspection:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "supplier-dashboard",
+      "permission": "lic:permit:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "supplier-dashboard",
+      "permission": "lic:permit:submit",
+      "pending": true,
+      "requestedBy": "p-noura",
+      "requestedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "portal": "customer-app",
+      "permission": "ah:farm:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "customer-app",
+      "permission": "ah:vaccination:read",
+      "pending": false,
+      "requestedBy": null,
+      "requestedAt": null
+    },
+    {
+      "portal": "customer-app",
+      "permission": "ah:farm:update",
+      "pending": true,
+      "requestedBy": "p-noura",
+      "requestedAt": "2026-12-08T12:10:00Z"
+    }
+  ]
+}

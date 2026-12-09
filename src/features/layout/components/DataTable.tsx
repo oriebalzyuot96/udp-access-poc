@@ -10,7 +10,7 @@ const LABELS: [keyof UiTableViewLabels, TranslationKey][] = [
   ['group', 'view.group'], ['table', 'view.table'], ['cards', 'view.cards'], ['columns', 'view.columns'], ['columnsHint', 'view.columnsHint'],
   ['sortBy', 'view.sortBy'], ['ascending', 'view.ascending'], ['descending', 'view.descending'], ['search', 'view.search'],
   ['searchPlaceholder', 'view.searchPlaceholder'], ['clearSearch', 'view.clearSearch'], ['advanced', 'view.advanced'], ['byColumn', 'view.byColumn'],
-  ['all', 'view.all'], ['from', 'view.from'], ['to', 'view.to'], ['clearFilters', 'view.clearFilters'], ['results', 'view.results'], ['noResults', 'view.noResults'],
+  ['all', 'view.all'], ['from', 'view.from'], ['to', 'view.to'], ['clearFilters', 'view.clearFilters'], ['export', 'view.export'], ['results', 'view.results'], ['noResults', 'view.noResults'],
 ];
 
 interface DataTableProps<T> {
@@ -18,6 +18,8 @@ interface DataTableProps<T> {
   columns: UiTableColumn<T>[];
   rows: T[];
   rowKey: (row: T) => string;
+  /** The CSV file name for Export. Every list can be exported (SRS-SS-AUTHZ B.6); defaults to the caption. Pass null to hide Export. */
+  exportName?: string | null;
 }
 
 /** The table every signed-in page uses: the reader picks table or cards once, and it is kept. */
@@ -36,5 +38,6 @@ export function DataTable<T>(props: DataTableProps<T>) {
       chooseMonth: t('date.chooseMonth'), chooseYear: t('date.chooseYear'), today: t('date.today'), clear: t('date.clear'),
     },
   } as unknown as UiTableViewLabels;
-  return <UiTable<T> {...props} view={view} onViewChange={change} viewLabels={labels} />;
+  const { exportName, ...rest } = props;
+  return <UiTable<T> {...rest} exportName={exportName === null ? undefined : (exportName ?? props.caption)} view={view} onViewChange={change} viewLabels={labels} />;
 }

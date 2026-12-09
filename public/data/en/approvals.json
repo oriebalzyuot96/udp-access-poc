@@ -1,33 +1,730 @@
 [
   {
-    "id": "CR-1042",
-    "kind": "role-change",
-    "subjectId": "r-ah-senior-vet",
-    "title": "New role: Senior Veterinarian",
-    "submittedBy": "p-fatima",
-    "submittedAt": "2026-12-07",
+    "id": "CR-1048",
+    "kind": "aggregated-operation",
+    "subjectId": "ah.farm-overview",
+    "title": "Aggregated operation: Farm overview (Animal Health and Licensing)",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-03T08:10:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "One call reads a farm and its permits"
+    ],
+    "steps": [
+      {
+        "id": "CR-1048-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": "p-khalid",
+        "decidedAt": "2026-12-04T10:00:00Z"
+      },
+      {
+        "id": "CR-1048-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Composite operation ah.farm-overview: reads ah:farm:read and lic:permit:read"
+      }
+    ],
+    "checks": [
+      {
+        "id": "perms",
+        "ok": true,
+        "text": "Every required permission is registered"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-03T08:10:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-12-04T10:00:00Z",
+        "actorId": "p-khalid",
+        "kind": "approved",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1047",
+    "kind": "registration",
+    "subjectId": "animal-health-svc@3.3.0",
+    "title": "Animal Health service 3.3.0 removes “See contact phone”",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-08T06:40:00Z",
     "risk": "high",
     "status": "waiting",
     "decidedBy": null,
     "changes": [
-      "Adds the task \"Record a vaccination\"",
-      "Adds the task \"Approve a vaccination\"",
+      "The new version stays not ready until the role owners approve"
+    ],
+    "steps": [
+      {
+        "id": "CR-1047-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "removed",
+        "text": "Permission ah:farm:read-contact, used by AH Officer and AH Domain Owner"
+      }
+    ],
+    "checks": [
+      {
+        "id": "in-use",
+        "ok": false,
+        "text": "The removed permission is still used by 2 published roles"
+      }
+    ],
+    "peopleAffected": 3,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T06:40:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1045",
+    "kind": "portal-group",
+    "subjectId": "customer-portal",
+    "title": "Customer portal: add “Transfer a farm”",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-08T09:15:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "An external entry is added to the customer portal group"
+    ],
+    "steps": [
+      {
+        "id": "CR-1045-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Action ah:farm:transfer on the external customer portal"
+      }
+    ],
+    "checks": [
+      {
+        "id": "exposure",
+        "ok": true,
+        "text": "The service declared this action for external use"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T09:15:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1044",
+    "kind": "birthright-rule",
+    "subjectId": "BR-AH-02",
+    "title": "Birthright rule: AH Officer for Veterinary Services, Al Ain",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-08T07:30:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Veterinarians in Veterinary Services, Al Ain get AH Officer"
+    ],
+    "steps": [
+      {
+        "id": "CR-1044-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Designation Veterinarian, unit Veterinary Services and below → AH Officer, scope Al Ain"
+      }
+    ],
+    "checks": [
+      {
+        "id": "gain",
+        "ok": true,
+        "text": "4 people gain the role, nobody loses one"
+      },
+      {
+        "id": "conflicts",
+        "ok": true,
+        "text": "No conflict with roles they already hold"
+      }
+    ],
+    "peopleAffected": 4,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T07:30:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1046",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|ah:vaccination:read",
+    "title": "Share: Food Safety reads vaccinations",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "low",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "The task “Conduct a food inspection” needs ah:vaccination:read"
+    ],
+    "steps": [
+      {
+        "id": "CR-1046-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Food Safety may read vaccinations through its inspection task"
+      }
+    ],
+    "checks": [
+      {
+        "id": "read",
+        "ok": true,
+        "text": "The permission is a read"
+      },
+      {
+        "id": "fields",
+        "ok": true,
+        "text": "It reveals no protected field"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1043",
+    "kind": "role-change",
+    "subjectId": "r-est-farm-manager-v2",
+    "title": "Role change: Farm manager, version 2",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-06T12:00:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Adds the task “Manage my farm”, which includes transferring a farm"
+    ],
+    "steps": [
+      {
+        "id": "CR-1043-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1043-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-06T12:00:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1042",
+    "kind": "role-change",
+    "subjectId": "r-ah-senior-vet",
+    "title": "New role: Senior Veterinarian",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-07T08:00:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Adds the task “Record a vaccination”",
+      "Adds the task “Approve a vaccination”",
       "Conflict rule AH-SOD-01 applies to holders: they cannot approve their own records"
+    ],
+    "steps": [
+      {
+        "id": "CR-1042-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1042-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": 0,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T08:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
     ]
   },
   {
     "id": "CR-1039",
     "kind": "interim-assignment",
     "subjectId": "p-mariam",
-    "title": "Interim: FS Inspector for Mariam Khalifa Al Shamsi, Al Ain",
-    "submittedBy": "p-khalid",
-    "submittedAt": "2026-12-05",
+    "title": "Interim: AH Officer for Mariam Khalifa Al Shamsi, Al Ain",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-05T10:30:00Z",
     "risk": "medium",
     "status": "waiting",
     "decidedBy": null,
     "changes": [
-      "Role FS Inspector, scope Al Ain, until 31 Jan 2027",
-      "Cut-over: ends when Saviynt is live for Food Safety"
+      "Role AH Officer, scope Al Ain, until 31.01.2027",
+      "Cut-over: ends when Saviynt is live for Animal Health"
+    ],
+    "steps": [
+      {
+        "id": "CR-1039-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "AH Officer for Mariam Khalifa Al Shamsi, scope Al Ain, 05.12.2026 to 31.01.2027"
+      }
+    ],
+    "checks": [
+      {
+        "id": "population",
+        "ok": true,
+        "text": "The role is for staff"
+      },
+      {
+        "id": "scope",
+        "ok": true,
+        "text": "The role allows a region scope"
+      },
+      {
+        "id": "end",
+        "ok": true,
+        "text": "An end date is set"
+      },
+      {
+        "id": "saviynt",
+        "ok": false,
+        "text": "Not held by Saviynt: it ends at cut-over"
+      }
+    ],
+    "peopleAffected": 1,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-05T10:30:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1049",
+    "kind": "policy",
+    "subjectId": "INS-POL-01@1",
+    "title": "Policy INS-POL-01, version 1: Submit inspections only for yourself",
+    "domain": "ins",
+    "submittedBy": "p-ali",
+    "submittedAt": "2026-12-03T10:15:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "A new policy on “Submit an inspection”"
+    ],
+    "steps": [
+      {
+        "id": "CR-1049-s1",
+        "approver": "domain-admin",
+        "domain": "ins",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Applies to: Submit an inspection"
+      }
+    ],
+    "checks": [
+      {
+        "id": "tests",
+        "ok": true,
+        "text": "Every test case passes"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-03T10:15:00Z",
+        "actorId": "p-ali",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1050",
+    "kind": "birthright-rule",
+    "subjectId": "br-3-v1",
+    "title": "Birthright rule: Animal health officer, version 1",
+    "domain": "ah",
+    "submittedBy": "p-ah-admin-2",
+    "submittedAt": "2026-12-08T08:00:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "Animal health officers of grade 10 and above in Animal Health - Abu Dhabi get Animal Health Approver"
+    ],
+    "steps": [
+      {
+        "id": "CR-1050-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1050-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Grants Animal Health Approver, scope own unit"
+      }
+    ],
+    "checks": [
+      {
+        "id": "high-risk",
+        "ok": false,
+        "text": "The role holds a high-sensitivity permission: InfoSec approves too"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T08:00:00Z",
+        "actorId": "p-ah-admin-2",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1051",
+    "kind": "portal-group",
+    "subjectId": "supplier-dashboard|lic:permit:submit",
+    "title": "Supplier dashboard: add “Submit a permit”",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-06T09:30:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "An external entry is added to the supplier dashboard group"
+    ],
+    "steps": [
+      {
+        "id": "CR-1051-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Action lic:permit:submit on the external supplier dashboard"
+      }
+    ],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-06T09:30:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1052",
+    "kind": "portal-group",
+    "subjectId": "customer-app|ah:farm:update",
+    "title": "Customer mobile app: add “Update a farm”",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-08T12:10:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "An external entry is added to the customer mobile app group"
+    ],
+    "steps": [
+      {
+        "id": "CR-1052-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Action ah:farm:update on the external customer mobile app"
+      }
+    ],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T12:10:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1053",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|lic:owner:read",
+    "title": "Share: Food Safety reads licence holders",
+    "domain": "lic",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "low",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "The task “Conduct a food inspection” needs lic:owner:read"
+    ],
+    "steps": [
+      {
+        "id": "CR-1053-s1",
+        "approver": "domain-owner",
+        "domain": "lic",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Food Safety may read licence holders through its inspection task"
+      }
+    ],
+    "checks": [
+      {
+        "id": "read",
+        "ok": true,
+        "text": "The permission is a read"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1054",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|lic:owner:read-contact",
+    "title": "Share: Food Safety sees holders’ phone numbers",
+    "domain": "lic",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "The task “Conduct a food inspection” needs lic:owner:read-contact"
+    ],
+    "steps": [
+      {
+        "id": "CR-1054-s1",
+        "approver": "domain-owner",
+        "domain": "lic",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "Food Safety may see a holder’s phone through its inspection task"
+      }
+    ],
+    "checks": [
+      {
+        "id": "fields",
+        "ok": false,
+        "text": "It reveals a protected field (phone number)"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1036",
+    "kind": "role-change",
+    "subjectId": "r-ah-reviewer",
+    "title": "New role: AH Reviewer",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-01T09:00:00Z",
+    "risk": "low",
+    "status": "changes-requested",
+    "decidedBy": "p-khalid",
+    "changes": [
+      "Adds the task “View a farm” and the direct permission “View vaccinations”"
+    ],
+    "steps": [
+      {
+        "id": "CR-1036-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": 0,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-01T09:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-12-02T13:20:00Z",
+        "actorId": "p-khalid",
+        "kind": "changes-requested",
+        "note": "Please limit the scope to regions and explain who will hold it."
+      }
     ]
   },
   {
@@ -35,13 +732,63 @@
     "kind": "policy",
     "subjectId": "LIC-POL-01",
     "title": "Policy LIC-POL-01, version 2",
+    "domain": "lic",
     "submittedBy": "p-khalid",
-    "submittedAt": "2026-11-28",
+    "submittedAt": "2026-11-28T08:00:00Z",
     "risk": "medium",
     "status": "approved",
     "decidedBy": "p-fatima",
     "changes": [
       "Approve only permits in status Submitted"
+    ],
+    "steps": [
+      {
+        "id": "CR-1031-s1",
+        "approver": "domain-admin",
+        "domain": "lic",
+        "decidedBy": "p-fatima",
+        "decidedAt": "2026-11-29T11:00:00Z"
+      }
+    ],
+    "diff": [
+      {
+        "change": "changed",
+        "text": "Condition: record.status equals submitted"
+      }
+    ],
+    "checks": [
+      {
+        "id": "attrs",
+        "ok": true,
+        "text": "Attributes are registered"
+      },
+      {
+        "id": "tests",
+        "ok": true,
+        "text": "2 of 2 tests pass"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-11-28T08:00:00Z",
+        "actorId": "p-khalid",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-11-29T11:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "approved",
+        "note": null
+      },
+      {
+        "at": "2026-11-29T11:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "published",
+        "note": null
+      }
     ]
   }
 ]

@@ -20,9 +20,9 @@ function AppRoutes() {
   const { settings } = useAccessStore();
   const routes = useMemo(() => enabledRoutes(settings.features), [settings.features]);
 
-  const element = ({ area, page: Page }: AppRoute) => (
+  const element = ({ area, path, page: Page }: AppRoute) => (
     <RouteGuard area={area}>
-      {area === RouteArea.Admin ? <AdminGate><Page /></AdminGate> : <Page />}
+      {area === RouteArea.Admin ? <AdminGate path={path}><Page /></AdminGate> : <Page />}
     </RouteGuard>
   );
   const skeleton = <UiPageSkeleton label={t('loader.page')} />;

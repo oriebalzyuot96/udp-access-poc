@@ -336,6 +336,48 @@
     color: #b45309;
   }
 
+  &__ask {
+    @include text(14, 700);
+    color: #0f172a;
+  }
+
+  &__numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: space(2);
+  }
+
+  &__number {
+    @include flex-center;
+    aspect-ratio: 1;
+    @include text(24, 800);
+    color: #0f172a;
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    border-radius: 50%;
+    font-variant-numeric: tabular-nums;
+    @include transition(background-color, border-color, transform);
+
+    &:hover,
+    &:focus-visible {
+      border-color: #15803d;
+      background: #ecfdf3;
+    }
+
+    &:active {
+      transform: scale(0.94);
+    }
+  }
+
+  &__wrong {
+    color: #b91c1c;
+
+    .ui-icon {
+      inline-size: 3.5rem;
+      block-size: 3.5rem;
+    }
+  }
+
   &__consent {
     @include reset-list;
     @include stack(2);
@@ -486,5 +528,88 @@
     color: color(text-muted);
     @include truncate;
     text-align: start;
+  }
+}
+
+// ---------- One-time code, reset, link ----------
+
+.otp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  margin-block-start: calc(-1 * #{space(2)});
+
+  &--end {
+    justify-content: flex-end;
+  }
+}
+
+.flow-card__warn {
+  @include flex-center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  color: tone(warning);
+  background: tone(warning, soft);
+  border-radius: 50%;
+  @include animate(ui-rise);
+
+  .ui-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  &--danger {
+    color: tone(danger);
+    background: tone(danger, soft);
+  }
+}
+
+// Numbered steps along the top of a multi-step card (reset, link).
+.flow-steps {
+  display: flex;
+  gap: space(1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: flow-step;
+
+  &__item {
+    flex: 1;
+    block-size: 4px;
+    background: color(border);
+    border-radius: radius(pill);
+
+    &.is-done,
+    &.is-current {
+      background: color(primary);
+    }
+
+    &.is-current {
+      opacity: 0.6;
+    }
+  }
+}
+
+.flow-proof {
+  @include stack(2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &__item {
+    @include cluster(2);
+    @include text(14);
+    padding: space(2) space(3);
+    background: color(surface-2);
+    border-radius: radius(md);
+
+    .ui-icon {
+      color: tone(success);
+      flex: none;
+    }
+
+    &.is-waiting .ui-icon {
+      color: color(text-muted);
+    }
   }
 }

@@ -1,0 +1,21 @@
+/** The actions a permission may carry on a page. Numbered ids, as the API would send them. */
+export enum ActionType {
+  View = 1,
+  Create = 2,
+  Edit = 3,
+  Delete = 4,
+  Export = 5,
+  Approve = 6,
+  Reject = 7,
+  Sync = 8,
+  Reconcile = 9,
+  InterimAssign = 10,
+  Simulate = 11,
+  RequestChanges = 12,
+  Withdraw = 13,
+  Retire = 14,
+  /** A data owner approves or refuses sharing a read with another domain (B.6.11). */
+  ApproveShare = 15,
+  /** InfoSec approves adding an action to an external portal (B.6.17). */
+  ApproveExternal = 16,
+}

@@ -1,26 +1,30 @@
 import { useMemo } from 'react';
 import { useDecide } from '../../../core/authz/hooks/access.hooks';
 import { DecideMode } from '../../../core/authz/enums/decide-mode.enum';
-import { DELEGATION_STATUS_LABEL, REGION_LABEL } from '../../../core/authz/constants/labels.constants';
-import { DelegationStatus } from '../../../core/data/enums/delegation-status.enum';
+import { REGION_LABEL } from '../../../core/authz/constants/labels.constants';
+import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { Portal } from '../../../core/data/enums/portal.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page } from '../../layout/components/Page';
-import { IconName, UiBadge, UiCard, UiCardElement, UiEmptyState, UiIcon, UiInlineAlert, UiKeyValue, UiSection, UiSelect, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonVariant, UiCard, UiCardElement, UiEmptyState, UiIcon, UiInlineAlert, UiKeyValue, UiSection, UiTag, UiTone } from '../../../shared/ui';
+import { CustomerStanding } from '../enums/customer-standing.enum';
+import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
+import { customerStatus } from '../utils/customer-status.util';
+import { PortalServices } from './PortalServices';
+import { PublicAccessSummary } from './PublicAccessSummary';
 import '../styles/portal.scss';
-
-const SELF = 'self';
 
 /** The customer portal: act for yourself or a delegated establishment and see only what you own. */
 export function PortalPage() {
   const { t, local } = useI18n();
-  const { person, actingFor, setActingFor } = useSession();
+  const { person, actingFor } = useSession();
   const { data, sel } = useAccessStore();
   const decideFor = useDecide();
 
-  const delegations = person ? sel.delegationsOf(person.id) : [];
+  const linked = useLinkedEstablishments(person);
+  const status = customerStatus(person);
   const visible = useMemo(() => {
     if (!person) return [];
     return data.records
@@ -31,6 +35,8 @@ export function PortalPage() {
 
   if (!person) return null;
   const establishment = actingFor ? sel.findEstablishment(actingFor) : undefined;
+  const current = linked.find((l) => l.establishment.id === actingFor);
+  const actingRole = current ? local(current.delegation.capacity) : '';
 
   return (
     <Page title={t('portal.title', { name: local(person.name) })} lead={t('portal.lead')} source="SRS-SS-AUTHZ 5.4 · steps 3, 6, 9">
@@ -39,23 +45,30 @@ export function PortalPage() {
         <p className="portal-hero__value">{establishment ? local(establishment.name) : t('portal.self')}</p>
       </div>
 
-      <UiSection title={t('portal.actingFor')} icon={IconName.Building} card>
-        <UiSelect
-          label={t('portal.actingFor')}
-          value={actingFor ?? SELF}
-          onChange={(v) => setActingFor(v === SELF ? null : v)}
-          options={[
-            { value: SELF, label: t('portal.self') },
-            ...delegations.map((d) => {
-              const est = sel.findEstablishment(d.establishmentId);
-              return { value: d.establishmentId, label: est ? local(est.name) : d.establishmentId, hint: t(DELEGATION_STATUS_LABEL[d.status]) };
-            }),
-          ]}
-        />
-        {delegations.some((d) => d.establishmentId === actingFor && d.status !== DelegationStatus.Active) && (
-          <UiInlineAlert tone={UiTone.Warning}>{t('reason.establishment_not_delegated')}</UiInlineAlert>
-        )}
-      </UiSection>
+      {status?.standing === CustomerStanding.Verified && linked.length > 0 && (
+        <div className="portal-acting">
+          <p className="portal-acting__text">{establishment ? t('portal.actingRole', { role: actingRole }) : t('portal.actingSelf', { count: String(linked.length) })}</p>
+          <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Building} to={RoutePath.ChooseEstablishment}>{t('portal.changeContext')}</UiButton>
+        </div>
+      )}
+      {actingFor && !linked.some((l) => l.establishment.id === actingFor) && (
+        <UiInlineAlert tone={UiTone.Warning}>{t('portal.delegationEnded')}</UiInlineAlert>
+      )}
+
+      {status?.standing === CustomerStanding.Local && (
+        <UiInlineAlert tone={UiTone.Warning} icon={IconName.Lock}>
+          <p><strong>{t('portal.local.title', { app: status.app ?? '' })}</strong> {t('portal.local.text', { app: status.app ?? '' })}</p>
+          <div className="portal-acting__link">
+            <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Link} to={RoutePath.LinkUaePass}>{t('upgrade.link.button')}</UiButton>
+          </div>
+        </UiInlineAlert>
+      )}
+      {status?.standing === CustomerStanding.LocalLinked && <UiInlineAlert icon={IconName.Link}>{t('portal.localLinked.text', { app: status.app ?? '' })}</UiInlineAlert>}
+      {status?.standing === CustomerStanding.Basic && <UiInlineAlert icon={IconName.Info}>{t('portal.basic.text')}</UiInlineAlert>}
+
+      {status && <PublicAccessSummary person={person} status={status} />}
+
+      {status && <PortalServices status={status} establishments={linked.length} />}
 
       <UiSection title={t('portal.records')} icon={IconName.Layers} lead={t('portal.recordsLead')}>
         {visible.length === 0 ? (

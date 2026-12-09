@@ -1,15 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { UiButton, UiLoader, UiLoaderError, UiLoaderMode } from '../../../shared/ui';
 import { useI18n } from '../../i18n/providers/I18nProvider';
+import type { LocalText } from '../../i18n/interfaces/local-text.interface';
+import { ApprovalEventKind } from '../enums/approval-event-kind.enum';
 import { ApprovalKind } from '../enums/approval-kind.enum';
 import { ApprovalStatus } from '../enums/approval-status.enum';
 import { AuditKind } from '../enums/audit-kind.enum';
 import { RoleStatus } from '../enums/role-status.enum';
-import { Sensitivity } from '../enums/sensitivity.enum';
 import { loadAppData } from '../services/access-data.service';
 import type { AccessData } from '../interfaces/access-data.interface';
 import type { AppSettings } from '../interfaces/app-settings.interface';
 import { createSelectors } from '../services/access.selectors';
+import { currentStep, mayDecide, mayWithdraw } from '../services/approval-rules.service';
+import { nextStoreId } from '../services/store-id.service';
+import { normalizeApproval, normalizeRole } from '../services/store-normalize.service';
 import type { Approval } from '../interfaces/approval.interface';
 import type { AuditEvent } from '../interfaces/audit-event.interface';
 import type { Role } from '../interfaces/role.interface';
@@ -19,59 +23,137 @@ import type { Action } from '../types/action.type';
 import type { StoreValue } from '../interfaces/store-value.interface';
 import { LoadStatus } from '../enums/load-status.enum';
 
-let sequence = 1100;
-const nextId = (prefix: string): string => `${prefix}-${++sequence}`;
+/** A comment typed in one language is shown as it was typed in both. */
+const typed = (text: string): LocalText => ({ en: text, ar: text });
 
 function withAudit(state: State, event: Omit<AuditEvent, 'id'>): State {
-  return { ...state, audit: [{ ...event, id: nextId('EV') }, ...state.audit] };
+  return { ...state, audit: [{ ...event, id: nextStoreId('EV') }, ...state.audit] };
+}
+
+const upsertRole = (roles: Role[], role: Role): Role[] => (roles.some((r) => r.id === role.id) ? roles.map((r) => (r.id === role.id ? role : r)) : [...roles, role]);
+
+/** What a closed role item does to the roles: publish (or retire) on approval, back to Draft for the maker otherwise. */
+function settleRoles(roles: Role[], approval: Approval, status: ApprovalStatus): Role[] {
+  if (approval.kind !== ApprovalKind.RoleChange) return roles;
+  const retire = approval.snapshot?.retire ?? false;
+  if (status === ApprovalStatus.Approved) {
+    if (retire) return roles.map((r) => (r.id === approval.subjectId ? { ...r, status: RoleStatus.Retired } : r));
+    const draft = roles.find((r) => r.id === approval.subjectId);
+    if (!draft) return roles;
+    if (draft.baseId) {
+      // A new version replaces the published one under its id; the published one served until now.
+      const published: Role = { ...draft, id: draft.baseId, baseId: null, status: RoleStatus.Published };
+      return roles.filter((r) => r.id !== draft.id).map((r) => (r.id === draft.baseId ? published : r));
+    }
+    return roles.map((r) => (r.id === draft.id ? { ...r, status: RoleStatus.Published } : r));
+  }
+  if (retire) return roles;
+  return roles.map((r) => (r.id === approval.subjectId && r.status === RoleStatus.Submitted ? { ...r, status: RoleStatus.Draft } : r));
+}
+
+/** Closes an item without approving it: changes requested, rejected or withdrawn. The history is kept. */
+function closeItem(state: State, approval: Approval, status: ApprovalStatus, event: ApprovalEventKind, actorId: string, at: string, note: string | null, decided: boolean): State {
+  const updated: Approval = {
+    ...approval,
+    status,
+    decidedBy: decided ? actorId : approval.decidedBy,
+    history: [...approval.history, { at, actorId, kind: event, note: note ? typed(note) : null }],
+  };
+  return {
+    ...state,
+    approvals: state.approvals.map((a) => (a.id === approval.id ? updated : a)),
+    roles: settleRoles(state.roles, approval, status),
+  };
 }
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case StoreAction.Load:
-      return { roles: action.roles, approvals: action.approvals, audit: [] };
+      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: [] };
+    case StoreAction.SaveRoleDraft: {
+      const existing = state.roles.find((r) => r.id === action.role.id);
+      // Only a draft can change; a published role changes through a new version, an item in approval is withdrawn first.
+      if (existing && existing.status !== RoleStatus.Draft) return state;
+      const next = { ...state, roles: upsertRole(state.roles, { ...action.role, status: RoleStatus.Draft }) };
+      return withAudit(next, { at: action.at, kind: AuditKind.RoleDraftSaved, actorId: action.actorId, subject: action.role.id, detail: `v${action.role.version}` });
+    }
     case StoreAction.SubmitRole: {
-      const role: Role = { ...action.role, status: RoleStatus.Submitted };
-      const exists = state.roles.some((r) => r.id === role.id);
-      const approval: Approval = {
-        id: nextId('CR'),
-        kind: ApprovalKind.RoleChange,
-        subjectId: role.id,
-        title: { en: `${exists ? 'Role change' : 'New role'}: ${role.name.en}`, ar: `${exists ? 'تغيير دور' : 'دور جديد'}: ${role.name.ar}` },
-        submittedBy: action.actorId,
-        submittedAt: action.at,
-        risk: Sensitivity.High,
-        status: ApprovalStatus.Waiting,
-        decidedBy: null,
-        changes: role.tasks.map((t) => ({ en: `Task ${t}`, ar: `المهمة ${t}` })),
-      };
+      const existing = state.roles.find((r) => r.id === action.role.id);
+      if (existing && existing.status !== RoleStatus.Draft) return state;
       const next: State = {
         ...state,
-        roles: exists ? state.roles.map((r) => (r.id === role.id ? role : r)) : [...state.roles, role],
-        approvals: [approval, ...state.approvals],
+        roles: upsertRole(state.roles, { ...action.role, status: RoleStatus.Submitted }),
+        approvals: [action.approval, ...state.approvals],
       };
-      return withAudit(next, { at: action.at, kind: AuditKind.RoleSubmitted, actorId: action.actorId, subject: role.id, detail: approval.id });
+      return withAudit(next, { at: action.approval.submittedAt, kind: AuditKind.RoleSubmitted, actorId: action.approval.submittedBy, subject: action.role.id, detail: action.approval.id });
     }
-    case StoreAction.Decide: {
+    case StoreAction.SubmitApproval:
+    case StoreAction.RetireRole: {
+      const next = { ...state, approvals: [action.approval, ...state.approvals] };
+      return withAudit(next, { at: action.approval.submittedAt, kind: AuditKind.ApprovalSubmitted, actorId: action.approval.submittedBy, subject: action.approval.subjectId, detail: action.approval.id });
+    }
+    case StoreAction.Approve: {
       const approval = state.approvals.find((a) => a.id === action.approvalId);
-      // Maker-checker: the store refuses too, not only the screen.
-      if (!approval || approval.status !== ApprovalStatus.Waiting || approval.submittedBy === action.actorId) return state;
-      const status = action.approve ? ApprovalStatus.Approved : ApprovalStatus.Rejected;
+      // Maker-checker and "each approver acts once": the store refuses too, not only the screen.
+      const step = approval ? currentStep(approval) : undefined;
+      if (!approval || !step || !mayDecide(approval, action.actor)) return state;
+      const actorId = action.actor.id;
+      const steps = approval.steps.map((s) => (s.id === step.id ? { ...s, decidedBy: actorId, decidedAt: action.at } : s));
+      const last = steps.every((s) => s.decidedBy);
+      const history = [...approval.history, { at: action.at, actorId, kind: ApprovalEventKind.Approved, note: action.note?.trim() ? typed(action.note.trim()) : null }];
+      const updated: Approval = last
+        ? { ...approval, steps, status: ApprovalStatus.Approved, decidedBy: actorId, history: [...history, { at: action.at, actorId, kind: ApprovalEventKind.Published, note: null }] }
+        : { ...approval, steps, history };
       let next: State = {
         ...state,
-        approvals: state.approvals.map((a) => (a.id === approval.id ? { ...a, status, decidedBy: action.actorId } : a)),
+        approvals: state.approvals.map((a) => (a.id === approval.id ? updated : a)),
+        roles: last ? settleRoles(state.roles, approval, ApprovalStatus.Approved) : state.roles,
       };
-      if (approval.kind === ApprovalKind.RoleChange) {
-        next = {
-          ...next,
-          roles: next.roles.map((r) => (r.id === approval.subjectId ? { ...r, status: action.approve ? RoleStatus.Published : RoleStatus.Draft } : r)),
-        };
-      }
-      next = withAudit(next, { at: action.at, kind: action.approve ? AuditKind.RoleApproved : AuditKind.RoleRejected, actorId: action.actorId, subject: approval.subjectId, detail: approval.id });
-      if (action.approve && approval.kind === ApprovalKind.RoleChange) {
-        next = withAudit(next, { at: action.at, kind: AuditKind.RolePublished, actorId: action.actorId, subject: approval.subjectId, detail: approval.id });
+      next = withAudit(next, { at: action.at, kind: AuditKind.ApprovalStepApproved, actorId, subject: approval.subjectId, detail: `${approval.id} ${step.id}` });
+      if (last && approval.kind === ApprovalKind.RoleChange) {
+        next = withAudit(next, { at: action.at, kind: AuditKind.RoleApproved, actorId, subject: approval.subjectId, detail: approval.id });
+        const retire = approval.snapshot?.retire ?? false;
+        next = withAudit(next, { at: action.at, kind: retire ? AuditKind.RoleRetired : AuditKind.RolePublished, actorId, subject: approval.subjectId, detail: approval.id });
       }
       return next;
+    }
+    case StoreAction.RequestChanges:
+    case StoreAction.Reject: {
+      const approval = state.approvals.find((a) => a.id === action.approvalId);
+      // Both need a comment (B.6.8).
+      if (!approval || !mayDecide(approval, action.actor) || !action.note.trim()) return state;
+      const rejecting = action.type === StoreAction.Reject;
+      const next = closeItem(
+        state,
+        approval,
+        rejecting ? ApprovalStatus.Rejected : ApprovalStatus.ChangesRequested,
+        rejecting ? ApprovalEventKind.Rejected : ApprovalEventKind.ChangesRequested,
+        action.actor.id,
+        action.at,
+        action.note.trim(),
+        true,
+      );
+      return withAudit(next, {
+        at: action.at,
+        kind: rejecting ? (approval.kind === ApprovalKind.RoleChange ? AuditKind.RoleRejected : AuditKind.ApprovalChangesRequested) : AuditKind.ApprovalChangesRequested,
+        actorId: action.actor.id,
+        subject: approval.subjectId,
+        detail: approval.id,
+      });
+    }
+    case StoreAction.Withdraw: {
+      const approval = state.approvals.find((a) => a.id === action.approvalId);
+      if (!approval || !mayWithdraw(approval, action.actorId)) return state;
+      const next = closeItem(state, approval, ApprovalStatus.Withdrawn, ApprovalEventKind.Withdrawn, action.actorId, action.at, null, false);
+      return withAudit(next, { at: action.at, kind: AuditKind.ApprovalWithdrawn, actorId: action.actorId, subject: approval.subjectId, detail: approval.id });
+    }
+    case StoreAction.NewRoleVersion: {
+      const base = state.roles.find((r) => r.id === action.roleId && r.status === RoleStatus.Published);
+      // One open version at a time.
+      if (!base || state.roles.some((r) => r.baseId === base.id)) return state;
+      const draft: Role = { ...base, id: action.newId, baseId: base.id, version: base.version + 1, status: RoleStatus.Draft, createdBy: action.actorId };
+      const next = { ...state, roles: [...state.roles, draft] };
+      return withAudit(next, { at: action.at, kind: AuditKind.RoleVersionStarted, actorId: action.actorId, subject: base.id, detail: `v${draft.version}` });
     }
     case StoreAction.Audit:
       return withAudit(state, action.event);

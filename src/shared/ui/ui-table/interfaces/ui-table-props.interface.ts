@@ -11,4 +11,6 @@ export interface UiTableProps<T> {
   view?: UiTableView;
   onViewChange?: (view: UiTableView) => void;
   viewLabels?: UiTableViewLabels;
+  /** When set, the toolbar offers Export: the rows shown now go to <exportName>.csv. */
+  exportName?: string;
 }

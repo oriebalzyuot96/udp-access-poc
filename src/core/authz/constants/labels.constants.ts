@@ -111,18 +111,28 @@ export const APPROVAL_KIND_LABEL: Record<ApprovalKind, TranslationKey> = {
   [ApprovalKind.RoleChange]: 'approvalKind.role-change',
   [ApprovalKind.InterimAssignment]: 'approvalKind.interim-assignment',
   [ApprovalKind.Policy]: 'approvalKind.policy',
+  [ApprovalKind.BirthrightRule]: 'approval.kind.birthright-rule',
+  [ApprovalKind.Registration]: 'approval.kind.registration',
+  [ApprovalKind.AggregatedOperation]: 'approval.kind.aggregated-operation',
+  [ApprovalKind.PortalGroup]: 'approval.kind.portal-group',
+  [ApprovalKind.ShareRequest]: 'approval.kind.share-request',
+  [ApprovalKind.TaskChange]: 'approval.kind.task-change',
 };
 
 export const APPROVAL_STATUS_LABEL: Record<ApprovalStatus, TranslationKey> = {
   [ApprovalStatus.Waiting]: 'approvalStatus.waiting',
   [ApprovalStatus.Approved]: 'approvalStatus.approved',
   [ApprovalStatus.Rejected]: 'approvalStatus.rejected',
+  [ApprovalStatus.ChangesRequested]: 'approval.status.changes-requested',
+  [ApprovalStatus.Withdrawn]: 'approval.status.withdrawn',
 };
 
 export const APPROVAL_STATUS_TONE: Record<ApprovalStatus, UiTone> = {
   [ApprovalStatus.Waiting]: UiTone.Warning,
   [ApprovalStatus.Approved]: UiTone.Success,
   [ApprovalStatus.Rejected]: UiTone.Danger,
+  [ApprovalStatus.ChangesRequested]: UiTone.Info,
+  [ApprovalStatus.Withdrawn]: UiTone.Neutral,
 };
 
 export const DELEGATION_STATUS_LABEL: Record<DelegationStatus, TranslationKey> = {

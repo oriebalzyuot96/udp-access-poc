@@ -8,4 +8,5 @@ export enum StorageKey {
   Session = 'udp-session',
   TableView = 'udp-table-view',
   RailOpen = 'udp-rail-open',
+  SignInKind = 'udp-sign-in-kind',
 }

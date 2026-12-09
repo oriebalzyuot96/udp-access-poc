@@ -1,6 +1,10 @@
-/** The steps of the email-and-password sign-in for users of the legacy public applications. */
+/** The steps of the sign-in with an existing account of a legacy public application (FRS UC-14). */
 export enum AccountStep {
+  /** Identifier (username, e-mail or mobile) and password. */
   SignIn = 'sign-in',
-  Reset = 'reset',
+  /** Second factor: a one-time code by e-mail or SMS (FR-LOC-04). */
+  Otp = 'otp',
+  /** The password cannot be used: too many wrong tries, or nothing to move. Reset with a one-time code. */
+  Locked = 'locked',
   Moved = 'moved',
 }

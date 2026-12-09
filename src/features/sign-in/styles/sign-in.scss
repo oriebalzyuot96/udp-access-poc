@@ -270,3 +270,44 @@
   justify-items: center;
   gap: space(4);
 }
+
+// First question on the page: internal (staff) or external (customer, partner).
+.sign-in-kind {
+  @include stack(3);
+
+  &__title {
+    @include text(20, 700);
+  }
+
+  .ui-choice-card__art .ui-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+    color: color(primary);
+  }
+}
+
+// Internal: the way in through the (simulated) DGE sign-in, above the staff personas.
+.sign-in-dge {
+  @include card-surface(5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  border-radius: radius(lg);
+  border-inline-start: 4px solid color(primary);
+
+  &__text {
+    @include stack(1);
+    flex: 1 1 18rem;
+  }
+
+  &__title {
+    @include text(18, 700);
+  }
+
+  &__lead {
+    @include text(14);
+    color: color(text-muted);
+  }
+}

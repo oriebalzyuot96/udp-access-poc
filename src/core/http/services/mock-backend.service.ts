@@ -102,6 +102,7 @@ export function createMockBackend(env: () => MockBackendEnv): HttpTransport {
         sel: current.sel,
         settings: current.settings,
         decide: current.decide,
+        messages: current.messages,
         now: () => Date.now(),
       });
       return respond(result);

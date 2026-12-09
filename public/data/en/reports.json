@@ -1,0 +1,147 @@
+{
+  "lastUse": [
+    {
+      "assignmentId": "a-1",
+      "lastUsed": "2026-12-05"
+    },
+    {
+      "assignmentId": "a-2",
+      "lastUsed": "2026-07-30"
+    },
+    {
+      "assignmentId": "a-3",
+      "lastUsed": "2026-08-20"
+    },
+    {
+      "assignmentId": "a-4",
+      "lastUsed": "2026-12-09"
+    },
+    {
+      "assignmentId": "a-5",
+      "lastUsed": null
+    }
+  ],
+  "denials": [
+    {
+      "id": "dn-1",
+      "date": "2026-12-08",
+      "domain": "ah",
+      "name": "Vaccination records",
+      "portal": "admin",
+      "step": 4,
+      "reason": "missing_permission",
+      "count": 6,
+      "personId": "p-hamad"
+    },
+    {
+      "id": "dn-2",
+      "date": "2026-12-08",
+      "domain": "ah",
+      "name": "Vaccination records",
+      "portal": "admin",
+      "step": 8,
+      "reason": "sod_violation",
+      "count": 2,
+      "personId": "p-omar"
+    },
+    {
+      "id": "dn-3",
+      "date": "2026-12-07",
+      "domain": "ah",
+      "name": "Farm registry",
+      "portal": "admin",
+      "step": 5,
+      "reason": "out_of_scope",
+      "count": 4,
+      "personId": "p-omar"
+    },
+    {
+      "id": "dn-4",
+      "date": "2026-12-07",
+      "domain": "ah",
+      "name": "Farm registry",
+      "portal": "public",
+      "step": 6,
+      "reason": "not_owner",
+      "count": 11,
+      "personId": "p-sara"
+    },
+    {
+      "id": "dn-5",
+      "date": "2026-12-06",
+      "domain": "lic",
+      "name": "Import permits",
+      "portal": "public",
+      "step": 3,
+      "reason": "establishment_not_delegated",
+      "count": 5,
+      "personId": "p-sara"
+    },
+    {
+      "id": "dn-6",
+      "date": "2026-12-06",
+      "domain": "lic",
+      "name": "Import permits",
+      "portal": "public",
+      "step": 2,
+      "reason": "channel_not_allowed",
+      "count": 3,
+      "personId": "p-ahmed"
+    },
+    {
+      "id": "dn-7",
+      "date": "2026-12-05",
+      "domain": "ins",
+      "name": "Inspections",
+      "portal": "admin",
+      "step": 7,
+      "reason": "policy_failed",
+      "count": 2,
+      "personId": "p-mariam"
+    },
+    {
+      "id": "dn-8",
+      "date": "2026-12-05",
+      "domain": "ah",
+      "name": "Farm registry",
+      "portal": "public",
+      "step": 0,
+      "reason": "step_up_required",
+      "count": 7,
+      "personId": "p-layla"
+    },
+    {
+      "id": "dn-9",
+      "date": "2026-12-04",
+      "domain": "ah",
+      "name": "Vaccination records",
+      "portal": "admin",
+      "step": 1,
+      "reason": "policy_unavailable",
+      "count": 14,
+      "personId": null
+    },
+    {
+      "id": "dn-10",
+      "date": "2026-12-04",
+      "domain": "lic",
+      "name": "Import permits",
+      "portal": "public",
+      "step": 1,
+      "reason": "policy_unavailable",
+      "count": 9,
+      "personId": null
+    },
+    {
+      "id": "dn-11",
+      "date": "2026-12-03",
+      "domain": "ah",
+      "name": "Farm registry",
+      "portal": "admin",
+      "step": 9,
+      "reason": "field_masked",
+      "count": 3,
+      "personId": "p-hamad"
+    }
+  ]
+}

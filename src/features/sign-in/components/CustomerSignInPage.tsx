@@ -28,6 +28,7 @@ export function CustomerSignInPage() {
 
           {error === SignInError.Cancelled && <UiInlineAlert tone={UiTone.Warning} live>{t('customer.error.cancelled')}</UiInlineAlert>}
           {error === SignInError.Timeout && <UiInlineAlert tone={UiTone.Warning} live>{t('customer.error.timeout')}</UiInlineAlert>}
+          {error === SignInError.WrongNumber && <UiInlineAlert tone={UiTone.Danger} live>{t('customer.error.wrongNumber')}</UiInlineAlert>}
 
           <UaePassButton to={RoutePath.UaePass} />
           <p className="flow-card__note">{t('customer.noUaePass')}</p>

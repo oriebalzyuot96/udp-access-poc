@@ -1,0 +1,96 @@
+@use 'abstracts' as *;
+
+// The simulated DGE (Microsoft Entra ID) sign-in: a plain, square card in the identity provider's
+// neutral look, so it is never taken for a UDP screen.
+
+.dge-page {
+  @include stack(4);
+  inline-size: 100%;
+  max-inline-size: 54rem;
+}
+
+.dge-card {
+  @include stack(4);
+  padding: space(6) space(5);
+  background: color(surface);
+  border: var(--border-width) solid color(border);
+  border-radius: radius(sm);
+  box-shadow: color(shadow-lg);
+
+  &__brand {
+    @include cluster(2);
+    @include text(14, 700);
+    color: color(text-muted);
+  }
+
+  &__form {
+    @include stack(4);
+  }
+
+  &__title {
+    @include text(24, 600);
+  }
+
+  &__text {
+    @include text(16);
+  }
+
+  &__muted {
+    @include text(13);
+    color: color(text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: space(2);
+  }
+
+  &__choices {
+    @include stack(2);
+  }
+
+  &__choice {
+    @include cluster(3);
+    padding: space(2) space(3);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(sm);
+    text-align: start;
+
+    &:hover {
+      background: color(surface-2);
+    }
+  }
+
+  &__choice-text {
+    display: grid;
+  }
+
+  &__who {
+    @include cluster(2);
+    @include text(14);
+    align-self: flex-start;
+    color: color(text);
+
+    .ui-icon {
+      @include rtl {
+        transform: scaleX(-1);
+      }
+    }
+  }
+
+  // The number matching box, in the provider's neutral colours instead of UAE PASS green.
+  &__match.uae__match {
+    background: color(surface-2);
+    border-color: color(primary);
+
+    .uae__match-code {
+      color: color(primary);
+    }
+
+    .uae__match-label {
+      color: color(text-muted);
+    }
+  }
+}

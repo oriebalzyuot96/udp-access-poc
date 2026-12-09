@@ -9,13 +9,49 @@
         "name": "ownerEmiratesId",
         "label": "الهوية الإماراتية للمالك",
         "fieldClass": "sensitive",
-        "permission": "ah:farm:read-owner-id"
+        "permission": "ah:farm:read-owner-id",
+        "mask": "full"
       },
       {
         "name": "contactPhone",
         "label": "هاتف التواصل",
         "fieldClass": "personal",
-        "permission": "ah:farm:read-contact"
+        "permission": "ah:farm:read-contact",
+        "mask": "last4"
+      }
+    ],
+    "service": "animal-health-svc",
+    "owner": {
+      "attribute": "ownerRef",
+      "kind": "establishment"
+    },
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "region",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "ownerRef",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "createdBy",
+        "filterable": false,
+        "policies": []
+      },
+      {
+        "key": "licenceExpiry",
+        "filterable": false,
+        "policies": []
       }
     ]
   },
@@ -24,27 +60,180 @@
     "domain": "ah",
     "name": "التطعيم",
     "owned": false,
-    "fields": []
+    "fields": [],
+    "service": "animal-health-svc",
+    "owner": null,
+    "parent": "ah:farm",
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "region",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": [
+          "AH-POL-02"
+        ]
+      },
+      {
+        "key": "recordedBy",
+        "filterable": false,
+        "policies": []
+      }
+    ]
   },
   {
     "key": "lic:permit",
     "domain": "lic",
     "name": "التصريح",
     "owned": true,
-    "fields": []
+    "fields": [],
+    "service": "licensing-svc",
+    "owner": {
+      "attribute": "holderRef",
+      "kind": "establishment"
+    },
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": [
+          "LIC-POL-01"
+        ]
+      },
+      {
+        "key": "holderRef",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "issuedAt",
+        "filterable": false,
+        "policies": []
+      }
+    ]
   },
   {
     "key": "ins:inspection",
     "domain": "ins",
     "name": "التفتيش",
     "owned": false,
-    "fields": []
+    "fields": [],
+    "service": "inspection-svc",
+    "owner": null,
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "region",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "inspectorRef",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "scheduledAt",
+        "filterable": false,
+        "policies": []
+      }
+    ]
   },
   {
     "key": "platform:role",
     "domain": "platform",
     "name": "الدور",
     "owned": false,
-    "fields": []
+    "fields": [],
+    "service": "authorization-svc",
+    "owner": null,
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "domain",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": []
+      }
+    ]
+  },
+  {
+    "key": "lic:owner",
+    "domain": "lic",
+    "name": "صاحب الترخيص",
+    "owned": true,
+    "fields": [
+      {
+        "name": "contactPhone",
+        "label": "هاتف التواصل",
+        "fieldClass": "personal",
+        "permission": "lic:owner:read-contact",
+        "mask": "last4"
+      }
+    ],
+    "service": "licensing-svc",
+    "owner": {
+      "attribute": "ownerRef",
+      "kind": "person"
+    },
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "ownerRef",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "emirate",
+        "filterable": true,
+        "policies": []
+      }
+    ]
+  },
+  {
+    "key": "fs:inspection",
+    "domain": "fs",
+    "name": "تفتيش الأغذية",
+    "owned": false,
+    "fields": [],
+    "service": "fs-inspection-svc",
+    "owner": null,
+    "parent": null,
+    "publicReference": false,
+    "attributes": [
+      {
+        "key": "region",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "status",
+        "filterable": true,
+        "policies": []
+      },
+      {
+        "key": "premisesRef",
+        "filterable": true,
+        "policies": []
+      }
+    ]
   }
 ]

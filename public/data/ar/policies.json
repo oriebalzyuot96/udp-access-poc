@@ -1,16 +1,426 @@
 [
   {
     "id": "AH-POL-02",
+    "version": 1,
     "permission": "ah:vaccination:approve",
-    "name": "اعتماد التطعيمات المقدَّمة فقط",
     "requiresStatus": "submitted",
-    "message": "لا يمكن اعتماد التطعيم إلا بعد تقديمه."
+    "name": "اعتماد التطعيمات المقدّمة فقط",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.status",
+            "operator": "equals",
+            "value": "submitted",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "لا يمكن اعتماد التطعيم إلا بعد تقديمه.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "سجل مقدَّم",
+        "expected": "allow",
+        "inputs": {
+          "record.status": "submitted"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "سجل مسودة",
+        "expected": "deny",
+        "inputs": {
+          "record.status": "draft"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-09-14T09:20:00Z",
+    "updatedBy": "p-noura"
   },
   {
     "id": "LIC-POL-01",
+    "version": 1,
     "permission": "lic:permit:approve",
-    "name": "اعتماد التصاريح المقدَّمة فقط",
     "requiresStatus": "submitted",
-    "message": "لا يمكن اعتماد التصريح إلا بعد تقديمه."
+    "name": "اعتماد التصاريح المقدّمة فقط",
+    "domain": "lic",
+    "appliesTo": [
+      "lic:permit:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.status",
+            "operator": "equals",
+            "value": "submitted",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "لا يمكن اعتماد التصريح إلا بعد تقديمه.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "تصريح مقدَّم",
+        "expected": "allow",
+        "inputs": {
+          "record.status": "submitted"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "تصريح معتمد",
+        "expected": "deny",
+        "inputs": {
+          "record.status": "approved"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-09-02T11:05:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-SOD-01",
+    "version": 1,
+    "name": "اعتماد السجلات التي لم تسجّلها فقط",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.recordedBy",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "يجب أن يعتمد السجلَّ الذي سجّلته معتمدٌ آخر.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "سجل خاص بي",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-1",
+          "subject.id": "p-vet-1"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "سجل لموظف آخر",
+        "expected": "allow",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1"
+        }
+      }
+    ],
+    "status": "retired",
+    "updatedAt": "2026-05-10T08:00:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-SOD-01",
+    "version": 2,
+    "name": "اعتماد سجلات الآخرين في منطقتك فقط",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.recordedBy",
+            "operator": "is-not",
+            "value": "",
+            "valueAttribute": "subject.id"
+          },
+          {
+            "id": "c2",
+            "attribute": "record.region",
+            "operator": "is-in",
+            "value": "",
+            "valueAttribute": "assignment.scope.regions"
+          }
+        ]
+      }
+    ],
+    "message": "يجب أن يعتمد السجلَّ الذي سجّلته معتمدٌ آخر، ولا يمكنك اعتماد إلا سجلات منطقتك. اطلب ذلك من معتمِد في تلك المنطقة.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "سجل خاص بي",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-1",
+          "subject.id": "p-vet-1",
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "منطقة أخرى",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1",
+          "record.region": "al-dhafra",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t3",
+        "label": "سجل زميل في منطقتي",
+        "expected": "allow",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1",
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain,abu-dhabi"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-10-21T13:40:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "INS-POL-01",
+    "version": 1,
+    "name": "تقديم التفتيش باسمك فقط",
+    "domain": "ins",
+    "appliesTo": [
+      "ins:inspection:submit"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "context.actingFor",
+            "operator": "exists",
+            "value": "",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "لا يمكن تقديم تقرير التفتيش نيابةً عن مفتش آخر. اطلب منه تقديمه بنفسه.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "نيابةً عن زميل",
+        "expected": "deny",
+        "inputs": {
+          "context.actingFor": "p-insp-2"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "تقرير خاص بي",
+        "expected": "allow",
+        "inputs": {
+          "context.actingFor": ""
+        }
+      }
+    ],
+    "status": "in-approval",
+    "updatedAt": "2026-12-03T10:15:00Z",
+    "updatedBy": "p-ali"
+  },
+  {
+    "id": "LIC-POL-02",
+    "version": 1,
+    "name": "اعتماد التصاريح خلال 30 يومًا من تقديمها",
+    "domain": "lic",
+    "appliesTo": [
+      "lic:permit:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.submittedAt",
+            "operator": "within-days",
+            "value": "30",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "قُدّم هذا التصريح قبل أكثر من 30 يومًا. اطلب من مقدّم الطلب إعادة تقديمه.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "قُدّم الأسبوع الماضي",
+        "expected": "allow",
+        "inputs": {
+          "record.submittedAt": "2026-12-01",
+          "context.now": "2026-12-09"
+        }
+      }
+    ],
+    "status": "draft",
+    "updatedAt": "2026-12-07T15:30:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-POL-03",
+    "version": 1,
+    "name": "المزارع الظاهرة في مناطقك أو على البوابة العامة",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:farm:read"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.region",
+            "operator": "is-in",
+            "value": "",
+            "valueAttribute": "assignment.scope.regions"
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "conditions": [
+          {
+            "id": "c2",
+            "attribute": "context.portal",
+            "operator": "equals",
+            "value": "public",
+            "valueAttribute": null
+          },
+          {
+            "id": "c3",
+            "attribute": "record.ownerId",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "هذه المزرعة خارج المناطق التي تعمل فيها.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "موظف، منطقته",
+        "expected": "allow",
+        "inputs": {
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "المالك على البوابة العامة",
+        "expected": "allow",
+        "inputs": {
+          "context.portal": "public",
+          "record.ownerId": "c-101",
+          "subject.id": "c-101"
+        }
+      },
+      {
+        "id": "t3",
+        "label": "موظف، منطقة أخرى",
+        "expected": "deny",
+        "inputs": {
+          "record.region": "al-dhafra",
+          "assignment.scope.regions": "al-ain"
+        }
+      }
+    ],
+    "status": "draft",
+    "updatedAt": "2026-12-08T08:45:00Z",
+    "updatedBy": "p-fatima"
+  },
+  {
+    "id": "PLAT-POL-01",
+    "version": 1,
+    "name": "يعتمد تغيير الدور شخصٌ غير منشئه",
+    "domain": "platform",
+    "appliesTo": [
+      "platform:role:approve"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.submittedBy",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "أنت من قدّم هذا التغيير، لذا يجب أن يعتمده مسؤول آخر.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "المنشئ يعتمد",
+        "expected": "deny",
+        "inputs": {
+          "record.submittedBy": "p-1",
+          "subject.id": "p-1"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "المراجع يعتمد",
+        "expected": "allow",
+        "inputs": {
+          "record.submittedBy": "p-1",
+          "subject.id": "p-2"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-08-19T07:10:00Z",
+    "updatedBy": "p-noura"
   }
 ]

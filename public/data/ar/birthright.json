@@ -1,0 +1,229 @@
+{
+  "units": [
+    {
+      "id": "u-ah",
+      "name": "قطاع صحة الحيوان",
+      "parentId": null
+    },
+    {
+      "id": "u-ah-ad",
+      "name": "صحة الحيوان - أبوظبي",
+      "parentId": "u-ah"
+    },
+    {
+      "id": "u-ah-aa",
+      "name": "صحة الحيوان - العين",
+      "parentId": "u-ah"
+    },
+    {
+      "id": "u-fs",
+      "name": "السلامة الغذائية",
+      "parentId": null
+    },
+    {
+      "id": "u-fs-aa",
+      "name": "السلامة الغذائية - العين",
+      "parentId": "u-fs"
+    },
+    {
+      "id": "u-lic",
+      "name": "قطاع الترخيص",
+      "parentId": null
+    },
+    {
+      "id": "u-platform",
+      "name": "فريق منصة UDP",
+      "parentId": null
+    },
+    {
+      "id": "u-infosec",
+      "name": "أمن المعلومات",
+      "parentId": null
+    },
+    {
+      "id": "u-audit",
+      "name": "التدقيق الداخلي",
+      "parentId": null
+    },
+    {
+      "id": "u-cs",
+      "name": "خدمة المتعاملين",
+      "parentId": null
+    }
+  ],
+  "staff": [
+    {
+      "personId": "p-fatima",
+      "grade": 12
+    },
+    {
+      "personId": "p-khalid",
+      "grade": 13
+    },
+    {
+      "personId": "p-noura",
+      "grade": 12
+    },
+    {
+      "personId": "p-saeed",
+      "grade": 11
+    },
+    {
+      "personId": "p-maitha",
+      "grade": 11
+    },
+    {
+      "personId": "p-salem",
+      "grade": 9
+    },
+    {
+      "personId": "p-omar",
+      "grade": 11
+    },
+    {
+      "personId": "p-hamad",
+      "grade": 10
+    },
+    {
+      "personId": "p-mariam",
+      "grade": 9
+    }
+  ],
+  "rules": [
+    {
+      "id": "br-1-v1",
+      "ruleKey": "br-1",
+      "version": 1,
+      "domain": "ah",
+      "title": "طبيب بيطري",
+      "minGrade": null,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "retired",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-06-02",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-1-v2",
+      "ruleKey": "br-1",
+      "version": 2,
+      "domain": "ah",
+      "title": "طبيب بيطري",
+      "minGrade": 9,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-fatima",
+      "date": "2026-11-30",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-2-v1",
+      "ruleKey": "br-2",
+      "version": 1,
+      "domain": "ah",
+      "title": "موظف صحة حيوان",
+      "minGrade": null,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-11-30",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-3-v1",
+      "ruleKey": "br-3",
+      "version": 1,
+      "domain": "ah",
+      "title": "موظف صحة حيوان",
+      "minGrade": 10,
+      "unitId": "u-ah-ad",
+      "includeBelow": false,
+      "grants": [
+        {
+          "roleId": "r-ah-approver",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "in-approval",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-12-08",
+      "approvedBy": []
+    },
+    {
+      "id": "br-4-v1",
+      "ruleKey": "br-4",
+      "version": 1,
+      "domain": "ins",
+      "title": "مفتشة",
+      "minGrade": null,
+      "unitId": "u-fs",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-fs-inspector",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "draft",
+      "retires": false,
+      "createdBy": "p-ins-admin",
+      "date": "2026-12-08",
+      "approvedBy": []
+    },
+    {
+      "id": "br-5-v1",
+      "ruleKey": "br-5",
+      "version": 1,
+      "domain": "lic",
+      "title": "موظف تصاريح",
+      "minGrade": 8,
+      "unitId": "u-lic",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-permit-approver",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-lic-admin",
+      "date": "2026-10-20",
+      "approvedBy": [
+        "second-admin",
+        "infosec"
+      ]
+    }
+  ]
+}

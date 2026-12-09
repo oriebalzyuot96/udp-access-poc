@@ -28,6 +28,8 @@ export interface UiTableViewLabels {
   /** Language for month and day names. */
   locale: string;
   clearFilters: string;
+  /** Export the rows shown now (filters applied) to CSV. */
+  export: string;
   /** "Showing {shown} of {total}". */
   results: string;
   noResults: string;

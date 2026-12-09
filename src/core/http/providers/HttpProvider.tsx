@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useToast } from '../../../shared/ui';
 import { useDecide } from '../../authz/hooks/access.hooks';
+import { useUserMessage } from '../../authz/hooks/use-user-message.hook';
 import { useAccessStore } from '../../data/providers/AccessStoreProvider';
 import { useI18n } from '../../i18n/providers/I18nProvider';
 import { useSession } from '../../session/providers/SessionProvider';
@@ -35,15 +36,16 @@ export function HttpProvider({ children }: { children: ReactNode }) {
   const { person, actingFor } = useSession();
   const { data, sel, settings } = useAccessStore();
   const decide = useDecide();
+  const messages = useUserMessage();
   const [fault, setFault] = useState(SimulatedFault.None);
   const [latency, setLatency] = useState<LatencyProfile>(settings.api?.defaultLatency ?? LatencyProfile.Normal);
   const [log, setLog] = useState<HttpLogEntry[]>([]);
   const [accessToken, setAccessToken] = useState<string | null>(null);
 
   // The client is built once; it reads the latest values through this ref.
-  const live = useRef({ t, notify, lang, person, actingFor, data, sel, settings, decide, fault, latency });
+  const live = useRef({ t, notify, lang, person, actingFor, data, sel, settings, decide, fault, latency, messages });
   useLayoutEffect(() => {
-    live.current = { t, notify, lang, person, actingFor, data, sel, settings, decide, fault, latency };
+    live.current = { t, notify, lang, person, actingFor, data, sel, settings, decide, fault, latency, messages };
   });
 
   const held = useRef<HeldTokens | null>(null);
@@ -93,7 +95,11 @@ export function HttpProvider({ children }: { children: ReactNode }) {
     };
 
     const chain = [
-      toastInterceptor({ notify: (text, tone) => live.current.notify(text, tone), t: (key, params) => live.current.t(key, params) }),
+      toastInterceptor({
+        notify: (text, tone) => live.current.notify(text, tone),
+        t: (key, params) => live.current.t(key, params),
+        failureMessage: (failure, audience) => live.current.messages.forFailure(failure, audience),
+      }),
       correlationInterceptor,
       languageInterceptor(() => live.current.lang),
       actingForInterceptor(() => live.current.actingFor),

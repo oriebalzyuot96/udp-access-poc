@@ -154,6 +154,12 @@ const T = [
 ['signIn.title','Choose who to sign in as','اختر الشخص الذي تريد الدخول باسمه'],
 ['signIn.lead','Each person signs in through their own identity provider, with its own assurance level.','يدخل كل شخص عبر مزوّد الهوية الخاص به، وبمستوى الضمان الخاص به.'],
 ['signIn.pocNote','This proof of concept calls no identity provider. Choosing a person sets the token claims that the real sign-in would give.','لا يتصل هذا النموذج بأي مزوّد هوية. اختيار الشخص يضبط بيانات الرمز التي يعطيها تسجيل الدخول الحقيقي.'],
+["signIn.kind.title","Who are you?","من أنت؟"],
+["signIn.kind.internal","ADAFSA staff (internal)","موظف في الهيئة (داخلي)"],
+["signIn.kind.internalHint","Employees and contractors · DGE Entra ID","الموظفون والمقاولون · DGE Entra ID"],
+["signIn.kind.external","Customer or partner (external)","متعامل أو شريك (خارجي)"],
+["signIn.kind.externalHint","Citizens, residents, establishments and suppliers · UAE PASS","المواطنون والمقيمون والمنشآت والموردون · UAE PASS"],
+["signIn.kind.internalNote","Staff sign in with their government account (DGE Entra ID) and MFA. In this POC, pick a staff persona below.","يدخل الموظفون بحسابهم الحكومي (DGE Entra ID) مع التحقق متعدد العوامل. في هذا النموذج، اختر شخصية موظف من الأسفل."],
 ['signIn.staff','ADAFSA staff','موظفو الهيئة'],
 ['signIn.staff.lead','Sign in with DGE Entra ID; MFA is needed for sensitive actions.','الدخول عبر DGE Entra ID، والتحقق متعدد العوامل مطلوب للإجراءات الحساسة.'],
 ['signIn.customers','Customers','المتعاملون'],
@@ -182,6 +188,7 @@ const T = [
 ["customer.legacyButton","Sign in with email and password","الدخول بالبريد الإلكتروني وكلمة المرور"],
 ["customer.error.cancelled","The sign-in was cancelled in UAE PASS. Nothing was saved. You can try again.","أُلغي الدخول في UAE PASS. لم يُحفظ شيء. يمكنك المحاولة مرة أخرى."],
 ["customer.error.timeout","The request on your phone expired before it was approved. Try again.","انتهت مهلة الطلب على هاتفك قبل الموافقة عليه. حاول مرة أخرى."],
+["customer.error.wrongNumber","The number tapped on the phone did not match, so the sign-in was refused. If you did not start it, someone may have your details. Try again.","الرقم الذي ضُغط على الهاتف لم يطابق، فرُفض الدخول. إن لم تبدأ أنت الدخول فقد تكون بياناتك عند غيرك. حاول مرة أخرى."],
 ["customer.which","Which way should I sign in?","بأي طريقة أدخل؟"],
 ["customer.which.new","New or returning customer: UAE PASS","متعامل جديد أو حالي: UAE PASS"],
 ["customer.which.newText","Citizens, residents and visitors all use UAE PASS. Your customer type comes from your verified data, never from a form.","المواطنون والمقيمون والزوار يستخدمون UAE PASS. نوع المتعامل يأتي من بياناتك الموثقة، لا من نموذج."],
@@ -201,15 +208,18 @@ const T = [
 ["uaePass.identify.noAccount","UAE PASS never asks for your password here: you confirm on your phone.","لا يطلب UAE PASS كلمة المرور هنا: تؤكّد من هاتفك."],
 ["uaePass.test.lead","Each one ends in a different customer type. Click to fill the field.","كل حساب ينتهي بنوع متعامل مختلف. انقر لتعبئة الحقل."],
 ["uaePass.approve.title","Confirm on your phone","أكّد من هاتفك"],
-["uaePass.approve.lead","We sent a request to the UAE PASS app on {phone}.","أرسلنا طلبًا إلى تطبيق UAE PASS على {phone}."],
+["uaePass.approve.lead","We sent a request to the UAE PASS app on {phone}. To approve it, tap the number below on your phone.","أرسلنا طلبًا إلى تطبيق UAE PASS على {phone}. للموافقة، اضغط على هاتفك الرقم الظاهر أدناه."],
 ["uaePass.approve.resend","Send again","إرسال مرة أخرى"],
+["uaePass.approve.match","Tap this number in the UAE PASS app","اضغط هذا الرقم في تطبيق UAE PASS"],
 ["uaePass.phone.label","The UAE PASS app on the phone (simulated)","تطبيق UAE PASS على الهاتف (محاكاة)"],
 ["uaePass.phone.app","UAE PASS · simulated","UAE PASS · محاكاة"],
 ["uaePass.phone.request","Sign-in request","طلب دخول"],
 ["uaePass.phone.requestTitle","ADAFSA customer services","خدمات متعاملي الهيئة"],
 ["uaePass.phone.requestText","wants to sign you in ({name}). Was this you?","تطلب تسجيل دخولك ({name}). هل هذا أنت؟"],
-["uaePass.phone.approve","Approve with face ID","الموافقة ببصمة الوجه"],
 ["uaePass.phone.decline","It was not me","لم أكن أنا"],
+["uaePass.phone.match","Tap the number shown on the website","اضغط الرقم الظاهر على الموقع"],
+["uaePass.phone.wrong","Wrong number","رقم غير صحيح"],
+["uaePass.phone.wrongText","The request was refused for your safety.","رُفض الطلب حفاظًا على أمانك."],
 ["uaePass.phone.done","Approved","تمت الموافقة"],
 ["uaePass.phone.doneText","You can go back to the browser.","يمكنك العودة إلى المتصفح."],
 ["uaePass.consent.eyebrow","Share your data","مشاركة بياناتك"],
@@ -344,6 +354,30 @@ const T = [
 ['signIn.provider.uaePass','UAE PASS','الهوية الرقمية UAE PASS'],
 ['signIn.provider.local','Local account','حساب محلي'],
 ['signIn.as','Sign in as {name}','الدخول باسم {name}'],
+["noPage.title","Not part of your role","ليست ضمن دورك"],
+["noPage.lead","Your admin role does not include this page.","دورك الإداري لا يشمل هذه الصفحة."],
+["noPage.body","Each admin role sees only its own pages (SRS-SS-AUTHZ B.1). Go back to your home page.","كل دور إداري يرى صفحاته فقط (SRS-SS-AUTHZ B.1). عُد إلى صفحتك الرئيسية."],
+["noPage.home","Back to home","العودة إلى الرئيسية"],
+["home.myPages","Your pages","صفحاتك"],
+["home.myPagesLead","The pages in your permission list as {role}, and the actions you hold on each (SRS-SS-AUTHZ B.1).","الصفحات في قائمة صلاحياتك بصفتك {role}، والإجراءات المسموحة لك في كل منها (SRS-SS-AUTHZ B.1)."],
+["adminRole.platform","Platform administrator","مسؤول المنصة"],
+["adminRole.domainAdmin","Domain administrator","مسؤول النطاق"],
+["adminRole.domainOwner","Domain owner","مالك النطاق"],
+["adminRole.infoSec","Information Security","أمن المعلومات"],
+["adminRole.auditor","Auditor","مدقق"],
+["adminRole.delegationOfficer","Delegation officer","مسؤول التفويض"],
+["action.view","View","عرض"],
+["action.create","Create","إنشاء"],
+["action.edit","Edit","تعديل"],
+["action.delete","Delete","حذف"],
+["action.export","Export","تصدير"],
+["action.approve","Approve","اعتماد"],
+["action.reject","Reject","رفض"],
+["action.sync","Sync","مزامنة"],
+["action.reconcile","Reconcile","مطابقة"],
+["action.interimAssign","Interim assign","إسناد مؤقت"],
+["action.simulate","Simulate","محاكاة"],
+["adminRole.none","No access","بدون صلاحية"],
 ['noAccess.title','You have no access here yet','ليس لديك وصول هنا بعد'],
 ['noAccess.lead','The Admin Portal is for people who manage roles and approvals.','بوابة الإدارة مخصّصة لمن يدير الأدوار والموافقات.'],
 ['noAccess.body','Ask your manager to request an Access Management role in Saviynt. Once it is approved you will see the Admin Portal.','اطلب من مديرك طلب دور إدارة الوصول في Saviynt. بعد الموافقة ستظهر لك بوابة الإدارة.'],
@@ -686,6 +720,17 @@ const T = [
 ['scenarios.kind.ok','Succeeded','نجح'],
 ['scenarios.kind.fail','Refused','رُفض'],
 ];
+
+// More rows, one file per feature: scripts/i18n/<feature>.cjs exports an array of [key, en, ar].
+const parts = path.join(__dirname, 'i18n');
+if (fs.existsSync(parts)) {
+  for (const file of fs.readdirSync(parts).filter((f) => f.endsWith('.cjs')).sort()) T.push(...require(path.join(parts, file)));
+}
+const seen = new Set();
+for (const [key] of T) {
+  if (seen.has(key)) console.warn(`Duplicate i18n key (the later row wins): ${key}`);
+  seen.add(key);
+}
 
 const dir = path.join(__dirname, '..', 'public', 'i18n');
 

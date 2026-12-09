@@ -1,42 +1,75 @@
-import { DataTable } from '../../layout/components/DataTable';
-import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
 import { Link, useParams } from 'react-router';
-import { REGION_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
-import { IdentityProvider } from '../../../core/data/enums/identity-provider.enum';
+import { ActionType } from '../../../core/authz/enums/action-type.enum';
+import { PageKey } from '../../../core/authz/enums/page-key.enum';
+import { DOMAIN_LABEL, REGION_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
+import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
+import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { ScopeKind } from '../../../core/data/enums/scope-kind.enum';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
-import type { Assignment } from '../../../core/data/interfaces/assignment.interface';
-import type { Person } from '../../../core/data/interfaces/person.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
+import { IconName, UiBadge, UiEmptyState, UiInlineAlert, UiStatGrid } from '../../../shared/ui';
+import { DataTable } from '../../layout/components/DataTable';
 import { Page, PageSplit } from '../../layout/components/Page';
-import { IconName, UiBadge, UiEmptyState, UiInlineAlert, UiKeyValue, UiSection, UiTag, UiTone } from '../../../shared/ui';
+import { PEOPLE_ACCESS_STATUS } from '../constants/people-access-status.constants';
+import { PERSON_ASSIGNMENT_STATUS } from '../constants/person-assignment-status.constants';
+import { PeopleAccessStatus } from '../enums/people-access-status.enum';
+import { SaviyntDomainMode } from '../enums/saviynt-domain-mode.enum';
+import { usePeopleRows } from '../hooks/use-people-rows.hook';
+import { useSaviynt } from '../hooks/use-saviynt.hook';
+import { useBirthrightData } from '../hooks/use-birthright-data.hook';
+import type { PeopleRow } from '../interfaces/people-row.interface';
+import { personAssignmentStatus } from '../utils/person-assignment-status.util';
+import { PersonAccessTabs } from './PersonAccessTabs';
+import { PersonActions } from './PersonActions';
+import { PersonIdentityCard } from './PersonIdentityCard';
+import { PersonNoAccess } from './PersonNoAccess';
 
-/** Wireframe B-03: every staff identity, including people with no access. */
+const STATUS_ORDER = [PeopleAccessStatus.NoAccess, PeopleAccessStatus.Active, PeopleAccessStatus.Expiring, PeopleAccessStatus.Suspended];
+
+/**
+ * Wireframe B-03: every staff identity from DGE (read-only), including people with no access so new joiners can be
+ * followed up. A domain admin or owner sees only people with something in their domains, or with no access at all.
+ */
 export function PeoplePage() {
-  const { t, local } = useI18n();
-  const { data, sel } = useAccessStore();
-  const staff = data.people.filter((p) => p.population === UserPopulation.Staff);
+  const { t, local, formatDateTime } = useI18n();
+  const { can } = usePermission();
+  const { domains } = useAdminScope();
+  const rows = usePeopleRows();
 
   return (
     <Page title={t('people.title')} lead={t('people.lead')} source="Wireframe B-03">
-      <DataTable<Person>
+      <UiStatGrid
+        label={t('people.stats')}
+        items={STATUS_ORDER.map((s) => ({ id: s, value: rows.filter((r) => r.status === s).length, label: t(PEOPLE_ACCESS_STATUS[s].label) }))}
+      />
+      <UiInlineAlert>{t(domains ? 'people.scopeDomain' : 'people.scopeAll', { domains: (domains ?? []).map((d) => t(DOMAIN_LABEL[d])).join(t('common.listSeparator')) })}</UiInlineAlert>
+      <DataTable<PeopleRow>
         caption={t('people.title')}
-        rows={staff}
-        rowKey={(p) => p.id}
+        exportName={can(PageKey.AdminPeople, ActionType.Export) ? 'people' : null}
+        rows={rows}
+        rowKey={(r) => r.person.id}
         columns={[
-          { id: 'name', header: t('people.name'), rowHeader: true, cell: (p) => <Link to={routeTo(RoutePath.Person, { id: p.id })}>{local(p.name)}</Link> },
-          { id: 'unit', header: t('people.unit'), cell: (p) => (p.orgUnit ? local(p.orgUnit) : '—') },
-          { id: 'title', header: t('people.designation'), cell: (p) => local(p.title) },
+          { id: 'name', header: t('people.name'), rowHeader: true, sortValue: (r) => local(r.person.name), cell: (r) => <Link to={routeTo(RoutePath.Person, { id: r.person.id })}>{local(r.person.name)}</Link> },
+          { id: 'unit', header: t('people.unit'), cell: (r) => (r.person.orgUnit ? local(r.person.orgUnit) : '—') },
+          { id: 'title', header: t('people.designation'), cell: (r) => local(r.person.title) },
+          { id: 'domain', header: t('people.domain'), cell: (r) => r.domains.map((d) => t(DOMAIN_LABEL[d])).join(t('common.listSeparator')) || '—' },
           {
-            id: 'access', primary: true,
+            id: 'status',
+            primary: true,
             header: t('people.access'),
-            cell: (p) => {
-              const count = sel.assignmentsOf(p.id).length;
-              return count ? <UiBadge tone={UiTone.Success}>{t('people.roles', { count })}</UiBadge> : <UiBadge>{t('people.noAccess')}</UiBadge>;
-            },
+            sortValue: (r) => STATUS_ORDER.indexOf(r.status),
+            cell: (r) => <UiBadge tone={PEOPLE_ACCESS_STATUS[r.status].tone}>{t(PEOPLE_ACCESS_STATUS[r.status].label)}</UiBadge>,
+          },
+          { id: 'roles', header: t('people.roleCount'), sortValue: (r) => r.assignments.length, cell: (r) => String(r.assignments.length) },
+          {
+            id: 'lastSignIn',
+            header: t('people.lastSignIn'),
+            dateValue: (r) => r.person.lastSignIn ?? null,
+            sortValue: (r) => r.person.lastSignIn ?? '',
+            cell: (r) => (r.person.lastSignIn ? formatDateTime(r.person.lastSignIn) : t('people.never')),
           },
         ]}
       />
@@ -44,71 +77,67 @@ export function PeoplePage() {
   );
 }
 
-/** Wireframes B-04 and B-05: one person, their assignments and the permissions they give. */
+/**
+ * Wireframes B-04 (no access) and B-05 (with access). Identity is read-only (DGE); assignments are read-only outside
+ * interim mode (AS-ASG-05). A domain admin sees only the roles of their domains (AC-UM-18) and may not open a person
+ * who holds roles only in other domains.
+ */
 export function PersonPage() {
   const { t, local, formatDate } = useI18n();
   const { id } = useParams();
   const { sel } = useAccessStore();
+  const { can } = usePermission();
+  const { domains } = useAdminScope();
+  const saviynt = useSaviynt();
+  const birthright = useBirthrightData();
+  const rows = usePeopleRows();
   const person = sel.findPerson(id);
-  if (!person) return <Page title={t('common.notFound')}><UiEmptyState icon={IconName.Alert} text={t('common.notFound.text')} /></Page>;
+  if (!person || person.population !== UserPopulation.Staff) {
+    return <Page title={t('common.notFound')}><UiEmptyState icon={IconName.Alert} text={t('common.notFound.text')} /></Page>;
+  }
+  const row = rows.find((r) => r.person.id === person.id);
+  if (!row) {
+    return (
+      <Page title={t('person.outOfScope')} source="AC-UM-11">
+        <UiEmptyState icon={IconName.Lock} text={t('person.outOfScopeText')} />
+      </Page>
+    );
+  }
 
-  const assignments = sel.assignmentsOf(person.id);
-  const effective = [...sel.heldPermissions(person.id)].sort();
+  const home = person.homeDomain ? saviynt?.domains.find((d) => d.domain === person.homeDomain) : undefined;
+  const interimDomain = home && home.mode === SaviyntDomainMode.Interim ? home : null;
+  // B-06: only a domain admin of that domain, holding the interim action, and only while interim mode is on.
+  const canPropose = !!interimDomain && domains !== null && domains.includes(interimDomain.domain) && can(PageKey.AdminPeople, ActionType.InterimAssign);
+  const noAccess = row.status === PeopleAccessStatus.NoAccess && row.assignments.length === 0;
+  const props = { row, interimDomain, canPropose, birthright };
+
+  const exportRows = (): string[][] => [
+    [t('people.name'), t('people.designation'), t('people.unit'), t('person.role'), t('person.scope'), t('person.source'), t('person.start'), t('person.until'), t('person.statusColumn')],
+    ...(row.assignments.length
+      ? row.assignments.map((a) => [
+          local(person.name),
+          local(person.title),
+          person.orgUnit ? local(person.orgUnit) : '',
+          local(sel.findRole(a.roleId)?.name ?? { en: a.roleId, ar: a.roleId }),
+          a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(' / '),
+          t(SOURCE_LABEL[a.source]),
+          formatDate(a.start),
+          a.end ? formatDate(a.end) : t('person.noEnd'),
+          t(PERSON_ASSIGNMENT_STATUS[personAssignmentStatus(a, sel.today)].label),
+        ])
+      : [[local(person.name), local(person.title), person.orgUnit ? local(person.orgUnit) : '', t('people.status.noAccess'), '', '', '', '', '']]),
+  ];
 
   return (
-    <Page title={local(person.name)} lead={local(person.title)} source={assignments.length ? 'Wireframe B-05' : 'Wireframe B-04'}>
+    <Page
+      title={local(person.name)}
+      lead={`${local(person.title)}${person.orgUnit ? ` · ${local(person.orgUnit)}` : ''}`}
+      source={noAccess ? 'Wireframe B-04' : 'Wireframe B-05'}
+      actions={<PersonActions row={row} canPropose={canPropose} onExport={exportRows} />}
+    >
       <PageSplit>
-        <UiSection title={t('person.identity')} icon={IconName.Fingerprint} card>
-          <UiKeyValue
-            items={[
-              { id: 'provider', label: t('person.provider'), value: t(person.provider === IdentityProvider.DgeEntraId ? 'signIn.provider.dge' : 'signIn.provider.local') },
-              { id: 'unit', label: t('people.unit'), value: person.orgUnit ? local(person.orgUnit) : '—' },
-              { id: 'region', label: t('person.region'), value: person.region ? t(REGION_LABEL[person.region]) : '—' },
-              { id: 'oid', label: 'oid', value: <UiTag>{person.oid}</UiTag> },
-              { id: 'loa', label: t('person.assurance'), value: <UiTag>{t(assuranceKey(person.assurance))}</UiTag> },
-            ]}
-          />
-          <p className="u-muted">{t('person.identityNote')}</p>
-        </UiSection>
-
-        <div className="u-stack">
-          <UiSection title={t('person.assignments')} icon={IconName.Layers}>
-            {assignments.length === 0 ? (
-              <UiInlineAlert>{t('person.noAccess')}</UiInlineAlert>
-            ) : (
-              <DataTable<Assignment>
-                caption={t('person.assignments')}
-                rows={assignments}
-                rowKey={(a) => a.id}
-                columns={[
-                  {
-                    id: 'role',
-                    header: t('person.role'),
-                    rowHeader: true,
-                    cell: (a) => {
-                      const role = sel.findRole(a.roleId);
-                      return role ? <Link to={routeTo(RoutePath.Role, { id: role.id })}>{local(role.name)}</Link> : a.roleId;
-                    },
-                  },
-                  {
-                    id: 'scope',
-                    header: t('person.scope'),
-                    cell: (a) => (a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(t('common.listSeparator'))),
-                  },
-                  { id: 'source', header: t('person.source'), cell: (a) => <UiBadge tone={UiTone.Info}>{t(SOURCE_LABEL[a.source])}</UiBadge> },
-                  { id: 'until', header: t('person.until'), dateValue: (a) => a.end, cell: (a) => (a.end ? formatDate(a.end) : t('person.noEnd')) },
-                ]}
-              />
-            )}
-          </UiSection>
-          <UiSection title={t('person.effective')} icon={IconName.Shield}>
-            {effective.length === 0 ? (
-              <p className="u-muted">{t('person.effectiveNone')}</p>
-            ) : (
-              <ul className="u-cluster">{effective.map((k) => <li key={k}><UiTag>{k}</UiTag></li>)}</ul>
-            )}
-          </UiSection>
-        </div>
+        <PersonIdentityCard row={row} />
+        {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
       </PageSplit>
     </Page>
   );

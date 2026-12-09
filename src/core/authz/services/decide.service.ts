@@ -1,55 +1,27 @@
-import { Assurance } from '../../data/enums/assurance.enum';
 import { DecisionStep } from '../../data/enums/decision-step.enum';
 import { Exposure } from '../../data/enums/exposure.enum';
 import { OwnerKind } from '../../data/enums/owner-kind.enum';
 import { Portal } from '../../data/enums/portal.enum';
 import { ReasonCode } from '../../data/enums/reason-code.enum';
-import { RoleStatus } from '../../data/enums/role-status.enum';
-import { ScopeKind } from '../../data/enums/scope-kind.enum';
-import { Sensitivity } from '../../data/enums/sensitivity.enum';
 import { StepResult } from '../../data/enums/step-result.enum';
 import { UserPopulation } from '../../data/enums/user-population.enum';
-import type { Person } from '../../data/interfaces/person.interface';
 import type { ProtectedField } from '../../data/interfaces/protected-field.interface';
-import type { Scope } from '../../data/interfaces/scope.interface';
 import { scopeCovers } from '../../data/services/access.selectors';
 import { DecideMode } from '../enums/decide-mode.enum';
 import type { DecisionInput } from '../interfaces/decision-input.interface';
 import type { StepTrace } from '../interfaces/step-trace.interface';
 import type { Decision } from '../interfaces/decision.interface';
-import type { Grant } from '../interfaces/grant.interface';
 import type { DecisionContext } from '../interfaces/decision-context.interface';
+import { assuranceMeets, grantsOf } from './grants.service';
+import { publishedPoliciesFor } from './published-policies.service';
+import { rolesIncluding } from './roles-including.service';
 
-const EVERYWHERE: Scope = { kind: ScopeKind.Everywhere, regions: [] };
-
-function grantsOf(person: Person, ctx: DecisionContext, delegatedRoleId: string | null): Grant[] {
-  const { sel } = ctx;
-  const published = sel.publishedRole;
-  const grants: Grant[] = [];
-  if (person.population === UserPopulation.Staff) {
-    for (const a of sel.assignmentsOf(person.id)) {
-      const role = published(a.roleId);
-      if (role && sel.inEffect(a)) grants.push({ id: a.id, role, scope: a.scope });
-    }
-  } else {
-    for (const id of person.platformRoles) {
-      const role = published(id);
-      if (role) grants.push({ id: `platform:${id}`, role, scope: EVERYWHERE });
-    }
-    const delegated = delegatedRoleId ? published(delegatedRoleId) : undefined;
-    if (delegated) grants.push({ id: `delegated:${delegated.id}`, role: delegated, scope: EVERYWHERE });
-  }
-  return grants;
-}
-
-function assuranceMeets(person: Person, sensitivity: Sensitivity): ReasonCode | null {
-  if (sensitivity !== Sensitivity.High) return null;
-  if (person.population === UserPopulation.Staff) return person.assurance === Assurance.Mfa ? null : ReasonCode.StepUpRequired;
-  return person.assurance === Assurance.Sop2 || person.assurance === Assurance.Sop3 ? null : ReasonCode.UpgradeRequired;
-}
-
+/**
+ * The one decision order of SRS-SS-AUTHZ 5.4 (AS-DEC-03, AS-DEC-09). Service mode stops at the first failure;
+ * explain mode (the simulator) runs every step and lists every failure (AS-DEC-11).
+ */
 export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
-  const { sel, data, roles } = ctx;
+  const { sel, data } = ctx;
   const { rolePermissions } = sel;
   const bundle = `bundle ${ctx.policyBundle}`;
   const { person, permissionKey, record, portal, actingFor, mode } = input;
@@ -102,8 +74,10 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   if (stopped()) skip(DecisionStep.Grant);
   else if (including.length) push(DecisionStep.Grant, StepResult.Pass, null, including.map((g) => g.id));
   else {
-    nearestRole = roles.find((r) => r.status === RoleStatus.Published && r.population === person.population && rolePermissions(r).includes(permissionKey))?.id ?? null;
-    push(DecisionStep.Grant, StepResult.Fail, ReasonCode.MissingPermission, nearestRole ? [nearestRole] : []);
+    // AS-DEC-12: no grant includes the permission, so name the roles that do and are open to the person's population.
+    const candidates = rolesIncluding(permissionKey, person.population, ctx);
+    nearestRole = candidates[0]?.id ?? null;
+    push(DecisionStep.Grant, StepResult.Fail, ReasonCode.MissingPermission, candidates.map((r) => r.id));
   }
 
   // 5. Scope (the same grant as step 4)
@@ -111,7 +85,11 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   if (stopped()) skip(DecisionStep.Scope);
   else if (!including.length) push(DecisionStep.Scope, StepResult.Skipped);
   else if (inScope.length) push(DecisionStep.Scope, StepResult.Pass, null, [...inScope.map((g) => g.id), record.region]);
-  else push(DecisionStep.Scope, StepResult.Fail, ReasonCode.OutOfScope, [record.region]);
+  else {
+    // AS-DEC-12: the nearest grant includes the permission but fails scope.
+    nearestRole = including[0]?.role.id ?? null;
+    push(DecisionStep.Scope, StepResult.Fail, ReasonCode.OutOfScope, [...including.map((g) => g.id), record.region]);
+  }
 
   // 6. Ownership: customers only see what they or their establishment own
   if (stopped()) skip(DecisionStep.Ownership);
@@ -123,17 +101,17 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   }
 
   // 7. Policies
-  const policies = data.policies.filter((p) => p.permission === permissionKey);
+  const policies = publishedPoliciesFor(data.policies, permissionKey);
   const failing = policies.find((p) => record.status !== p.requiresStatus);
   if (stopped()) skip(DecisionStep.Policies);
   else if (!policies.length) push(DecisionStep.Policies, StepResult.Skipped);
-  else if (failing) push(DecisionStep.Policies, StepResult.Fail, ReasonCode.PolicyFailed, [failing.id]);
+  else if (failing) push(DecisionStep.Policies, StepResult.Fail, ReasonCode.PolicyFailed, [failing.id, `status:${record.status}`]);
   else push(DecisionStep.Policies, StepResult.Pass, null, policies.map((p) => p.id));
 
   // 8. Conflicts: the person used the first permission on this record
   const conflict = data.conflicts.find((c) => c.second === permissionKey && record.recordedBy === person.id);
   if (stopped()) skip(DecisionStep.Conflicts);
-  else if (conflict) push(DecisionStep.Conflicts, StepResult.Fail, ReasonCode.SodViolation, [conflict.id]);
+  else if (conflict) push(DecisionStep.Conflicts, StepResult.Fail, ReasonCode.SodViolation, [conflict.id, record.id]);
   else push(DecisionStep.Conflicts, StepResult.Pass, null, data.conflicts.filter((c) => c.second === permissionKey).map((c) => c.id));
 
   // 9. Protected fields, after allow: masking is not a denial
@@ -147,7 +125,7 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   }
 
   // 10. Trace and audit: always recorded
-  push(DecisionStep.TraceAndAudit, StepResult.Record);
+  push(DecisionStep.TraceAndAudit, StepResult.Record, null, [bundle]);
 
   return { allowed: !failed, unavailable, steps, masked, nearestRole };
 }

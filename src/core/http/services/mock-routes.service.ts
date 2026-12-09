@@ -4,6 +4,7 @@ import { Portal } from '../../data/enums/portal.enum';
 import { StepResult } from '../../data/enums/step-result.enum';
 import { UserPopulation } from '../../data/enums/user-population.enum';
 import { ReasonCode } from '../../data/enums/reason-code.enum';
+import { MessageAudience } from '../../authz/enums/message-audience.enum';
 import { Assurance } from '../../data/enums/assurance.enum';
 import { IdentityProvider } from '../../data/enums/identity-provider.enum';
 import type { Person } from '../../data/interfaces/person.interface';
@@ -11,13 +12,17 @@ import { ISSUER_CUSTOMER, ISSUER_WORKFORCE, PORTAL_CLIENT_ID } from '../constant
 import {
   ASSISTED_OTP,
   BREAK_GLASS_HOURS,
+  MAX_PASSWORD_ATTEMPTS,
   MIN_PASSWORD_LENGTH,
   OBO_ALLOWED,
   OFFLINE_WINDOW_HOURS,
   PIM_MAX_HOURS,
   RESET_OTP,
+  SIGN_IN_OTP,
   WORKLOAD_CLIENTS,
 } from '../constants/mock-directory.constants';
+import { OtpChannel } from '../enums/otp-channel.enum';
+import type { LegacyAccount } from '../interfaces/legacy-account.interface';
 import { ApiErrorCode } from '../enums/api-error-code.enum';
 import { AssistedMethod } from '../enums/assisted-method.enum';
 import { Audience } from '../enums/audience.enum';
@@ -164,8 +169,24 @@ const callerPerson = (ctx: MockContext): Person | undefined => (ctx.caller ? ctx
 const portalOf = (person: Person): Portal => (person.population === UserPopulation.Customer ? Portal.Public : Portal.Admin);
 const actingForOf = (ctx: MockContext, person: Person): string | null => ctx.request.headers['x-acting-for'] ?? ctx.state.actingFor.get(person.id) ?? null;
 
-/** Maps a denied decision to the answer a domain service gives (SRS-SS-AUTHZ 5.4 error contract). */
-function denial(reason: ReasonCode | null, trace: unknown): MockResult {
+/**
+ * What a public-portal caller is told when the action is denied (AS-DEC-15): a generic error code and the plain message
+ * of the catalogue in the caller's language (Content-Language says so). A record the customer does not own is "not found".
+ */
+function publicDenial(reason: ReasonCode, message: string, lang: string | undefined): MockResult {
+  const headers: Record<string, string> = { 'content-language': lang || 'en' };
+  if (reason === ReasonCode.StepUpRequired || reason === ReasonCode.UpgradeRequired) {
+    headers['www-authenticate'] = 'Bearer error="insufficient_claims", claims="acrs:c1"';
+    return { ...fail(HttpStatus.Unauthorized, ApiErrorCode.TokenInvalid, message), headers };
+  }
+  if (reason === ReasonCode.TokenInvalid) return { ...fail(HttpStatus.Unauthorized, ApiErrorCode.TokenInvalid, message), headers };
+  if (reason === ReasonCode.PolicyUnavailable) return { ...fail(HttpStatus.Unavailable, ApiErrorCode.Unavailable, message), headers };
+  if (reason === ReasonCode.NotOwner) return { ...fail(HttpStatus.NotFound, ApiErrorCode.NotFound, message), headers };
+  return { ...fail(HttpStatus.Forbidden, ApiErrorCode.Forbidden, message), headers };
+}
+
+/** Maps a denied decision to the answer a domain service gives an admin-portal caller (SRS-SS-AUTHZ 5.4 error contract). */
+function denial(reason: ReasonCode | null, trace: unknown, nearestRole: string | null = null): MockResult {
   if (reason === ReasonCode.StepUpRequired) {
     // A claims challenge tells the portal to send the person back to Entra ID for MFA (SRS-SS-IAMAUTH 5.1).
     return {
@@ -175,7 +196,32 @@ function denial(reason: ReasonCode | null, trace: unknown): MockResult {
   }
   if (reason === ReasonCode.TokenInvalid) return fail(HttpStatus.Unauthorized, reason, undefined, { trace });
   if (reason === ReasonCode.PolicyUnavailable) return fail(HttpStatus.Unavailable, reason, undefined, { trace });
-  return fail(HttpStatus.Forbidden, reason ?? ApiErrorCode.Forbidden, undefined, { trace });
+  return fail(HttpStatus.Forbidden, reason ?? ApiErrorCode.Forbidden, undefined, { trace, ...(nearestRole ? { nearestRole } : {}) });
+}
+
+/** The identifier a legacy call names: username, e-mail or mobile (FR-LOC-02). `email` is still read for older callers. */
+const legacyId = (ctx: MockContext): string => str(ctx.body.identifier) || str(ctx.body.email);
+
+/** Finds a legacy account by username, e-mail or mobile number (05x…, +9715x… or 9715x…). */
+function findLegacy(ctx: MockContext, identifier: string): LegacyAccount | undefined {
+  const text = identifier.trim().toLowerCase();
+  if (!text) return undefined;
+  if (text.includes('@')) return ctx.state.legacy.find((a) => a.email === text);
+  let number = text.replace(/[\s()+-]/g, '');
+  if (/^\d+$/.test(number)) {
+    if (number.startsWith('00')) number = number.slice(2);
+    if (number.startsWith('05')) number = `971${number.slice(1)}`;
+    return ctx.state.legacy.find((a) => a.mobile === number);
+  }
+  return ctx.state.legacy.find((a) => a.username?.toLowerCase() === text);
+}
+
+/** The verified e-mail and mobile a code can go to, masked as the sign-in page shows them. */
+function legacyChannels(account: LegacyAccount): { channel: OtpChannel; destination: string }[] {
+  const [name = '', domain = ''] = account.email.split('@');
+  const list = [{ channel: OtpChannel.Email, destination: `${name.slice(0, 1)}•••@${domain}` }];
+  if (account.mobile) list.push({ channel: OtpChannel.Sms, destination: `+${account.mobile.slice(0, 3)} •• ••• ${account.mobile.slice(-4)}` });
+  return list;
 }
 
 const staticFile = (file: string) => async (): Promise<MockResult> => {
@@ -292,9 +338,19 @@ export const MOCK_ROUTES: MockRoute[] = [
       const permissionKey = `${record.resource}:${ctx.params.action}`;
       if (!ctx.sel.findPermission(permissionKey)) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound, `No action ${permissionKey}`);
       const decision = ctx.decide({ person, permissionKey, record, portal: portalOf(person), actingFor: actingForOf(ctx, person), staleInputs: Boolean(ctx.body.staleInputs), mode: DecideMode.Service });
+      const reason = decision.unavailable
+        ? ReasonCode.PolicyUnavailable
+        : decision.allowed
+          ? null
+          : (decision.steps.find((s) => s.result === StepResult.Fail || s.result === StepResult.Refuse)?.reason ?? ReasonCode.MissingPermission);
+      // AS-DEC-15: a public-portal caller gets only the plain message of the catalogue, never the reason code or the trace.
+      if (portalOf(person) === Portal.Public) {
+        const message = ctx.messages.forDecision(decision, MessageAudience.Customer) ?? (reason ? ctx.messages.forFailure({ reason }, MessageAudience.Customer) : null);
+        if (reason) return publicDenial(reason, message ?? '', ctx.request.headers['accept-language']);
+        return ok({ record: record.id, decision: 'allow', masked: decision.masked.map((f) => f.name), ...(message ? { message } : {}) });
+      }
       const trace = decision.steps.map((s) => `${s.step}:${s.result}`);
-      if (decision.unavailable) return denial(ReasonCode.PolicyUnavailable, trace);
-      if (!decision.allowed) return denial(decision.steps.find((s) => s.result === StepResult.Fail || s.result === StepResult.Refuse)?.reason ?? null, trace);
+      if (reason) return denial(reason, trace, decision.nearestRole);
       return ok({ permission: permissionKey, record: record.id, decision: 'allow', masked: decision.masked.map((f) => f.name), trace });
     },
   },
@@ -425,21 +481,86 @@ export const MOCK_ROUTES: MockRoute[] = [
     },
   },
 
+  // ---------- Existing users of the four public applications (SRS-SS-IAMAUTH 5.14, FRS UC-14) ----------
+
   {
     method: HttpMethod.Post,
     path: '/api/legacy/sign-in',
     audience: null,
     handle: (ctx) => {
-      const account = ctx.state.legacy.find((a) => a.email === str(ctx.body.email).toLowerCase());
-      if (!account) return fail(HttpStatus.Unauthorized, ApiErrorCode.InvalidGrant, 'Wrong email or password');
-      if (account.migrated) {
-        if (account.password !== str(ctx.body.password)) return fail(HttpStatus.Unauthorized, ApiErrorCode.InvalidGrant, 'Wrong email or password');
-        return ok({ migrated: true, first_time: false, person_id: account.personId, provider: IdentityProvider.LocalAccount, udp_cid: account.udpCid, note: 'Already moved: External ID checks the password itself now' });
+      // Step 1 of 2: the password. A right password asks for the one-time code (FR-LOC-04); nothing is migrated yet.
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account) return fail(HttpStatus.Unauthorized, ApiErrorCode.InvalidGrant, 'Wrong identifier or password');
+      const used = account.failedAttempts ?? 0;
+      if (used >= MAX_PASSWORD_ATTEMPTS) return fail(HttpStatus.Forbidden, 'attempts_exceeded', 'Too many wrong passwords: reset with a one-time code', { attempts_left: 0 });
+      if (!account.migrated && account.password === null) return fail(HttpStatus.Conflict, 'reset_required', 'No usable password in the legacy store: reset with a one-time code');
+      if (account.password !== str(ctx.body.password)) {
+        account.failedAttempts = used + 1;
+        const left = MAX_PASSWORD_ATTEMPTS - account.failedAttempts;
+        if (left <= 0) return fail(HttpStatus.Forbidden, 'attempts_exceeded', 'Too many wrong passwords: reset with a one-time code', { attempts_left: 0 });
+        return fail(HttpStatus.Unauthorized, ApiErrorCode.InvalidGrant, 'Wrong identifier or password', { attempts_left: left });
       }
-      if (account.password === null) return fail(HttpStatus.Conflict, 'reset_required', 'No usable password in the legacy store: a one-time code was sent to the verified email');
-      if (account.password !== str(ctx.body.password)) return fail(HttpStatus.Unauthorized, ApiErrorCode.InvalidGrant, 'Wrong email or password');
+      account.failedAttempts = 0;
+      account.otpPending = true;
+      return ok({ otp_required: true, channels: legacyChannels(account), checked_against: account.migrated ? 'customer tenant' : 'legacy store (read-only)' });
+    },
+  },
+
+  {
+    method: HttpMethod.Post,
+    path: '/api/legacy/otp/send',
+    audience: null,
+    handle: (ctx) => {
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
+      const reset = str(ctx.body.purpose) === 'reset';
+      if (!reset && !account.otpPending) return fail(HttpStatus.Conflict, ApiErrorCode.InvalidRequest, 'Enter the password first');
+      const channel = legacyChannels(account).find((c) => c.channel === str(ctx.body.channel));
+      if (!channel) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidRequest, 'channel must be email or sms');
+      return ok({ sent: true, ...channel, simulatedCode: reset ? RESET_OTP : SIGN_IN_OTP }, HttpStatus.Accepted);
+    },
+  },
+
+  {
+    method: HttpMethod.Post,
+    path: '/api/legacy/otp/verify',
+    audience: null,
+    handle: (ctx) => {
+      // Step 2 of 2: the code. At the first sign-in after cut-over the password moves to the customer tenant (AC-20).
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account || !account.otpPending) return fail(HttpStatus.Conflict, ApiErrorCode.InvalidRequest, 'Enter the password first');
+      if (str(ctx.body.code) !== SIGN_IN_OTP) return fail(HttpStatus.BadRequest, 'invalid_code', 'The one-time code is wrong or has expired');
+      account.otpPending = false;
+      const firstTime = !account.migrated;
       account.migrated = true;
-      return ok({ migrated: true, first_time: true, person_id: account.personId, provider: IdentityProvider.LocalAccount, app: account.app, udp_cid: account.udpCid, customer_type: CustomerClass.TradePartner, note: 'Password moved to External ID; the legacy hash is marked migrated' });
+      return ok({
+        migrated: true, first_time: firstTime, person_id: account.personId, provider: IdentityProvider.LocalAccount, app: account.app, udp_cid: account.udpCid,
+        customer_type: 'app_user', loa: Assurance.Local, udp_apps: [account.app],
+        note: firstTime ? 'Password moved to External ID; the legacy hash is marked migrated' : 'Already moved: External ID checks the password itself now',
+      });
+    },
+  },
+
+  {
+    method: HttpMethod.Post,
+    path: '/api/legacy/reset/start',
+    audience: null,
+    handle: (ctx) => {
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound, 'No account with this identifier');
+      return ok({ channels: legacyChannels(account) });
+    },
+  },
+
+  {
+    method: HttpMethod.Post,
+    path: '/api/legacy/reset/check',
+    audience: null,
+    handle: (ctx) => {
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
+      if (str(ctx.body.code) !== RESET_OTP) return fail(HttpStatus.BadRequest, 'invalid_code', 'The one-time code is wrong or has expired');
+      return ok({ valid: true });
     },
   },
 
@@ -448,13 +569,42 @@ export const MOCK_ROUTES: MockRoute[] = [
     path: '/api/legacy/reset',
     audience: null,
     handle: (ctx) => {
-      const account = ctx.state.legacy.find((a) => a.email === str(ctx.body.email).toLowerCase());
+      const account = findLegacy(ctx, legacyId(ctx));
       if (!account) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
       if (str(ctx.body.code) !== RESET_OTP) return fail(HttpStatus.BadRequest, 'invalid_code', 'The one-time code is wrong or has expired');
       if (str(ctx.body.password).length < MIN_PASSWORD_LENGTH) return fail(HttpStatus.BadRequest, 'weak_password', `The new password needs at least ${MIN_PASSWORD_LENGTH} characters`);
       account.password = str(ctx.body.password);
       account.migrated = true;
+      account.failedAttempts = 0;
+      account.otpPending = false;
       return ok({ migrated: true, first_time: true, person_id: account.personId, provider: IdentityProvider.LocalAccount, app: account.app, udp_cid: account.udpCid, note: 'New password stored in External ID; the legacy account is closed' });
+    },
+  },
+
+  {
+    method: HttpMethod.Post,
+    path: '/api/legacy/link',
+    audience: null,
+    handle: (ctx) => {
+      // FR-LOC-07: linked only on proof of both in one session, never on name, mobile or e-mail alone.
+      const account = findLegacy(ctx, legacyId(ctx));
+      if (!account) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound, 'No local account with this identifier');
+      const userType = str(ctx.body.userType);
+      if (userType !== Assurance.Sop2 && userType !== Assurance.Sop3) return fail(HttpStatus.Conflict, ReasonCode.UpgradeRequired, 'The UAE PASS account must be verified (SOP2 or SOP3)');
+      const idn = str(ctx.body.emiratesId);
+      const other = ctx.sel.findPerson(str(ctx.body.uaePassPersonId));
+      const eidMismatch = Boolean(account.emiratesId) && account.emiratesId !== idn;
+      const otherCustomer = other !== undefined && other.id !== account.personId;
+      if (eidMismatch || otherCustomer) {
+        return fail(HttpStatus.Conflict, 'identity_mismatch', 'The two identities are not the same person: nothing was linked; the case is logged', {
+          checks: [eidMismatch ? 'legacy Emirates ID ≠ UAE PASS Emirates ID' : 'Emirates ID not held or equal', otherCustomer ? `UAE PASS identity already belongs to ${other.udpCid ?? other.id}` : 'UAE PASS identity not used by another customer'],
+        });
+      }
+      account.linkedUaePass = str(ctx.body.uaePassId);
+      return ok({
+        linked: true, person_id: account.personId, udp_cid: account.udpCid, udp_apps: [account.app], methods: ['local-account', 'uae-pass'],
+        loa: { 'local-account': Assurance.Local, 'uae-pass': userType }, audit: `link ${account.udpCid} ↔ ${account.linkedUaePass}`,
+      });
     },
   },
 ];

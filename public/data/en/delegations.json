@@ -6,7 +6,8 @@
     "capacity": "Signatory",
     "roleId": "r-est-signatory",
     "status": "active",
-    "validUntil": "2027-03-31"
+    "validUntil": "2027-03-31",
+    "caseRef": "DLG-2026-0187"
   },
   {
     "id": "d-2",
@@ -15,6 +16,57 @@
     "capacity": "Farm manager",
     "roleId": "r-est-farm-manager",
     "status": "ended",
-    "validUntil": "2026-10-01"
+    "validUntil": "2026-10-01",
+    "caseRef": "DLG-2026-0102"
+  },
+  {
+    "id": "d-3",
+    "personId": "p-sara",
+    "establishmentId": "est-03",
+    "capacity": "Farm manager",
+    "roleId": "r-est-farm-manager",
+    "status": "active",
+    "validUntil": "2027-06-30",
+    "caseRef": "DLG-2026-0233"
+  },
+  {
+    "id": "d-4",
+    "personId": "p-rajesh",
+    "establishmentId": "est-01",
+    "capacity": "Farm worker",
+    "roleId": "r-est-farm-worker",
+    "status": "active",
+    "validUntil": "2027-01-31",
+    "caseRef": "DLG-2026-0241"
+  },
+  {
+    "id": "d-5",
+    "personId": "p-yousef",
+    "establishmentId": "est-04",
+    "capacity": "Signatory",
+    "roleId": "r-est-signatory",
+    "status": "active",
+    "validUntil": "2028-02-29",
+    "caseRef": "DLG-2026-0198"
+  },
+  {
+    "id": "d-6",
+    "personId": "p-yousef",
+    "establishmentId": "est-02",
+    "capacity": "Signatory",
+    "roleId": "r-est-signatory",
+    "status": "active",
+    "validUntil": "2027-09-30",
+    "caseRef": "DLG-2026-0090"
+  },
+  {
+    "id": "d-7",
+    "personId": "p-ahmed",
+    "establishmentId": "est-03",
+    "capacity": "Farm worker",
+    "roleId": "r-est-farm-worker",
+    "status": "ended",
+    "validUntil": "2026-11-15",
+    "caseRef": "DLG-2026-0151"
   }
 ]

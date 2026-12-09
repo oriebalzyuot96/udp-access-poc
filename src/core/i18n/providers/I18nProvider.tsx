@@ -62,8 +62,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const fallback = dictionaries[Language.English] ?? {};
     // Western digits in Arabic too, as in ADAFSA documents.
     const locale = lang === Language.Arabic ? 'ar-AE-u-nu-latn' : 'en-GB';
-    const dates = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' });
-    const dateTimes = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    // Dates read dd.mm.yyyy in both languages (SRS-SS-AUTHZ B.6), with the time as hh:mm in Dubai time.
+    const parts = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Dubai' });
+    const pick = (iso: string) => Object.fromEntries(parts.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+    const dates = { format: (iso: string) => { const p = pick(iso); return `${p.day}.${p.month}.${p.year}`; } };
+    const dateTimes = { format: (iso: string) => { const p = pick(iso); return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`; } };
     const numbers = new Intl.NumberFormat(locale);
     return {
       lang,
@@ -78,8 +81,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         return text;
       },
       local: (text) => text[lang] || text.en,
-      formatDate: (iso) => dates.format(new Date(iso)),
-      formatDateTime: (iso) => dateTimes.format(new Date(iso)),
+      formatDate: (iso) => dates.format(iso),
+      formatDateTime: (iso) => dateTimes.format(iso),
       formatNumber: (n) => numbers.format(n),
     };
   }, [shown, dictionaries]);

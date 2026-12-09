@@ -201,6 +201,10 @@ const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 
 const PEOPLE = {
   'p-fatima': emiratiWoman({ skin: SKIN.wheat, iris: IRIS.brown, bg: '#bcd3fb', trim: '#d4af37', specs: true }),
   'p-khalid': emiratiMan({ skin: SKIN.tan, hair: HAIR.black, iris: IRIS.dark, beard: 'full', bg: '#b8e3c9' }),
+  'p-noura': emiratiWoman({ skin: SKIN.light, iris: IRIS.brown, bg: '#c8f0e6', trim: '#2f6fb0', specs: true }),
+  'p-saeed': emiratiMan({ skin: SKIN.tan, hair: HAIR.black, iris: IRIS.dark, beard: 'trim', bg: '#d6d0fb', specs: true }),
+  'p-maitha': emiratiWoman({ skin: SKIN.tan, iris: IRIS.hazel, bg: '#fbd6d6', trim: '#8a5cc4' }),
+  'p-salem': emiratiMan({ skin: SKIN.brown, hair: HAIR.black, iris: IRIS.brown, beard: 'goatee', bg: '#fbe8c0' }),
   'p-omar': emiratiMan({ skin: SKIN.wheat, hair: HAIR.brown, iris: IRIS.hazel, beard: 'trim', bg: '#fbd2b0', specs: true }),
   'p-hamad': emiratiMan({ skin: SKIN.brown, hair: HAIR.grey, iris: IRIS.brown, beard: 'full', bg: '#c4dbe6' }),
   'p-mariam': emiratiWoman({ skin: SKIN.light, iris: IRIS.hazel, bg: '#e6c8f0', trim: '#b0284f' }),

@@ -8,7 +8,8 @@
     "exposure": [
       "internal",
       "external"
-    ]
+    ],
+    "shareable": true
   },
   {
     "key": "ah:farm:update",
@@ -19,7 +20,8 @@
     "exposure": [
       "internal",
       "external"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:farm:transfer",
@@ -30,7 +32,8 @@
     "exposure": [
       "internal",
       "external"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:farm:read-contact",
@@ -40,7 +43,8 @@
     "sensitivity": "medium",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:farm:read-owner-id",
@@ -50,7 +54,8 @@
     "sensitivity": "high",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:vaccination:read",
@@ -61,7 +66,8 @@
     "exposure": [
       "internal",
       "external"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:vaccination:record",
@@ -71,7 +77,8 @@
     "sensitivity": "medium",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ah:vaccination:approve",
@@ -81,7 +88,8 @@
     "sensitivity": "high",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "lic:permit:read",
@@ -92,7 +100,8 @@
     "exposure": [
       "internal",
       "external"
-    ]
+    ],
+    "shareable": true
   },
   {
     "key": "lic:permit:submit",
@@ -102,7 +111,8 @@
     "sensitivity": "medium",
     "exposure": [
       "external"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "lic:permit:approve",
@@ -112,7 +122,8 @@
     "sensitivity": "high",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ins:inspection:conduct",
@@ -122,7 +133,8 @@
     "sensitivity": "medium",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "ins:inspection:submit",
@@ -132,7 +144,8 @@
     "sensitivity": "medium",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "platform:role:manage",
@@ -142,7 +155,8 @@
     "sensitivity": "high",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
   },
   {
     "key": "platform:role:approve",
@@ -152,6 +166,63 @@
     "sensitivity": "high",
     "exposure": [
       "internal"
-    ]
+    ],
+    "shareable": false
+  },
+  {
+    "key": "ins:inspection:read",
+    "resource": "ins:inspection",
+    "action": "read",
+    "name": "View inspections",
+    "sensitivity": "low",
+    "exposure": [
+      "internal"
+    ],
+    "shareable": true
+  },
+  {
+    "key": "lic:owner:read",
+    "resource": "lic:owner",
+    "action": "read",
+    "name": "View licence holders",
+    "sensitivity": "low",
+    "exposure": [
+      "internal",
+      "external"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "lic:owner:read-contact",
+    "resource": "lic:owner",
+    "action": "read-contact",
+    "name": "See a holder's phone",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "fs:inspection:read",
+    "resource": "fs:inspection",
+    "action": "read",
+    "name": "View food inspections",
+    "sensitivity": "low",
+    "exposure": [
+      "internal"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "fs:inspection:submit",
+    "resource": "fs:inspection",
+    "action": "submit",
+    "name": "Submit a food inspection",
+    "sensitivity": "medium",
+    "exposure": [
+      "internal"
+    ],
+    "shareable": false
   }
 ]

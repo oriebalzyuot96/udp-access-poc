@@ -7,11 +7,12 @@ import { useAppearance } from '../../../core/appearance/providers/AppearanceProv
 import { Language } from '../../../core/appearance/enums/language.enum';
 import { ResolvedTheme } from '../../../core/appearance/enums/resolved-theme.enum';
 import { ThemePreference } from '../../../core/appearance/enums/theme-preference.enum';
-import { ApprovalStatus } from '../../../core/data/enums/approval-status.enum';
-import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { enabledRoutes } from '../../../core/routes/constants/routes.constants';
+import { UserTypeEnum } from '../../../core/authz/enums/user-type.enum';
+import { canSeePage } from '../../../core/authz/utils/page-access.util';
+import { userPermissions } from '../../../core/authz/services/permission.service';
 import { NavBadge } from '../../../core/routes/enums/nav-badge.enum';
 import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
@@ -19,6 +20,8 @@ import type { AppRoute } from '../../../core/routes/interfaces/app-route.interfa
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton, UiItemButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
+import { ActingForSwitcher } from '../../portal/components/ActingForSwitcher';
+import { useApprovalAccess } from '../../admin/hooks/use-approval-access.hook';
 import '../styles/shell.scss';
 
 function NavList({ routes, counts, onNavigate, collapsed = false }: { routes: AppRoute[]; counts: Record<NavBadge, number>; onNavigate?: () => void; collapsed?: boolean }) {
@@ -48,6 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { resolvedTheme, setTheme, sound, setSound } = useAppearance();
   const { person, signOut } = useSession();
   const { approvals, settings } = useAccessStore();
+  const approvalAccess = useApprovalAccess();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -66,10 +70,16 @@ export function Shell({ children }: { children: ReactNode }) {
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const area = !person ? null : person.population === UserPopulation.Customer ? RouteArea.Portal : RouteArea.Admin;
-  const routes = useMemo(() => enabledRoutes(settings.features).filter((r) => r.nav && area && (r.area === area || r.area === RouteArea.Shared)), [settings.features, area]);
+  const area = !person ? null : person.userTypeId === UserTypeEnum.Internal ? RouteArea.Admin : RouteArea.Portal;
+  // Admin pages follow the SRS screen map (B.1): a page the person's admin role may not see is not in the menu.
+  // B-01: a staff member with no Access Management role sees no menu at all.
+  const routes = useMemo(
+    () => (area === RouteArea.Admin && userPermissions(person).length === 0 ? [] : enabledRoutes(settings.features)).filter((r) => r.nav && area && (r.area === RouteArea.Shared || (r.area === area && (r.area !== RouteArea.Admin || canSeePage(r.path, person))))),
+    [settings.features, area, person],
+  );
   const counts: Record<NavBadge, number> = {
-    [NavBadge.WaitingApprovals]: approvals.filter((a) => a.status === ApprovalStatus.Waiting && a.submittedBy !== person?.id).length,
+    // Same rule as the inbox "For me" tab: waiting at a step this person may decide now.
+    [NavBadge.WaitingApprovals]: approvals.filter((a) => approvalAccess.inScope(a) && approvalAccess.canDecide(a)).length,
   };
   // A new page starts at the top, and keyboard and screen-reader users start reading from its content.
   useEffect(() => {
@@ -117,6 +127,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <UiIconButton icon={IconName.Accessibility} label={t('a11y.title')} aria-haspopup="dialog" onClick={() => setPanelOpen(true)} />
           )}
           </div>
+          {person && <ActingForSwitcher />}
           {person && (
             <div className="topbar__user">
               <span className="topbar__avatar">

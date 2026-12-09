@@ -1,3 +1,5 @@
+import { downloadCsv } from '../../utils/csv.util';
+import { nodeText } from '../../utils/node-text.util';
 import { useState, type CSSProperties } from 'react';
 import { UiEmptyState } from '../../ui-empty-state/components/UiEmptyState';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
@@ -17,7 +19,7 @@ const STAGGER_ROWS = 12;
  * column is the card's title and the others are label / value pairs. With labels it also offers search,
  * advanced filters, sorting and a column picker. The caption is for screen readers.
  */
-export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.Table, onViewChange, viewLabels }: UiTableProps<T>) {
+export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.Table, onViewChange, viewLabels, exportName }: UiTableProps<T>) {
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const toggleColumn = (id: string): void =>
     setHidden((h) => {
@@ -58,6 +60,7 @@ export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.
           onViewChange={onViewChange}
           shown={q.result.length}
           total={rows.length}
+          onExport={exportName ? () => downloadCsv(exportName, visible.map((c) => c.header), q.result.map((row) => visible.map((c) => nodeText(c.cell(row)).trim()))) : undefined}
         />
       )}
 

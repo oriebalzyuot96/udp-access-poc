@@ -12,7 +12,21 @@
     "extra": [
       "ah:farm:read-contact"
     ],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "يسجّل التطعيمات في مزارع المناطق المسندة إليه.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "يتصل الموظف بالمزرعة قبل الزيارة."
+      }
+    ],
+    "policies": [
+      "AH-POL-03"
+    ]
   },
   {
     "id": "r-ah-approver",
@@ -25,7 +39,16 @@
       "ah.approve-vaccination"
     ],
     "extra": [],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "يعتمد التطعيمات التي سجّلها غيره.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": [
+      "AH-POL-02"
+    ]
   },
   {
     "id": "r-ah-admin",
@@ -39,7 +62,14 @@
       "ah.view-farm"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "يعرّف أدوار نطاق صحة الحيوان.",
+    "scopeTypes": [
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": []
   },
   {
     "id": "r-ah-owner",
@@ -56,7 +86,23 @@
       "ah:farm:read-owner-id",
       "ah:farm:read-contact"
     ],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "يملك بيانات صحة الحيوان ويعتمد أدوارها.",
+    "scopeTypes": [
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "يتحقق مالك البيانات من نزاعات الملكية."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "يتواصل مالك البيانات مع أصحاب المزارع."
+      }
+    ],
+    "policies": []
   },
   {
     "id": "r-fs-inspector",
@@ -69,7 +115,16 @@
       "ins.conduct-inspection"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "يجري عمليات التفتيش ويقدّمها.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "INS-POL-01"
+    ]
   },
   {
     "id": "r-permit-approver",
@@ -82,7 +137,17 @@
       "lic.approve-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "يعتمد التصاريح المقدّمة.",
+    "scopeTypes": [
+      "region",
+      "everywhere"
+    ],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "LIC-POL-01"
+    ]
   },
   {
     "id": "r-customer",
@@ -96,7 +161,14 @@
       "lic.submit-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "كل متعامل مسجّل الدخول: مزارعه وتصاريحه.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-est-signatory",
@@ -110,7 +182,14 @@
       "lic.submit-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "يتصرف عن المنشأة بصفته المفوَّض بالتوقيع.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-est-farm-manager",
@@ -125,7 +204,39 @@
     "extra": [
       "ah:farm:update"
     ],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "يدير مزارع المنشأة.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "ah:farm:update",
+        "note": "يحدّث المدير بيانات المزرعة."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-est-farm-worker",
+    "domain": "platform",
+    "name": "عامل المزرعة",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid",
+    "summary": "يعمل في مزارع المنشأة: يطّلع عليها دون أن يعدّلها.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-ah-senior-vet",
@@ -139,6 +250,65 @@
       "ah.approve-vaccination"
     ],
     "extra": [],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "يسجّل التطعيمات ويعتمد تطعيمات غيره في أي منطقة.",
+    "scopeTypes": [
+      "region",
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": [
+      "AH-POL-02"
+    ]
+  },
+  {
+    "id": "r-ah-reviewer",
+    "domain": "ah",
+    "name": "مراجِع صحة الحيوان",
+    "version": 1,
+    "status": "draft",
+    "population": "staff",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:vaccination:read"
+    ],
+    "createdBy": "p-fatima",
+    "summary": "يطّلع على المزارع والتطعيمات لمراجعة الجودة.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:vaccination:read",
+        "note": "تطّلع مراجعة الجودة على التطعيمات دون تسجيلها."
+      }
+    ],
+    "policies": []
+  },
+  {
+    "id": "r-est-farm-manager-v2",
+    "domain": "platform",
+    "name": "مدير المزرعة",
+    "version": 2,
+    "status": "submitted",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm",
+      "ah.manage-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-noura",
+    "baseId": "r-est-farm-manager",
+    "summary": "يدير مزارع المنشأة، بما في ذلك نقل الملكية.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   }
 ]

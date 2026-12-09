@@ -1,11 +1,313 @@
 [
   {
+    "id": "CR-1048",
+    "kind": "aggregated-operation",
+    "subjectId": "ah.farm-overview",
+    "title": "عملية مجمّعة: نظرة عامة على المزرعة (صحة الحيوان والترخيص)",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-03T08:10:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "استدعاء واحد يقرأ المزرعة وتصاريحها"
+    ],
+    "steps": [
+      {
+        "id": "CR-1048-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": "p-khalid",
+        "decidedAt": "2026-12-04T10:00:00Z"
+      },
+      {
+        "id": "CR-1048-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "العملية المركّبة ah.farm-overview: تقرأ ah:farm:read و lic:permit:read"
+      }
+    ],
+    "checks": [
+      {
+        "id": "perms",
+        "ok": true,
+        "text": "كل الصلاحيات المطلوبة مسجّلة"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-03T08:10:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-12-04T10:00:00Z",
+        "actorId": "p-khalid",
+        "kind": "approved",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1047",
+    "kind": "registration",
+    "subjectId": "animal-health-svc@3.3.0",
+    "title": "خدمة صحة الحيوان 3.3.0 تحذف «عرض هاتف التواصل»",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-08T06:40:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يبقى الإصدار الجديد غير جاهز حتى يعتمد مالكو الأدوار"
+    ],
+    "steps": [
+      {
+        "id": "CR-1047-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "removed",
+        "text": "الصلاحية ah:farm:read-contact، يستخدمها موظف صحة الحيوان ومالك نطاق صحة الحيوان"
+      }
+    ],
+    "checks": [
+      {
+        "id": "in-use",
+        "ok": false,
+        "text": "الصلاحية المحذوفة ما زال يستخدمها دوران منشوران"
+      }
+    ],
+    "peopleAffected": 3,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T06:40:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1045",
+    "kind": "portal-group",
+    "subjectId": "customer-portal",
+    "title": "بوابة المتعاملين: إضافة «نقل ملكية مزرعة»",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-08T09:15:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يُضاف إدخال خارجي إلى مجموعة بوابة المتعاملين"
+    ],
+    "steps": [
+      {
+        "id": "CR-1045-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "الإجراء ah:farm:transfer على بوابة المتعاملين الخارجية"
+      }
+    ],
+    "checks": [
+      {
+        "id": "exposure",
+        "ok": true,
+        "text": "صرّحت الخدمة بهذا الإجراء للاستخدام الخارجي"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T09:15:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1044",
+    "kind": "birthright-rule",
+    "subjectId": "BR-AH-02",
+    "title": "قاعدة حق تلقائي: موظف صحة الحيوان للخدمات البيطرية، العين",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-08T07:30:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يحصل الأطباء البيطريون في الخدمات البيطرية بالعين على دور موظف صحة الحيوان"
+    ],
+    "steps": [
+      {
+        "id": "CR-1044-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "المسمّى طبيب بيطري، الوحدة الخدمات البيطرية وما دونها ← موظف صحة الحيوان، النطاق العين"
+      }
+    ],
+    "checks": [
+      {
+        "id": "gain",
+        "ok": true,
+        "text": "4 أشخاص يحصلون على الدور، ولا أحد يفقد دورًا"
+      },
+      {
+        "id": "conflicts",
+        "ok": true,
+        "text": "لا تعارض مع أدوار يحملونها"
+      }
+    ],
+    "peopleAffected": 4,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T07:30:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1046",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|ah:vaccination:read",
+    "title": "مشاركة: سلامة الغذاء تقرأ التطعيمات",
+    "domain": "ah",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "low",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "تحتاج المهمة «إجراء تفتيش أغذية» إلى ah:vaccination:read"
+    ],
+    "steps": [
+      {
+        "id": "CR-1046-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "يمكن لسلامة الغذاء قراءة التطعيمات عبر مهمة التفتيش"
+      }
+    ],
+    "checks": [
+      {
+        "id": "read",
+        "ok": true,
+        "text": "الصلاحية صلاحية قراءة"
+      },
+      {
+        "id": "fields",
+        "ok": true,
+        "text": "لا تكشف أي حقل محمي"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1043",
+    "kind": "role-change",
+    "subjectId": "r-est-farm-manager-v2",
+    "title": "تغيير دور: مدير المزرعة، الإصدار 2",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-06T12:00:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يضيف المهمة «إدارة مزرعتي» التي تشمل نقل ملكية المزرعة"
+    ],
+    "steps": [
+      {
+        "id": "CR-1043-s1",
+        "approver": "domain-owner",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1043-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-06T12:00:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
     "id": "CR-1042",
     "kind": "role-change",
     "subjectId": "r-ah-senior-vet",
     "title": "دور جديد: طبيب بيطري أول",
+    "domain": "ah",
     "submittedBy": "p-fatima",
-    "submittedAt": "2026-12-07",
+    "submittedAt": "2026-12-07T08:00:00Z",
     "risk": "high",
     "status": "waiting",
     "decidedBy": null,
@@ -13,21 +315,416 @@
       "يضيف المهمة «تسجيل تطعيم»",
       "يضيف المهمة «اعتماد تطعيم»",
       "تنطبق قاعدة التعارض AH-SOD-01 على حاملي الدور: لا يمكنهم اعتماد سجلاتهم"
+    ],
+    "steps": [
+      {
+        "id": "CR-1042-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1042-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": 0,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T08:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
     ]
   },
   {
     "id": "CR-1039",
     "kind": "interim-assignment",
     "subjectId": "p-mariam",
-    "title": "إسناد مؤقت: مفتش السلامة الغذائية لمريم خليفة الشامسي، العين",
-    "submittedBy": "p-khalid",
-    "submittedAt": "2026-12-05",
+    "title": "إسناد مؤقت: موظف صحة الحيوان لمريم خليفة الشامسي، العين",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-05T10:30:00Z",
     "risk": "medium",
     "status": "waiting",
     "decidedBy": null,
     "changes": [
-      "الدور مفتش السلامة الغذائية، النطاق العين، حتى 31 يناير 2027",
-      "التحويل: ينتهي عند تشغيل Saviynt لنطاق السلامة الغذائية"
+      "الدور موظف صحة الحيوان، النطاق العين، حتى 31.01.2027",
+      "التحويل: ينتهي عند تشغيل Saviynt لنطاق صحة الحيوان"
+    ],
+    "steps": [
+      {
+        "id": "CR-1039-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "موظف صحة الحيوان لمريم خليفة الشامسي، النطاق العين، من 05.12.2026 إلى 31.01.2027"
+      }
+    ],
+    "checks": [
+      {
+        "id": "population",
+        "ok": true,
+        "text": "الدور مخصص للموظفين"
+      },
+      {
+        "id": "scope",
+        "ok": true,
+        "text": "يسمح الدور بنطاق منطقة"
+      },
+      {
+        "id": "end",
+        "ok": true,
+        "text": "تاريخ الانتهاء محدد"
+      },
+      {
+        "id": "saviynt",
+        "ok": false,
+        "text": "غير موجود في Saviynt: ينتهي عند التحويل"
+      }
+    ],
+    "peopleAffected": 1,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-05T10:30:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1049",
+    "kind": "policy",
+    "subjectId": "INS-POL-01@1",
+    "title": "السياسة INS-POL-01، الإصدار 1: تقديم التفتيش باسمك فقط",
+    "domain": "ins",
+    "submittedBy": "p-ali",
+    "submittedAt": "2026-12-03T10:15:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "سياسة جديدة على «تقديم تفتيش»"
+    ],
+    "steps": [
+      {
+        "id": "CR-1049-s1",
+        "approver": "domain-admin",
+        "domain": "ins",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "تنطبق على: تقديم تفتيش"
+      }
+    ],
+    "checks": [
+      {
+        "id": "tests",
+        "ok": true,
+        "text": "تنجح كل حالات الاختبار"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-03T10:15:00Z",
+        "actorId": "p-ali",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1050",
+    "kind": "birthright-rule",
+    "subjectId": "br-3-v1",
+    "title": "قاعدة الحق التلقائي: موظف صحة حيوان، الإصدار 1",
+    "domain": "ah",
+    "submittedBy": "p-ah-admin-2",
+    "submittedAt": "2026-12-08T08:00:00Z",
+    "risk": "high",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يحصل موظفو صحة الحيوان من الدرجة 10 فما فوق في صحة الحيوان - أبوظبي على دور معتمِد صحة الحيوان"
+    ],
+    "steps": [
+      {
+        "id": "CR-1050-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": "CR-1050-s2",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "يمنح دور معتمِد صحة الحيوان، النطاق: وحدته"
+      }
+    ],
+    "checks": [
+      {
+        "id": "high-risk",
+        "ok": false,
+        "text": "يحمل الدور صلاحية عالية الحساسية: يعتمد أمن المعلومات أيضًا"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T08:00:00Z",
+        "actorId": "p-ah-admin-2",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1051",
+    "kind": "portal-group",
+    "subjectId": "supplier-dashboard|lic:permit:submit",
+    "title": "لوحة الموردين: إضافة «تقديم طلب تصريح»",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-06T09:30:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يُضاف إدخال خارجي إلى مجموعة لوحة الموردين"
+    ],
+    "steps": [
+      {
+        "id": "CR-1051-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "الإجراء lic:permit:submit على لوحة الموردين الخارجية"
+      }
+    ],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-06T09:30:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1052",
+    "kind": "portal-group",
+    "subjectId": "customer-app|ah:farm:update",
+    "title": "تطبيق المتعاملين للهاتف: إضافة «تحديث مزرعة»",
+    "domain": "platform",
+    "submittedBy": "p-noura",
+    "submittedAt": "2026-12-08T12:10:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "يُضاف إدخال خارجي إلى مجموعة تطبيق المتعاملين للهاتف"
+    ],
+    "steps": [
+      {
+        "id": "CR-1052-s1",
+        "approver": "information-security",
+        "domain": null,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "الإجراء ah:farm:update على تطبيق المتعاملين الخارجي"
+      }
+    ],
+    "checks": [],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-08T12:10:00Z",
+        "actorId": "p-noura",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1053",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|lic:owner:read",
+    "title": "مشاركة: سلامة الغذاء تقرأ أصحاب التراخيص",
+    "domain": "lic",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "low",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "تحتاج المهمة «إجراء تفتيش أغذية» إلى lic:owner:read"
+    ],
+    "steps": [
+      {
+        "id": "CR-1053-s1",
+        "approver": "domain-owner",
+        "domain": "lic",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "يمكن لسلامة الغذاء قراءة أصحاب التراخيص عبر مهمة التفتيش"
+      }
+    ],
+    "checks": [
+      {
+        "id": "read",
+        "ok": true,
+        "text": "الصلاحية صلاحية قراءة"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1054",
+    "kind": "share-request",
+    "subjectId": "fs.conduct-inspection|lic:owner:read-contact",
+    "title": "مشاركة: سلامة الغذاء ترى هواتف أصحاب التراخيص",
+    "domain": "lic",
+    "submittedBy": "pipeline",
+    "submittedAt": "2026-12-07T09:20:00Z",
+    "risk": "medium",
+    "status": "waiting",
+    "decidedBy": null,
+    "changes": [
+      "تحتاج المهمة «إجراء تفتيش أغذية» إلى lic:owner:read-contact"
+    ],
+    "steps": [
+      {
+        "id": "CR-1054-s1",
+        "approver": "domain-owner",
+        "domain": "lic",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [
+      {
+        "change": "added",
+        "text": "يمكن لسلامة الغذاء رؤية هاتف صاحب الترخيص عبر مهمة التفتيش"
+      }
+    ],
+    "checks": [
+      {
+        "id": "fields",
+        "ok": false,
+        "text": "تكشف حقلًا محميًا (رقم الهاتف)"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-07T09:20:00Z",
+        "actorId": "pipeline",
+        "kind": "submitted",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "CR-1036",
+    "kind": "role-change",
+    "subjectId": "r-ah-reviewer",
+    "title": "دور جديد: مراجِع صحة الحيوان",
+    "domain": "ah",
+    "submittedBy": "p-fatima",
+    "submittedAt": "2026-12-01T09:00:00Z",
+    "risk": "low",
+    "status": "changes-requested",
+    "decidedBy": "p-khalid",
+    "changes": [
+      "يضيف المهمة «عرض مزرعة» والصلاحية المباشرة «عرض التطعيمات»"
+    ],
+    "steps": [
+      {
+        "id": "CR-1036-s1",
+        "approver": "domain-admin",
+        "domain": "ah",
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "diff": [],
+    "checks": [],
+    "peopleAffected": 0,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-12-01T09:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-12-02T13:20:00Z",
+        "actorId": "p-khalid",
+        "kind": "changes-requested",
+        "note": "يرجى حصر النطاق في المناطق وتوضيح من سيحمل الدور."
+      }
     ]
   },
   {
@@ -35,13 +732,63 @@
     "kind": "policy",
     "subjectId": "LIC-POL-01",
     "title": "السياسة LIC-POL-01، الإصدار 2",
+    "domain": "lic",
     "submittedBy": "p-khalid",
-    "submittedAt": "2026-11-28",
+    "submittedAt": "2026-11-28T08:00:00Z",
     "risk": "medium",
     "status": "approved",
     "decidedBy": "p-fatima",
     "changes": [
       "اعتماد التصاريح في حالة «مقدَّم» فقط"
+    ],
+    "steps": [
+      {
+        "id": "CR-1031-s1",
+        "approver": "domain-admin",
+        "domain": "lic",
+        "decidedBy": "p-fatima",
+        "decidedAt": "2026-11-29T11:00:00Z"
+      }
+    ],
+    "diff": [
+      {
+        "change": "changed",
+        "text": "الشرط: record.status يساوي submitted"
+      }
+    ],
+    "checks": [
+      {
+        "id": "attrs",
+        "ok": true,
+        "text": "السمات مسجّلة"
+      },
+      {
+        "id": "tests",
+        "ok": true,
+        "text": "نجح اختباران من اثنين"
+      }
+    ],
+    "peopleAffected": null,
+    "summary": null,
+    "history": [
+      {
+        "at": "2026-11-28T08:00:00Z",
+        "actorId": "p-khalid",
+        "kind": "submitted",
+        "note": null
+      },
+      {
+        "at": "2026-11-29T11:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "approved",
+        "note": null
+      },
+      {
+        "at": "2026-11-29T11:00:00Z",
+        "actorId": "p-fatima",
+        "kind": "published",
+        "note": null
+      }
     ]
   }
 ]

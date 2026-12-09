@@ -58,5 +58,17 @@
     "userType": "SOP1",
     "label": "حساب أساسي، SOP1",
     "firstSignIn": false
+  },
+  {
+    "id": "uap-aisha",
+    "personId": "p-aisha",
+    "emiratesId": "784-1992-5566778-1",
+    "unifiedNumber": null,
+    "email": "aisha.qubaisi@example.ae",
+    "mobile": "971553450033",
+    "nationality": "ARE",
+    "userType": "SOP3",
+    "label": "مستخدمة تطبيق الفحص الذاتي، SOP3 (للربط)",
+    "firstSignIn": false
   }
 ]

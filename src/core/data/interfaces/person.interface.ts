@@ -4,11 +4,18 @@ import type { IdentityProvider } from '../enums/identity-provider.enum';
 import type { Assurance } from '../enums/assurance.enum';
 import type { Region } from '../enums/region.enum';
 import type { CustomerType } from '../enums/customer-type.enum';
+import type { Domain } from '../enums/domain.enum';
+import type { AccountStatus } from '../enums/account-status.enum';
+import type { AdminRole } from '../../authz/enums/admin-role.enum';
+import type { UserTypeEnum } from '../../authz/enums/user-type.enum';
+import type { UserPagePermission } from '../../authz/interfaces/user-page-permission.interface';
 
 export interface Person {
   id: string;
   name: LocalText;
   population: UserPopulation;
+  /** Internal (staff), External (UAE PASS) or a legacy local account. */
+  userTypeId: UserTypeEnum;
   provider: IdentityProvider;
   assurance: Assurance;
   title: LocalText;
@@ -19,6 +26,18 @@ export interface Person {
   platformRoles: string[];
   oid: string;
   udpCid: string | null;
+  /** Staff only: the Access Management admin role (B.1). Missing for staff with no access (B-01) and for customers. */
+  adminRole?: AdminRole | null;
+  /** Domain admins and owners: the domains they administer. Missing means every domain (platform admin, InfoSec, auditor). */
+  adminDomains?: Domain[];
+  /** The pages and actions the user holds, as the API sends them. When missing, the dummy list for the admin role is used. */
+  permissions?: UserPagePermission[];
   /** Profile picture under public/, e.g. avatars/uae/fatima.svg. The first letter shows when it is missing. */
   avatar?: string;
+  /** Staff: the domain of their organization unit (people directory filter, interim option). */
+  homeDomain?: Domain;
+  /** Staff: last sign-in to UDP; null when they never signed in. */
+  lastSignIn?: string | null;
+  /** FRS-UDP-UM 10.1: the identity account in DGE Entra ID. Missing means active. */
+  accountStatus?: AccountStatus;
 }

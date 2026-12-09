@@ -27,6 +27,7 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
           {labels.advanced}
           {p.advancedCount > 0 && <span className="ui-toolbar__count">{p.advancedCount}</span>}
         </UiButton>
+        {p.onExport && <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Download} className="ui-toolbar__button" onClick={p.onExport}>{labels.export}</UiButton>}
         {p.showColumnPicker && <UiColumnPicker label={labels.columns} hint={labels.columnsHint} columns={p.columns} hidden={p.hidden} onToggle={p.onToggleColumn} />}
         {p.onViewChange && (
           <div className="ui-toolbar__switch">

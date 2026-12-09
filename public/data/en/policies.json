@@ -1,16 +1,426 @@
 [
   {
     "id": "AH-POL-02",
+    "version": 1,
     "permission": "ah:vaccination:approve",
-    "name": "Approve only submitted vaccinations",
     "requiresStatus": "submitted",
-    "message": "Only a submitted vaccination can be approved."
+    "name": "Approve only submitted vaccinations",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.status",
+            "operator": "equals",
+            "value": "submitted",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "Only a submitted vaccination can be approved.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Submitted record",
+        "expected": "allow",
+        "inputs": {
+          "record.status": "submitted"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Draft record",
+        "expected": "deny",
+        "inputs": {
+          "record.status": "draft"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-09-14T09:20:00Z",
+    "updatedBy": "p-noura"
   },
   {
     "id": "LIC-POL-01",
+    "version": 1,
     "permission": "lic:permit:approve",
-    "name": "Approve only submitted permits",
     "requiresStatus": "submitted",
-    "message": "Only a submitted permit can be approved."
+    "name": "Approve only submitted permits",
+    "domain": "lic",
+    "appliesTo": [
+      "lic:permit:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.status",
+            "operator": "equals",
+            "value": "submitted",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "Only a submitted permit can be approved.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Submitted permit",
+        "expected": "allow",
+        "inputs": {
+          "record.status": "submitted"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Approved permit",
+        "expected": "deny",
+        "inputs": {
+          "record.status": "approved"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-09-02T11:05:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-SOD-01",
+    "version": 1,
+    "name": "Approve only records you did not record",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.recordedBy",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "Another approver must approve a record you recorded.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Own record",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-1",
+          "subject.id": "p-vet-1"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Someone else's record",
+        "expected": "allow",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1"
+        }
+      }
+    ],
+    "status": "retired",
+    "updatedAt": "2026-05-10T08:00:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-SOD-01",
+    "version": 2,
+    "name": "Approve only others' records in your region",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:vaccination:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.recordedBy",
+            "operator": "is-not",
+            "value": "",
+            "valueAttribute": "subject.id"
+          },
+          {
+            "id": "c2",
+            "attribute": "record.region",
+            "operator": "is-in",
+            "value": "",
+            "valueAttribute": "assignment.scope.regions"
+          }
+        ]
+      }
+    ],
+    "message": "Another approver must approve a record you recorded, and only records in your region can be approved. Ask an approver in that region.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Own record",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-1",
+          "subject.id": "p-vet-1",
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Other region",
+        "expected": "deny",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1",
+          "record.region": "al-dhafra",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t3",
+        "label": "Colleague's record in my region",
+        "expected": "allow",
+        "inputs": {
+          "record.recordedBy": "p-vet-2",
+          "subject.id": "p-vet-1",
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain,abu-dhabi"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-10-21T13:40:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "INS-POL-01",
+    "version": 1,
+    "name": "Submit inspections only for yourself",
+    "domain": "ins",
+    "appliesTo": [
+      "ins:inspection:submit"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "context.actingFor",
+            "operator": "exists",
+            "value": "",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "An inspection report cannot be submitted on behalf of another inspector. Ask them to submit it.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Acting for a colleague",
+        "expected": "deny",
+        "inputs": {
+          "context.actingFor": "p-insp-2"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Own report",
+        "expected": "allow",
+        "inputs": {
+          "context.actingFor": ""
+        }
+      }
+    ],
+    "status": "in-approval",
+    "updatedAt": "2026-12-03T10:15:00Z",
+    "updatedBy": "p-ali"
+  },
+  {
+    "id": "LIC-POL-02",
+    "version": 1,
+    "name": "Approve permits within 30 days of submission",
+    "domain": "lic",
+    "appliesTo": [
+      "lic:permit:approve"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.submittedAt",
+            "operator": "within-days",
+            "value": "30",
+            "valueAttribute": null
+          }
+        ]
+      }
+    ],
+    "message": "This permit was submitted more than 30 days ago. Ask the applicant to submit it again.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Submitted last week",
+        "expected": "allow",
+        "inputs": {
+          "record.submittedAt": "2026-12-01",
+          "context.now": "2026-12-09"
+        }
+      }
+    ],
+    "status": "draft",
+    "updatedAt": "2026-12-07T15:30:00Z",
+    "updatedBy": "p-noura"
+  },
+  {
+    "id": "AH-POL-03",
+    "version": 1,
+    "name": "Farms visible in your regions or on the public portal",
+    "domain": "ah",
+    "appliesTo": [
+      "ah:farm:read"
+    ],
+    "effect": "allow-only-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.region",
+            "operator": "is-in",
+            "value": "",
+            "valueAttribute": "assignment.scope.regions"
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "conditions": [
+          {
+            "id": "c2",
+            "attribute": "context.portal",
+            "operator": "equals",
+            "value": "public",
+            "valueAttribute": null
+          },
+          {
+            "id": "c3",
+            "attribute": "record.ownerId",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "This farm is outside the regions you work in.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Staff, own region",
+        "expected": "allow",
+        "inputs": {
+          "record.region": "al-ain",
+          "assignment.scope.regions": "al-ain"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Owner on public portal",
+        "expected": "allow",
+        "inputs": {
+          "context.portal": "public",
+          "record.ownerId": "c-101",
+          "subject.id": "c-101"
+        }
+      },
+      {
+        "id": "t3",
+        "label": "Staff, other region",
+        "expected": "deny",
+        "inputs": {
+          "record.region": "al-dhafra",
+          "assignment.scope.regions": "al-ain"
+        }
+      }
+    ],
+    "status": "draft",
+    "updatedAt": "2026-12-08T08:45:00Z",
+    "updatedBy": "p-fatima"
+  },
+  {
+    "id": "PLAT-POL-01",
+    "version": 1,
+    "name": "A role change is approved by someone other than its maker",
+    "domain": "platform",
+    "appliesTo": [
+      "platform:role:approve"
+    ],
+    "effect": "deny-when",
+    "groups": [
+      {
+        "id": "g1",
+        "conditions": [
+          {
+            "id": "c1",
+            "attribute": "record.submittedBy",
+            "operator": "equals",
+            "value": "",
+            "valueAttribute": "subject.id"
+          }
+        ]
+      }
+    ],
+    "message": "You submitted this change, so another administrator must approve it.",
+    "tests": [
+      {
+        "id": "t1",
+        "label": "Maker approves",
+        "expected": "deny",
+        "inputs": {
+          "record.submittedBy": "p-1",
+          "subject.id": "p-1"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "Checker approves",
+        "expected": "allow",
+        "inputs": {
+          "record.submittedBy": "p-1",
+          "subject.id": "p-2"
+        }
+      }
+    ],
+    "status": "published",
+    "updatedAt": "2026-08-19T07:10:00Z",
+    "updatedBy": "p-noura"
   }
 ]

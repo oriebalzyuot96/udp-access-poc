@@ -12,7 +12,21 @@
     "extra": [
       "ah:farm:read-contact"
     ],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "Records vaccinations on farms in the assigned regions.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "Officers call the farm before a visit."
+      }
+    ],
+    "policies": [
+      "AH-POL-03"
+    ]
   },
   {
     "id": "r-ah-approver",
@@ -25,7 +39,16 @@
       "ah.approve-vaccination"
     ],
     "extra": [],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "Approves vaccinations recorded by others.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": [
+      "AH-POL-02"
+    ]
   },
   {
     "id": "r-ah-admin",
@@ -39,7 +62,14 @@
       "ah.view-farm"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Defines the roles of Animal Health.",
+    "scopeTypes": [
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": []
   },
   {
     "id": "r-ah-owner",
@@ -56,7 +86,23 @@
       "ah:farm:read-owner-id",
       "ah:farm:read-contact"
     ],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "Owns the Animal Health data and approves its roles.",
+    "scopeTypes": [
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "Data owner checks ownership disputes."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "Data owner contacts farm owners."
+      }
+    ],
+    "policies": []
   },
   {
     "id": "r-fs-inspector",
@@ -69,7 +115,16 @@
       "ins.conduct-inspection"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Conducts and submits inspections.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "INS-POL-01"
+    ]
   },
   {
     "id": "r-permit-approver",
@@ -82,7 +137,17 @@
       "lic.approve-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Approves submitted permits.",
+    "scopeTypes": [
+      "region",
+      "everywhere"
+    ],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "LIC-POL-01"
+    ]
   },
   {
     "id": "r-customer",
@@ -96,7 +161,14 @@
       "lic.submit-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Every signed-in customer: their own farms and permits.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-est-signatory",
@@ -110,7 +182,14 @@
       "lic.submit-permit"
     ],
     "extra": [],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Acts for an establishment as its signatory.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-est-farm-manager",
@@ -125,7 +204,39 @@
     "extra": [
       "ah:farm:update"
     ],
-    "createdBy": "p-khalid"
+    "createdBy": "p-khalid",
+    "summary": "Runs the farms of an establishment.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "ah:farm:update",
+        "note": "Managers keep the farm details up to date."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-est-farm-worker",
+    "domain": "platform",
+    "name": "Farm worker",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-khalid",
+    "summary": "Works on the farms of an establishment: can view them, not change them.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   },
   {
     "id": "r-ah-senior-vet",
@@ -139,6 +250,65 @@
       "ah.approve-vaccination"
     ],
     "extra": [],
-    "createdBy": "p-fatima"
+    "createdBy": "p-fatima",
+    "summary": "Records vaccinations and approves those of others, in any region.",
+    "scopeTypes": [
+      "region",
+      "everywhere"
+    ],
+    "owner": "p-khalid",
+    "reasons": [],
+    "policies": [
+      "AH-POL-02"
+    ]
+  },
+  {
+    "id": "r-ah-reviewer",
+    "domain": "ah",
+    "name": "AH Reviewer",
+    "version": 1,
+    "status": "draft",
+    "population": "staff",
+    "tasks": [
+      "ah.view-farm"
+    ],
+    "extra": [
+      "ah:vaccination:read"
+    ],
+    "createdBy": "p-fatima",
+    "summary": "Reads farms and vaccinations for quality review.",
+    "scopeTypes": [
+      "region"
+    ],
+    "owner": "p-khalid",
+    "reasons": [
+      {
+        "permission": "ah:vaccination:read",
+        "note": "Quality review reads vaccinations without recording them."
+      }
+    ],
+    "policies": []
+  },
+  {
+    "id": "r-est-farm-manager-v2",
+    "domain": "platform",
+    "name": "Farm manager",
+    "version": 2,
+    "status": "submitted",
+    "population": "customer",
+    "tasks": [
+      "ah.view-farm",
+      "ah.manage-farm"
+    ],
+    "extra": [],
+    "createdBy": "p-noura",
+    "baseId": "r-est-farm-manager",
+    "summary": "Runs the farms of an establishment, including transfers.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [],
+    "policies": [
+      "OWN-01"
+    ]
   }
 ]

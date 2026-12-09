@@ -1,0 +1,229 @@
+{
+  "units": [
+    {
+      "id": "u-ah",
+      "name": "Animal Health Sector",
+      "parentId": null
+    },
+    {
+      "id": "u-ah-ad",
+      "name": "AH Abu Dhabi",
+      "parentId": "u-ah"
+    },
+    {
+      "id": "u-ah-aa",
+      "name": "AH Al Ain",
+      "parentId": "u-ah"
+    },
+    {
+      "id": "u-fs",
+      "name": "Food Safety",
+      "parentId": null
+    },
+    {
+      "id": "u-fs-aa",
+      "name": "Food Safety, Al Ain",
+      "parentId": "u-fs"
+    },
+    {
+      "id": "u-lic",
+      "name": "Licensing Sector",
+      "parentId": null
+    },
+    {
+      "id": "u-platform",
+      "name": "UDP Platform Team",
+      "parentId": null
+    },
+    {
+      "id": "u-infosec",
+      "name": "Information Security",
+      "parentId": null
+    },
+    {
+      "id": "u-audit",
+      "name": "Internal Audit",
+      "parentId": null
+    },
+    {
+      "id": "u-cs",
+      "name": "Customer Services",
+      "parentId": null
+    }
+  ],
+  "staff": [
+    {
+      "personId": "p-fatima",
+      "grade": 12
+    },
+    {
+      "personId": "p-khalid",
+      "grade": 13
+    },
+    {
+      "personId": "p-noura",
+      "grade": 12
+    },
+    {
+      "personId": "p-saeed",
+      "grade": 11
+    },
+    {
+      "personId": "p-maitha",
+      "grade": 11
+    },
+    {
+      "personId": "p-salem",
+      "grade": 9
+    },
+    {
+      "personId": "p-omar",
+      "grade": 11
+    },
+    {
+      "personId": "p-hamad",
+      "grade": 10
+    },
+    {
+      "personId": "p-mariam",
+      "grade": 9
+    }
+  ],
+  "rules": [
+    {
+      "id": "br-1-v1",
+      "ruleKey": "br-1",
+      "version": 1,
+      "domain": "ah",
+      "title": "Veterinarian",
+      "minGrade": null,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "retired",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-06-02",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-1-v2",
+      "ruleKey": "br-1",
+      "version": 2,
+      "domain": "ah",
+      "title": "Veterinarian",
+      "minGrade": 9,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-fatima",
+      "date": "2026-11-30",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-2-v1",
+      "ruleKey": "br-2",
+      "version": 1,
+      "domain": "ah",
+      "title": "Animal health officer",
+      "minGrade": null,
+      "unitId": "u-ah",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-ah-officer",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-11-30",
+      "approvedBy": [
+        "second-admin"
+      ]
+    },
+    {
+      "id": "br-3-v1",
+      "ruleKey": "br-3",
+      "version": 1,
+      "domain": "ah",
+      "title": "Animal health officer",
+      "minGrade": 10,
+      "unitId": "u-ah-ad",
+      "includeBelow": false,
+      "grants": [
+        {
+          "roleId": "r-ah-approver",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "in-approval",
+      "retires": false,
+      "createdBy": "p-ah-admin-2",
+      "date": "2026-12-08",
+      "approvedBy": []
+    },
+    {
+      "id": "br-4-v1",
+      "ruleKey": "br-4",
+      "version": 1,
+      "domain": "ins",
+      "title": "Inspector",
+      "minGrade": null,
+      "unitId": "u-fs",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-fs-inspector",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "draft",
+      "retires": false,
+      "createdBy": "p-ins-admin",
+      "date": "2026-12-08",
+      "approvedBy": []
+    },
+    {
+      "id": "br-5-v1",
+      "ruleKey": "br-5",
+      "version": 1,
+      "domain": "lic",
+      "title": "Permit officer",
+      "minGrade": 8,
+      "unitId": "u-lic",
+      "includeBelow": true,
+      "grants": [
+        {
+          "roleId": "r-permit-approver",
+          "scope": "own-unit"
+        }
+      ],
+      "status": "published",
+      "retires": false,
+      "createdBy": "p-lic-admin",
+      "date": "2026-10-20",
+      "approvedBy": [
+        "second-admin",
+        "infosec"
+      ]
+    }
+  ]
+}

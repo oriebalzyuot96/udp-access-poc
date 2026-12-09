@@ -5,7 +5,22 @@
     "name": "View a farm",
     "requires": [
       "ah:farm:read"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "ah-portal-bff",
+    "sourceKind": "bff",
+    "version": "2.3.0",
+    "screens": [
+      "farm-list",
+      "farm-detail"
+    ],
+    "audiences": [
+      "api://udp-animal-health"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "ah.record-vaccination",
@@ -15,7 +30,23 @@
       "ah:farm:read",
       "ah:vaccination:read",
       "ah:vaccination:record"
-    ]
+    ],
+    "optional": [
+      "ah:farm:read-contact"
+    ],
+    "registeredBy": "ah-portal-bff",
+    "sourceKind": "bff",
+    "version": "2.3.0",
+    "screens": [
+      "vaccination-form"
+    ],
+    "audiences": [
+      "api://udp-animal-health"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "ah.approve-vaccination",
@@ -25,7 +56,21 @@
       "ah:farm:read",
       "ah:vaccination:read",
       "ah:vaccination:approve"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "ah-portal-bff",
+    "sourceKind": "bff",
+    "version": "2.3.0",
+    "screens": [
+      "vaccination-review"
+    ],
+    "audiences": [
+      "api://udp-animal-health"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "ah.manage-farm",
@@ -35,7 +80,23 @@
       "ah:farm:read",
       "ah:farm:update",
       "ah:farm:transfer"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "customer-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.9.0",
+    "screens": [
+      "my-farms",
+      "farm-edit",
+      "farm-transfer"
+    ],
+    "audiences": [
+      "api://udp-animal-health"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "lic.submit-permit",
@@ -44,7 +105,21 @@
     "requires": [
       "lic:permit:read",
       "lic:permit:submit"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "customer-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.9.0",
+    "screens": [
+      "permit-form"
+    ],
+    "audiences": [
+      "api://udp-licensing"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "lic.approve-permit",
@@ -53,7 +128,21 @@
     "requires": [
       "lic:permit:read",
       "lic:permit:approve"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "lic-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.2.0",
+    "screens": [
+      "permit-review"
+    ],
+    "audiences": [
+      "api://udp-licensing"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "ins.conduct-inspection",
@@ -63,7 +152,38 @@
       "ah:farm:read",
       "ins:inspection:conduct",
       "ins:inspection:submit"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "ins-portal-bff",
+    "sourceKind": "bff",
+    "version": "2.0.0",
+    "screens": [
+      "inspection-detail",
+      "inspection-form"
+    ],
+    "audiences": [
+      "api://udp-inspection",
+      "api://udp-animal-health"
+    ],
+    "status": "waiting-owners",
+    "shares": [
+      {
+        "permission": "ah:farm:read",
+        "status": "shareable",
+        "requestedAt": null
+      }
+    ],
+    "pending": {
+      "version": "2.1.0",
+      "adds": [
+        "ins:inspection:read"
+      ],
+      "roles": [
+        "r-fs-inspector"
+      ],
+      "since": "2026-12-08T11:05:00Z"
+    },
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "platform.manage-roles",
@@ -71,7 +191,22 @@
     "name": "Manage roles",
     "requires": [
       "platform:role:manage"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "admin-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.0.0",
+    "screens": [
+      "roles",
+      "role-builder"
+    ],
+    "audiences": [
+      "api://udp-authorization"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   },
   {
     "id": "platform.approve-roles",
@@ -79,6 +214,103 @@
     "name": "Approve role changes",
     "requires": [
       "platform:role:approve"
-    ]
+    ],
+    "optional": [],
+    "registeredBy": "admin-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.0.0",
+    "screens": [
+      "approvals",
+      "approval-detail"
+    ],
+    "audiences": [
+      "api://udp-authorization"
+    ],
+    "status": "active",
+    "shares": [],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
+  },
+  {
+    "id": "ah.farm-report",
+    "domain": "ah",
+    "name": "Farm report",
+    "requires": [
+      "ah:farm:read",
+      "lic:permit:read"
+    ],
+    "optional": [],
+    "registeredBy": "animal-health-svc",
+    "sourceKind": "service",
+    "version": "3.2.0",
+    "screens": [
+      "farm-report"
+    ],
+    "audiences": [
+      "api://udp-animal-health",
+      "api://udp-licensing"
+    ],
+    "status": "active",
+    "shares": [
+      {
+        "permission": "lic:permit:read",
+        "status": "shareable",
+        "requestedAt": null
+      }
+    ],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
+  },
+  {
+    "id": "fs.conduct-inspection",
+    "domain": "fs",
+    "name": "Conduct a food inspection",
+    "requires": [
+      "fs:inspection:read",
+      "fs:inspection:submit",
+      "ah:farm:read",
+      "ah:vaccination:read",
+      "lic:owner:read"
+    ],
+    "optional": [
+      "lic:owner:read-contact"
+    ],
+    "registeredBy": "fs-portal-bff",
+    "sourceKind": "bff",
+    "version": "1.4.0",
+    "screens": [
+      "inspection-detail",
+      "inspection-form"
+    ],
+    "audiences": [
+      "api://udp-food-safety",
+      "api://udp-animal-health",
+      "api://udp-licensing"
+    ],
+    "status": "waiting-share",
+    "shares": [
+      {
+        "permission": "ah:farm:read",
+        "status": "shareable",
+        "requestedAt": null
+      },
+      {
+        "permission": "ah:vaccination:read",
+        "status": "requested",
+        "requestedAt": "2026-12-07T09:20:00Z"
+      },
+      {
+        "permission": "lic:owner:read",
+        "status": "requested",
+        "requestedAt": "2026-12-07T09:20:00Z"
+      },
+      {
+        "permission": "lic:owner:read-contact",
+        "status": "requested",
+        "requestedAt": "2026-12-07T09:20:00Z"
+      }
+    ],
+    "pending": null,
+    "registeredAt": "2026-11-30T07:00:00Z"
   }
 ]

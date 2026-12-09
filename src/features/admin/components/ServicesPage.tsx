@@ -1,155 +1,150 @@
-import { useMemo, useState } from 'react';
-import { DOMAIN_LABEL, SENSITIVITY_LABEL } from '../../../core/authz/constants/labels.constants';
-import { Domain } from '../../../core/data/enums/domain.enum';
-import { Exposure } from '../../../core/data/enums/exposure.enum';
-import { FieldClass } from '../../../core/data/enums/field-class.enum';
-import { Sensitivity } from '../../../core/data/enums/sensitivity.enum';
-import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { useRef, useState } from 'react';
+import { DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
+import { ActionType } from '../../../core/authz/enums/action-type.enum';
+import { PageKey } from '../../../core/authz/enums/page-key.enum';
+import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
+import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { IconName, UiBadge, UiButton, UiButtonVariant, UiEmptyState, UiFilterChips, UiHeadingLevel, UiInlineAlert, UiRowList, UiSearchField, UiSection, UiStatGrid, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiPageSkeleton, UiSection, UiStatGrid, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { DataTable } from '../../layout/components/DataTable';
 import { Page } from '../../layout/components/Page';
-import type { ServicesFilterState } from '../interfaces/services-filter-state.interface';
-import { PermissionCard } from './PermissionCard';
-import { SensitivityMeter } from './SensitivityMeter';
-import '../styles/services.scss';
+import { REGISTRATION_DEMO } from '../constants/registration-demo.constants';
+import { REGISTRATION_RESULT } from '../constants/registration-result.constants';
+import { SERVICE_STATUS } from '../constants/service-status.constants';
+import { RegistrationEnvironment } from '../enums/registration-environment.enum';
+import { ServiceStatus } from '../enums/service-status.enum';
+import { useServiceCatalogue } from '../hooks/use-service-catalogue.hook';
+import { useServiceRegistry } from '../hooks/use-service-registry.hook';
+import type { RegistrationLogEntry } from '../interfaces/registration-log-entry.interface';
+import type { ServiceRecord } from '../interfaces/service-record.interface';
+import type { ServiceListViewProps } from '../interfaces/service-list-view-props.interface';
+import { ServiceVersionPanel } from './ServiceVersionPanel';
+import '../styles/service-registry.scss';
 
-const NONE: ReadonlySet<string> = new Set();
-const EMPTY_FILTERS: ServicesFilterState = { search: '', domains: NONE, sensitivities: NONE, portals: NONE };
-const norm = (text: string): string => text.toLocaleLowerCase();
-
-/** Wireframes B-09 and B-10: services register their own resources and actions; nobody types them in. */
+/**
+ * Wireframe B-09: which services registered which permissions, and any registration that is blocked.
+ * Read by all admins (B.6.9); platform admins also see the registration log. Nothing here can be typed or edited.
+ */
 export function ServicesPage() {
-  const { t, local } = useI18n();
-  const { data } = useAccessStore();
-  const [filters, setFilters] = useState<ServicesFilterState>(EMPTY_FILTERS);
-  // Which services are open. The first starts open; searching or filtering opens everything that matches.
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(data.resources.slice(0, 1).map((r) => r.key)));
+  const { t } = useI18n();
+  const { can } = usePermission();
+  const { notify } = useToast();
+  const { data, simulate, simulated } = useServiceRegistry();
+  const { rolesUsingPermission } = useServiceCatalogue();
+  const [selected, setSelected] = useState<string | null>(null);
+  const detail = useRef<HTMLDivElement>(null);
+  const isPlatformAdmin = can(PageKey.AdminServices, ActionType.Reconcile);
 
-  const toggleIn = (set: ReadonlySet<string>, value: string): ReadonlySet<string> => {
-    const next = new Set(set);
-    if (!next.delete(value)) next.add(value);
-    return next;
+  const select = (id: string): void => {
+    setSelected(id);
+    requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
-  const active = filters.search.trim() !== '' || filters.domains.size > 0 || filters.sensitivities.size > 0 || filters.portals.size > 0;
 
-  const services = useMemo(() => {
-    const q = norm(filters.search.trim());
-    return data.resources
-      .filter((r) => filters.domains.size === 0 || filters.domains.has(r.domain))
-      .map((resource) => {
-        const permissions = data.permissions.filter((p) => {
-          if (p.resource !== resource.key) return false;
-          if (filters.sensitivities.size > 0 && !filters.sensitivities.has(p.sensitivity)) return false;
-          if (filters.portals.size > 0 && !p.exposure.some((e) => filters.portals.has(e))) return false;
-          if (!q) return true;
-          return [p.key, local(p.name), local(resource.name), resource.key].some((text) => norm(text).includes(q));
-        });
-        return { resource, permissions };
-      })
-      .filter(({ permissions }) => permissions.length > 0);
-  }, [data.resources, data.permissions, filters, local]);
-
-  const sensitiveCount = data.permissions.filter((p) => p.sensitivity === Sensitivity.High).length;
-  const fieldCount = data.resources.reduce((n, r) => n + r.fields.length, 0);
-  const shownPermissions = services.reduce((n, s) => n + s.permissions.length, 0);
-  const domains = [...new Set(data.resources.map((r) => r.domain))] as Domain[];
+  const runDemo = (): void => {
+    const roles = [...new Set(REGISTRATION_DEMO.removed.flatMap((k) => rolesUsingPermission(k).map((r) => r.id)))];
+    const version = simulate(roles);
+    if (!version) return;
+    select(REGISTRATION_DEMO.service);
+    notify(
+      roles.length > 0 ? t('services.demo.blocked', { version: version.version, count: roles.length }) : t('services.demo.accepted', { version: version.version }),
+      roles.length > 0 ? UiTone.Warning : UiTone.Success,
+    );
+  };
 
   return (
-    <Page title={t('services.title')} lead={t('services.lead')} source="Wireframes B-09, B-10">
+    <Page
+      title={t('services.title')}
+      lead={t('services.lead')}
+      source="Wireframe B-09 · SRS-SS-AUTHZ B.3"
+      actions={isPlatformAdmin && data && !simulated ? <UiButton icon={IconName.Play} variant={UiButtonVariant.Secondary} onClick={runDemo}>{t('services.demo.run')}</UiButton> : undefined}
+    >
+      {data ? (
+        <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
+      ) : (
+        <UiPageSkeleton label={t('loader.page')} />
+      )}
+    </Page>
+  );
+}
+
+function ServicesView({ registry, selected, onSelect, showLog, detailRef }: ServiceListViewProps) {
+  const { t, formatDateTime } = useI18n();
+  const { domains } = useAdminScope();
+  const { permissions } = useServiceCatalogue();
+  const { services, log } = registry;
+
+  // Read by all admins: every domain is listed. A domain admin starts on a service of their own domain.
+  const fallback = services.find((s) => domains?.includes(s.domain)) ?? services[0];
+  const current = services.find((s) => s.id === selected) ?? fallback;
+
+  const countOf = (s: ServiceRecord): number => permissions.filter((p) => s.resources.includes(p.resource)).length;
+  const statusBadge = (status: ServiceStatus) => <UiBadge tone={SERVICE_STATUS[status].tone}>{t(SERVICE_STATUS[status].label)}</UiBadge>;
+  const blocked = services.filter((s) => s.status === ServiceStatus.Blocked);
+
+  return (
+    <>
+      <UiInlineAlert>{t('services.registeredNote')}</UiInlineAlert>
       <UiStatGrid
         label={t('services.stats')}
         items={[
-          { id: 'services', value: data.resources.length, label: t('services.stat.services') },
-          { id: 'permissions', value: data.permissions.length, label: t('services.stat.permissions') },
-          { id: 'sensitive', value: sensitiveCount, label: t('services.stat.sensitive') },
-          { id: 'fields', value: fieldCount, label: t('services.stat.fields') },
+          { id: 'services', value: services.length, label: t('services.stat.services') },
+          { id: 'permissions', value: permissions.length, label: t('services.stat.permissions') },
+          { id: 'blocked', value: blocked.length, label: t('services.stat.blocked') },
+          { id: 'notPromoted', value: services.filter((s) => s.status === ServiceStatus.NotPromoted).length, label: t('services.stat.notPromoted') },
         ]}
       />
-      <UiInlineAlert>{t('services.note')}</UiInlineAlert>
+      {blocked.length > 0 && (
+        <UiInlineAlert tone={UiTone.Warning}>
+          {t('services.blockedAlert', { services: blocked.map((s) => s.id).join(t('common.listSeparator')) })}
+        </UiInlineAlert>
+      )}
 
-      <section className="svc-filters" aria-label={t('services.filters')}>
-        <div className="svc-filters__bar">
-          <UiSearchField label={t('services.search')} placeholder={t('services.searchPlaceholder')} clearLabel={t('view.clearSearch')} value={filters.search} onChange={(search) => setFilters((f) => ({ ...f, search }))} />
-        </div>
-        <div className="svc-filters__groups">
-          <UiFilterChips
-            label={t('services.filter.domain')}
-            options={domains.map((d) => ({ value: d, label: t(DOMAIN_LABEL[d]) }))}
-            selected={filters.domains}
-            onToggle={(v) => setFilters((f) => ({ ...f, domains: toggleIn(f.domains, v) }))}
-          />
-          <UiFilterChips
-            label={t('services.sensitivity')}
-            options={[Sensitivity.Low, Sensitivity.Medium, Sensitivity.High].map((s) => ({ value: s, label: t(SENSITIVITY_LABEL[s]) }))}
-            selected={filters.sensitivities}
-            onToggle={(v) => setFilters((f) => ({ ...f, sensitivities: toggleIn(f.sensitivities, v) }))}
-          />
-          <UiFilterChips
-            label={t('services.portals')}
-            options={[Exposure.Internal, Exposure.External].map((e) => ({ value: e, label: t(e === Exposure.Internal ? 'services.internal' : 'services.external') }))}
-            selected={filters.portals}
-            onToggle={(v) => setFilters((f) => ({ ...f, portals: toggleIn(f.portals, v) }))}
-          />
-        </div>
-      </section>
+      <DataTable<ServiceRecord>
+        caption={t('services.list')}
+        rows={services}
+        rowKey={(s) => s.id}
+        columns={[
+          { id: 'service', header: t('services.col.service'), rowHeader: true, primary: true, cell: (s) => <span className="svc-key" dir="ltr">{s.id}</span>, sortValue: (s) => s.id },
+          { id: 'domain', header: t('services.filter.domain'), cell: (s) => t(DOMAIN_LABEL[s.domain]) },
+          { id: 'uat', header: t('services.col.uat'), cell: (s) => <span dir="ltr">{s.uat}</span>, sortValue: (s) => s.uat },
+          { id: 'production', header: t('services.col.production'), cell: (s) => (s.production ? <span dir="ltr">{s.production}</span> : t('services.none')), sortValue: (s) => s.production ?? '' },
+          { id: 'permissions', header: t('services.stat.permissions'), cell: countOf, sortValue: countOf },
+          { id: 'last', header: t('services.col.lastRegistration'), cell: (s) => formatDateTime(s.lastRegistration), sortValue: (s) => s.lastRegistration, dateValue: (s) => s.lastRegistration },
+          { id: 'status', header: t('services.col.status'), cell: (s) => statusBadge(s.status), sortValue: (s) => t(SERVICE_STATUS[s.status].label) },
+          {
+            id: 'open',
+            header: t('services.col.details'),
+            unsortable: true,
+            cell: (s) => (
+              <UiButton size={UiButtonSize.Sm} variant={s.id === current?.id ? UiButtonVariant.Secondary : UiButtonVariant.Ghost} iconEnd={IconName.ChevronEnd} onClick={() => onSelect(s.id)}>
+                {t('services.showVersions')}
+              </UiButton>
+            ),
+          },
+        ]}
+      />
 
-      <div className="svc-actions">
-        <span role="status">{t('services.showing', { permissions: shownPermissions, services: services.length })}</span>
-        <span className="u-cluster">
-          {active && <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Rotate} onClick={() => setFilters(EMPTY_FILTERS)}>{t('view.clearFilters')}</UiButton>}
-          <UiButton variant={UiButtonVariant.Ghost} onClick={() => setOpen(new Set(services.map((s) => s.resource.key)))}>{t('services.openAll')}</UiButton>
-          <UiButton variant={UiButtonVariant.Ghost} onClick={() => setOpen(NONE)}>{t('services.closeAll')}</UiButton>
-        </span>
+      <div ref={detailRef} className="svc-reg__anchor">
+        {current && <ServiceVersionPanel key={current.id} service={current} />}
       </div>
 
-      {services.length === 0 ? (
-        <UiEmptyState icon={IconName.Search} text={t('view.noResults')} />
-      ) : (
-        <div className="svc-list">
-          {services.map(({ resource, permissions }) => (
-            <UiSection
-              key={resource.key}
-              card
-              collapsible
-              open={active || open.has(resource.key)}
-              onOpenChange={(next) => setOpen((o) => { const copy = new Set(o); if (next) copy.add(resource.key); else copy.delete(resource.key); return copy; })}
-              toggleLabel={(isOpen) => t(isOpen ? 'common.hide' : 'common.show')}
-              icon={IconName.Grid}
-              title={local(resource.name)}
-              actions={
-                <span className="svc-head">
-                  <span className="svc-key" dir="ltr">{resource.key}</span>
-                  <UiBadge>{t(DOMAIN_LABEL[resource.domain])}</UiBadge>
-                  {resource.owned && <UiBadge tone={UiTone.Info}>{t('services.owned')}</UiBadge>}
-                  <UiBadge tone={UiTone.Neutral}>{t('services.count', { count: permissions.length })}</UiBadge>
-                  <SensitivityMeter permissions={permissions} />
-                </span>
-              }
-            >
-              <ul className="perm-grid" aria-label={t('services.permissionsOf', { name: local(resource.name) })}>
-                {permissions.map((p) => <PermissionCard key={p.key} permission={p} policies={data.policies.filter((x) => x.permission === p.key).map((x) => x.id)} />)}
-              </ul>
-              {resource.fields.length > 0 && (
-                <UiSection title={t('services.protectedFields')} level={UiHeadingLevel.H3}>
-                  <UiRowList
-                    rows={resource.fields.map((f) => ({
-                      id: f.name,
-                      icon: IconName.EyeOff,
-                      title: local(f.label),
-                      meta: <>{t('services.revealedBy')} <UiTag>{f.permission}</UiTag></>,
-                      end: (
-                        <UiBadge tone={f.fieldClass === FieldClass.Sensitive ? UiTone.Warning : UiTone.Info}>
-                          {t(f.fieldClass === FieldClass.Sensitive ? 'services.sensitive' : 'services.personal')}
-                        </UiBadge>
-                      ),
-                    }))}
-                  />
-                </UiSection>
-              )}
-            </UiSection>
-          ))}
-        </div>
+      {showLog && (
+        <UiSection card icon={IconName.List} title={t('services.log')} lead={t('services.logLead')}>
+          <DataTable<RegistrationLogEntry>
+            caption={t('services.log')}
+            rows={log}
+            rowKey={(e) => e.id}
+            columns={[
+              { id: 'at', header: t('services.log.at'), rowHeader: true, primary: true, cell: (e) => formatDateTime(e.at), sortValue: (e) => e.at, dateValue: (e) => e.at },
+              { id: 'service', header: t('services.col.service'), cell: (e) => <span className="svc-key" dir="ltr">{e.service}</span>, sortValue: (e) => e.service },
+              { id: 'version', header: t('services.version'), cell: (e) => <span dir="ltr">{e.version}</span>, sortValue: (e) => e.version },
+              { id: 'env', header: t('services.log.environment'), cell: (e) => t(e.environment === RegistrationEnvironment.Uat ? 'services.env.uat' : 'services.env.production') },
+              { id: 'hash', header: t('services.hash'), cell: (e) => <UiTag>{e.hash}</UiTag>, sortValue: (e) => e.hash },
+              { id: 'result', header: t('services.result'), cell: (e) => <UiBadge tone={REGISTRATION_RESULT[e.result].tone}>{t(REGISTRATION_RESULT[e.result].label)}</UiBadge>, sortValue: (e) => t(REGISTRATION_RESULT[e.result].label) },
+            ]}
+          />
+        </UiSection>
       )}
-    </Page>
+    </>
   );
 }

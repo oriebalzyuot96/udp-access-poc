@@ -36,7 +36,12 @@
     "portal": "My records",
     "waitingCount": "{count} waiting",
     "scenarios": "SRS flows",
-    "api": "API console"
+    "api": "API console",
+    "tasks": "Business tasks",
+    "policies": "Policies",
+    "birthright": "Birthright rules",
+    "portalGroups": "Portal groups",
+    "reports": "Reports"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -86,7 +91,7 @@
       "updated": "Updated"
     },
     "birthright": "Birthright rules",
-    "birthrightLead": "Defined and approved here, then published to Saviynt, which applies them.",
+    "birthrightLead": "Defined, previewed and approved on the Birthright rules page, then published to Saviynt, which applies them.",
     "published": "Published {date}",
     "waiting": "Waiting for a second approver",
     "runs": "Recent runs",
@@ -103,6 +108,18 @@
       "sync": "Sync",
       "reconcile": "Reconciliation",
       "birthright": "Birthright publish"
+    },
+    "birthrightLink": "Open the birthright rules",
+    "recon": {
+      "title": "Last nightly reconciliation",
+      "lead": "UDP compared with Saviynt; Saviynt wins.",
+      "lastRun": "Run on {date}",
+      "counts": "Reconciliation counts",
+      "compared": "Assignments compared",
+      "matched": "Matching",
+      "suspended": "Suspended (not in Saviynt)",
+      "restored": "Restored (missing in UDP)",
+      "updated": "Updated"
     }
   },
   "shell": {
@@ -223,6 +240,14 @@
     "title": "Choose who to sign in as",
     "lead": "Each person signs in through their own identity provider, with its own assurance level.",
     "pocNote": "This proof of concept calls no identity provider. Choosing a person sets the token claims that the real sign-in would give.",
+    "kind": {
+      "title": "Who are you?",
+      "internal": "ADAFSA staff (internal)",
+      "internalHint": "Employees and contractors · DGE Entra ID",
+      "external": "Customer or partner (external)",
+      "externalHint": "Citizens, residents, establishments and suppliers · UAE PASS",
+      "internalNote": "Staff sign in with their government account (DGE Entra ID) and MFA. In this POC, pick a staff persona below."
+    },
     "staff": {
       "_": "ADAFSA staff",
       "lead": "Sign in with DGE Entra ID; MFA is needed for sensitive actions."
@@ -260,7 +285,12 @@
       "uaePass": "UAE PASS",
       "local": "Local account"
     },
-    "as": "Sign in as {name}"
+    "as": "Sign in as {name}",
+    "dge": {
+      "title": "Staff: sign in with your government account",
+      "lead": "Walk the DGE (Microsoft Entra ID) sign-in with MFA, as staff do in production. It is a simulation: UDP has no staff sign-in screen of its own.",
+      "button": "Sign in with DGE account (simulation)"
+    }
   },
   "flow": {
     "simulated": "Simulation",
@@ -277,7 +307,8 @@
     "legacyButton": "Sign in with email and password",
     "error": {
       "cancelled": "The sign-in was cancelled in UAE PASS. Nothing was saved. You can try again.",
-      "timeout": "The request on your phone expired before it was approved. Try again."
+      "timeout": "The request on your phone expired before it was approved. Try again.",
+      "wrongNumber": "The number tapped on the phone did not match, so the sign-in was refused. If you did not start it, someone may have your details. Try again."
     },
     "which": {
       "_": "Which way should I sign in?",
@@ -307,8 +338,9 @@
     },
     "approve": {
       "title": "Confirm on your phone",
-      "lead": "We sent a request to the UAE PASS app on {phone}.",
-      "resend": "Send again"
+      "lead": "We sent a request to the UAE PASS app on {phone}. To approve it, tap the number below on your phone.",
+      "resend": "Send again",
+      "match": "Tap this number in the UAE PASS app"
     },
     "phone": {
       "label": "The UAE PASS app on the phone (simulated)",
@@ -316,8 +348,10 @@
       "request": "Sign-in request",
       "requestTitle": "ADAFSA customer services",
       "requestText": "wants to sign you in ({name}). Was this you?",
-      "approve": "Approve with face ID",
       "decline": "It was not me",
+      "match": "Tap the number shown on the website",
+      "wrong": "Wrong number",
+      "wrongText": "The request was refused for your safety.",
       "done": "Approved",
       "doneText": "You can go back to the browser."
     },
@@ -366,7 +400,7 @@
   "account": {
     "back": "Back to sign-in choices",
     "title": "Sign in with your existing account",
-    "lead": "Use the email and password of the Training, Supplier dashboard or Self-inspector application.",
+    "lead": "Use the details of your Training, Supplier dashboard or Self-inspector account.",
     "email": "Email",
     "password": "Password",
     "showPassword": "Show password",
@@ -381,7 +415,12 @@
       "wrong": "The email or password is not right. Check both and try again.",
       "offline": "The sign-in service did not answer. Try again in a moment.",
       "code": "The code is wrong or has expired.",
-      "weak": "Use at least 8 characters."
+      "weak": "Use at least 8 characters.",
+      "identifier": "Enter your username, e-mail or mobile number.",
+      "wrongAny": "These details are not right. Check them and try again.",
+      "wrongLeft": "The password is not right. You have {count} tries left before you need to reset it.",
+      "wrongLastTry": "The password is not right. One try left: after that you will reset it with a one-time code.",
+      "codeFormat": "Enter the 6 digits of the code."
     },
     "reset": {
       "title": "Set a new password",
@@ -395,12 +434,41 @@
     },
     "moved": {
       "title": "Your account has moved",
-      "text": "From now on you sign in here with the same email and password. The old {app} sign-in is closed.",
+      "text": "From now on you sign in here with the same details and password, plus a one-time code. The old {app} sign-in is closed.",
       "continue": "Continue to my services"
     },
     "test": {
       "lead": "Two move their password; the third needs a reset.",
-      "reset": "needs a reset"
+      "reset": "needs a reset",
+      "leadAny": "Each one fills a different identifier: username, mobile or e-mail. Type a wrong password to see the attempt count."
+    },
+    "identifier": "Username, e-mail or mobile number",
+    "identifierHint": "For example name@example.com or 0501234567",
+    "next": "Next",
+    "forgot": "Forgot password?",
+    "attemptsNote": "After {count} wrong passwords you will need to reset it with a one-time code.",
+    "otp": {
+      "title": "Confirm it is you",
+      "lead": "We send a one-time code each time you sign in. Where should it go?",
+      "channel": "Send the code by",
+      "email": "E-mail",
+      "sms": "SMS",
+      "send": "Send code",
+      "sentTo": "We sent a 6-digit code to {destination}.",
+      "code": "One-time code",
+      "resend": "Send again",
+      "resent": "A new code was sent to {destination}.",
+      "otherChannel": "Use the other way",
+      "verify": "Verify and sign in"
+    },
+    "locked": {
+      "title": "Reset your password to continue",
+      "text": "The password was wrong {count} times, so it can no longer be used. Set a new one with a code sent by e-mail or SMS. Nothing has changed in your account.",
+      "reset": "Reset with a one-time code"
+    },
+    "noPassword": {
+      "title": "Set a new password",
+      "text": "Your old application kept no password we can check. Set a new one with a code sent by e-mail or SMS."
     }
   },
   "source": {
@@ -439,7 +507,8 @@
     "to": "To",
     "clearFilters": "Clear all filters",
     "results": "Showing {shown} of {total}",
-    "noResults": "Nothing matches. Change the search or clear the filters."
+    "noResults": "Nothing matches. Change the search or clear the filters.",
+    "export": "Export"
   },
   "date": {
     "placeholder": "Choose a date",
@@ -457,7 +526,9 @@
       "services": "Services",
       "permissions": "Permissions",
       "sensitive": "High sensitivity",
-      "fields": "Protected fields"
+      "fields": "Protected fields",
+      "blocked": "Blocked versions",
+      "notPromoted": "Not promoted"
     },
     "filters": "Filter the services",
     "search": "Search services and permissions",
@@ -470,7 +541,7 @@
     "closeAll": "Close all",
     "count": "{count} permissions",
     "title": "Services and permissions",
-    "lead": "What each service registered: resources, actions and protected fields.",
+    "lead": "Which services registered which permissions, in user acceptance testing and in production, and any registration that is blocked.",
     "note": "Services register these themselves when they are deployed. Nobody types a permission in by hand.",
     "owned": "Owned by customers",
     "permissionsOf": "Permissions of {name}",
@@ -484,13 +555,80 @@
     "protectedFields": "Protected fields",
     "revealedBy": "Shown with",
     "sensitive": "Sensitive",
-    "personal": "Personal"
+    "personal": "Personal",
+    "registeredNote": "Read-only. Each service registers its own permissions through its Auth SDK when it starts; nothing here can be typed or edited.",
+    "blockedAlert": "Blocked: {services}. The previous version keeps serving until the role owners approve the removal or the service restores the permission.",
+    "list": "Registered services",
+    "col": {
+      "service": "Service",
+      "uat": "Version in UAT",
+      "production": "Version in production",
+      "lastRegistration": "Last registration",
+      "status": "Status",
+      "details": "Versions"
+    },
+    "showVersions": "Show versions",
+    "none": "None yet",
+    "status": {
+      "inSync": "In sync",
+      "blocked": "Blocked",
+      "notPromoted": "Not promoted"
+    },
+    "detail": "Service {service}",
+    "viewManifest": "View the manifest",
+    "versions": "Versions and differences",
+    "version": "Version",
+    "registeredAt": "Registered",
+    "promotedAt": "Promoted to production",
+    "notPromotedYet": "Not promoted yet",
+    "hash": "Manifest hash",
+    "result": {
+      "_": "Result",
+      "accepted": "Accepted",
+      "unchanged": "No change (same hash)",
+      "blocked": "Blocked: permission still in use",
+      "refusedNotInUat": "Refused: not registered in UAT",
+      "refusedDomain": "Refused: outside its own domain"
+    },
+    "blockedText": "Version {version} removes a permission that roles still use, so it is not ready. Version {serving} keeps serving.",
+    "blockedRoles": "An approval went to the owners of:",
+    "blockedClears": "It clears when those owners approve the removal, or when the service restores the permission.",
+    "notPromotedText": "Registered in user acceptance testing. Production accepts only a manifest hash already registered there.",
+    "diff": {
+      "added": "Added ({count})",
+      "removed": "Removed ({count})",
+      "none": "Nothing",
+      "usedBy": "Used by {count} roles",
+      "notLive": "Not live yet"
+    },
+    "resources": "Resources",
+    "manifest": {
+      "title": "Manifest of {service}",
+      "subtitle": "Version {version}, as the build produced it",
+      "note": "Generated at build time from the endpoint declarations and registered by the Auth SDK. It cannot be edited here."
+    },
+    "log": {
+      "_": "Registration log",
+      "at": "When",
+      "environment": "Environment"
+    },
+    "logLead": "Every registration call and its result. Shown to platform admins.",
+    "env": {
+      "uat": "User acceptance testing",
+      "production": "Production"
+    },
+    "demo": {
+      "run": "Simulate a registration",
+      "blocked": "Version {version} registered in UAT and blocked: {count} roles still use a removed permission. Their owners were asked to approve.",
+      "accepted": "Version {version} registered in UAT."
+    }
   },
   "builder": {
     "noCreate": {
       "title": "You cannot create roles",
       "text": "Creating a role needs the permission {permission}. Ask a domain administrator for it.",
-      "back": "Back to roles"
+      "back": "Back to roles",
+      "text2": "Roles are built by the domain administrators of their domain, and platform roles by platform administrators."
     },
     "newTitle": "New role",
     "lead": "Choose business tasks. The permissions come from the tasks.",
@@ -502,7 +640,10 @@
     "tasksLead": "A role is a set of tasks, not a list of permissions.",
     "tasksError": "Choose at least one task.",
     "needs": "needs {count} permissions",
-    "result": "Resulting permissions ({count})",
+    "result": {
+      "_": "Resulting permissions ({count})",
+      "lead": "Shared reads from other domains are marked. Removing a permission a task needs removes the task too."
+    },
     "resultEmpty": "Choose tasks to see the permissions.",
     "conflict": "Conflict rule {id}: {rule}. You may still submit; holders are stopped on the same record.",
     "submit": "Submit for approval",
@@ -510,25 +651,141 @@
     "makerChecker": "Someone other than you approves it before it applies.",
     "readOnly": {
       "submitted": "This role waits for approval and cannot change until it is decided.",
-      "permission": "You can see this role but not change it."
-    }
+      "permission": "You can see this role but not change it.",
+      "submitted2": "This version is in approval and cannot change. The maker may withdraw it to edit.",
+      "published": "Published roles change through a new version; this one keeps serving until the new one is approved.",
+      "publishedHolders": "Published roles change through a new version. To retire this role, first move its holders to another role in Saviynt.",
+      "retired": "This role is retired. It can no longer be assigned."
+    },
+    "lead2": "Pick business tasks; the permissions, risk, conflicts and screens follow from them.",
+    "fromTemplate": "Started from the {template} template. Adopt it or change it.",
+    "description": "Description",
+    "descriptionEn": "Description in English",
+    "descriptionAr": "Description in Arabic",
+    "scopeTypes": "Allowed scope types",
+    "scope": {
+      "region": "Region",
+      "everywhere": "Everywhere",
+      "customer": "Customer roles act only on what the customer owns or is delegated for."
+    },
+    "tasksLead2": "Adding a task adds every permission it needs.",
+    "perm": {
+      "fromTasks": "From: {tasks}",
+      "direct": "Direct: {reason}",
+      "noReason": "no reason given",
+      "shared": "Shared read",
+      "foreign": "Not allowed in this domain",
+      "remove": "Remove"
+    },
+    "direct": {
+      "_": "Add a direct permission",
+      "lead": "Only for integrations and reports, and always with a reason.",
+      "permission": "Permission",
+      "choose": "Choose a registered permission",
+      "pickError": "Choose a permission.",
+      "reason": "Reason",
+      "reasonError": "Give the reason.",
+      "add": "Add permission"
+    },
+    "remove": {
+      "title": "Remove this permission?",
+      "text": "These tasks need it and are removed too: {tasks}.",
+      "confirm": "Remove with the tasks"
+    },
+    "removed": {
+      "_": "{key} removed.",
+      "withTasks": "{key} removed, with the tasks {tasks}."
+    },
+    "policies": {
+      "_": "Attached policies",
+      "lead": "Policies that apply to the role’s permissions.",
+      "none": "No policy applies to these permissions."
+    },
+    "policy": {
+      "ownership": "Ownership: only records the customer owns",
+      "ownershipLocked": "The ownership policy {id} is attached to every customer role on an owned resource and cannot be removed."
+    },
+    "opens": {
+      "_": "What this role opens",
+      "lead": "{tasks} tasks, {screens} screens.",
+      "empty": "Pick a task to see the screens it opens.",
+      "screens": "Screens: {screens}",
+      "noScreens": "No screen registered",
+      "fields": "It also reveals: {fields}."
+    },
+    "screen": {
+      "farm-list": "Farm list",
+      "farm-detail": "Farm details",
+      "vaccination-form": "Vaccination form",
+      "vaccination-review": "Vaccination review",
+      "my-farms": "My farms",
+      "farm-edit": "Edit a farm",
+      "farm-transfer": "Farm transfer",
+      "permit-form": "Permit application",
+      "permit-review": "Permit review",
+      "inspection-detail": "Inspection details",
+      "inspection-form": "Inspection form",
+      "roles": "Roles",
+      "role-builder": "Role builder",
+      "approvals": "Approvals",
+      "approval-detail": "Approval detail",
+      "farm-report": "Farm report"
+    },
+    "checks": "Live checks",
+    "check": {
+      "risk": "Risk",
+      "riskWhy": "From the most sensitive permission and the scope.",
+      "fields": "Fields revealed",
+      "policies": "Policies",
+      "holders": "Holders",
+      "holdersNew": "None yet (new role)",
+      "approvers": "Who approves",
+      "none": "None",
+      "sameHolder": "Refused: {id} ({rule}). One person may not hold both permissions; remove one of them.",
+      "sameRecord": "Same-record conflict {id} ({rule}): allowed, enforced at run time by its conflict rule (decision step 8).",
+      "sameRecordPolicy": "Same-record conflict {id} ({rule}): allowed, enforced by its conflict rule (step 8) and by policy {policies} (step 7).",
+      "noConflicts": "No conflict between the permissions.",
+      "infoSec": "A high-sensitivity permission with scope Everywhere: Information Security approves too.",
+      "infoSecPlatform": "A platform role: the owner of each domain whose permissions it holds approves, then Information Security.",
+      "ownership": "A customer role on an owned resource: the ownership policy is attached automatically."
+    },
+    "error": {
+      "scope": "Allow at least one scope type.",
+      "owner": "Choose the owner.",
+      "sameHolder": "Remove one side of the same-holder conflict.",
+      "foreign": "Remove the permissions of other domains that are not shared reads.",
+      "reasons": "Give a reason for each direct permission."
+    },
+    "saveDraft": "Save draft",
+    "saved": "{name} saved as a draft. Nothing changes until it is approved.",
+    "submitted2": "{name} was sent for approval ({id}). Someone other than you approves it.",
+    "makerChecker2": "You prepare the role; a second administrator approves it, and Information Security too when the path needs it. You cannot approve your own role.",
+    "openApproval": "Open the approval",
+    "changesRequested": "Changes were requested: “{note}”. Change the draft and submit it again.",
+    "newVersionOf": "Version {version}: when approved, it replaces the published version."
   },
-  "noAccess": {
-    "title": "You have no access here yet",
-    "lead": "The Admin Portal is for people who manage roles and approvals.",
-    "body": "Ask your manager to request an Access Management role in Saviynt. Once it is approved you will see the Admin Portal.",
-    "switch": "Sign in as someone else"
+  "noPage": {
+    "title": "Not part of your role",
+    "lead": "Your admin role does not include this page.",
+    "body": "Each admin role sees only its own pages (SRS-SS-AUTHZ B.1). Go back to your home page.",
+    "home": "Back to home"
   },
   "home": {
+    "myPages": "Your pages",
+    "myPagesLead": "The pages in your permission list as {role}, and the actions you hold on each (SRS-SS-AUTHZ B.1).",
     "title": "Welcome, {name}",
     "lead": "What waits for you, and where to start.",
     "stats": "Figures",
     "stat": {
-      "waiting": "Waiting for you",
+      "waiting": "Waiting for me",
       "roles": "Published roles",
       "permissions": "Registered permissions",
       "people": "People with access",
-      "delegations": "Active delegations"
+      "delegations": "Active delegations",
+      "submitted": "Submitted by me",
+      "registration": "Registration alerts",
+      "notInSaviynt": "Staff not held in Saviynt",
+      "expiring": "Assignments expiring soon"
     },
     "waitingForYou": "Waiting for you",
     "nothingWaiting": "Nothing is waiting for you.",
@@ -548,17 +805,79 @@
         "text": "What each service registered."
       }
     },
-    "saviyntNote": "Staff assignments come from Saviynt. This portal defines roles; it does not assign them."
+    "saviyntNote": "Staff assignments come from Saviynt. This portal defines roles; it does not assign them.",
+    "scopeNote": "Figures for your domains only: {domains}.",
+    "queueTop": "The first {shown} of {count} items.",
+    "openInbox": "Open the inbox"
+  },
+  "adminRole": {
+    "platform": "Platform administrator",
+    "domainAdmin": "Domain administrator",
+    "domainOwner": "Domain owner",
+    "infoSec": "Information Security",
+    "auditor": "Auditor",
+    "delegationOfficer": "Delegation officer",
+    "none": "No access"
+  },
+  "action": {
+    "view": "View",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "export": "Export",
+    "approve": "Approve",
+    "reject": "Reject",
+    "sync": "Sync",
+    "reconcile": "Reconcile",
+    "interimAssign": "Interim assign",
+    "simulate": "Simulate",
+    "requestChanges": "Request changes",
+    "withdraw": "Withdraw",
+    "retire": "Retire",
+    "approveShare": "Approve share",
+    "approveExternal": "Approve external"
+  },
+  "noAccess": {
+    "title": "You have no access to UDP yet",
+    "lead": "Your DGE account is active, but you hold no UDP role.",
+    "body": "UDP roles are requested and approved in Saviynt. Once a role is approved, or a birthright role is given for your designation, this page changes to your home page.",
+    "switch": "Sign in as someone else",
+    "you": "You",
+    "roles": "Your roles",
+    "pending": "Pending requests",
+    "pendingCount": "{count} waiting for approval",
+    "none": "None",
+    "source": "Identity source",
+    "howTitle": "How to get access",
+    "how": "Ask for the role you need in Saviynt: UDP is already chosen there. Your manager and the role owner approve it.",
+    "request": "Request access in Saviynt",
+    "contactDesk": "Contact the service desk",
+    "saviyntOpened": "Simulated: Saviynt opens in a new tab with UDP already chosen.",
+    "deskContacted": "Simulated: a service desk ticket is opened for your UDP access.",
+    "changes": "No other page or menu is shown until an assignment becomes active."
   },
   "people": {
     "title": "People",
-    "lead": "Every staff identity, including people with no access.",
+    "lead": "Every staff identity synced from DGE, including people with no access, so new joiners can be followed up.",
     "name": "Name",
     "unit": "Unit",
     "designation": "Designation",
     "access": "Access",
     "roles": "{count} roles",
-    "noAccess": "No access"
+    "noAccess": "No access",
+    "stats": "People by access status",
+    "scopeAll": "Identities come from DGE and are read-only. You see every domain.",
+    "scopeDomain": "Identities come from DGE and are read-only. You see people with roles in {domains}, and people with no access at all.",
+    "domain": "Domain",
+    "roleCount": "Roles",
+    "lastSignIn": "Last sign-in",
+    "never": "Never",
+    "status": {
+      "noAccess": "No access",
+      "active": "Active",
+      "expiring": "Expiring",
+      "suspended": "Suspended"
+    }
   },
   "person": {
     "identity": "Identity",
@@ -567,14 +886,95 @@
     "assurance": "Assurance",
     "identityNote": "Identity comes from DGE Entra ID and cannot be edited here.",
     "assignments": "Role assignments",
-    "noAccess": "This person has no role yet, so they can sign in but do nothing.",
+    "noAccess": "This person can sign in but holds no UDP role yet.",
     "role": "Role",
     "scope": "Scope",
     "source": "Source",
     "until": "Until",
     "noEnd": "No end date",
     "effective": "Effective permissions",
-    "effectiveNone": "None."
+    "effectiveNone": "None.",
+    "outOfScope": "Not in your domains",
+    "outOfScopeText": "This person holds roles only in domains you do not administer.",
+    "statuses": "Three statuses",
+    "statusesLead": "Kept apart (FRS-UDP-UM 10.1): an active account may have no UDP access, and active access may hold a suspended role.",
+    "status": {
+      "account": "Identity account",
+      "accountHeld": "Held by DGE Entra ID; UDP only reads it",
+      "udp": "Access to UDP",
+      "udpHeld": "Held by UDP",
+      "assignments": "Role assignments",
+      "noAssignment": "No assignment"
+    },
+    "account": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "udp": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "ended": "Ended",
+      "none": "No access"
+    },
+    "assignmentStatus": {
+      "pending": "Pending execution",
+      "active": "Active",
+      "suspended": "Suspended",
+      "ended": "Ended"
+    },
+    "suspend": {
+      "notHeldInSaviynt": "Not held in Saviynt at the nightly check",
+      "formerUnit": "Limited to the former unit after a change of position",
+      "unmatchedAtCutover": "Not matched in Saviynt at the cut-over"
+    },
+    "nightlyCheck": "Nightly check {date}",
+    "requestInSaviynt": "Request in Saviynt",
+    "openInSaviynt": "Open in Saviynt",
+    "openInSaviyntShort": "Saviynt",
+    "saviyntRequested": "Simulated: Saviynt opens a request for {name}, with UDP already chosen.",
+    "saviyntOpened": "Simulated: Saviynt opens {name}.",
+    "simulateRole": "Simulate a role",
+    "explain": "Explain in the simulator",
+    "explainShort": "Explain",
+    "proposeInterim": "Propose interim assignment",
+    "exported": "The access summary was exported.",
+    "birthright": "Expected birthright role",
+    "birthrightLead": "From the designation. It shows as pending until Saviynt applies it.",
+    "birthrightNone": "No birthright rule covers this designation.",
+    "birthrightPending": "Pending: Saviynt applies it",
+    "birthrightRuleWaiting": "Rule not yet approved",
+    "requests": "Pending requests",
+    "requestsNone": "No request is waiting.",
+    "pendingApproval": "Pending approval",
+    "interim": "Interim mode",
+    "interimOn": "Interim mode is on for {domain} until Saviynt takes over on {date}. A domain admin may propose an interim assignment; a second admin approves it.",
+    "saviyntOnly": "No role can be assigned here: access comes only from Saviynt and birthright rules.",
+    "readOnly": "Read-only: staff assignments are changed in Saviynt and UDP reflects the result.",
+    "readOnlyInterim": "Interim mode is on for this domain: new assignments go through the interim form and a second admin.",
+    "hiddenOther": "{count} assignments in domains you do not administer are not shown.",
+    "version": "v{version}",
+    "start": "Start",
+    "lastUsed": "Last use",
+    "neverUsed": "Not used yet",
+    "statusColumn": "Status",
+    "actions": "Actions",
+    "through": "Through {roles}",
+    "delegationsNone": "This person acts for no establishment.",
+    "validUntil": "Valid until {date}",
+    "historyNone": "No history yet.",
+    "tabs": "Access of this person",
+    "tab": {
+      "assignments": "Assignments ({count})",
+      "permissions": "Effective permissions ({count})",
+      "delegations": "Delegations held ({count})",
+      "history": "History"
+    },
+    "history": {
+      "granted": "{role} given",
+      "suspended": "{role} suspended",
+      "ended": "{role} ended",
+      "signIn": "Signed in"
+    }
   },
   "scope": {
     "everywhere": "Everywhere"
@@ -586,12 +986,45 @@
     "forMe": "Waiting for me",
     "mine": "I submitted",
     "all": "All",
-    "empty": "Nothing here.",
+    "empty": {
+      "_": "Nothing here.",
+      "forMe": "Nothing waits for you. Items you submitted are under “Submitted by me”."
+    },
     "by": "by {name}",
-    "risk": "{level} risk"
+    "risk": "{level} risk",
+    "lead2": "Every item that needs your approval in Access Management. Staff role requests are approved in Saviynt, not here.",
+    "tabs": "Approval lists",
+    "tab": {
+      "forMe": "Waiting for me ({count})",
+      "mine": "Submitted by me ({count})",
+      "all": "All ({count})"
+    },
+    "col": {
+      "item": "Item",
+      "kind": "Type",
+      "domain": "Domain",
+      "maker": "Maker",
+      "risk": "Risk",
+      "submitted": "Submitted",
+      "waiting": "Time waiting",
+      "next": "Next approver",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "days": "{count} days",
+    "withdraw": {
+      "_": "Withdraw",
+      "title": "Withdraw this item?",
+      "text": "It leaves the approvers’ queue and goes back to Draft. You can change it and submit it again."
+    },
+    "withdrawn": "“{title}” was withdrawn and is back in Draft."
   },
   "approval": {
-    "changes": "What changes",
+    "changes": {
+      "_": "What changes",
+      "leadDiff": "The difference against the published version.",
+      "leadNew": "A new item: everything below is added."
+    },
     "openRole": "Open the role",
     "checks": "Automatic checks",
     "check": {
@@ -601,15 +1034,31 @@
       "conflict": "Conflict rule {id} applies: {rule}. Holders are stopped at decision step 8.",
       "interimOn": "Interim mode is switched on for this domain",
       "notInSaviynt": "Not held by Saviynt: it ends at cut-over",
-      "makerChecker": "A second person must approve (maker-checker)"
+      "makerChecker": "A second person must approve (maker-checker)",
+      "unregistered": "Not registered by any service: {keys}",
+      "sameHolder": "Refused: same-holder conflict {id}, {rule}",
+      "sameRecord": "Same-record conflict {id} ({rule}): enforced at run time by its conflict rule (decision step 8)",
+      "sameRecordPolicy": "Same-record conflict {id} ({rule}): enforced by its conflict rule (step 8) and by policy {policies} (step 7)",
+      "foreign": "Another domain’s permissions that are not shared reads: {keys}",
+      "reasons": "Direct permissions without a reason: {keys}",
+      "populationStaff": "The role is for staff",
+      "populationCustomer": "The role is for customers",
+      "ownership": "The ownership policy is attached",
+      "fields": "Reveals protected fields: {fields}",
+      "noFields": "Reveals no protected field",
+      "infoSec": "Information Security approval is part of the path",
+      "shared": "Shared reads from other domains: {keys}"
     },
     "who": "Who acts",
-    "maker": "Submitted by",
+    "maker": {
+      "_": "Submitted by",
+      "pipeline": "Release pipeline"
+    },
     "risk": "Risk",
     "checker": "Approved by",
     "checkerPending": "Not decided yet",
     "blocked": {
-      "maker": "You submitted this change, so someone else must approve it.",
+      "maker": "You submitted this item, so someone else approves it.",
       "permission": "You do not have the permission to approve role changes."
     },
     "approve": "Approve",
@@ -624,8 +1073,110 @@
     },
     "done": {
       "approved": "{id} approved and published.",
-      "rejected": "{id} rejected."
-    }
+      "rejected": "{id} rejected.",
+      "stepApproved": "Your approval of “{title}” is recorded. It moves to the next approver.",
+      "published": "“{title}” is approved and published.",
+      "changesRequested": "Changes requested on “{title}”. It is back in Draft for the maker.",
+      "rejected2": "“{title}” was rejected."
+    },
+    "kind": {
+      "birthright-rule": "Birthright rule",
+      "registration": "Registration",
+      "aggregated-operation": "Aggregated operation",
+      "portal-group": "Portal group",
+      "share-request": "Share request",
+      "task-change": "Task change"
+    },
+    "status": {
+      "changes-requested": "Changes requested",
+      "withdrawn": "Withdrawn"
+    },
+    "approver": {
+      "domain-admin": "Second administrator, {domain}",
+      "domain-owner": "Domain owner, {domain}",
+      "information-security": "Information Security",
+      "platform-admin": "Platform administrator"
+    },
+    "path": {
+      "_": "Approval path",
+      "maker": "Submitted by {name}",
+      "done": "Done",
+      "current": "Current",
+      "next": "Next",
+      "stopped": "Not reached",
+      "decided": "{name} · {date}"
+    },
+    "facts": "Risk and effect",
+    "affected": {
+      "_": "People affected",
+      "count": "{count} people",
+      "unknown": "Not known before publishing"
+    },
+    "onPublish": "What happens on publish",
+    "history": "History",
+    "diff": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed"
+    },
+    "diffRole": {
+      "name": "Name: {from} → {to}",
+      "population": "The audience changes",
+      "taskAdded": "Task “{name}”",
+      "taskRemoved": "Task “{name}”",
+      "permAdded": "Direct permission {name}",
+      "permRemoved": "Direct permission {name}",
+      "policyAdded": "Policy {name} attached",
+      "policyRemoved": "Policy {name} detached",
+      "scopeAdded": "Scope type {name} allowed",
+      "scopeRemoved": "Scope type {name} no longer allowed",
+      "owner": "The owner changes",
+      "summary": "The description changes",
+      "retire": "Retire “{name}”: nobody holds it"
+    },
+    "effect": {
+      "role-change": "The role is published in the policy bundle and sent to Saviynt as an entitlement.",
+      "interim-assignment": "The assignment goes into the policy bundle and ends on its end date.",
+      "policy": "The policy is published in the bundle and reaches every service within 5 minutes.",
+      "birthright-rule": "Published to Saviynt as a birthright policy; Saviynt provisions the assignments.",
+      "registration": "The new service version becomes ready.",
+      "aggregated-operation": "The operation becomes available and is reviewed yearly.",
+      "portal-group": "The portal group changes in the policy bundle.",
+      "share-request": "The task is accepted; roles may include it.",
+      "task-change": "The new BFF version becomes ready."
+    },
+    "event": {
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "changes-requested": "Changes requested",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "published": "Published"
+    },
+    "yourTurn": "This item waits for you: {step}.",
+    "waitingFor": "Waiting for: {step}.",
+    "requestChanges": "Request changes",
+    "dialog": {
+      "approve": {
+        "_": "Approve this item?",
+        "next": "Your step is done; the item moves to the next approver.",
+        "last": "You are the last approver: the item is published."
+      },
+      "requestChanges": {
+        "_": "Request changes?",
+        "text": "The item goes back to Draft for the maker, with your comment."
+      },
+      "reject": {
+        "_": "Reject this item?",
+        "text": "The item is closed and keeps its history. The maker sees your comment."
+      }
+    },
+    "comment": {
+      "_": "Comment",
+      "hint": "Say what must change, so the maker can act on it.",
+      "required": "Write a comment."
+    },
+    "commentOptional": "Comment (optional)"
   },
   "roles": {
     "title": "Roles",
@@ -636,7 +1187,37 @@
     "population": "Audience",
     "version": "Version",
     "permissions": "Permissions",
-    "status": "Status"
+    "status": "Status",
+    "lead2": "The roles of your domains, with version, status, risk and holders.",
+    "fromScratch": "New role",
+    "fromTemplate": "New role from a template",
+    "template": {
+      "viewer": "Viewer",
+      "officer": "Officer",
+      "reviewer": "Reviewer",
+      "approver": "Approver",
+      "domain-administrator": "Domain Administrator"
+    },
+    "risk": "Risk",
+    "holders": {
+      "_": "Holders",
+      "staff": "{count} staff",
+      "byType": "By type",
+      "delegated": "Delegated ({count})",
+      "none": "None"
+    },
+    "owner": "Owner",
+    "actions": "Actions",
+    "newVersion": "New version",
+    "openVersion": "Open version {version}",
+    "versionStarted": "Version {version} of {name} started as a draft. The published version keeps serving until it is approved.",
+    "retire": {
+      "_": "Retire",
+      "title": "Retire this role?",
+      "text": "Nobody holds it. The retirement goes for approval like any role change."
+    },
+    "retireSent": "Retiring {name} was sent for approval.",
+    "retirePending": "Retirement in approval"
   },
   "population": {
     "staff": "Staff",
@@ -644,7 +1225,7 @@
   },
   "simulator": {
     "title": "Access simulator",
-    "lead": "Run the decision order on a person, an action and a record. Every step is shown, even after a failure.",
+    "lead": "Explain why a person can or cannot do an action on a record, and what would change the answer. It changes nothing.",
     "request": "Request",
     "person": "Person",
     "permission": "Action",
@@ -665,12 +1246,95 @@
       "deny": "Denied",
       "unavailable": "Refused: try again later (503, not a denial)"
     },
-    "masked": "Hidden fields: {fields}",
+    "masked": "Hidden fields and the field permission that reveals each: {fields}",
     "nearestRole": "The role that would allow this: {role}",
     "trace": "Decision trace",
-    "traceLead": "The 10 steps of SRS-SS-AUTHZ 5.4, in order.",
+    "traceLead": "The steps of the decision order (SRS-SS-AUTHZ 5.4) with the reason code, the evidence and the remedy. Codes appear only here.",
     "step": "{n}. {name}",
-    "evidence": "Evidence:"
+    "evidence": "Evidence:",
+    "modes": "Simulator mode",
+    "mode": {
+      "action": "Action on a record",
+      "task": "Business task"
+    },
+    "staff": "Staff",
+    "customer": "Customer",
+    "whatIf": {
+      "_": "What-if",
+      "lead": "Try a role or policy that is not published yet. Nothing is saved or submitted.",
+      "role": "Draft role",
+      "policy": "Draft policy",
+      "none": "None",
+      "draft": "Draft",
+      "inApproval": "In approval",
+      "active": "What-if with: {items}. Nothing has been changed.",
+      "baseline": "Without it the answer is: {verdict}.",
+      "policyNotApplies": "The draft policy does not apply to this action."
+    },
+    "run": "Run the simulation",
+    "ran": "Simulation done. The use is recorded in the audit trail.",
+    "logged": "Every use of the simulator is recorded in the audit trail.",
+    "idle": "Choose a person, an action and a record, then run the simulation.",
+    "summary": "{person} on {record}",
+    "failures": "{count} steps fail. A service stops at the first one; all are listed here.",
+    "userSees": {
+      "_": "The message the user sees",
+      "staff": "As shown in the admin portal: it may name a role, never a code.",
+      "customer": "As shown in the public portal: a plain message and what to do.",
+      "nothing": "Nothing: the action goes ahead."
+    },
+    "allFailures": {
+      "_": "All failures (explain mode)",
+      "lead": "Every step runs, so fixing one does not hide the next."
+    },
+    "wouldAllow": {
+      "_": "What would allow it",
+      "other": "See the remedy of each failed step above."
+    },
+    "nearestGrant": "Nearest grant: \"{role}\" includes the action, but its scope does not cover this record.",
+    "rolesIncluding": "Roles that include this action",
+    "includes": "Includes it",
+    "remedy": {
+      "_": "Remedy:",
+      "token": "The person signs in again.",
+      "stepUp": "The person confirms the sign-in with MFA (claims challenge).",
+      "upgrade": "The person upgrades the UAE PASS account to SOP2 or higher.",
+      "unavailable": "Wait for the policy bundle to refresh. This is an availability event, not a denial.",
+      "channel": "Use a portal whose resource group includes this action, or add it to the group (InfoSec approves external entries).",
+      "delegation": "{establishment} grants a delegation in the Delegation service; it applies here once verified.",
+      "role": "Assign a role that includes it: {roles}.",
+      "noRole": "No published role open to this person includes it. Build one in the role builder.",
+      "scope": "Extend the scope of the grant to {region}, or ask a holder who covers it.",
+      "owner": "Act for the establishment that owns the record, or ask its owner.",
+      "policy": "The record must meet the policy \"{policy}\".",
+      "conflict": "Another holder of the role must act on this record.",
+      "masked": "A role with these field permissions would reveal them: {fields}."
+    },
+    "task": {
+      "request": "Task check",
+      "task": "Business task",
+      "run": "Check the task",
+      "idle": "Choose a person and a business task, then check it as the portal does before the screen opens.",
+      "opens": "The task opens",
+      "blocked": "The task does not open",
+      "summary": "{person} · {task}",
+      "noMessage": "Nothing: every required permission is held. Each call is still checked by its own service.",
+      "permissions": "Permissions of the task",
+      "permissionsLead": "All are checked at once; one missing required permission gives one denial.",
+      "col": {
+        "permission": "Permission",
+        "need": "Need",
+        "domain": "Owning domain",
+        "result": "Result",
+        "role": "Role that grants it"
+      },
+      "required": "Required",
+      "optional": "Optional",
+      "held": "Held",
+      "missing": "Missing",
+      "wouldGrant": "Would be granted by: {roles}",
+      "noRole": "No published role open to this person"
+    }
   },
   "step": {
     "0": "Caller and token",
@@ -726,7 +1390,7 @@
   },
   "roleStatus": {
     "draft": "Draft",
-    "submitted": "Waiting for approval",
+    "submitted": "In approval",
     "published": "Published",
     "retired": "Retired"
   },
@@ -746,14 +1410,36 @@
   },
   "delegations": {
     "title": "Delegations",
-    "lead": "Who may act for which establishment, in which capacity, until when.",
-    "note": "Delegations come from the establishment registry. They are shown here, not edited.",
-    "person": "Person",
+    "lead": "Who may act for each establishment right now, in which capacity and until when, as received from the Delegation service.",
+    "note": "Read-only. Delegations are requested, verified and ended in the Delegation service; a revocation there applies here at once, and a nightly comparison reports any difference to Information Security.",
+    "person": "Representative",
     "establishment": "Establishment",
     "capacity": "Capacity",
     "role": "Platform role",
     "until": "Valid until",
-    "status": "Status"
+    "status": "Status",
+    "case": "Delegation case",
+    "actions": "Actions",
+    "filter": {
+      "all": "All"
+    },
+    "sees": {
+      "_": "What they see",
+      "title": "What {person} sees",
+      "none": "Nothing for this establishment: the delegation is not active, so every request made for it is refused.",
+      "message": "The message the representative sees:",
+      "tasks": "Tasks they can do",
+      "tasksLead": "From the platform role \"{role}\".",
+      "records": "Establishment records they can open",
+      "recordsLead": "Decided now, as the public portal would.",
+      "noRecords": "No records of this establishment are open to them.",
+      "masked": "{count} details hidden"
+    },
+    "roleMissing": "The capacity maps to a platform role that is not published, so it gives no access.",
+    "roleMissingShort": "Role not published",
+    "openCase": "Open case",
+    "caseOpened": "Simulated: case {case} would open in the Delegation service.",
+    "simulate": "Simulate"
   },
   "audit": {
     "title": "Audit",
@@ -777,7 +1463,37 @@
     "empty": "No records to show.",
     "type": "Type",
     "hidden": "Hidden",
-    "maskedNote": "Some details are hidden"
+    "maskedNote": "Some details are hidden",
+    "actingSelf": "You are linked to {count} establishments. Switch to act for one.",
+    "actingRole": "Your role here: {role}",
+    "changeContext": "Change",
+    "delegationEnded": "Your right to act for this establishment has ended. Switch back to yourself, or ask the establishment to renew it.",
+    "local": {
+      "title": "You signed in with your {app} account.",
+      "text": "It opens {app} and your own records only; the services of the public portal are not part of it. Link UAE PASS to use them."
+    },
+    "localLinked": {
+      "text": "You signed in with your {app} password. Your account is linked to UAE PASS: sign in with UAE PASS for services that need a verified identity."
+    },
+    "basic": {
+      "text": "Your UAE PASS account is basic: you can browse and save drafts. To submit, upgrade it in the UAE PASS app."
+    },
+    "sample": {
+      "title": "Services (sample)",
+      "lead": "Two sample actions to see what each kind of sign-in allows.",
+      "needs": "Needs verified UAE PASS",
+      "permit": "Import permit (sample)",
+      "permitText": "Fill in the form and submit it to ADAFSA.",
+      "submit": "Submit",
+      "submitted": "Application submitted (sample). You will be told when it is reviewed.",
+      "establishment": "Act for an establishment",
+      "establishmentText": "Work for a company or farm you are delegated for.",
+      "establishmentCount": "You are linked to {count} establishments.",
+      "actFor": "Choose establishment",
+      "why": "Where does this come from?",
+      "permitWhy": "This card is a POC sample; the rule behind it is from the SRS. Each service declares the lowest account level it accepts, checked before the service opens (FR-CU-05). A basic UAE PASS account (SOP1) may browse and save drafts but cannot submit or sign (BR-08, FR-CU-06), so it gets the \"upgrade your UAE PASS account\" message (AC-09). An existing application account is refused here and asked to link UAE PASS (FR-LOC-06, AC-21). Import permits are the SRS’s own example: an owner grants an agent \"import permits only, for 30 days\" (AC-10). The real list of services and the level each needs is not defined yet (Q-05).",
+      "establishmentWhy": "After sign-in UDP lists the establishments you are linked to, and you choose one or stay as an individual, switching without signing in again (FR-EST-01, FR-EST-02). What you can do follows your role there: owner, administrator, signatory or agent (FR-EST-03). Only a verified UAE PASS account (SOP2/SOP3) may act for an establishment: SOP1 is asked to upgrade (BR-08) and an existing application account to link UAE PASS (FR-LOC-06). An agent limited to import permits for 30 days loses access on day 31 (AC-10); a revoked delegation stops access within 5 minutes (AC-11)."
+    }
   },
   "http": {
     "toast": "{status} · {message}",
@@ -908,6 +1624,875 @@
       "wait": "Waiting",
       "ok": "Succeeded",
       "fail": "Refused"
+    }
+  },
+  "interim": {
+    "title": "Interim assignment",
+    "lead": "Propose a role in {domain} for {name}.",
+    "refusedTitle": "Interim assignment is not available",
+    "refused": {
+      "noDomain": "You administer no domain where interim mode is on. Staff roles are requested in Saviynt.",
+      "saviynt": "Saviynt is live for {domain}: roles are requested and approved there, not in UDP.",
+      "cutover": "{domain} has reached its cut-over to Saviynt: the interim form is closed."
+    },
+    "backToPerson": "Back to the person",
+    "modeNote": "Interim mode is on for {domain} until {date}. On that date the assignment moves to Saviynt or ends.",
+    "form": "The assignment",
+    "role": "Role and version",
+    "chooseRole": "Choose a role",
+    "noRoles": "No published staff role in this domain.",
+    "roleRequired": "Choose a role.",
+    "scopeType": "Scope type",
+    "scope": {
+      "region": "Regions",
+      "regionHint": "Only the regions you tick",
+      "everywhereHint": "Every region; raises the risk to high"
+    },
+    "scopeValue": "Regions",
+    "start": "Start date",
+    "end": "End date (required)",
+    "endHint": "No later than {date}, the planned Saviynt date for the domain.",
+    "justification": "Justification",
+    "justificationHint": "Why the person needs the role before Saviynt is live.",
+    "justificationRequired": "Give a justification.",
+    "checks": "Automatic checks",
+    "checksWaiting": "Choose a role to run the checks.",
+    "pass": "Pass",
+    "fail": "Fail",
+    "check": {
+      "population": "The role is for staff, and the person is staff",
+      "scopeEverywhere": "Scope type: everywhere",
+      "scopeRegion": "Scope type: regions, at least one chosen",
+      "scopeMissing": "Choose at least one region",
+      "noConflict": "No conflict with the roles the person holds",
+      "conflict": "Conflicts with what the person holds: {rules}",
+      "alreadyHeld": "The person already holds this role",
+      "endMissing": "End date is not set",
+      "endBeforeStart": "End date is before the start date",
+      "endAfterCutover": "End date is after the planned Saviynt date ({date})",
+      "endOk": "End date set: {date}"
+    },
+    "review": "Risk and approval",
+    "risk": "Risk",
+    "approver": "Who approves",
+    "approverAny": "A second administrator of {domain}",
+    "maker": "Proposed by",
+    "makerChecker": "You cannot approve your own proposal: a second admin of the same domain decides.",
+    "submit": "Submit for approval",
+    "fix": "Some checks fail or fields are missing. Fix them, then submit.",
+    "submitted": "Sent for approval to a second admin of {domain}."
+  },
+  "resource": {
+    "lead": "This resource as its service declared it: ownership, actions, attributes for policies and protected fields.",
+    "back": "Services and permissions",
+    "readOnly": "Read-only. It changes only when the service registers a new version.",
+    "about": "Resource",
+    "key": "Key",
+    "customerFacing": "Reached from the public portal",
+    "yes": "Yes",
+    "no": "No",
+    "ownership": "Owner",
+    "owner": {
+      "attribute": "Attribute {attribute} names the owning {kind}",
+      "person": "person",
+      "establishment": "person or establishment",
+      "inherits": "Inherited from its {parent}",
+      "public": "Public reference data (marked by the domain owner)",
+      "none": "None: internal use only",
+      "note": "Customers see and act on only the records they own, or those of the establishment they act for.",
+      "rejected": "A customer-facing resource without an owner is rejected at registration."
+    },
+    "actions": "Actions and permissions",
+    "actionsLead": "Each action is one permission. Open a role to see how it is used.",
+    "shareable": "Shareable",
+    "roles": "Roles using it",
+    "noRoles": "None",
+    "attributes": "Attributes usable in policies",
+    "attributesLead": "Filterable attributes can narrow a list; the others are checked on one record.",
+    "filterable": "Filterable in lists",
+    "recordOnly": "One record only",
+    "usedByPolicies": "Used by",
+    "noPolicies": "No policy uses it yet",
+    "fieldsLead": "Masked unless the person holds the field permission.",
+    "noFields": "This resource has no protected fields.",
+    "mask": {
+      "full": "Fully masked",
+      "last4": "Last 4 digits shown"
+    }
+  },
+  "tasks": {
+    "title": "Business tasks",
+    "lead": "Each task a user performs, every permission its screens need across domains, and where it is used.",
+    "note": "Read-only. Tasks come only from registration by the portal backend (or the service) that offers them.",
+    "stats": "Tasks at a glance",
+    "stat": {
+      "tasks": "Tasks"
+    },
+    "status": {
+      "active": "Active",
+      "waitingShare": "Waiting for share",
+      "waitingOwners": "Waiting for role owners"
+    },
+    "list": "Registered tasks",
+    "col": {
+      "id": "Task",
+      "name": "Name",
+      "source": "Registered by",
+      "required": "Required permissions",
+      "domains": "Domains used"
+    },
+    "requests": "Share requests for your domain",
+    "requestsLead": "Another domain's task needs a read of your domain. Open it to approve or refuse.",
+    "noRequests": "No share request is waiting for you.",
+    "requestTitle": "{domain} asks to use: {permission}",
+    "requestedAt": "asked {date}"
+  },
+  "task": {
+    "lead": "A task as the user sees it, with every permission its screens or commands need.",
+    "back": "Business tasks",
+    "viewManifest": "Open the manifest",
+    "about": "Task",
+    "source": {
+      "bff": "Portal backend (BFF)",
+      "service": "Service (composite operation)"
+    },
+    "composite": "A composite operation: the service composes it and its rules for composite calls apply.",
+    "waitingShareText": "This task needs a read from another domain that is not shared yet. It waits for that domain's data owner.",
+    "waitingShareRefused": "A data owner refused a share this task needs. It stays waiting until the share is approved or the task stops needing it.",
+    "pendingText": "Version {version} adds required permissions to published roles, so it waits for their owners (since {since}). Version {current} keeps serving.",
+    "pendingAdds": "Adds:",
+    "pendingRoles": "Owners asked:",
+    "required": "Required permissions ({count})",
+    "requiredLead": "Generated at build time from the APIs the screens call. Adding the task to a role adds all of them.",
+    "optional": "Optional permissions ({count})",
+    "optionalLead": "The task works without them; with them it shows more, such as a masked field.",
+    "noOptional": "No optional permissions.",
+    "ownedBy": "owned by {domain}",
+    "share": {
+      "own": "Own domain",
+      "shareable": "Shareable",
+      "requested": "Share requested",
+      "approved": "Share approved",
+      "refused": "Share refused",
+      "approve": "Approve share",
+      "refuse": "Refuse",
+      "approvedToast": "Share approved: {domain} can now use \"{permission}\" in this task. Recorded in the audit trail.",
+      "refusedToast": "Share refused: {domain} cannot use \"{permission}\". The task keeps waiting."
+    },
+    "screens": "Screens",
+    "audiences": "Audiences",
+    "audiencesLead": "The APIs this task calls. They become the portal backend's API permissions in Entra ID, by DGE admin consent.",
+    "roles": "Roles that include it ({count})",
+    "noRoles": "No role includes this task yet.",
+    "manifest": {
+      "title": "Manifest of {id}",
+      "subtitle": "Registered by {source} {version}"
+    }
+  },
+  "policies": {
+    "title": "Policies",
+    "lead": "Conditions that narrow a permission beyond role and scope, such as separation of duties, record status or the portal used. A policy never grants access.",
+    "new": "New policy",
+    "empty": "No policies in your domains yet.",
+    "col": {
+      "id": "Identifier and version",
+      "name": "Name",
+      "appliesTo": "Applies to",
+      "effect": "Effect",
+      "status": "Status",
+      "domain": "Domain",
+      "updated": "Last change"
+    },
+    "effect": {
+      "allowOnlyWhen": "Allow only when",
+      "denyWhen": "Deny when"
+    },
+    "status": {
+      "draft": "Draft",
+      "inApproval": "In approval",
+      "published": "Published",
+      "retired": "Retired"
+    }
+  },
+  "policy": {
+    "title": "Policy",
+    "newTitle": "New policy",
+    "lead": "Define the condition without code: pick registered attributes and operators, write the message people see when refused, and prove it with tests.",
+    "back": "All policies",
+    "noCreate": "Your role cannot create policies.",
+    "updated": "Last change",
+    "newVersion": "New version",
+    "narrowOnly": "A policy can only narrow access: it never grants a permission that no role gives. Deny wins over allow.",
+    "readOnly": {
+      "inApproval": "This version is waiting for approval by another administrator, so it cannot be changed.",
+      "published": "This version is published. It is shown read-only.",
+      "publishedCanEdit": "This version is published and cannot be changed. Start a new version to change it; this one stays in force until the new one is approved.",
+      "retired": "This version is retired and no longer applies.",
+      "noEdit": "Your role can read this policy but not change it."
+    },
+    "publishedStays": "Version {version} stays in force until this version is approved.",
+    "section": {
+      "details": "Name and effect",
+      "appliesTo": "Applies to",
+      "conditions": "Conditions",
+      "message": "Denial message",
+      "tests": "Test cases"
+    },
+    "nameEn": "Name in English",
+    "nameAr": "Name in Arabic",
+    "effect": {
+      "allowHint": "The condition must hold, or the action is refused.",
+      "denyHint": "When the condition holds, the action is refused."
+    },
+    "appliesToLead": "One or more permissions of the same domain.",
+    "listPermission": "List or search",
+    "listNote": "This policy covers a list or search, so it becomes part of the query: only attributes the service can filter on may be used.",
+    "conditionsLead": "Rows in a group must all hold (AND). The policy matches when any group holds (OR).",
+    "cond": {
+      "group": "Group {n}: all of these",
+      "row": "Condition {n}",
+      "and": "AND",
+      "or": "OR",
+      "attribute": "Attribute",
+      "operator": "Operator",
+      "compareWith": "Compare with",
+      "aValue": "A value",
+      "value": "Value",
+      "days": "Number of days",
+      "daysUnit": "days",
+      "listHint": "Separate values with commas.",
+      "remove": "Remove condition {n}",
+      "addAnd": "Add condition (AND)",
+      "addOr": "Add group (OR)",
+      "addFirst": "Add a condition",
+      "none": "No conditions."
+    },
+    "op": {
+      "equals": "equals",
+      "isNot": "is not",
+      "isIn": "is in",
+      "isNotIn": "is not in",
+      "before": "before",
+      "after": "after",
+      "withinDays": "within days",
+      "exists": "exists"
+    },
+    "outcome": {
+      "allow": "Allow",
+      "deny": "Deny"
+    },
+    "attrs": {
+      "title": "Registered attributes",
+      "lead": "Only these attributes can be used in a condition.",
+      "key": "Attribute",
+      "meaning": "Meaning",
+      "source": "Comes from",
+      "lists": "In lists and searches",
+      "filterable": "Can filter",
+      "singleOnly": "Single records only"
+    },
+    "source": {
+      "record": "The resource manifest",
+      "subject": "The token",
+      "assignment": "The assignment",
+      "context": "The request"
+    },
+    "attr": {
+      "recordStatus": "The record status (draft, submitted, approved)",
+      "recordRegion": "The region the record belongs to",
+      "recordOwnerId": "Who owns the record",
+      "recordOwnerKind": "Whether a person or an establishment owns it",
+      "recordRecordedBy": "Who recorded the record",
+      "recordSubmittedBy": "Who submitted the record",
+      "recordSubmittedAt": "When the record was submitted",
+      "recordLastApprover": "Who approved the previous step (worked out from history)",
+      "subjectId": "The person making the request",
+      "subjectType": "Staff or customer",
+      "subjectAssurance": "How strongly the person signed in",
+      "scopeRegions": "The regions of the person's assignment",
+      "scopeEstablishments": "The establishments of the person's assignment",
+      "contextPortal": "The portal or app used",
+      "contextActingFor": "Who the person acts for, if anyone",
+      "contextNow": "The date of the request"
+    },
+    "messageLead": "Shown to the person who is refused, with what to do next. Never name a policy or a code.",
+    "messageEn": "Message in English",
+    "messageAr": "Message in Arabic",
+    "testsLead": "At least one allow and one deny example. All must pass before the policy can be submitted.",
+    "test": {
+      "none": "No test cases yet.",
+      "untitled": "Test {n}",
+      "description": "Description",
+      "expected": "Expected decision",
+      "pass": "Pass",
+      "fail": "Fail: expected {expected}, got {actual}",
+      "remove": "Remove test {name}",
+      "addAllow": "Add allow example",
+      "addDeny": "Add deny example",
+      "run": "Run tests",
+      "summary": "{passed} of {total} tests pass."
+    },
+    "issuesTitle": "Before this can go further:",
+    "issue": {
+      "name": "Enter the name in English and Arabic.",
+      "appliesTo": "Pick at least one permission.",
+      "noConditions": "Add at least one condition.",
+      "unregistered": "Condition {row} uses an attribute that is not registered.",
+      "noValue": "Condition {row} needs a value or an attribute to compare with.",
+      "days": "Condition {row} needs a whole number of days.",
+      "notFilterable": "Condition {row} uses an attribute lists cannot filter on; this policy covers a list or search.",
+      "message": "Enter the denial message in English and Arabic.",
+      "tests": "Add at least one allow and one deny test case.",
+      "notRun": "Run the tests on the current conditions.",
+      "failing": "Every test must pass."
+    },
+    "saveDraft": "Save draft",
+    "submit": "Submit for approval",
+    "toast": {
+      "fix": "Fix the points listed before saving.",
+      "notReady": "Not ready to submit yet. See the points listed.",
+      "saved": "Draft {id} version {version} saved.",
+      "submitted": "{id} version {version} sent for approval. Another administrator must approve it; once approved it reaches every service within 5 minutes.",
+      "newVersion": "Draft {id} version {version} started.",
+      "testsPassed": "All tests pass.",
+      "testsFailed": "{failed} test(s) failed."
+    }
+  },
+  "portalGroups": {
+    "title": "Portal resource groups",
+    "lead": "Which actions each portal and app may reach. Each action shows its declared exposure.",
+    "rule": "An external portal can never reach an action declared internal. Adding an action to an external portal waits for Information Security approval.",
+    "pendingForYou": "{count} external entries wait for your approval.",
+    "editHint": "Select a cell to add the action to that portal or remove it.",
+    "readHint": "You can read the groups and export the report; changes are made by platform administrators.",
+    "domain": "Domain",
+    "allDomains": "All domains",
+    "reportFor": "Per-portal report",
+    "allPortals": "All portals and apps",
+    "export": "Export report",
+    "legend": "What the cells mean",
+    "caption": "Actions by portal and app",
+    "action": "Action and its exposure",
+    "internal": "Internal",
+    "external": "External",
+    "empty": "No actions in your domains.",
+    "state": {
+      "in": "In group",
+      "out": "Not in group",
+      "pending": "Waiting for InfoSec",
+      "notAllowed": "Not allowed"
+    },
+    "notAllowedWhy": "The action's declared exposure does not include this kind of portal.",
+    "cell": {
+      "add": "{action} on {portal}: {state}. Add to the group.",
+      "remove": "{action} on {portal}: {state}. Remove from the group.",
+      "withdraw": "{action} on {portal}: {state}. Withdraw the request.",
+      "approve": "Approve {action} on {portal}",
+      "refuse": "Refuse {action} on {portal}"
+    },
+    "approve": "Approve",
+    "refuse": "Refuse",
+    "toast": {
+      "added": "{action} added to {portal}.",
+      "pending": "{action} on {portal} sent to Information Security for approval.",
+      "removed": "{action} removed from {portal}.",
+      "withdrawn": "Request for {action} on {portal} withdrawn.",
+      "approved": "{action} on {portal} approved.",
+      "refused": "{action} on {portal} refused.",
+      "exported": "Report exported: {count} rows."
+    },
+    "csv": {
+      "portal": "Portal or app",
+      "portalKind": "Portal kind",
+      "key": "Permission",
+      "action": "Action",
+      "exposure": "Declared exposure",
+      "state": "State"
+    }
+  },
+  "msg": {
+    "staff": {
+      "token": "Your session has ended. Sign in again.",
+      "stepUp": "Confirm your sign-in with multi-factor authentication, then try again.",
+      "channel": "This cannot be done from this portal.",
+      "delegation": "You are no longer authorised to act for this establishment.",
+      "role": "None of your roles allows this. Ask your manager to request the right role for you.",
+      "roleNamed": "None of your roles allows this. The role \"{role}\" does: ask your manager to request it for you.",
+      "scope": "Your role does not cover the area of this record.",
+      "scopeNamed": "Your role \"{role}\" covers other areas; this record is outside them. Ask a colleague who covers its area.",
+      "owner": "This record is not yours or your establishment's.",
+      "masked": "Some details are hidden because your roles do not include them."
+    },
+    "customer": {
+      "token": "Your session has ended. Sign in again with UAE PASS.",
+      "upgrade": "This service needs a verified UAE PASS account. Upgrade your account in the UAE PASS app or at a kiosk, then try again.",
+      "channel": "This service is not available here. Contact ADAFSA customer service for help.",
+      "delegation": "You are no longer authorised to act for this establishment. Ask the establishment owner to renew your authorisation.",
+      "role": "Your account cannot use this service. Contact ADAFSA customer service for help.",
+      "scope": "This service is not available for this record. Contact ADAFSA customer service for help.",
+      "owner": "We could not find this record.",
+      "masked": "Some details are hidden."
+    },
+    "unavailable": "This is temporarily unavailable. Please try again in a few minutes.",
+    "policy": "This cannot be done on this record in its current state.",
+    "conflict": "Another person must complete this step on this record."
+  },
+  "birthright": {
+    "title": "Birthright rules",
+    "lead": "Which designations get which roles by default, the effect of each rule, and its approval and publication to Saviynt.",
+    "note": "Birthright assignments are not edited one by one, here or in People. A different need for one person is raised as a request in Saviynt.",
+    "new": "New rule",
+    "rules": "Rules",
+    "empty": "No birthright rule in your domains yet.",
+    "designation": "Designation",
+    "designationPick": "Choose a designation",
+    "designationError": "Choose the designation the rule applies to.",
+    "minGrade": "Minimum grade",
+    "anyGrade": "Any grade",
+    "grade": "Grade {grade}",
+    "unit": "Organization unit",
+    "unitPick": "Choose a unit",
+    "unitError": "Choose the organization unit.",
+    "unitBelow": "{unit} and the units below",
+    "includeBelow": "Include the units below",
+    "rolesGranted": "Roles granted",
+    "rolesLead": "Only published roles of this domain can be granted.",
+    "rolesError": "Choose at least one role.",
+    "noRoles": "This domain has no published staff role yet.",
+    "roleVersion": "{name} (version {version})",
+    "scope": {
+      "_": "Scope",
+      "ownUnit": "Own unit",
+      "everywhere": "Everywhere"
+    },
+    "grantText": "{role} · {scope}",
+    "retiresShort": "Retires the rule",
+    "domain": "Domain",
+    "statusHeader": "Status",
+    "status": {
+      "draft": "Draft",
+      "inApproval": "In approval",
+      "published": "Published",
+      "retired": "Retired"
+    },
+    "version": "Version",
+    "versionValue": "v{version}",
+    "date": "Updated",
+    "selectedMark": "{name} (selected)",
+    "selected": "{name} · version {version}",
+    "editor": "Rule",
+    "save": "Save draft",
+    "saved": "Draft saved.",
+    "created": "New rule saved as a draft. Check its effect, then submit it for approval.",
+    "maker": "Maker",
+    "otherAdmin": "Another administrator of the domain",
+    "readOnly": "A published rule is read-only. A change creates a new version that goes through approval again.",
+    "retiring": "This version retires the rule: once approved, it grants nothing and its roles are removed unless another rule or an approved request gives them.",
+    "interim": "Interim mode is on in this domain: an approved rule is applied by this service as Interim assignments until the cut-over to Saviynt.",
+    "submit": "Submit for approval",
+    "submitted": "Sent for approval: a second administrator of the domain must approve. You cannot approve your own rule.",
+    "submittedInfoSec": "Sent for approval: a second administrator of the domain and Information Security (high-risk role) must approve. You cannot approve your own rule.",
+    "submitInvalid": "The rule cannot be sent: it needs a designation, a unit and published roles of its own domain.",
+    "change": "Change (new version)",
+    "changed": "Version {version} created as a draft.",
+    "retire": "Retire",
+    "retireSent": "Retirement sent for approval as version {version}.",
+    "approve": "Approve",
+    "reject": "Send back",
+    "approved": "Your approval is recorded. The rule waits for the other approver.",
+    "published": "Approved by everyone needed: published to Saviynt as a birthright policy.",
+    "retiredDone": "Approved: the rule is retired.",
+    "rejected": "Sent back to the maker as a draft.",
+    "people": "People affected ({count})",
+    "peopleTitle": "People the rule applies to",
+    "peopleEmpty": "Nobody holds this designation in this unit today.",
+    "simulate": "Simulate for {name}",
+    "policy": "Saviynt policy",
+    "policyTitle": "Saviynt birthright policy",
+    "policyLead": "Simulated: what UDP publishes to Saviynt for this rule.",
+    "effect": "Effect today",
+    "effectLead": "Who would gain or lose each role if this version were approved today, and any conflict with roles they hold.",
+    "covered": "People covered",
+    "coveredLead": "The people this version gives its roles to today.",
+    "coveredCount": "People covered",
+    "gains": "Gain a role",
+    "loses": "Lose a role",
+    "gain": "Gains",
+    "lose": "Loses",
+    "conflicts": "With a conflict",
+    "conflict": "Conflict",
+    "conflictWith": "conflicts with a role held: {rule}",
+    "risk": "Risk",
+    "highRisk": "High-risk role: Information Security must approve",
+    "noEffect": "Nobody would gain or lose a role.",
+    "approvers": "Approvers needed",
+    "makerNote": "Maker: {name}. The maker cannot approve.",
+    "approver": {
+      "secondAdmin": "Second administrator of the domain",
+      "infosec": "Information Security"
+    },
+    "approverGiven": "Approved",
+    "approverWaiting": "Waiting"
+  },
+  "reports": {
+    "title": "Reports and reconciliation",
+    "lead": "Who can do what, how UDP compares with Saviynt, dormant access, denials and the audit log, within your domains.",
+    "leadDelegations": "The delegations in force for establishments.",
+    "readOnly": "Reports are read-only. Use the links to open a person, a role or a decision.",
+    "tab": {
+      "who": "Who can do what",
+      "reconciliation": "Reconciliation",
+      "dormant": "Dormant access",
+      "denials": "Denials",
+      "audit": "Audit log",
+      "delegations": "Delegations"
+    },
+    "domain": "Domain",
+    "allDomains": "All my domains",
+    "all": "All",
+    "person": "Person",
+    "role": "Role",
+    "source": "Source",
+    "date": "Date",
+    "who": {
+      "view": "Group by",
+      "byPerson": "Person",
+      "byRole": "Role",
+      "byPermission": "Permission",
+      "byDomain": "Domain",
+      "byUnit": "Organization unit",
+      "caption": "Who can do what, by {view}",
+      "export": "Who can do what",
+      "detail": "Detail",
+      "sensitivity": "Sensitivity",
+      "roles": "Roles",
+      "people": "People",
+      "permissions": "Permissions",
+      "permissionCount": "{count} permissions",
+      "version": "Version {version}",
+      "noUnit": "No unit"
+    },
+    "reconcile": {
+      "note": "Every night UDP is compared with Saviynt: what Saviynt does not hold is suspended and what is missing is restored. In a domain in cut-over the differences are only reported.",
+      "open": "Open the Saviynt connector",
+      "runs": "Nightly reconciliations"
+    },
+    "dormant": {
+      "note": "Assignments in force that have not been used for {days} days or more, or never since they started.",
+      "lastUsed": "Last used",
+      "never": "Never",
+      "days": "Days unused",
+      "end": "Ends",
+      "noEnd": "No end date"
+    },
+    "denials": {
+      "total": "Denials",
+      "conflicts": "Of which conflicts",
+      "unavailable": "Could not decide",
+      "refused": "Denials and conflicts",
+      "refusedLead": "By service, portal, decision step and reason.",
+      "unavailableTitle": "Unavailability",
+      "unavailableLead": "Step 1: the service could not get current inputs and refused safely. Reported apart, as it is not a refusal of the person.",
+      "service": "Service",
+      "portal": "Portal",
+      "step": "Decision step",
+      "stepValue": "{step}. {name}",
+      "reason": "Reason",
+      "count": "Count",
+      "drill": "Drill down",
+      "simulate": "Open in the simulator"
+    },
+    "portal": {
+      "admin": "Staff portal",
+      "public": "Public portal"
+    },
+    "reason": {
+      "tokenInvalid": "Sign-in not valid",
+      "stepUp": "Stronger sign-in needed",
+      "upgrade": "Verified UAE PASS needed",
+      "unavailable": "Service could not decide",
+      "channel": "Not offered in this portal",
+      "notDelegated": "Not delegated for the establishment",
+      "missingPermission": "No role allows it",
+      "outOfScope": "Outside the role scope",
+      "notOwner": "Not the owner",
+      "policyFailed": "Record state does not allow it",
+      "sod": "Separation of duties",
+      "fieldMasked": "Protected fields hidden"
+    },
+    "audit": {
+      "note": "Read from the Audit Trail Service, limited to your domains. Entries cannot be changed or deleted.",
+      "kind": "Event"
+    },
+    "delegations": {
+      "note": "Active delegations as the Delegation service holds them. Read-only.",
+      "establishment": "Establishment",
+      "capacity": "Capacity",
+      "until": "Valid until"
+    }
+  },
+  "dge": {
+    "title": "DGE sign-in (simulation)",
+    "banner": {
+      "title": "Simulation of the DGE (Microsoft Entra ID) sign-in, not a UDP screen.",
+      "text": "In production, staff are sent straight to the government sign-in and come back to UDP signed in."
+    },
+    "brand": "Government of Abu Dhabi · DGE",
+    "account": {
+      "title": "Sign in",
+      "label": "Work e-mail",
+      "hint": "For example name.family@adafsa.gov.ae, or type a name",
+      "help": "No account? Ask your manager to request one through ADAFSA IT.",
+      "back": "Back",
+      "next": "Next",
+      "several": "More than one account matches. Choose yours:"
+    },
+    "approve": {
+      "title": "Approve sign-in request",
+      "lead": "Open your authenticator app and tap the number shown to sign in.",
+      "match": "Tap this number in the authenticator app",
+      "resend": "Send a new request"
+    },
+    "phone": {
+      "label": "The authenticator app on the phone (simulated)",
+      "app": "Authenticator · simulated",
+      "request": "Approve sign-in?",
+      "requestTitle": "Government of Abu Dhabi",
+      "requestText": "{upn} is signing in. Was this you?"
+    },
+    "done": {
+      "title": "Signed in",
+      "text": "Welcome, {name}. Taking you to UDP…"
+    },
+    "error": {
+      "required": "Enter your work e-mail.",
+      "notFound": "We could not find an account with this e-mail. Check it, or pick a test account.",
+      "denied": "You denied the request. Sign in again when you are ready.",
+      "wrongNumber": "The number did not match, so the request was refused for your safety. Try again.",
+      "timeout": "The request was not approved in time. Sign in again."
+    },
+    "test": {
+      "lead": "ADAFSA staff in the test data, with a sample work e-mail."
+    }
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "lead": "Enter the username, e-mail or mobile number of your account. We will send you a one-time code.",
+    "back": "Back to sign-in",
+    "progress": "Step {step} of {count}",
+    "channel": {
+      "title": "Where should we send the code?",
+      "lead": "Only the e-mail and mobile already verified on your account can be used."
+    },
+    "code": {
+      "title": "Enter the code"
+    },
+    "password": {
+      "title": "Choose a new password",
+      "lead": "Use at least 8 characters. Do not reuse a password from another site.",
+      "confirm": "Type the new password again",
+      "save": "Save the new password"
+    },
+    "done": {
+      "title": "Your password is changed",
+      "text": "Sign in with your new password. You will still confirm with a one-time code.",
+      "signIn": "Sign in",
+      "toast": "Password changed. You can sign in now."
+    },
+    "error": {
+      "notFound": "We could not find an account with these details. Check them and try again.",
+      "confirm": "The two passwords are not the same."
+    },
+    "why": {
+      "title": "You do it yourself",
+      "text": "No one at ADAFSA can see or set your password. The code proves the e-mail or mobile is yours; the new password is kept by the sign-in service only.",
+      "uaePass": "Have UAE PASS? Link it to your account and you will not need a password at all."
+    }
+  },
+  "link": {
+    "title": "Link UAE PASS to your account",
+    "lead": "Prove both in this session: your existing account, then UAE PASS on your phone. You then have one account and can sign in either way.",
+    "backToPortal": "Back to my services",
+    "signInFirst": "Sign in with your existing account first, then confirm UAE PASS.",
+    "proof": {
+      "label": "What we need from you",
+      "local": "Your existing account: not signed in yet",
+      "localDone": "Your {app} account: signed in",
+      "uaePass": "UAE PASS: confirm on your phone",
+      "uaePassWith": "UAE PASS ({level}): confirm on your phone"
+    },
+    "local": {
+      "text": "Linking needs both identities in the same session. Start by signing in with your existing account.",
+      "notLocal": "You are signed in with UAE PASS. Linking is for accounts of the Training, Supplier dashboard and Self-inspector applications: sign out, then sign in with that account.",
+      "signIn": "Sign in with my existing account"
+    },
+    "identify": {
+      "submit": "Continue with UAE PASS",
+      "note": "Use your own UAE PASS account. A link is made only when both accounts are the same person."
+    },
+    "already": "Your account is already linked to UAE PASS ({level}).",
+    "linking": "Checking that both accounts are the same person…",
+    "linked": {
+      "title": "UAE PASS is linked",
+      "text": "You now have one account. Your application and records are kept, and you can sign in either way.",
+      "account": "Your account number (unchanged)",
+      "apps": "Applications kept",
+      "methodLocal": "Sign in with password and code",
+      "methodUaePass": "Sign in with UAE PASS",
+      "loaLocal": "Works: your application and own records",
+      "loaUaePass": "Works: all services for a verified account ({level})",
+      "tryUaePass": "Try signing in with UAE PASS",
+      "toast": "UAE PASS linked to your account."
+    },
+    "refused": {
+      "title": "The accounts were not linked",
+      "mismatch": "This UAE PASS account does not belong to the same person as your account, so nothing was linked. Use your own UAE PASS account, or contact ADAFSA customer support if you think this is wrong.",
+      "notVerified": "This UAE PASS account is a basic account. Upgrade it to a verified account in the UAE PASS app, then link again.",
+      "again": "Try another UAE PASS account"
+    },
+    "test": {
+      "lead": "Aisha's own UAE PASS links; any other account is refused because it is another person."
+    }
+  },
+  "upgrade": {
+    "title": "Upgrade your UAE PASS account to submit",
+    "text": "Your UAE PASS account is a basic account. You can browse and save drafts, but submitting needs a verified account. Upgrading takes a few minutes:",
+    "step1": "Open the UAE PASS app on your phone.",
+    "step2": "Choose \"Upgrade account\".",
+    "step3": "Verify your identity with your Emirates ID: in the app with a face check, or at a UAE PASS kiosk.",
+    "step4": "Sign in here again. Your draft is waiting for you.",
+    "other": {
+      "label": "The same in Arabic",
+      "title": "رقِّ حساب UAE PASS لتتمكن من التقديم",
+      "text": "حسابك في UAE PASS حساب أساسي. يمكنك التصفح وحفظ المسودات، لكن التقديم يتطلب حسابًا موثّقًا. الترقية تستغرق دقائق:",
+      "step1": "افتح تطبيق UAE PASS على هاتفك.",
+      "step2": "اختر \"ترقية الحساب\".",
+      "step3": "وثّق هويتك ببطاقة الهوية الإماراتية: في التطبيق بالتحقق من الوجه، أو في أحد أكشاك UAE PASS.",
+      "step4": "ادخل هنا مرة أخرى. مسودتك بانتظارك."
+    },
+    "saveDraft": "Save as draft",
+    "draftSaved": "Draft saved. Submit it after upgrading UAE PASS.",
+    "link": {
+      "title": "Link UAE PASS to act for an establishment",
+      "text": "Your {app} account cannot act for an establishment. Link your verified UAE PASS account once; then sign in with UAE PASS to act for it.",
+      "button": "Link UAE PASS"
+    },
+    "notThisApp": {
+      "title": "This service is not part of your application",
+      "text": "You signed in with your {app} account, which opens {app} and your own records only. To use the services of the ADAFSA public portal, link UAE PASS."
+    },
+    "useUaePass": {
+      "title": "Sign in with UAE PASS for this",
+      "text": "Your account is linked to UAE PASS, but you signed in with your password this time. This service needs a UAE PASS sign-in.",
+      "button": "Sign in with UAE PASS"
+    }
+  },
+  "establishment": {
+    "title": "Who are you acting for?",
+    "lead": "Choose yourself or one establishment you are linked to. You can change it any time from the top bar.",
+    "individual": "Myself (individual)",
+    "individualHint": "Your own applications and records",
+    "roleIn": "Your role: {role} · Licence {licence}",
+    "note": "Each request made for an establishment is checked against your delegation at that moment.",
+    "continue": "Continue",
+    "switcher": "Acting for",
+    "switched": "You are now acting for {name}.",
+    "switchedIndividual": "You are now acting for yourself.",
+    "none": "You are not linked to any establishment yet. Ask its owner or administrator to give you a role in UDP.",
+    "notVerified": "Acting for an establishment needs a verified UAE PASS account (SOP2 or SOP3).",
+    "toPortal": "Go to my services"
+  },
+  "publicType": {
+    "title": "What you can do here",
+    "lead": "Signing in gives no access by itself. What you see follows your customer type, set at every sign-in from verified UAE PASS data only, never from what you type.",
+    "citizen": "Citizen",
+    "resident": "Resident",
+    "visitor": "Visitor",
+    "basic": "Basic account",
+    "tradePartner": "Foreign trade partner",
+    "appUser": "Existing application account",
+    "citizenText": "You signed in with a verified UAE PASS account (SOP2 or SOP3) and your UAE nationality was confirmed with ICP. You can use every individual service, including services for citizens only.",
+    "residentText": "You signed in with a verified UAE PASS account (SOP2 or SOP3) and an Emirates ID. You can use every individual service except those for citizens only.",
+    "visitorText": "You signed in with a UAE PASS visitor profile, without an Emirates ID. You can use only the services open to visitors, such as the personal import of a pet or of food.",
+    "basicText": "Your UAE PASS account is basic (SOP1): your identity is not verified yet. You can browse, ask questions and save drafts, but you cannot submit, sign a declaration or act for an establishment.",
+    "tradePartnerText": "You signed in with an approved local account for foreign trade partners. You can use only the approved trade services.",
+    "appUserText": "You signed in with your existing {app} account (e-mail or username and password, then a one-time code). It opens {app} and your own records there, nothing else.",
+    "services": "Services",
+    "actions": "Actions",
+    "allowed": "allowed",
+    "notAllowed": "not allowed",
+    "group": {
+      "individual": "Individual services",
+      "citizenOnly": "Services for citizens only",
+      "visitor": "Services open to visitors",
+      "trade": "Approved trade services",
+      "ownApplication": "{app} only"
+    },
+    "action": {
+      "browse": "Browse services",
+      "enquire": "Ask a question",
+      "saveDraft": "Save a draft",
+      "submit": "Submit an application",
+      "sign": "Sign a declaration",
+      "actFor": "Act for an establishment"
+    },
+    "remedy": {
+      "upgrade": "To submit, upgrade your account in the UAE PASS app by verifying your Emirates ID, then sign in again.",
+      "link": "To use the public portal or act for an establishment, link this account to UAE PASS. Your application stays the same and both ways of signing in keep working.",
+      "visitor": "When you get an Emirates ID, sign in with UAE PASS again: your visitor record is linked to it and more services open."
+    },
+    "records": {
+      "title": "Your records",
+      "own": "You see only records you own, or records of an establishment you are currently authorised to act for.",
+      "notFound": "A record that is not yours shows as \"not found\", not as \"refused\", so nobody can tell it exists.",
+      "previousOwner": "After a change of owner, the previous owner keeps read-only access to the records from before the transfer (the FRS says no access: to be confirmed).",
+      "masked": "Sensitive fields are masked, for example the Emirates ID shows only its last four digits, and the page says the value is hidden."
+    },
+    "est": {
+      "title": "Acting for an establishment",
+      "list": "After sign-in you see the establishments you are linked to: as owner, partner or authorised person in the registers, or through a delegation granted in UDP.",
+      "switch": "You choose one, or stay as an individual, and can switch at any time from the header without signing in again.",
+      "roles": "What you can do inside an establishment follows your role there: owner, establishment administrator, authorised signatory, or agent limited to some services and dates.",
+      "stop": "If the delegation is revoked or the licence is no longer valid, access stops within 5 minutes.",
+      "external": "The public portal offers only actions declared for external users; internal actions are never reachable from here."
+    },
+    "legacy": {
+      "title": "Your existing account",
+      "ownApp": "This account reaches only its own application and your records there; the public portal is not part of it.",
+      "noEstablishment": "It cannot act for an establishment or do actions that need a verified UAE PASS account.",
+      "link": "Linking to UAE PASS needs proof of both in one session, or a matching verified Emirates ID. Never by name, mobile or e-mail alone."
+    },
+    "open": {
+      "title": "Not decided yet in the documents",
+      "lead": "These points are open with ADAFSA; the POC shows a proposal.",
+      "services": "Exactly which services are open to visitors and to basic (SOP1) accounts.",
+      "profile": "Whether a customer needs a UDP profile or an onboarding step after the first UAE PASS sign-in.",
+      "previousOwner": "The SRS keeps read-only access for a previous owner; the FRS removes it. The client must choose.",
+      "registration": "How new users of the four existing applications register after the cut-over."
+    },
+    "note": "Dummy rules for the POC, from:"
+  },
+  "wiring": {
+    "openApproval": "Open approval {id}",
+    "openItem": "Open the item",
+    "sentBack": {
+      "changes": "The approver asked for changes. Edit the version and submit it again.",
+      "rejected": "The approver rejected this version. You can change it and submit it again.",
+      "withdrawn": "You withdrew this version from approval. It is a draft again."
+    },
+    "policy": {
+      "inInbox": "This version waits in the approvals inbox for a second administrator of the domain (and Information Security for a high-sensitivity permission)."
+    },
+    "birthright": {
+      "inInbox": "This version is approved in the approvals inbox: a second administrator of the domain, and Information Security for a high-risk role.",
+      "inInboxMaker": "Sent for approval. The approvers decide in the approvals inbox; you cannot approve your own rule."
+    },
+    "portal": {
+      "inInbox": "Requests for an external portal wait in the approvals inbox for Information Security.",
+      "refusedNote": "Information Security refused the external entry on the portal groups page."
+    },
+    "share": {
+      "refusedNote": "The data owner refused the share on the business task page."
     }
   }
 }
