@@ -9,6 +9,8 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page } from '../../layout/components/Page';
 import { IconName, UiBadge, UiButton, UiButtonVariant, UiCard, UiCardElement, UiEmptyState, UiIcon, UiInlineAlert, UiKeyValue, UiSection, UiTag, UiTone } from '../../../shared/ui';
+import { SignInChannel } from '../../sign-in/enums/sign-in-channel.enum';
+import { signInMemory } from '../../sign-in/services/sign-in-memory.service';
 import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
@@ -44,6 +46,8 @@ export function PortalPage() {
         <p className="portal-hero__label">{t('portal.actingAs')}</p>
         <p className="portal-hero__value">{establishment ? local(establishment.name) : t('portal.self')}</p>
       </div>
+
+      {signInMemory.sessionOf(person.id)?.channel === SignInChannel.Tamm && <UiInlineAlert icon={IconName.Link}>{t('portal.fromTamm')}</UiInlineAlert>}
 
       {status?.standing === CustomerStanding.Verified && linked.length > 0 && (
         <div className="portal-acting">

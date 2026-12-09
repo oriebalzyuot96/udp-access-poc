@@ -53,6 +53,15 @@ export function CustomerSignInPage() {
               </span>
             </li>
             <li className="flow-guide__item">
+              <span className="flow-guide__icon" aria-hidden="true"><UiIcon name={IconName.Link} /></span>
+              <span className="flow-guide__text">
+                <strong>{t('tamm.entry')}</strong>
+                <span>{t('tamm.entryText')}</span>
+                <UiTag>SRS-SS-IAMAUTH 4.4 · FR-CU-01 · DR-06</UiTag>
+                <UiButton variant={UiButtonVariant.Secondary} icon={IconName.ArrowEnd} to={RoutePath.FromTamm}>{t('tamm.entryButton')}</UiButton>
+              </span>
+            </li>
+            <li className="flow-guide__item">
               <span className="flow-guide__icon" aria-hidden="true"><UiIcon name={IconName.Key} /></span>
               <span className="flow-guide__text">
                 <strong>{t('customer.which.legacy')}</strong>

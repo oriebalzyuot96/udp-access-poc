@@ -1,3 +1,4 @@
+import { SignInChannel } from '../enums/sign-in-channel.enum';
 import type { IdentityProvider } from '../../../core/data/enums/identity-provider.enum';
 import type { RememberedSignIn } from '../interfaces/remembered-sign-in.interface';
 import type { SignInMemoryData } from '../interfaces/sign-in-memory-data.interface';
@@ -33,8 +34,8 @@ export const signInMemory = {
     write({ ...data, links: { ...data.links, [personId]: userType } });
   },
   sessionOf: (personId: string): RememberedSignIn | undefined => read().sessions[personId],
-  remember: (personId: string, via: IdentityProvider, loa: string): void => {
+  remember: (personId: string, via: IdentityProvider, loa: string, channel: SignInChannel = SignInChannel.Direct): void => {
     const data = read();
-    write({ ...data, sessions: { ...data.sessions, [personId]: { via, loa } } });
+    write({ ...data, sessions: { ...data.sessions, [personId]: { via, loa, channel } } });
   },
 };

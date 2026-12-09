@@ -613,3 +613,65 @@
     }
   }
 }
+
+// Coming from TAMM: the three hops, and what does not happen.
+.tamm-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    padding: space(3);
+    border: 1px solid color(border);
+    border-radius: radius(md);
+    @include text(13);
+    color: color(text-muted);
+
+    strong {
+      @include text(14);
+      color: color(text);
+    }
+
+    &--key {
+      border-color: color(primary);
+      background: color(primary-soft);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tamm-return {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.tamm-not {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include text(13);
+
+  li {
+    display: flex;
+    gap: space(2);
+    align-items: flex-start;
+  }
+
+  svg {
+    flex: none;
+    color: color(danger);
+  }
+}
