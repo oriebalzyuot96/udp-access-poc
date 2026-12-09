@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.ui-confirm__danger {
+  color: #ffffff;
+  background: tone(danger);
+  border-color: tone(danger);
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}

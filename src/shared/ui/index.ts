@@ -38,6 +38,8 @@ export type { UiSegmentedOption } from './ui-segmented/interfaces/ui-segmented-o
 export { UiToggle } from './ui-toggle/components/UiToggle';
 export { UiCheckboxCard } from './ui-checkbox-card/components/UiCheckboxCard';
 export { UiDialog } from './ui-dialog/components/UiDialog';
+export { UiConfirmDialog } from './ui-confirm-dialog/components/UiConfirmDialog';
+export { UiConfirmTone } from './ui-confirm-dialog/enums/ui-confirm-tone.enum';
 export { UiDialogPlacement } from './ui-dialog/enums/ui-dialog-placement.enum';
 export { UiToastProvider, useToast } from './ui-toast/components/UiToast';
 export { UiPageSkeleton } from './ui-skeleton/components/UiSkeleton';

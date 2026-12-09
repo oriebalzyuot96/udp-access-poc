@@ -7,4 +7,5 @@ export enum StorageKey {
   Sound = 'udp-sound',
   Session = 'udp-session',
   TableView = 'udp-table-view',
+  RailOpen = 'udp-rail-open',
 }

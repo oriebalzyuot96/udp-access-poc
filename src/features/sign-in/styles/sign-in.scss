@@ -257,3 +257,10 @@
     }
   }
 }
+
+// The "sign in as…" confirmation: the person's picture, then what they can do.
+.sign-in-confirm {
+  display: grid;
+  justify-items: center;
+  gap: space(4);
+}

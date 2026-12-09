@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
+import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
+import { storage } from '../../../core/appearance/services/storage.service';
 import { useAppearance } from '../../../core/appearance/providers/AppearanceProvider';
 import { Language } from '../../../core/appearance/enums/language.enum';
 import { ResolvedTheme } from '../../../core/appearance/enums/resolved-theme.enum';
@@ -14,18 +16,18 @@ import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import type { AppRoute } from '../../../core/routes/interfaces/app-route.interface';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiAvatar, UiDialog, UiDialogPlacement, UiIcon, UiIconButton } from '../../../shared/ui';
+import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiDialog, UiDialogPlacement, UiIcon, UiIconButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
 import '../styles/shell.scss';
 
-function NavList({ routes, counts, onNavigate }: { routes: AppRoute[]; counts: Record<NavBadge, number>; onNavigate?: () => void }) {
+function NavList({ routes, counts, onNavigate, collapsed = false }: { routes: AppRoute[]; counts: Record<NavBadge, number>; onNavigate?: () => void; collapsed?: boolean }) {
   const { t } = useI18n();
   return (
     <ul className="nav__list">
       {routes.map(({ path, nav }) =>
         nav ? (
           <li key={path}>
-            <NavLink to={path} end={nav.end} className="nav__link" onClick={onNavigate}>
+            <NavLink to={path} end={nav.end} className="nav__link" onClick={onNavigate} title={collapsed ? t(nav.label) : undefined}>
               <UiIcon name={nav.icon} />
               <span className="nav__text">{t(nav.label)}</span>
               {nav.badge && counts[nav.badge] > 0 && (
@@ -51,6 +53,14 @@ export function Shell({ children }: { children: ReactNode }) {
   const firstRender = useRef(true);
   const [panelOpen, setPanelOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [signOutAsk, setSignOutAsk] = useState(false);
+  const [railOpen, setRailOpen] = useState<boolean>(() => storage.read<boolean>(StorageKey.RailOpen) !== false);
+  const toggleRail = (): void => {
+    setRailOpen((open) => {
+      storage.write(StorageKey.RailOpen, !open);
+      return !open;
+    });
+  };
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
@@ -105,7 +115,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="topbar__user">
               <UiAvatar name={local(person.name)} src={person.avatar} />
               <span className="topbar__user-name">{local(person.name)}</span>
-              <UiIconButton icon={IconName.Logout} label={t('shell.signOut')} onClick={() => { signOut(); navigate(RoutePath.SignIn); }} />
+              <UiIconButton icon={IconName.Logout} label={t('shell.signOut')} onClick={() => setSignOutAsk(true)} />
             </div>
           )}
         </div>
@@ -113,8 +123,21 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <div className="shell__body">
         {routes.length > 0 && (
-          <nav className="nav nav--rail" aria-label={t('shell.navigation')}>
-            <NavList routes={routes} counts={counts} />
+          <nav className={cx('nav', 'nav--rail', !railOpen && 'is-collapsed')} aria-label={t('shell.navigation')}>
+            {person && (
+              <div className="nav__who">
+                <UiAvatar name={local(person.name)} src={person.avatar} size={railOpen ? UiAvatarSize.Lg : UiAvatarSize.Md} />
+                <span className="nav__who-text">
+                  <span className="nav__who-name">{local(person.name)}</span>
+                  <span className="nav__who-role">{local(person.title)}</span>
+                </span>
+              </div>
+            )}
+            <NavList routes={routes} counts={counts} collapsed={!railOpen} />
+            <button type="button" className="nav__toggle" aria-expanded={railOpen} aria-label={t(railOpen ? 'shell.collapse' : 'shell.expand')} title={t(railOpen ? 'shell.collapse' : 'shell.expand')} onClick={toggleRail}>
+              <UiIcon name={railOpen ? IconName.ArrowStart : IconName.ArrowEnd} />
+              <span className="nav__text">{t('shell.collapse')}</span>
+            </button>
           </nav>
         )}
         <main id="main" ref={main} className="shell__main" tabIndex={-1}>
@@ -127,6 +150,21 @@ export function Shell({ children }: { children: ReactNode }) {
           <NavList routes={routes} counts={counts} onNavigate={closeDrawer} />
         </nav>
       </UiDialog>
+      <UiConfirmDialog
+        open={signOutAsk}
+        title={t('shell.signOutConfirm.title')}
+        message={t('shell.signOutConfirm.lead')}
+        confirmLabel={t('shell.signOut')}
+        confirmIcon={IconName.Logout}
+        cancelLabel={t('common.cancel')}
+        tone={UiConfirmTone.Danger}
+        onConfirm={() => {
+          setSignOutAsk(false);
+          signOut();
+          navigate(RoutePath.SignIn);
+        }}
+        onCancel={() => setSignOutAsk(false)}
+      />
       <AppearancePanel open={panelOpen} onClose={closePanel} />
     </div>
   );

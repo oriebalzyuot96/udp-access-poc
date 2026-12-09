@@ -134,70 +134,131 @@
   }
 }
 
+// The menu: a panel of its own (not the blue frame), the person on top, pill links, and a button that
+// folds it to icons. Folding is remembered.
 .nav {
   &--rail {
     display: none;
 
     @include desktop-up {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: space(3);
       flex: none;
       position: sticky;
       inset-block-start: size(topbar);
       align-self: flex-start;
       inline-size: size(rail);
-      max-block-size: calc(100dvh - #{size(topbar)});
+      block-size: calc(100dvh - #{size(topbar)});
       overflow-y: auto;
       padding: space(4) space(3);
+      background: color(surface);
+      border-inline-end: var(--border-width) solid color(border);
+      @include transition(inline-size);
     }
+
+    &.is-collapsed {
+      inline-size: 4.75rem;
+      padding-inline: space(2);
+    }
+  }
+
+  &__who {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    padding: space(3);
+    background: color(surface-2);
+    border-radius: radius(lg);
+    min-inline-size: 0;
+
+    .is-collapsed & {
+      justify-content: center;
+      padding: space(2) 0;
+      background: transparent;
+    }
+  }
+
+  &__who-text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    .is-collapsed & {
+      display: none;
+    }
+  }
+
+  &__who-name {
+    @include text(14, 700);
+    @include truncate;
+  }
+
+  &__who-role {
+    @include text(12);
+    color: color(text-muted);
+    @include truncate;
   }
 
   &__list {
     @include stack(1);
+    flex: 1;
   }
 
   &__link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: space(3);
     min-block-size: size(tap);
     padding-inline: space(3);
     border-radius: radius(md);
-    color: color(frame-text);
+    color: color(text);
     font-weight: 500;
-    @include transition(background);
+    @include transition(background, color);
+
+    .ui-icon {
+      color: color(text-muted);
+    }
 
     @include hover-focus {
-      background: color(frame-hover);
+      background: color(surface-2);
       text-decoration: none;
     }
 
     &.active {
-      background: color(frame-active);
+      background: color(primary-soft);
+      color: color(primary-soft-text);
       font-weight: 700;
-      box-shadow: inset 3px 0 0 color(primary);
 
-      @include rtl {
-        box-shadow: inset -3px 0 0 color(primary);
+      .ui-icon {
+        color: color(primary);
+      }
+
+      // A short bar on the reading-start edge says "you are here".
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 25%;
+        inset-inline-start: 0;
+        inline-size: 3px;
+        border-radius: 3px;
+        background: color(primary);
       }
     }
 
-    // Inside the phone drawer the links sit on a plain surface.
-    .ui-dialog & {
-      color: color(text);
-
-      @include hover-focus {
-        background: color(surface-2);
-      }
-
-      &.active {
-        background: color(primary-soft);
-        color: color(primary-soft-text);
-      }
+    .is-collapsed & {
+      justify-content: center;
+      padding-inline: 0;
     }
   }
 
   &__text {
     flex: 1;
+
+    .is-collapsed & {
+      display: none;
+    }
   }
 
   &__count {
@@ -208,11 +269,42 @@
     color: color(primary-text);
     @include text(12, 700);
     text-align: center;
-  }
-}
 
-@include when-root(theme, mixed) {
-  .nav--rail .nav__link.active {
-    box-shadow: inset 3px 0 0 brand(on-brand);
+    // Folded: only a dot on the icon.
+    .is-collapsed & {
+      position: absolute;
+      inset-block-start: 4px;
+      inset-inline-end: 8px;
+      min-inline-size: 0.6rem;
+      block-size: 0.6rem;
+      padding: 0;
+      font-size: 0;
+    }
+  }
+
+  &__toggle {
+    @include reset-button;
+    @include focus-visible;
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    min-block-size: size(tap);
+    padding-inline: space(3);
+    color: color(text-muted);
+    @include text(14, 600);
+    border: var(--border-width) dashed color(border);
+    border-radius: radius(md);
+    cursor: pointer;
+    @include transition(background, color);
+
+    &:hover {
+      color: color(text);
+      background: color(surface-2);
+    }
+
+    .is-collapsed & {
+      justify-content: center;
+      padding-inline: 0;
+    }
   }
 }
