@@ -1494,7 +1494,8 @@
       "emergency": "Emergency access"
     },
     "actedFor": "Acted for",
-    "roleUsed": "Role used"
+    "roleUsed": "Role used",
+    "correlation": "Correlation id"
   },
   "portal": {
     "title": "Welcome, {name}",
@@ -2732,6 +2733,24 @@
       "withdraw": "Withdraw consent",
       "withdrawnToast": "Consent withdrawn: {partner} no longer receives your data.",
       "note": "A share on a legal basis cannot be stopped here; ask ADAFSA if you think it is wrong."
+    },
+    "contact": {
+      "title": "Contact details and preferences",
+      "lead": "You change these yourself; no administrator is needed (UM-FR-005). They are used only for notifications.",
+      "email": "E-mail for notifications",
+      "mobile": "Mobile for notifications",
+      "language": "Language",
+      "save": "Save",
+      "saved": "Your contact details are saved.",
+      "emailError": "Enter an e-mail such as name@example.com.",
+      "mobileError": "Enter a mobile number such as +971 50 000 0000."
+    },
+    "onBehalf": {
+      "title": "Done on your behalf",
+      "lead": "Every action a service centre agent took for you, with who and when (FR-AST-03).",
+      "none": "Nothing has been done on your behalf.",
+      "who": "Done by",
+      "what": "Action"
     }
   },
   "reps": {

@@ -79,6 +79,7 @@ export function ReportAuditLog({ canExport }: { canExport: boolean }) {
               },
             },
             { id: 'detail', header: t('audit.detail'), cell: (e) => <UiTag>{e.detail}</UiTag> },
+            { id: 'correlation', header: t('audit.correlation'), sortValue: (e) => e.correlationId ?? '', cell: (e) => (e.correlationId ? <code dir="ltr">{e.correlationId}</code> : '—') },
           ]}
         />
       )}

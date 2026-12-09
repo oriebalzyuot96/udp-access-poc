@@ -12,4 +12,6 @@ export interface AuditEvent {
   mode?: AuditMode;
   actedFor?: string;
   roleUsed?: string;
+  /** AS-AUD-08 / AS-CMP-08: shared by every event of one request, approval item or composite operation. */
+  correlationId?: string;
 }

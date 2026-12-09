@@ -18,6 +18,8 @@ import { DATA_SHARES } from '../constants/data-shares.constants';
 import { ShareBasis } from '../enums/share-basis.enum';
 import type { DataShare } from '../interfaces/data-share.interface';
 import type { MyDataRow } from '../interfaces/my-data-row.interface';
+import { MyActedFor } from './MyActedFor';
+import { MyContactPreferences } from './MyContactPreferences';
 
 /**
  * FR-DP-05: the personal data UDP holds about the customer, with a correction request per item and a deletion request
@@ -102,6 +104,9 @@ export function MyDataPage() {
           <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Minus} onClick={() => setDeleting(true)}>{t('myData.deletion.button')}</UiButton>
         </div>
       </UiSection>
+
+      <MyContactPreferences person={person} />
+      <MyActedFor person={person} />
 
       <UiSection title={t('myData.share.title')} icon={IconName.Link} lead={t('myData.share.lead')}>
         <AidLabel kind={AidKind.Sample} />
