@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
 .ui-table {
+  position: relative;
   overflow-x: auto;
   border: var(--border-width) solid color(border);
   border-radius: radius(lg);
@@ -43,6 +44,13 @@
       background: color(surface-2);
     }
   }
+}
+
+// The screen-reader caption is taken out of the flow; pin it to the top so it never makes the box taller
+// (it used to sit below the rows and bring up a vertical scrollbar on short tables).
+.ui-table__table > caption {
+  inset-block-start: 0;
+  inset-inline-start: 0;
 }
 
 .ui-table-wrap {
