@@ -17,7 +17,6 @@ export const ROUTES: AppRoute[] = [
   { path: RoutePath.ForgotPassword, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/ForgotPasswordPage'), 'ForgotPasswordPage') },
   { path: RoutePath.FromTamm, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/TammHandoverPage'), 'TammHandoverPage') },
   { path: RoutePath.LinkUaePass, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LinkUaePassPage'), 'LinkUaePassPage') },
-  { path: RoutePath.DgeSignIn, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/DgeSignInPage'), 'DgeSignInPage') },
   { path: RoutePath.LocalAccount, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LocalAccountPage'), 'LocalAccountPage') },
   {
     path: RoutePath.AdminHome,
@@ -50,8 +49,8 @@ export const ROUTES: AppRoute[] = [
   {
     path: RoutePath.Tasks,
     area: RouteArea.Admin,
+    // Figure 9: eleven pages; tasks are a tab of the services page, so the old address has no menu entry.
     page: page(() => import('../../../features/admin/components/TasksPage'), 'TasksPage'),
-    nav: { label: 'nav.tasks', icon: IconName.Clipboard },
   },
   { path: RoutePath.Task, area: RouteArea.Admin, page: page(() => import('../../../features/admin/components/TasksPage'), 'TaskPage') },
   {

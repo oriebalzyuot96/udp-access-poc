@@ -286,28 +286,4 @@
   }
 }
 
-// Internal: the way in through the (simulated) DGE sign-in, above the staff personas.
-.sign-in-dge {
-  @include card-surface(5);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: space(4);
-  border-radius: radius(lg);
-  border-inline-start: 4px solid color(primary);
 
-  &__text {
-    @include stack(1);
-    flex: 1 1 18rem;
-  }
-
-  &__title {
-    @include text(18, 700);
-  }
-
-  &__lead {
-    @include text(14);
-    color: color(text-muted);
-  }
-}

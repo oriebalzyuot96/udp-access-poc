@@ -1,5 +1,4 @@
-/** ADAFSA's own pages, or the identity provider's (a neutral look, so it is never taken for the real one). */
+/** The look of the sign-in pages: ADAFSA's own hosted sign-in. */
 export enum FlowLook {
   Adafsa = 'adafsa',
-  Provider = 'provider',
 }

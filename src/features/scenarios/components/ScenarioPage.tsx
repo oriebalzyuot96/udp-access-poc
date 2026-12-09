@@ -1,3 +1,4 @@
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { useHttp } from '../../../core/http/providers/HttpProvider';
@@ -80,6 +81,7 @@ export function ScenarioPage() {
 
   return (
     <Page
+      aid={AidKind.Reviewer}
       title={local(scenario.title)}
       lead={local(scenario.summary)}
       source={scenario.srs}

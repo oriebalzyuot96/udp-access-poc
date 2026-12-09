@@ -31,7 +31,6 @@
     "roles": "Roles",
     "simulator": "Access simulator",
     "delegations": "Delegations",
-    "audit": "Audit",
     "saviynt": "Saviynt",
     "portal": "My records",
     "waitingCount": "{count} waiting",
@@ -55,7 +54,6 @@
     "stat": {
       "live": "Domains live on Saviynt",
       "assignments": "Assignments from Saviynt",
-      "birthright": "Birthright rules published",
       "findings": "Differences last night"
     },
     "connector": "Connector",
@@ -90,8 +88,6 @@
       "added": "Added",
       "updated": "Updated"
     },
-    "birthright": "Birthright rules",
-    "birthrightLead": "Defined, previewed and approved on the Birthright rules page, then published to Saviynt, which applies them.",
     "published": "Published {date}",
     "waiting": "Waiting for a second approver",
     "runs": "Recent runs",
@@ -109,7 +105,6 @@
       "reconcile": "Reconciliation",
       "birthright": "Birthright publish"
     },
-    "birthrightLink": "Open the birthright rules",
     "recon": {
       "title": "Last nightly reconciliation",
       "lead": "UDP compared with Saviynt; Saviynt wins.",
@@ -246,7 +241,7 @@
       "internalHint": "Employees and contractors · DGE Entra ID",
       "external": "Customer or partner (external)",
       "externalHint": "Citizens, residents, establishments and suppliers · UAE PASS",
-      "internalNote": "Staff sign in with their government account (DGE Entra ID) and MFA. In this POC, pick a staff persona below."
+      "internalNote": "Staff come in through DGE single sign-on (Microsoft Entra ID with MFA), so UDP shows them no sign-in screen. In this POC, pick a staff persona below to stand in for that."
     },
     "staff": {
       "_": "ADAFSA staff",
@@ -285,12 +280,7 @@
       "uaePass": "UAE PASS",
       "local": "Local account"
     },
-    "as": "Sign in as {name}",
-    "dge": {
-      "title": "Staff: sign in with your government account",
-      "lead": "Walk the DGE (Microsoft Entra ID) sign-in with MFA, as staff do in production. It is a simulation: UDP has no staff sign-in screen of its own.",
-      "button": "Sign in with DGE account (simulation)"
-    }
+    "as": "Sign in as {name}"
   },
   "flow": {
     "simulated": "Simulation",
@@ -621,6 +611,10 @@
       "run": "Simulate a registration",
       "blocked": "Version {version} registered in UAT and blocked: {count} roles still use a removed permission. Their owners were asked to approve.",
       "accepted": "Version {version} registered in UAT."
+    },
+    "tab": {
+      "registrations": "Registrations",
+      "tasks": "Operational tasks"
     }
   },
   "builder": {
@@ -2100,12 +2094,8 @@
     "changed": "Version {version} created as a draft.",
     "retire": "Retire",
     "retireSent": "Retirement sent for approval as version {version}.",
-    "approve": "Approve",
-    "reject": "Send back",
-    "approved": "Your approval is recorded. The rule waits for the other approver.",
     "published": "Approved by everyone needed: published to Saviynt as a birthright policy.",
     "retiredDone": "Approved: the rule is retired.",
-    "rejected": "Sent back to the maker as a draft.",
     "people": "People affected ({count})",
     "peopleTitle": "People the rule applies to",
     "peopleEmpty": "Nobody holds this designation in this unit today.",
@@ -2177,7 +2167,6 @@
     },
     "reconcile": {
       "note": "Every night UDP is compared with Saviynt: what Saviynt does not hold is suspended and what is missing is restored. In a domain in cut-over the differences are only reported.",
-      "open": "Open the Saviynt connector",
       "runs": "Nightly reconciliations"
     },
     "dormant": {
@@ -2232,50 +2221,6 @@
       "establishment": "Establishment",
       "capacity": "Capacity",
       "until": "Valid until"
-    }
-  },
-  "dge": {
-    "title": "DGE sign-in (simulation)",
-    "banner": {
-      "title": "Simulation of the DGE (Microsoft Entra ID) sign-in, not a UDP screen.",
-      "text": "In production, staff are sent straight to the government sign-in and come back to UDP signed in."
-    },
-    "brand": "Government of Abu Dhabi · DGE",
-    "account": {
-      "title": "Sign in",
-      "label": "Work e-mail",
-      "hint": "For example name.family@adafsa.gov.ae, or type a name",
-      "help": "No account? Ask your manager to request one through ADAFSA IT.",
-      "back": "Back",
-      "next": "Next",
-      "several": "More than one account matches. Choose yours:"
-    },
-    "approve": {
-      "title": "Approve sign-in request",
-      "lead": "Open your authenticator app and tap the number shown to sign in.",
-      "match": "Tap this number in the authenticator app",
-      "resend": "Send a new request"
-    },
-    "phone": {
-      "label": "The authenticator app on the phone (simulated)",
-      "app": "Authenticator · simulated",
-      "request": "Approve sign-in?",
-      "requestTitle": "Government of Abu Dhabi",
-      "requestText": "{upn} is signing in. Was this you?"
-    },
-    "done": {
-      "title": "Signed in",
-      "text": "Welcome, {name}. Taking you to UDP…"
-    },
-    "error": {
-      "required": "Enter your work e-mail.",
-      "notFound": "We could not find an account with this e-mail. Check it, or pick a test account.",
-      "denied": "You denied the request. Sign in again when you are ready.",
-      "wrongNumber": "The number did not match, so the request was refused for your safety. Try again.",
-      "timeout": "The request was not approved in time. Sign in again."
-    },
-    "test": {
-      "lead": "ADAFSA staff in the test data, with a sample work e-mail."
     }
   },
   "forgot": {
@@ -2580,7 +2525,6 @@
     "flow": {
       "default": "A simulated sign-in step. In the real system this page belongs to the identity platform, not to the app.",
       "customer": "Every member of the public signs in with UAE PASS. Only people who already had an account in one of the four older ADAFSA applications use email and password, until they link UAE PASS (SRS-SS-IAMAUTH 4.4, 5.14).",
-      "dge": "ADAFSA staff sign in through DGE Entra ID with multi-factor authentication. Signing in grants nothing by itself: what you see comes from the roles Saviynt gives you (FR-WF-01, B.1).",
       "forgot": "Reset for an old application account only: a one-time code to the registered email or mobile, then a new password. UAE PASS and staff passwords are never reset here (FR-LOC-04).",
       "link": "Linking your old account to UAE PASS keeps one identity and your application membership. After linking, your level follows the method you sign in with (FR-LOC-06, FR-LOC-07).",
       "local": "For users of the Training, Supplier dashboard, Self-inspector or SCIME applications: username, email or mobile, password and a one-time code. Repeated failures lock the account for a while (FR-LOC-01 to FR-LOC-05).",
@@ -2594,6 +2538,7 @@
     "sample": "Sample: the documents name no such service",
     "testOnly": "For testing only: in production staff go straight to DGE and customers to UAE PASS",
     "proposal": "Proposal: waits for an ADAFSA–TAMM agreement",
+    "enhancement": "Prototype extra: the FRS asks only for language and display preferences",
     "demo": "Demonstration: nothing is written to the system"
   },
   "localApp": {

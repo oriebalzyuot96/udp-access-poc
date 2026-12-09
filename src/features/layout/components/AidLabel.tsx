@@ -11,6 +11,7 @@ const TEXT: Record<AidKind, TranslationKey> = {
   [AidKind.TestOnly]: 'aid.testOnly',
   [AidKind.Proposal]: 'aid.proposal',
   [AidKind.Demo]: 'aid.demo',
+  [AidKind.Enhancement]: 'aid.enhancement',
 };
 
 /** A clear label on anything that is a simulation or a reviewer aid, not a screen of the system (out-extra "keep-aid"). */

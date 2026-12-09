@@ -2,39 +2,8 @@
 // one-time code, password reset, linking UAE PASS, upgrade prompts and the acting-for context.
 module.exports = [
 // ---------- Sign-in page: internal ----------
-['signIn.dge.title','Staff: sign in with your government account','الموظفون: الدخول بالحساب الحكومي'],
-['signIn.dge.lead','Walk the DGE (Microsoft Entra ID) sign-in with MFA, as staff do in production. It is a simulation: UDP has no staff sign-in screen of its own.','جرّب دخول DGE ‏(Microsoft Entra ID) مع التحقق متعدد العوامل كما يفعل الموظفون في التشغيل الفعلي. هذه محاكاة: لا توجد في UDP شاشة دخول خاصة بالموظفين.'],
-['signIn.dge.button','Sign in with DGE account (simulation)','الدخول بحساب DGE (محاكاة)'],
 
 // ---------- DGE (Microsoft Entra ID) simulation ----------
-['dge.title','DGE sign-in (simulation)','دخول DGE (محاكاة)'],
-['dge.banner.title','Simulation of the DGE (Microsoft Entra ID) sign-in, not a UDP screen.','محاكاة لدخول DGE ‏(Microsoft Entra ID)، وليست شاشة من UDP.'],
-['dge.banner.text','In production, staff are sent straight to the government sign-in and come back to UDP signed in.','في التشغيل الفعلي يُحوَّل الموظف مباشرة إلى الدخول الحكومي ثم يعود إلى UDP وقد سُجّل دخوله.'],
-['dge.brand','Government of Abu Dhabi · DGE','حكومة أبوظبي · دائرة التمكين الحكومي'],
-['dge.account.title','Sign in','تسجيل الدخول'],
-['dge.account.label','Work e-mail','البريد الإلكتروني للعمل'],
-['dge.account.hint','For example name.family@adafsa.gov.ae, or type a name','مثال: name.family@adafsa.gov.ae، أو اكتب اسمًا'],
-['dge.account.help','No account? Ask your manager to request one through ADAFSA IT.','ليس لديك حساب؟ اطلب من مديرك طلبه عبر تقنية المعلومات في الهيئة.'],
-['dge.account.back','Back','رجوع'],
-['dge.account.next','Next','التالي'],
-['dge.account.several','More than one account matches. Choose yours:','يطابق أكثر من حساب. اختر حسابك:'],
-['dge.approve.title','Approve sign-in request','الموافقة على طلب الدخول'],
-['dge.approve.lead','Open your authenticator app and tap the number shown to sign in.','افتح تطبيق المصادقة واضغط الرقم الظاهر لإتمام الدخول.'],
-['dge.approve.match','Tap this number in the authenticator app','اضغط هذا الرقم في تطبيق المصادقة'],
-['dge.approve.resend','Send a new request','إرسال طلب جديد'],
-['dge.phone.label','The authenticator app on the phone (simulated)','تطبيق المصادقة على الهاتف (محاكاة)'],
-['dge.phone.app','Authenticator · simulated','المصادقة · محاكاة'],
-['dge.phone.request','Approve sign-in?','الموافقة على الدخول؟'],
-['dge.phone.requestTitle','Government of Abu Dhabi','حكومة أبوظبي'],
-['dge.phone.requestText','{upn} is signing in. Was this you?','يجري تسجيل دخول {upn}. هل هذا أنت؟'],
-['dge.done.title','Signed in','تم تسجيل الدخول'],
-['dge.done.text','Welcome, {name}. Taking you to UDP…','أهلًا {name}. جارٍ نقلك إلى UDP…'],
-['dge.error.required','Enter your work e-mail.','أدخل بريدك الإلكتروني للعمل.'],
-['dge.error.notFound','We could not find an account with this e-mail. Check it, or pick a test account.','لم نجد حسابًا بهذا البريد. تحقّق منه أو اختر حسابًا تجريبيًا.'],
-['dge.error.denied','You denied the request. Sign in again when you are ready.','رفضتَ الطلب. سجّل الدخول مرة أخرى متى كنت مستعدًا.'],
-['dge.error.wrongNumber','The number did not match, so the request was refused for your safety. Try again.','لم يتطابق الرقم، فرُفض الطلب حفاظًا على أمانك. حاول مرة أخرى.'],
-['dge.error.timeout','The request was not approved in time. Sign in again.','لم تتم الموافقة على الطلب في الوقت المحدد. سجّل الدخول مرة أخرى.'],
-['dge.test.lead','ADAFSA staff in the test data, with a sample work e-mail.','موظفو الهيئة في البيانات التجريبية، مع بريد عمل افتراضي.'],
 
 // ---------- Local account: identifier, password, one-time code ----------
 ['account.lead','Use the details of your Training, Supplier dashboard or Self-inspector account.','استخدم بيانات حسابك في تطبيق التدريب أو لوحة الموردين أو الفحص الذاتي.'],

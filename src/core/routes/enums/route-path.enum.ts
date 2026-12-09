@@ -10,7 +10,6 @@ export enum RoutePath {
   LocalAccount = '/sign-in/account',
   ForgotPassword = '/sign-in/account/forgot',
   LinkUaePass = '/sign-in/link-uae-pass',
-  DgeSignIn = '/sign-in/dge',
   AdminHome = '/admin',
   People = '/admin/people',
   Person = '/admin/people/:id',

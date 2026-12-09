@@ -1,11 +1,19 @@
+import { AidLabel } from '../../layout/components/AidLabel';
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { RoutePath } from '../../../core/routes/enums/route-path.enum';
+import { canSeePage } from '../../../core/authz/utils/page-access.util';
+import { useSession } from '../../../core/session/providers/SessionProvider';
+import { ServicesTab } from '../enums/services-tab.enum';
+import { TasksPanel } from './TasksPage';
 import { DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
 import { ActionType } from '../../../core/authz/enums/action-type.enum';
 import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiPageSkeleton, UiSection, UiStatGrid, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiPageSkeleton, UiSection, UiStatGrid, UiTabs, UiTag, UiTone, useToast } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import { Page } from '../../layout/components/Page';
 import { REGISTRATION_DEMO } from '../constants/registration-demo.constants';
@@ -34,6 +42,15 @@ export function ServicesPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const detail = useRef<HTMLDivElement>(null);
   const isPlatformAdmin = can(PageKey.AdminServices, ActionType.Reconcile);
+  const { person } = useSession();
+  const [params, setParams] = useSearchParams();
+  // Figure 9 / B.1: registrations and operational tasks are two tabs of one page.
+  const showTasks = canSeePage(RoutePath.Tasks, person);
+  const tab = showTasks && params.get('tab') === ServicesTab.Tasks ? ServicesTab.Tasks : ServicesTab.Registrations;
+  const tabs = [
+    { value: ServicesTab.Registrations, label: t('services.tab.registrations'), icon: IconName.Grid },
+    ...(showTasks ? [{ value: ServicesTab.Tasks, label: t('services.tab.tasks'), icon: IconName.Clipboard }] : []),
+  ];
 
   const select = (id: string): void => {
     setSelected(id);
@@ -55,14 +72,18 @@ export function ServicesPage() {
     <Page
       title={t('services.title')}
       lead={t('services.lead')}
-      source="Wireframe B-09 · SRS-SS-AUTHZ B.3"
-      actions={isPlatformAdmin && data && !simulated ? <UiButton icon={IconName.Play} variant={UiButtonVariant.Secondary} onClick={runDemo}>{t('services.demo.run')}</UiButton> : undefined}
+      source="Wireframe B-09 · B-11 · SRS-SS-AUTHZ B.1 · B.3 · 5.12"
+      actions={tab === ServicesTab.Registrations && isPlatformAdmin && data && !simulated ? <span className="u-cluster"><AidLabel kind={AidKind.Demo} /><UiButton icon={IconName.Play} variant={UiButtonVariant.Secondary} onClick={runDemo}>{t('services.demo.run')}</UiButton></span> : undefined}
     >
-      {data ? (
-        <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
-      ) : (
-        <UiPageSkeleton label={t('loader.page')} />
-      )}
+      <UiTabs label={t('services.title')} value={tab} onChange={(v) => setParams(v === ServicesTab.Tasks ? { tab: v } : {}, { replace: true })} tabs={tabs}>
+        {tab === ServicesTab.Tasks ? (
+          <TasksPanel />
+        ) : data ? (
+          <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
+        ) : (
+          <UiPageSkeleton label={t('loader.page')} />
+        )}
+      </UiTabs>
     </Page>
   );
 }

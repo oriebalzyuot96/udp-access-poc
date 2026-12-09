@@ -5,6 +5,7 @@ module.exports = [
 ['aid.sample','Sample: the documents name no such service','عيّنة: لا تذكر الوثائق هذه الخدمة'],
 ['aid.testOnly','For testing only: in production staff go straight to DGE and customers to UAE PASS','للاختبار فقط: في الإنتاج يذهب الموظف مباشرة إلى DGE والمتعامل إلى UAE PASS'],
 ['aid.proposal','Proposal: waits for an ADAFSA–TAMM agreement','مقترح: بانتظار اتفاق الهيئة وTAMM'],
+['aid.enhancement','Prototype extra: the FRS asks only for language and display preferences','إضافة في النموذج: لا تطلب FRS إلا تفضيلات اللغة والعرض'],
 ['aid.demo','Demonstration: nothing is written to the system','عرض توضيحي: لا يُكتب شيء في النظام'],
 ['localApp.title','{app}','{app}'],
 ['localApp.lead','Your {app} account opens this application and your own records only.','حسابك في {app} يفتح هذا التطبيق وسجلاتك فقط.'],

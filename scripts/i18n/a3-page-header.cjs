@@ -6,4 +6,6 @@ module.exports = [
 ['crumb.scenarios','Scenarios (reviewer aid)','السيناريوهات (أداة للمراجع)'],
 ['crumb.apiConsole','API console (reviewer aid)','وحدة الواجهات (أداة للمراجع)'],
 ['home.col.submittedBy','Submitted by','المُقدِّم'],
+['services.tab.registrations','Registrations','التسجيلات'],
+['services.tab.tasks','Operational tasks','المهام التشغيلية'],
 ];

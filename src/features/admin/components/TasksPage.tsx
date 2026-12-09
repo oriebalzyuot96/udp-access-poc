@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
+import { ServicesTab } from '../enums/services-tab.enum';
 import { DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
 import { ActionType } from '../../../core/authz/enums/action-type.enum';
 import { PageKey } from '../../../core/authz/enums/page-key.enum';
@@ -27,11 +28,16 @@ import '../styles/service-registry.scss';
 
 const domainOf = (permission: string): Domain => permission.split(':')[0] as Domain;
 
+/** The old tasks address opens the tasks tab of the services page (Figure 9: eleven pages). */
+export function TasksPage() {
+  return <Navigate to={`${RoutePath.Services}?tab=${ServicesTab.Tasks}`} replace />;
+}
+
 /**
- * Wireframe B-11: every business task, the permissions it needs across domains and its status (SRS-SS-AUTHZ 5.12).
+ * Wireframe B-11, shown as a tab of the services page: every business task, the permissions it needs across domains and its status (SRS-SS-AUTHZ 5.12).
  * Read by all admins; tasks come only from registration (B.3). Data owners answer share requests here.
  */
-export function TasksPage() {
+export function TasksPanel() {
   const { t, local, formatDateTime } = useI18n();
   const { tasks, findPermission } = useServiceCatalogue();
   const { shareOf, statusOf, mayAnswer } = useTaskShares();
@@ -50,7 +56,8 @@ export function TasksPage() {
     : [];
 
   return (
-    <Page title={t('tasks.title')} lead={t('tasks.lead')} source="Wireframe B-11 · SRS-SS-AUTHZ 5.12">
+    <>
+      <p className="u-muted">{t('tasks.lead')}</p>
       <UiInlineAlert>{t('tasks.note')}</UiInlineAlert>
       <UiStatGrid
         label={t('tasks.stats')}
@@ -108,7 +115,7 @@ export function TasksPage() {
           },
         ]}
       />
-    </Page>
+    </>
   );
 }
 
@@ -124,7 +131,7 @@ export function TaskPage() {
   const { notify } = useToast();
   const [manifestOpen, setManifestOpen] = useState(false);
   const task = findTask(id);
-  const back = <UiButton variant={UiButtonVariant.Ghost} icon={IconName.ArrowStart} to={routeTo(RoutePath.Tasks)}>{t('task.back')}</UiButton>;
+  const back = <UiButton variant={UiButtonVariant.Ghost} icon={IconName.ArrowStart} to={`${RoutePath.Services}?tab=${ServicesTab.Tasks}`}>{t('task.back')}</UiButton>;
 
   if (!task) {
     return <Page title={t('common.notFound')} actions={back}><UiEmptyState icon={IconName.Alert} text={t('common.notFound.text')} /></Page>;

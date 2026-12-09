@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { ADMIN_ROLE_LABEL } from '../../../core/authz/constants/page-claims.constants';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
+import { AidLabel } from './AidLabel';
+import { AidKind } from '../enums/aid-kind.enum';
 import { PageBreadcrumb } from './PageBreadcrumb';
 import { cx, UiHelp, UiPageHeader } from '../../../shared/ui';
 import { localizeSource } from '../utils/localize-source.util';
@@ -11,7 +13,7 @@ import type { PageProps } from '../interfaces/page-props.interface';
 import type { PageSplitProps } from '../interfaces/page-split-props.interface';
 
 /** Every page: its gutter, its width and its one h1. */
-export function Page({ title, lead, source, actions, help, helpRefs, width = PageWidth.Wide, children }: PageProps) {
+export function Page({ title, lead, source, actions, help, helpRefs, width = PageWidth.Wide, aid, children }: PageProps) {
   const { t, local } = useI18n();
   const { person } = useSession();
   // The right end of the wireframe bar: "Fatima Al Ketbi, domain administrator" (B-02); a customer shows their type.
@@ -23,6 +25,7 @@ export function Page({ title, lead, source, actions, help, helpRefs, width = Pag
       {help ?? (lead ? <p>{lead}</p> : null)}
       {reference && (
         <p className="page__help-source">
+          <AidLabel kind={AidKind.Reviewer} />
           <strong>{t('help.source')}</strong> <span dir="ltr">{reference}</span>
         </p>
       )}
@@ -31,6 +34,7 @@ export function Page({ title, lead, source, actions, help, helpRefs, width = Pag
   return (
     <div className={cx('page', `page--${width}`)}>
       <UiPageHeader title={title} lead={lead} actions={actions} help={helpButton} documentTitleSuffix={t('app.name')} breadcrumb={<PageBreadcrumb title={title} />} who={who} />
+      {aid && <AidLabel kind={aid} />}
       {children}
     </div>
   );

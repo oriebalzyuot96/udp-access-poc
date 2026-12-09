@@ -1,3 +1,4 @@
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
@@ -15,7 +16,7 @@ export function ScenariosPage() {
   const variants = scenarios.reduce((n, s) => n + s.variants.length, 0);
 
   return (
-    <Page title={t('scenarios.title')} lead={t('scenarios.lead', { flows: scenarios.length, variants })} source="SRS-SS-IAMAUTH 4 · 5 · 10">
+    <Page aid={AidKind.Reviewer} title={t('scenarios.title')} lead={t('scenarios.lead', { flows: scenarios.length, variants })} source="SRS-SS-IAMAUTH 4 · 5 · 10">
       {loading ? (
         <UiLoader mode={UiLoaderMode.Inline} label={t('loader.page')} />
       ) : error ? (

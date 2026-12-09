@@ -1,3 +1,4 @@
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useMemo, useState } from 'react';
 import { HttpMethod } from '../../../core/http/enums/http-method.enum';
 import { LatencyProfile } from '../../../core/http/enums/latency-profile.enum';
@@ -98,7 +99,7 @@ export function ApiConsolePage() {
   const bearerOptions = [BearerChoice.Session, ...(returned ? [BearerChoice.Returned] : []), BearerChoice.None].map((value) => ({ value, label: t(BEARER_LABEL[value]) }));
 
   return (
-    <Page title={t('api.title')} lead={t('api.lead')} source="SRS-SS-IAMAUTH 5.7 · 10.3–10.6 · SRS-SS-AUTHZ 5.4">
+    <Page aid={AidKind.Reviewer} title={t('api.title')} lead={t('api.lead')} source="SRS-SS-IAMAUTH 5.7 · 10.3–10.6 · SRS-SS-AUTHZ 5.4">
       <PageSplit>
         <div className="u-stack">
           <UiSection title={t('api.request')} icon={IconName.Link} card>

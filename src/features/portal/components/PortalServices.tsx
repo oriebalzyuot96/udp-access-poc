@@ -1,3 +1,5 @@
+import { AidLabel } from '../../layout/components/AidLabel';
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
@@ -49,6 +51,7 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
 
   return (
     <UiSection title={t('portal.sample.title')} icon={IconName.Send} lead={t('portal.sample.lead')}>
+      <AidLabel kind={AidKind.Sample} />
       {/* One table, like the tables of the SRS wireframes (B-05): service, what it needs, what it does, the action. */}
       <UiTable<ServiceRow>
         caption={t('portal.sample.title')}

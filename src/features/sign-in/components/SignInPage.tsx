@@ -1,3 +1,4 @@
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { UaePassButton } from './UaePassButton';
 import { useState } from 'react';
 import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
@@ -52,7 +53,7 @@ export function SignInPage() {
   };
 
   return (
-    <Page title={t('signIn.title')} lead={t('signIn.lead')} source="SRS-SS-IAMAUTH 1.2" width={PageWidth.Wide}>
+    <Page aid={AidKind.TestOnly} title={t('signIn.title')} lead={t('signIn.lead')} source="SRS-SS-IAMAUTH 1.2" width={PageWidth.Wide}>
       <section className="sign-in-kind" aria-labelledby="sign-in-kind-title">
         <h2 id="sign-in-kind-title" className="sign-in-kind__title">{t('signIn.kind.title')}</h2>
         <UiChoiceCards<UserKind>
@@ -67,15 +68,7 @@ export function SignInPage() {
         />
       </section>
 
-      {kind === UserKind.Internal && (
-        <section className="sign-in-dge" aria-labelledby="sign-in-dge-title">
-          <div className="sign-in-dge__text">
-            <h2 id="sign-in-dge-title" className="sign-in-dge__title">{t('signIn.dge.title')}</h2>
-            <p className="sign-in-dge__lead">{t('signIn.dge.lead')}</p>
-          </div>
-          <UiButton icon={IconName.Building} to={RoutePath.DgeSignIn}>{t('signIn.dge.button')}</UiButton>
-        </section>
-      )}
+      {/* SRS-SS-IAMAUTH 1.2 · FRS UC-01: staff come in through DGE single sign-on; UDP shows them no sign-in screen. */}
       {kind === UserKind.Internal && <UiInlineAlert icon={IconName.Shield}>{t('signIn.kind.internalNote')}</UiInlineAlert>}
 
       {kind === UserKind.External && (

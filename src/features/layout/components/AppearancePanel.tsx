@@ -1,3 +1,5 @@
+import { AidLabel } from './AidLabel';
+import { AidKind } from '../enums/aid-kind.enum';
 import { useState } from 'react';
 import { ResolvedTheme } from '../../../core/appearance/enums/resolved-theme.enum';
 import { Toggle } from '../../../core/appearance/enums/toggle.enum';
@@ -50,6 +52,7 @@ export function AppearancePanel({ open, onClose }: AppearancePanelProps) {
       }
     >
       <div className="a11y-panel">
+        <AidLabel kind={AidKind.Enhancement} />
         <AppearancePreview />
 
         <UiTabs label={t('a11y.title')} value={tab} onChange={setTab} tabs={APPEARANCE_TABS.map((x) => ({ value: x.value, label: t(x.label), icon: x.icon }))}>

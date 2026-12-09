@@ -12,4 +12,5 @@ export enum AidKind {
   Proposal = 'proposal',
   /** A demonstration that writes nothing to the real system. */
   Demo = 'demo',
+  Enhancement = 'enhancement',
 }

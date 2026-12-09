@@ -1,3 +1,5 @@
+import { AidLabel } from '../../layout/components/AidLabel';
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useEffect, useMemo, useState } from 'react';
 import { prefersReducedMotion } from '../../../core/appearance/services/view-transition.service';
 import { IdentityProvider } from '../../../core/data/enums/identity-provider.enum';
@@ -86,6 +88,7 @@ export function TammHandoverPage() {
   return (
     <FlowFrame help={<p>{t('help.flow.tamm')}</p>} look={FlowLook.Adafsa} title={t('tamm.title')} back={{ to: RoutePath.CustomerSignIn, label: t('tamm.back') }}>
       <div className="flow-door">
+        <AidLabel kind={AidKind.Proposal} />
         <section className="flow-card flow-card--hero" aria-labelledby="tamm-title">
           <div className="flow-card__head">
             <h1 id="tamm-title" className="flow-card__title">{t('tamm.title')}</h1>
