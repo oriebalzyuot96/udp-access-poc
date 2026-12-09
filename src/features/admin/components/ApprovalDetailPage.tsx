@@ -254,7 +254,7 @@ export function ApprovalDetailPage() {
       >
         <p><strong>{local(approval.title)}</strong></p>
         <UiTextarea
-          label={t(needsNote ? 'approval.comment' : 'approval.commentOptional')}
+          label={t(needsNote ? 'approval.comment' : 'approval.commentOptional')} placeholder={t('ph.approvalComment')}
           value={note}
           onChange={setNote}
           error={noteError}

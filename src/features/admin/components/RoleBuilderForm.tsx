@@ -25,7 +25,8 @@ import {
   UiButton,
   UiButtonVariant,
   UiCheckbox,
-  UiCheckboxCard,
+  UiTreeSelect,
+  type UiTreeNode,
   UiDropdown,
   UiEmptyState,
   UiInlineAlert,
@@ -47,10 +48,12 @@ import { blankRole, roleFromTemplate } from '../utils/role-template.util';
 import { RoleChecksPanel } from './RoleChecksPanel';
 import { RoleOpensSection } from './RoleOpensSection';
 import { RolePermissionsSection } from './RolePermissionsSection';
+import { useTreeLabels } from '../hooks/use-tree-labels.hook';
 
 /** Build or change a role from business tasks, and see its permissions, risk, conflicts and screens before submitting. */
 export function RoleBuilderForm() {
   const { t, local } = useI18n();
+  const treeLabels = useTreeLabels();
   const { id } = useParams();
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -102,8 +105,7 @@ export function RoleBuilderForm() {
     analysis.ownershipRequired && !draft.policies.includes(ROLE_OWNERSHIP_POLICY_ID) ? { ...draft, policies: [ROLE_OWNERSHIP_POLICY_ID, ...draft.policies] } : draft;
 
   const update = (patch: Partial<Role>): void => setDraft((d) => ({ ...d, ...patch }));
-  const toggleTask = (taskId: string, on: boolean): void =>
-    setDraft((d) => ({ ...d, tasks: on ? [...d.tasks, taskId] : d.tasks.filter((x) => x !== taskId) }));
+
   const toggleScope = (kind: ScopeKind, on: boolean): void =>
     setDraft((d) => ({ ...d, scopeTypes: on ? [...d.scopeTypes, kind] : d.scopeTypes.filter((x) => x !== kind) }));
   const togglePolicy = (policyId: string, on: boolean): void =>
@@ -184,6 +186,22 @@ export function RoleBuilderForm() {
   });
   const ownerOptions = owners.some((p) => p.id === draft.owner) || !draft.owner ? owners : [...owners, ...data.people.filter((p) => p.id === draft.owner)];
   const tasks = data.tasks.filter((task) => platform || task.domain === draft.domain || task.domain === Domain.Platform);
+  // Domain → business task → the permissions it brings (shown, not picked one by one: AS-TSK-06/07).
+  const taskTree: UiTreeNode[] = [...new Set((editable ? tasks : analysis.tasks).map((x) => x.domain))].map((domain) => ({
+    id: `domain:${domain}`,
+    label: <strong>{t(DOMAIN_LABEL[domain])}</strong>,
+    text: t(DOMAIN_LABEL[domain]),
+    children: (editable ? tasks : analysis.tasks).filter((x) => x.domain === domain).map((task) => ({
+      id: task.id,
+      label: local(task.name),
+      text: `${local(task.name)} ${task.id}`,
+      meta: t('builder.needs', { count: task.requires.length }),
+      children: task.requires.map((key) => {
+        const perm = data.permissions.find((x) => x.key === key);
+        return { id: `${task.id}>${key}`, readonly: true, label: perm ? local(perm.name) : key, text: `${perm ? local(perm.name) : ''} ${key}` };
+      }),
+    })),
+  }));
   const policyRows = [
     ...analysis.attachable.map((p) => ({ id: p.id, name: local(p.name) })),
     ...draft.policies.filter((pid) => pid !== ROLE_OWNERSHIP_POLICY_ID && !analysis.attachable.some((p) => p.id === pid)).map((pid) => ({ id: pid, name: pid })),
@@ -222,14 +240,14 @@ export function RoleBuilderForm() {
       <PageSplit>
         <div className="u-stack">
           <UiSection title={t('builder.details')} icon={IconName.Layers} card>
-            <UiInput label={t('builder.nameEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.name.en}
+            <UiInput label={t('builder.nameEn')} placeholder={t('ph.roleNameEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.name.en}
               error={tried && !draft.name.en.trim() ? t('builder.nameError') : null} onChange={(en) => update({ name: { ...draft.name, en } })} />
-            <UiInput label={t('builder.nameAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.name.ar}
+            <UiInput label={t('builder.nameAr')} placeholder={t('ph.roleNameAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.name.ar}
               error={tried && !draft.name.ar.trim() ? t('builder.nameError') : null} onChange={(ar) => update({ name: { ...draft.name, ar } })} />
             {editable ? (
               <>
-                <UiTextarea label={t('builder.descriptionEn')} value={draft.summary.en} rows={2} onChange={(en) => update({ summary: { ...draft.summary, en } })} />
-                <UiTextarea label={t('builder.descriptionAr')} value={draft.summary.ar} rows={2} onChange={(ar) => update({ summary: { ...draft.summary, ar } })} />
+                <UiTextarea label={t('builder.descriptionEn')} placeholder={t('ph.roleDescriptionEn')} value={draft.summary.en} rows={2} onChange={(en) => update({ summary: { ...draft.summary, en } })} />
+                <UiTextarea label={t('builder.descriptionAr')} placeholder={t('ph.roleDescriptionAr')} value={draft.summary.ar} rows={2} onChange={(ar) => update({ summary: { ...draft.summary, ar } })} />
               </>
             ) : (
               <UiKeyValue items={[{ id: 'description', label: t('builder.description'), value: local(draft.summary) || '—' }]} />
@@ -281,19 +299,14 @@ export function RoleBuilderForm() {
 
         <div className="u-stack">
           <UiSection title={t('builder.tasks')} icon={IconName.List} lead={t('builder.tasksLead2')} card>
-            <ul className="u-stack">
-              {(editable ? tasks : analysis.tasks).map((task) => (
-                <li key={task.id}>
-                  <UiCheckboxCard
-                    label={local(task.name)}
-                    meta={<><UiTag>{task.id}</UiTag> · {t('builder.needs', { count: task.requires.length })}</>}
-                    checked={draft.tasks.includes(task.id)}
-                    disabled={!editable}
-                    onChange={(on) => toggleTask(task.id, on)}
-                  />
-                </li>
-              ))}
-            </ul>
+            <UiTreeSelect
+              label={t('builder.tasks')}
+              nodes={taskTree}
+              selected={draft.tasks}
+              onChange={(next) => update({ tasks: next })}
+              labels={treeLabels}
+              disabled={!editable}
+            />
             {tried && draft.tasks.length === 0 && <UiInlineAlert tone={UiTone.Danger} live>{t('builder.tasksError')}</UiInlineAlert>}
           </UiSection>
 

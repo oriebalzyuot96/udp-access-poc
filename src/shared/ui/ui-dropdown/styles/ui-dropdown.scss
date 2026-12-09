@@ -22,7 +22,7 @@
     text-align: start;
     background: color(surface);
     border: var(--border-width) solid color(border-strong);
-    border-radius: radius(pill);
+    border-radius: radius(btn);
     cursor: pointer;
     @include transition(border-color, box-shadow);
 

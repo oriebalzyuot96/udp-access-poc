@@ -208,12 +208,12 @@
   box-shadow: fn.color(shadow-lg);
 }
 
-/// Input-like control: field, select button.
+/// Input-like control: field, select button. Same corner radius as every button (radius btn).
 @mixin control-surface {
   @include tap-target;
   padding-inline: fn.space(3);
   border: var(--border-width) solid fn.color(border-strong);
-  border-radius: fn.radius(md);
+  border-radius: fn.radius(btn);
   background: fn.color(surface);
   color: fn.color(text);
   font: inherit;

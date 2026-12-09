@@ -79,3 +79,9 @@ fieldset {
   margin: 0;
   min-inline-size: 0;
 }
+
+// Placeholders: example text, quieter than what the user types, the same in every field.
+::placeholder {
+  color: color(text-muted);
+  opacity: 0.75;
+}

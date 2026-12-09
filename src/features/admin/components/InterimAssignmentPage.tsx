@@ -215,7 +215,7 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
             <UiDatePicker label={t('interim.end')} value={end} onChange={setEnd} labels={dateLabels} locale={lang} min={start || sel.today} max={domain.date} />
             <p className="u-muted">{t('interim.endHint', { date: formatDate(domain.date) })}</p>
             <UiTextarea
-              label={t('interim.justification')}
+              label={t('interim.justification')} placeholder={t('ph.interimJustification')}
               hint={t('interim.justificationHint')}
               value={justification}
               onChange={setJustification}

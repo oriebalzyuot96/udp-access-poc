@@ -1,0 +1,80 @@
+@use 'abstracts' as *;
+
+.ui-tree {
+  display: grid;
+  gap: space(3);
+
+  &__toolbar { display: grid; gap: space(2); }
+  &__actions { display: flex; flex-wrap: wrap; gap: space(1); }
+  &__action {
+    @include reset-button;
+    display: inline-flex; align-items: center; gap: space(1);
+    padding: space(1) space(2); border-radius: radius(btn);
+    @include text(13, 600); color: color(link);
+    &:hover { background: color(primary-soft); }
+    &:focus-visible { outline: 2px solid color(focus); outline-offset: 1px; }
+  }
+  &__status { margin: 0; @include text(13); color: color(text-muted); }
+  &__empty { margin: 0; padding: space(4); text-align: center; color: color(text-muted); }
+
+  &__root, &__group { list-style: none; margin: 0; padding: 0; }
+  &__root {
+    border: 1px solid color(border); border-radius: radius(md);
+    padding: space(1); max-block-size: 28rem; overflow: auto;
+    background: color(surface);
+  }
+
+  &__row {
+    position: relative;
+    display: flex; align-items: center; gap: space(2);
+    min-block-size: size(tap);
+    padding-block: space(1);
+    padding-inline: calc(var(--level) * 1.5rem + #{space(1)}) space(2);
+    border-radius: radius(sm);
+    cursor: pointer;
+    @include text(14);
+    &:hover { background: color(neutral-soft); }
+    &:focus-visible { outline: 2px solid color(focus); outline-offset: -2px; }
+    &.is-on { background: color(primary-soft); }
+    &.is-on:hover { background: color-mix(in oklab, color(primary-soft) 80%, color(primary) 20%); }
+  }
+  // A guide line for each nested level.
+  &__group &__row::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--level) * 1.5rem - 0.5rem);
+    border-inline-start: 1px dashed color(border-strong);
+  }
+
+  &__twisty {
+    @include reset-button;
+    flex: none; display: inline-grid; place-items: center;
+    inline-size: 1.5rem; block-size: 1.5rem; border-radius: radius(sm);
+    color: color(text-muted);
+    &:hover { background: color(surface-2); }
+    .ui-icon { transition: transform duration(); }
+    &.is-leaf { pointer-events: none; }
+  }
+  &__item[aria-expanded='false'] > &__row &__twisty .ui-icon { transform: rotate(-90deg); }
+  [dir='rtl'] &__item[aria-expanded='false'] > &__row &__twisty .ui-icon { transform: rotate(90deg); }
+
+  &__box { flex: none; inline-size: 1.1rem; block-size: 1.1rem; margin: 0; accent-color: color(primary); cursor: inherit; }
+  &__mark {
+    flex: none; display: inline-grid; place-items: center;
+    inline-size: 1.1rem; block-size: 1.1rem; color: color(success);
+  }
+  &__text { flex: 1; min-inline-size: 0; display: grid; gap: 2px; }
+  &__label { overflow-wrap: anywhere; }
+  &__meta { @include text(12); color: color(text-muted); }
+  &__count {
+    flex: none; @include text(12, 700); font-variant-numeric: tabular-nums;
+    padding: 0 space(2); border-radius: radius(pill);
+    background: color(neutral-soft); color: color(text-muted);
+  }
+  &__row.is-on &__count, &__row.is-mixed &__count { background: color(primary); color: color(primary-text); }
+  &__end { flex: none; display: inline-flex; gap: space(1); align-items: center; }
+
+  .is-readonly > &__row { cursor: default; color: color(text-muted); &:hover { background: transparent; } }
+  &.is-disabled &__row { cursor: default; }
+}

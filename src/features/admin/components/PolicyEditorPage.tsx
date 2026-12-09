@@ -197,8 +197,8 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
 
         <UiSection title={t('policy.section.details')} icon={IconName.Sliders} card>
           <div className="policy-form-grid">
-            <UiInput label={t('policy.nameEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.name.en} onChange={(en) => update({ name: { ...draft.name, en } })} />
-            <UiInput label={t('policy.nameAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.name.ar} onChange={(ar) => update({ name: { ...draft.name, ar } })} />
+            <UiInput label={t('policy.nameEn')} placeholder={t('ph.policyNameEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.name.en} onChange={(en) => update({ name: { ...draft.name, en } })} />
+            <UiInput label={t('policy.nameAr')} placeholder={t('ph.policyNameAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.name.ar} onChange={(ar) => update({ name: { ...draft.name, ar } })} />
           </div>
           {editable && isNew && domainOptions.length > 1 && (
             <UiDropdown label={t('policies.col.domain')} options={domainOptions} value={draft.domain} onChange={(d) => update({ domain: d as Domain, appliesTo: [] })} />
@@ -251,8 +251,8 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
 
         <UiSection title={t('policy.section.message')} icon={IconName.Info} lead={t('policy.messageLead')} card>
           <div className="policy-form-grid">
-            <UiInput label={t('policy.messageEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.message.en} onChange={(en) => update({ message: { ...draft.message, en } })} />
-            <UiInput label={t('policy.messageAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.message.ar} onChange={(ar) => update({ message: { ...draft.message, ar } })} />
+            <UiInput label={t('policy.messageEn')} placeholder={t('ph.policyMessageEn')} lang="en" dir="ltr" required readOnly={!editable} value={draft.message.en} onChange={(en) => update({ message: { ...draft.message, en } })} />
+            <UiInput label={t('policy.messageAr')} placeholder={t('ph.policyMessageAr')} lang="ar" dir="rtl" required readOnly={!editable} value={draft.message.ar} onChange={(ar) => update({ message: { ...draft.message, ar } })} />
           </div>
         </UiSection>
 

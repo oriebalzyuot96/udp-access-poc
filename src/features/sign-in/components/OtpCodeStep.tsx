@@ -9,7 +9,7 @@ export function OtpCodeStep({ destination, simulatedCode, value, onChange, error
     <>
       <p className="flow-card__lead">{t('account.otp.sentTo', { destination })}</p>
       <UiInput
-        label={t('account.otp.code')}
+        label={t('account.otp.code')} placeholder={t('ph.otp')}
         hint={t('account.reset.codeHint', { code: simulatedCode })}
         inputMode="numeric"
         autoComplete="one-time-code"

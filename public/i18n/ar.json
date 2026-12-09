@@ -639,7 +639,7 @@
     "tasks": "مهام العمل",
     "tasksLead": "الدور مجموعة مهام، وليس قائمة صلاحيات.",
     "tasksError": "اختر مهمة واحدة على الأقل.",
-    "needs": "تحتاج {count} صلاحيات",
+    "needs": "الصلاحيات المطلوبة: {count}",
     "result": {
       "_": "الصلاحيات الناتجة ({count})",
       "lead": "القراءات المشتركة من نطاقات أخرى مميّزة. حذف صلاحية تحتاجها مهمة يحذف المهمة أيضًا."
@@ -668,7 +668,7 @@
       "everywhere": "كل المناطق",
       "customer": "تعمل أدوار المتعاملين على ما يملكه المتعامل أو فُوِّض به فقط."
     },
-    "tasksLead2": "إضافة مهمة تضيف كل الصلاحيات التي تحتاجها.",
+    "tasksLead2": "اختر المهام حسب النطاق. تحديد مهمة يضيف كل الصلاحيات التي تحتاجها (تظهر تحتها)، وتحديد النطاق يختار كل مهامه.",
     "perm": {
       "fromTasks": "من: {tasks}",
       "direct": "مباشرة: {reason}",
@@ -682,10 +682,12 @@
       "lead": "للتكاملات والتقارير فقط، ومع سبب دائمًا.",
       "permission": "الصلاحية",
       "choose": "اختر صلاحية مسجّلة",
-      "pickError": "اختر صلاحية.",
+      "pickError": "اختر صلاحية واحدة على الأقل.",
       "reason": "السبب",
       "reasonError": "اذكر السبب.",
-      "add": "إضافة الصلاحية"
+      "add": "إضافة الصلاحية",
+      "addCount": "إضافة {count} صلاحيات",
+      "reasonPlaceholder": "مثال: تصدير ليلي إلى نظام التقارير"
     },
     "remove": {
       "title": "حذف هذه الصلاحية؟",
@@ -2526,5 +2528,41 @@
     "share": "{value} · {pct}%",
     "total": "الإجمالي {count}",
     "loading": "جارٍ التحميل"
+  },
+  "tree": {
+    "search": "ابحث بالاسم أو المفتاح",
+    "clearSearch": "مسح البحث",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "selectAll": "تحديد الكل",
+    "clear": "إلغاء التحديد",
+    "noMatch": "لا نتائج تطابق بحثك.",
+    "selected": "تم تحديد {count} من {total}",
+    "expand": "توسيع",
+    "collapse": "طي"
+  },
+  "ph": {
+    "approvalComment": "اشرح قرارك لمن قدّم الطلب",
+    "interimJustification": "لماذا يحتاج هذا الشخص الدور حتى يتولّاه Saviynt",
+    "policyValue": "مثال: 30",
+    "policyNameEn": "For example: Vets sign in their own region only",
+    "policyNameAr": "مثال: يوقّع الأطباء البيطريون في منطقتهم فقط",
+    "policyMessageEn": "For example: Only vets of this region can sign this record.",
+    "policyMessageAr": "مثال: يوقّع هذا السجل الأطباء البيطريون في هذه المنطقة فقط.",
+    "testDescription": "مثال: طبيب بيطري من منطقة أخرى يُرفض",
+    "attributeValue": "القيمة المراد اختبارها",
+    "roleNameEn": "For example: Vaccination Officer",
+    "roleNameAr": "مثال: موظف التطعيمات",
+    "roleDescriptionEn": "What this role is for, in one or two sentences",
+    "roleDescriptionAr": "لِمَ هذا الدور، في جملة أو جملتين",
+    "apiPath": "/api/...",
+    "apiBody": "{ \"key\": \"value\" }",
+    "workEmail": "name@adafsa.gov.ae",
+    "identifier": "اسم المستخدم أو البريد الإلكتروني أو رقم الجوال",
+    "uaePassIdentify": "784-XXXX-XXXXXXX-X",
+    "password": "كلمة المرور",
+    "newPassword": "8 أحرف على الأقل",
+    "confirmPassword": "أعد كتابة كلمة المرور الجديدة",
+    "otp": "رمز من 6 أرقام"
   }
 }

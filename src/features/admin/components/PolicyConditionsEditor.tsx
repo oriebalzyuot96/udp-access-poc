@@ -61,7 +61,7 @@ export function PolicyConditionsEditor({ groups, onChange, listOnly }: PolicyCon
                         )}
                         {needsValue && !c.valueAttribute && (
                           <UiInput
-                            label={c.operator === PolicyOperator.WithinDays ? t('policy.cond.days') : t('policy.cond.value')}
+                            label={c.operator === PolicyOperator.WithinDays ? t('policy.cond.days') : t('policy.cond.value')} placeholder={t('ph.policyValue')}
                             hint={c.operator === PolicyOperator.IsIn || c.operator === PolicyOperator.IsNotIn ? t('policy.cond.listHint') : undefined}
                             dir="ltr"
                             inputMode={c.operator === PolicyOperator.WithinDays ? 'numeric' : undefined}

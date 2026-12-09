@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SENSITIVITY_LABEL, SENSITIVITY_TONE } from '../../../core/authz/constants/labels.constants';
+import { DOMAIN_LABEL, SENSITIVITY_LABEL, SENSITIVITY_TONE } from '../../../core/authz/constants/labels.constants';
 import { Domain } from '../../../core/data/enums/domain.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
@@ -11,14 +11,16 @@ import {
   UiButtonVariant,
   UiConfirmDialog,
   UiConfirmTone,
-  UiDropdown,
   UiInlineAlert,
   UiInput,
   UiRowList,
   UiSection,
   UiTag,
   UiTone,
+  UiTreeSelect,
+  type UiTreeNode,
 } from '../../../shared/ui';
+import { useTreeLabels } from '../hooks/use-tree-labels.hook';
 import type { RolePermissionLine } from '../interfaces/role-permission-line.interface';
 import type { RolePermissionsSectionProps } from '../interfaces/role-permissions-section-props.interface';
 
@@ -27,7 +29,8 @@ export function RolePermissionsSection({ role, analysis, editable, onRemove, onA
   const { t, local } = useI18n();
   const { data } = useAccessStore();
   const [removing, setRemoving] = useState<RolePermissionLine | null>(null);
-  const [pick, setPick] = useState('');
+  const [picks, setPicks] = useState<string[]>([]);
+  const treeLabels = useTreeLabels();
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
   const sep = t('common.listSeparator');
@@ -39,11 +42,32 @@ export function RolePermissionsSection({ role, analysis, editable, onRemove, onA
     return role.domain === Domain.Platform || domain === role.domain || domain === Domain.Platform || p.action === 'read' || p.action.startsWith('read-');
   });
 
+  // Domain → resource → permission, so a whole resource can be picked at once.
+  const tree: UiTreeNode[] = [...new Set(candidates.map((p) => p.key.split(':')[0] as Domain))].map((domain) => {
+    const inDomain = candidates.filter((p) => p.key.startsWith(`${domain}:`));
+    return {
+      id: `d:${domain}`,
+      label: <strong>{t(DOMAIN_LABEL[domain])}</strong>,
+      text: t(DOMAIN_LABEL[domain]),
+      children: [...new Set(inDomain.map((p) => p.resource))].map((resource) => ({
+        id: `r:${resource}`,
+        label: local(data.resources.find((r) => r.key === resource)?.name ?? { en: resource, ar: resource }),
+        text: `${local(data.resources.find((r) => r.key === resource)?.name ?? { en: resource, ar: resource })} ${resource}`,
+        children: inDomain.filter((p) => p.resource === resource).map((p) => ({
+          id: p.key,
+          label: local(p.name),
+          text: `${local(p.name)} ${p.key}`,
+          end: <UiBadge tone={SENSITIVITY_TONE[p.sensitivity]}>{t(SENSITIVITY_LABEL[p.sensitivity])}</UiBadge>,
+        })),
+      })),
+    };
+  });
+
   const add = (): void => {
     setTried(true);
-    if (!pick || !reason.trim()) return;
-    onAddDirect(pick, reason.trim());
-    setPick('');
+    if (!picks.length || !reason.trim()) return;
+    picks.forEach((key) => onAddDirect(key, reason.trim()));
+    setPicks([]);
     setReason('');
     setTried(false);
   };
@@ -90,17 +114,11 @@ export function RolePermissionsSection({ role, analysis, editable, onRemove, onA
         <fieldset className="u-stack">
           <legend>{t('builder.direct')}</legend>
           <p className="u-muted">{t('builder.direct.lead')}</p>
-          <UiDropdown
-            label={t('builder.direct.permission')}
-            emptyLabel={t('builder.direct.choose')}
-            value={pick}
-            onChange={setPick}
-            options={candidates.map((p) => ({ value: p.key, label: `${local(p.name)} · ${p.key}` }))}
-          />
-          {tried && !pick && <UiInlineAlert tone={UiTone.Danger} live>{t('builder.direct.pickError')}</UiInlineAlert>}
-          <UiInput label={t('builder.direct.reason')} value={reason} onChange={setReason} required error={tried && !reason.trim() ? t('builder.direct.reasonError') : null} />
+          <UiTreeSelect label={t('builder.direct.permission')} nodes={tree} selected={picks} onChange={setPicks} labels={treeLabels} />
+          {tried && !picks.length && <UiInlineAlert tone={UiTone.Danger} live>{t('builder.direct.pickError')}</UiInlineAlert>}
+          <UiInput label={t('builder.direct.reason')} placeholder={t('builder.direct.reasonPlaceholder')} value={reason} onChange={setReason} required error={tried && !reason.trim() ? t('builder.direct.reasonError') : null} />
           <div className="u-cluster">
-            <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Plus} onClick={add}>{t('builder.direct.add')}</UiButton>
+            <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Plus} onClick={add}>{t('builder.direct.addCount', { count: picks.length })}</UiButton>
           </div>
         </fieldset>
       )}

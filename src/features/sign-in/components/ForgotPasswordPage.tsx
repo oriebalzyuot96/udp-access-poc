@@ -141,7 +141,7 @@ export function ForgotPasswordPage() {
 
           {step === ForgotStep.Identify && (
             <form className="flow-card__form" onSubmit={identify} noValidate>
-              <UiInput label={t('account.identifier')} hint={t('account.identifierHint')} autoComplete="username" dir="ltr" value={identifier} onChange={setIdentifier} error={errors.identifier} autoFocus />
+              <UiInput label={t('account.identifier')} placeholder={t('ph.identifier')} hint={t('account.identifierHint')} autoComplete="username" dir="ltr" value={identifier} onChange={setIdentifier} error={errors.identifier} autoFocus />
               <UiButton fullWidth type={UiButtonType.Submit} disabled={busy}>{t('account.next')}</UiButton>
             </form>
           )}
@@ -172,8 +172,8 @@ export function ForgotPasswordPage() {
 
           {step === ForgotStep.Password && (
             <form className="flow-card__form" onSubmit={save} noValidate>
-              <UiPasswordField label={t('account.reset.newPassword')} hint={t('account.reset.passwordHint')} autoComplete="new-password" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
-              <UiPasswordField label={t('forgot.password.confirm')} autoComplete="new-password" value={confirm} onChange={setConfirm} error={errors.confirm} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
+              <UiPasswordField label={t('account.reset.newPassword')} placeholder={t('ph.newPassword')} hint={t('account.reset.passwordHint')} autoComplete="new-password" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
+              <UiPasswordField label={t('forgot.password.confirm')} placeholder={t('ph.confirmPassword')} autoComplete="new-password" value={confirm} onChange={setConfirm} error={errors.confirm} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
               <UiButton fullWidth type={UiButtonType.Submit} disabled={busy}>{t('forgot.password.save')}</UiButton>
             </form>
           )}

@@ -70,3 +70,6 @@ export { UiKeyValue } from './ui-key-value/components/UiKeyValue';
 export type { UiKeyValueItem } from './ui-key-value/interfaces/ui-key-value-item.interface';
 export { UiRowList } from './ui-row-list/components/UiRowList';
 export type { UiRow } from './ui-row-list/interfaces/ui-row.interface';
+export { UiTreeSelect } from './ui-tree-select/components/UiTreeSelect';
+export type { UiTreeNode } from './ui-tree-select/interfaces/ui-tree-node.interface';
+export type { UiTreeSelectLabels } from './ui-tree-select/interfaces/ui-tree-select-labels.interface';

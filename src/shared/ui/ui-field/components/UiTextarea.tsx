@@ -4,7 +4,7 @@ import '../styles/ui-field.scss';
 import type { UiTextareaProps } from '../interfaces/ui-textarea-props.interface';
 
 /** A labelled multi-line field; `code` makes it a left-to-right monospace editor for JSON. */
-export function UiTextarea({ label, value, onChange, error, hint, rows = 6, code }: UiTextareaProps) {
+export function UiTextarea({ label, placeholder, value, onChange, error, hint, rows = 6, code }: UiTextareaProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
@@ -15,6 +15,7 @@ export function UiTextarea({ label, value, onChange, error, hint, rows = 6, code
       {hint && <p id={hintId} className="ui-field__hint">{hint}</p>}
       <textarea
         id={id}
+        placeholder={placeholder}
         className={cx('ui-field__input', 'ui-field__input--area', code && 'ui-field__input--code')}
         value={value}
         rows={rows}

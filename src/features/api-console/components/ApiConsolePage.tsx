@@ -113,11 +113,11 @@ export function ApiConsolePage() {
             </p>
             <div className="api-line">
               <span className={`api-method api-method--${preset.method.toLowerCase()}`}>{preset.method}</span>
-              <UiInput label={t('api.path')} value={draft.path} onChange={(path) => edit({ path })} dir="ltr" lang="en" />
+              <UiInput label={t('api.path')} placeholder={t('ph.apiPath')} value={draft.path} onChange={(path) => edit({ path })} dir="ltr" lang="en" />
             </div>
             {hasBody && (
               <UiTextarea
-                label={t('api.body')}
+                label={t('api.body')} placeholder={t('ph.apiBody')}
                 hint={draft.body.includes(SESSION_TOKEN_PLACEHOLDER) ? t('api.bodyPlaceholder') : undefined}
                 value={draft.body}
                 onChange={(body) => edit({ body })}

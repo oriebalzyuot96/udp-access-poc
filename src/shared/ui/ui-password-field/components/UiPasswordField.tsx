@@ -13,7 +13,7 @@ import type { UiPasswordFieldProps } from '../interfaces/ui-password-field-props
  * button follows the page (left on Arabic pages, right on English ones) and the text never runs under it. The
  * browser's own show button is switched off so there is only one.
  */
-export function UiPasswordField({ label, value, onChange, autoComplete, revealLabel, capsLockLabel, error, hint, required, autoFocus }: UiPasswordFieldProps) {
+export function UiPasswordField({ label, placeholder, value, onChange, autoComplete, revealLabel, capsLockLabel, error, hint, required, autoFocus }: UiPasswordFieldProps) {
   const id = useId();
   const [shown, setShown] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
@@ -30,6 +30,7 @@ export function UiPasswordField({ label, value, onChange, autoComplete, revealLa
       <div className="ui-password">
         <input
           id={id}
+          placeholder={placeholder}
           className="ui-field__input ui-password__input"
           type={shown ? 'text' : 'password'}
           dir="ltr"

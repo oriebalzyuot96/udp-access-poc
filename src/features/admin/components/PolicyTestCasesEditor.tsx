@@ -51,7 +51,7 @@ export function PolicyTestCasesEditor({ tests, attributes, results, onChange, on
               </div>
               {onChange ? (
                 <div className="policy-test__fields">
-                  <UiInput label={t('policy.test.description')} value={local(test.label)} onChange={(v) => setTest(i, { label: { en: v, ar: v } })} />
+                  <UiInput label={t('policy.test.description')} placeholder={t('ph.testDescription')} value={local(test.label)} onChange={(v) => setTest(i, { label: { en: v, ar: v } })} />
                   <UiSegmented label={t('policy.test.expected')} options={outcomeOptions} value={test.expected} onChange={(expected) => setTest(i, { expected })} />
                   {attributes.map((key) =>
                     kind(key) === PolicyAttributeKind.Date ? (
@@ -60,6 +60,7 @@ export function PolicyTestCasesEditor({ tests, attributes, results, onChange, on
                       <UiInput
                         key={key}
                         label={key}
+                        placeholder={t('ph.attributeValue')}
                         dir="ltr"
                         hint={kind(key) === PolicyAttributeKind.List ? t('policy.cond.listHint') : undefined}
                         value={test.inputs[key] ?? ''}

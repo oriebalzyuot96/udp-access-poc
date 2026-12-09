@@ -145,8 +145,8 @@ export function LocalAccountPage() {
               </div>
               {incoming.next === 'link' && <UiInlineAlert icon={IconName.Link}>{t('link.signInFirst')}</UiInlineAlert>}
               {errors.form && <UiInlineAlert tone={UiTone.Danger} live>{errors.form}</UiInlineAlert>}
-              <UiInput label={t('account.identifier')} hint={t('account.identifierHint')} autoComplete="username" dir="ltr" value={identifier} onChange={setIdentifier} error={errors.identifier} autoFocus />
-              <UiPasswordField label={t('account.password')} autoComplete="current-password" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
+              <UiInput label={t('account.identifier')} placeholder={t('ph.identifier')} hint={t('account.identifierHint')} autoComplete="username" dir="ltr" value={identifier} onChange={setIdentifier} error={errors.identifier} autoFocus />
+              <UiPasswordField label={t('account.password')} placeholder={t('ph.password')} autoComplete="current-password" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
               <div className="otp-links otp-links--end">
                 <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Key} onClick={toReset}>{t('account.forgot')}</UiButton>
               </div>

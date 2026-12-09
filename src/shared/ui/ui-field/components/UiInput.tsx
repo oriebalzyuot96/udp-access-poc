@@ -5,7 +5,7 @@ import type { UiInputProps } from '../interfaces/ui-input-props.interface';
 
 /** A labelled text field. The error is tied to the field and read when it gets focus. Passwords use UiPasswordField. */
 export function UiInput({
-  label, value, onChange, error, hint, readOnly, lang, dir, required,
+  label, placeholder, value, onChange, error, hint, readOnly, lang, dir, required,
   type = UiInputType.Text, autoComplete, inputMode, autoFocus, maxLength,
 }: UiInputProps) {
   const id = useId();
@@ -19,6 +19,7 @@ export function UiInput({
       <div className="ui-field__control">
         <input
           id={id}
+          placeholder={placeholder}
           className="ui-field__input"
           type={type}
           value={value}

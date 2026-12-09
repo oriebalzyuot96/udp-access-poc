@@ -21,7 +21,7 @@
     font: inherit;
     background: color(surface);
     border: var(--border-width) solid color(border-strong);
-    border-radius: radius(pill);
+    border-radius: radius(btn);
     @include transition(border-color, box-shadow);
 
     &::-webkit-search-cancel-button {

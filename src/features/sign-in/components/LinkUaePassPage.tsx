@@ -155,7 +155,7 @@ export function LinkUaePassPage() {
 
           {step === LinkStep.Identify && (
             <form className="flow-card__form" onSubmit={identify} noValidate>
-              <UiInput label={t('uaePass.identify.label')} hint={t('uaePass.identify.hint')} dir="ltr" autoComplete="username" value={typed} onChange={setTyped} error={error} autoFocus />
+              <UiInput label={t('uaePass.identify.label')} placeholder={t('ph.uaePassIdentify')} hint={t('uaePass.identify.hint')} dir="ltr" autoComplete="username" value={typed} onChange={setTyped} error={error} autoFocus />
               <UiButton fullWidth type={UiButtonType.Submit} icon={IconName.Fingerprint}>{t('link.identify.submit')}</UiButton>
               <p className="flow-card__note">{t('link.identify.note')}</p>
             </form>

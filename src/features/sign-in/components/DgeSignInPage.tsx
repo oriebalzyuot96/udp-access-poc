@@ -114,7 +114,7 @@ export function DgeSignInPage() {
                 <h1 id="dge-title" className="dge-card__title">{t('dge.account.title')}</h1>
                 {notice && <UiInlineAlert tone={UiTone.Warning} live>{notice}</UiInlineAlert>}
                 <UiInput
-                  label={t('dge.account.label')}
+                  label={t('dge.account.label')} placeholder={t('ph.workEmail')}
                   hint={t('dge.account.hint')}
                   dir="ltr"
                   autoComplete="username"

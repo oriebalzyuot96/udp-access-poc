@@ -639,7 +639,7 @@
     "tasks": "Business tasks",
     "tasksLead": "A role is a set of tasks, not a list of permissions.",
     "tasksError": "Choose at least one task.",
-    "needs": "needs {count} permissions",
+    "needs": "Permissions it needs: {count}",
     "result": {
       "_": "Resulting permissions ({count})",
       "lead": "Shared reads from other domains are marked. Removing a permission a task needs removes the task too."
@@ -668,7 +668,7 @@
       "everywhere": "Everywhere",
       "customer": "Customer roles act only on what the customer owns or is delegated for."
     },
-    "tasksLead2": "Adding a task adds every permission it needs.",
+    "tasksLead2": "Pick tasks by domain. Ticking a task adds every permission it needs (shown under it); ticking a domain picks all its tasks.",
     "perm": {
       "fromTasks": "From: {tasks}",
       "direct": "Direct: {reason}",
@@ -682,10 +682,12 @@
       "lead": "Only for integrations and reports, and always with a reason.",
       "permission": "Permission",
       "choose": "Choose a registered permission",
-      "pickError": "Choose a permission.",
+      "pickError": "Choose at least one permission.",
       "reason": "Reason",
       "reasonError": "Give the reason.",
-      "add": "Add permission"
+      "add": "Add permission",
+      "addCount": "Add {count} permissions",
+      "reasonPlaceholder": "For example: nightly export to the reporting system"
     },
     "remove": {
       "title": "Remove this permission?",
@@ -2526,5 +2528,41 @@
     "share": "{value} · {pct}%",
     "total": "Total {count}",
     "loading": "Loading"
+  },
+  "tree": {
+    "search": "Search by name or key",
+    "clearSearch": "Clear search",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "selectAll": "Select all",
+    "clear": "Clear selection",
+    "noMatch": "Nothing matches your search.",
+    "selected": "{count} of {total} selected",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "ph": {
+    "approvalComment": "Explain your decision for the person who submitted it",
+    "interimJustification": "Why this person needs the role until Saviynt takes over",
+    "policyValue": "For example: 30",
+    "policyNameEn": "For example: Vets sign in their own region only",
+    "policyNameAr": "مثال: يوقّع الأطباء البيطريون في منطقتهم فقط",
+    "policyMessageEn": "For example: Only vets of this region can sign this record.",
+    "policyMessageAr": "مثال: يوقّع هذا السجل الأطباء البيطريون في هذه المنطقة فقط.",
+    "testDescription": "For example: a vet from another region is refused",
+    "attributeValue": "Value to test",
+    "roleNameEn": "For example: Vaccination Officer",
+    "roleNameAr": "مثال: موظف التطعيمات",
+    "roleDescriptionEn": "What this role is for, in one or two sentences",
+    "roleDescriptionAr": "لِمَ هذا الدور، في جملة أو جملتين",
+    "apiPath": "/api/...",
+    "apiBody": "{ \"key\": \"value\" }",
+    "workEmail": "name@adafsa.gov.ae",
+    "identifier": "Username, e-mail or mobile",
+    "uaePassIdentify": "784-XXXX-XXXXXXX-X",
+    "password": "Your password",
+    "newPassword": "At least 8 characters",
+    "confirmPassword": "Type the new password again",
+    "otp": "6-digit code"
   }
 }
