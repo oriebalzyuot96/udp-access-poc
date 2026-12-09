@@ -8,14 +8,17 @@ import type { Domain } from '../enums/domain.enum';
 import type { AccountStatus } from '../enums/account-status.enum';
 import type { AdminRole } from '../../authz/enums/admin-role.enum';
 import type { UserTypeEnum } from '../../authz/enums/user-type.enum';
+import type { ExternalAccountType } from '../../authz/enums/external-account-type.enum';
 import type { UserPagePermission } from '../../authz/interfaces/user-page-permission.interface';
 
 export interface Person {
   id: string;
   name: LocalText;
   population: UserPopulation;
-  /** Internal (staff), External (UAE PASS) or a legacy local account. */
+  /** Internal (staff) or External (the public). */
   userTypeId: UserTypeEnum;
+  /** External users only: UAE PASS or an old application account. */
+  externalTypeId?: ExternalAccountType;
   provider: IdentityProvider;
   assurance: Assurance;
   title: LocalText;
