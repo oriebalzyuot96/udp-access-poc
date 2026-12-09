@@ -5,6 +5,7 @@ export enum ReasonCode {
   PolicyUnavailable = 'policy_unavailable',
   ChannelNotAllowed = 'channel_not_allowed',
   EstablishmentNotDelegated = 'establishment_not_delegated',
+  LicenceInvalid = 'licence_invalid',
   MissingPermission = 'missing_permission',
   OutOfScope = 'out_of_scope',
   NotOwner = 'not_owner',

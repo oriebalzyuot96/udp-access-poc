@@ -1,3 +1,4 @@
+import { licenceValid } from '../../data/utils/licence-label.util';
 import { DecisionStep } from '../../data/enums/decision-step.enum';
 import { Exposure } from '../../data/enums/exposure.enum';
 import { OwnerKind } from '../../data/enums/owner-kind.enum';
@@ -63,7 +64,11 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   else {
     const delegation = sel.activeDelegation(person.id, actingFor);
     delegatedRoleId = delegation?.roleId ?? null;
-    if (delegation) push(DecisionStep.ActingFor, StepResult.Pass, null, [delegation.id, actingFor]);
+    const est = sel.findEstablishment(actingFor);
+    // FR-EST-05 / FR-CID-03: an expired or cancelled licence leaves the establishment read-only.
+    const licenceOk = !est || licenceValid(est, sel.today) || permission?.action.startsWith('read') === true;
+    if (delegation && !licenceOk) push(DecisionStep.ActingFor, StepResult.Fail, ReasonCode.LicenceInvalid, [actingFor, est ? `licence:${est.licenceStatus}` : '']);
+    else if (delegation) push(DecisionStep.ActingFor, StepResult.Pass, null, [delegation.id, actingFor]);
     else push(DecisionStep.ActingFor, StepResult.Fail, ReasonCode.EstablishmentNotDelegated, [actingFor]);
   }
 

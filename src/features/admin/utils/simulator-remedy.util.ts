@@ -28,6 +28,8 @@ export function simulatorRemedy(step: StepTrace, deps: SimulatorRemedyDeps): str
       const est = step.evidence[0] ? sel.findEstablishment(step.evidence[0]) : undefined;
       return t('simulator.remedy.delegation', { establishment: est ? local(est.name) : (step.evidence[0] ?? '') });
     }
+    case ReasonCode.LicenceInvalid:
+      return t('simulator.remedy.licence');
     case ReasonCode.MissingPermission:
       return step.evidence.length ? t('simulator.remedy.role', { roles: roleNames(step.evidence) }) : t('simulator.remedy.noRole');
     case ReasonCode.OutOfScope:

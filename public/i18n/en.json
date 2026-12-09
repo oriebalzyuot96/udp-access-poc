@@ -1343,7 +1343,8 @@
       "owner": "Act for the establishment that owns the record, or ask its owner.",
       "policy": "The record must meet the policy \"{policy}\".",
       "conflict": "Another holder of the role must act on this record.",
-      "masked": "A role with these field permissions would reveal them: {fields}."
+      "masked": "A role with these field permissions would reveal them: {fields}.",
+      "licence": "Renew the establishment’s licence at the register; until then only read actions are allowed."
     },
     "task": {
       "request": "Task check",
@@ -1404,7 +1405,8 @@
     "not_owner": "You can only see records that you or your establishment own.",
     "policy_failed": "The record is not in a state that allows this yet.",
     "sod_violation": "You recorded this item, so someone else must approve it.",
-    "field_masked": "Some details are hidden from you."
+    "field_masked": "Some details are hidden from you.",
+    "licence_invalid": "Licence not valid"
   },
   "domain": {
     "ah": "Animal health",
@@ -2079,7 +2081,8 @@
       "scope": "Your role does not cover the area of this record.",
       "scopeNamed": "Your role \"{role}\" covers other areas; this record is outside them. Ask a colleague who covers its area.",
       "owner": "This record is not yours or your establishment's.",
-      "masked": "Some details are hidden because your roles do not include them."
+      "masked": "Some details are hidden because your roles do not include them.",
+      "licence": "The establishment’s licence is not valid; only reading is allowed until it is renewed."
     },
     "customer": {
       "token": "Your session has ended. Sign in again with UAE PASS.",
@@ -2089,7 +2092,8 @@
       "role": "Your account cannot use this service. Contact ADAFSA customer service for help.",
       "scope": "This service is not available for this record. Contact ADAFSA customer service for help.",
       "owner": "We could not find this record.",
-      "masked": "Some details are hidden."
+      "masked": "Some details are hidden.",
+      "licence": "Your establishment’s licence has expired or been cancelled. You can still view its records; renew the licence to submit again."
     },
     "unavailable": "This is temporarily unavailable. Please try again in a few minutes.",
     "policy": "This cannot be done on this record in its current state.",
@@ -2271,7 +2275,8 @@
       "notOwner": "Not the owner",
       "policyFailed": "Record state does not allow it",
       "sod": "Separation of duties",
-      "fieldMasked": "Protected fields hidden"
+      "fieldMasked": "Protected fields hidden",
+      "licence": "Licence not valid"
     },
     "audit": {
       "note": "Read from the Audit Trail Service, limited to your domains. Entries cannot be changed or deleted.",
@@ -2801,5 +2806,10 @@
       "title": "From the Delegation service",
       "lead": "Read-only here: these come from the Delegation service and are changed there."
     }
+  },
+  "licence": {
+    "valid": "Licence valid until {date}",
+    "expired": "Licence expired {date}: read-only",
+    "cancelled": "Licence cancelled: read-only"
   }
 }

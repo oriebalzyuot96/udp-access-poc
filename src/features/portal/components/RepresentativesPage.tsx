@@ -5,6 +5,7 @@ import { DelegationStatus } from '../../../core/data/enums/delegation-status.enu
 import { StoreAction } from '../../../core/data/enums/store-action.enum';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import { Assurance } from '../../../core/data/enums/assurance.enum';
+import { licenceValid } from '../../../core/data/utils/licence-label.util';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
@@ -38,7 +39,8 @@ export function RepresentativesPage() {
 
   const est = actingFor ? sel.findEstablishment(actingFor) : undefined;
   const mine = person && actingFor ? sel.activeDelegation(person.id, actingFor) : undefined;
-  const mayGrant = mine?.roleId === SIGNATORY_ROLE || grants.some((g) => g.personId === person?.id && g.role === RepresentativeRole.Administrator);
+  const licenceOk = est ? licenceValid(est, sel.today) : false;
+  const mayGrant = licenceOk && (mine?.roleId === SIGNATORY_ROLE || grants.some((g) => g.personId === person?.id && g.role === RepresentativeRole.Administrator));
   const title = t('reps.title');
 
   if (!person || !est || !mine) {
@@ -93,7 +95,7 @@ export function RepresentativesPage() {
           </div>
         </UiSection>
       ) : (
-        <UiInlineAlert icon={IconName.Lock}>{t('reps.notOwner')}</UiInlineAlert>
+        <UiInlineAlert icon={IconName.Lock}>{t(licenceOk ? 'reps.notOwner' : 'msg.customer.licence')}</UiInlineAlert>
       )}
 
       <UiSection title={t('reps.granted.title')} icon={IconName.Users}>

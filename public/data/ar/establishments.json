@@ -1,6 +1,30 @@
 [
-  { "id": "est-01", "name": "مزرعة العين للتمور ذ.م.م", "licence": "CN-4412087" },
-  { "id": "est-02", "name": "الخليج الطازج للتجارة", "licence": "CN-3390154" },
-  { "id": "est-03", "name": "مشتل ليوا للنخيل", "licence": "CN-5120339" },
-  { "id": "est-04", "name": "مزرعة الظفرة للدواجن", "licence": "CN-2877401" }
+  {
+    "id": "est-01",
+    "name": "مزرعة العين للتمور ذ.م.م",
+    "licence": "CN-4412087",
+    "licenceStatus": "valid",
+    "licenceValidUntil": "2027-06-30"
+  },
+  {
+    "id": "est-02",
+    "name": "الخليج الطازج للتجارة",
+    "licence": "CN-3390154",
+    "licenceStatus": "valid",
+    "licenceValidUntil": "2027-06-30"
+  },
+  {
+    "id": "est-03",
+    "name": "مشتل ليوا للنخيل",
+    "licence": "CN-5120339",
+    "licenceStatus": "valid",
+    "licenceValidUntil": "2027-06-30"
+  },
+  {
+    "id": "est-04",
+    "name": "مزرعة الظفرة للدواجن",
+    "licence": "CN-2877401",
+    "licenceStatus": "expired",
+    "licenceValidUntil": "2026-11-30"
+  }
 ]

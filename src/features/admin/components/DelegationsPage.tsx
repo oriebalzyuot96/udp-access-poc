@@ -5,6 +5,7 @@ import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { DelegationStatus } from '../../../core/data/enums/delegation-status.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { licenceKey, licenceValid } from '../../../core/data/utils/licence-label.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { DataTable } from '../../layout/components/DataTable';
@@ -86,7 +87,7 @@ export function DelegationsPage() {
             header: t('delegations.establishment'),
             cell: (d) => {
               const est = sel.findEstablishment(d.establishmentId);
-              return est ? <>{local(est.name)} <UiTag>{est.licence}</UiTag></> : d.establishmentId;
+              return est ? <>{local(est.name)} <UiTag>{est.licence}</UiTag> <UiBadge tone={licenceValid(est, sel.today) ? UiTone.Success : UiTone.Warning}>{t(licenceKey(est, sel.today), { date: formatDate(est.licenceValidUntil) })}</UiBadge></> : d.establishmentId;
             },
           },
           { id: 'person', primary: true, header: t('delegations.person'), cell: (d) => personName(d.personId) },

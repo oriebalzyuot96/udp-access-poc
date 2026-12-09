@@ -35,6 +35,7 @@ export const REPORT_REASON_LABEL: Record<ReasonCode, TranslationKey> = {
   [ReasonCode.PolicyUnavailable]: 'reports.reason.unavailable',
   [ReasonCode.ChannelNotAllowed]: 'reports.reason.channel',
   [ReasonCode.EstablishmentNotDelegated]: 'reports.reason.notDelegated',
+  [ReasonCode.LicenceInvalid]: 'reports.reason.licence',
   [ReasonCode.MissingPermission]: 'reports.reason.missingPermission',
   [ReasonCode.OutOfScope]: 'reports.reason.outOfScope',
   [ReasonCode.NotOwner]: 'reports.reason.notOwner',

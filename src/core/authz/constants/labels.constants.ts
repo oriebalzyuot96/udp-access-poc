@@ -34,6 +34,7 @@ export const REASON_MESSAGE: Record<ReasonCode, TranslationKey> = {
   [ReasonCode.PolicyUnavailable]: 'reason.policy_unavailable',
   [ReasonCode.ChannelNotAllowed]: 'reason.channel_not_allowed',
   [ReasonCode.EstablishmentNotDelegated]: 'reason.establishment_not_delegated',
+  [ReasonCode.LicenceInvalid]: 'reason.licence_invalid',
   [ReasonCode.MissingPermission]: 'reason.missing_permission',
   [ReasonCode.OutOfScope]: 'reason.out_of_scope',
   [ReasonCode.NotOwner]: 'reason.not_owner',

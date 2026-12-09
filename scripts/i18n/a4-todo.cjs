@@ -159,4 +159,12 @@ module.exports = [
 ['myData.onBehalf.who','Done by','نفّذه'],
 ['myData.onBehalf.what','Action','الإجراء'],
 ['audit.correlation','Correlation id','معرّف الترابط'],
+['reason.licence_invalid','Licence not valid','الترخيص غير ساري'],
+['msg.staff.licence','The establishment’s licence is not valid; only reading is allowed until it is renewed.','ترخيص المنشأة غير ساري، ولا يُسمح إلا بالقراءة حتى يُجدَّد.'],
+['msg.customer.licence','Your establishment’s licence has expired or been cancelled. You can still view its records; renew the licence to submit again.','انتهى ترخيص منشأتك أو أُلغي. يمكنك عرض سجلاتها، وجدّد الترخيص لتقدّم من جديد.'],
+['reports.reason.licence','Licence not valid','الترخيص غير ساري'],
+['simulator.remedy.licence','Renew the establishment’s licence at the register; until then only read actions are allowed.','جدّد ترخيص المنشأة في السجل، وحتى ذلك الحين لا يُسمح إلا بالقراءة.'],
+['licence.valid','Licence valid until {date}','الترخيص ساري حتى {date}'],
+['licence.expired','Licence expired {date}: read-only','انتهى الترخيص {date}: قراءة فقط'],
+['licence.cancelled','Licence cancelled: read-only','أُلغي الترخيص: قراءة فقط'],
 ];

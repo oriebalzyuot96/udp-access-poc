@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { licenceValid } from '../../../core/data/utils/licence-label.util';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { StoreAction } from '../../../core/data/enums/store-action.enum';
 import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
@@ -60,6 +61,9 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
     const blocked = PROMPT[status.standing][action];
     if (blocked) return setPrompt(blocked);
     if (action === PortalAction.Submit) {
+      // FR-EST-05 / FR-CID-03: a request for an establishment whose licence is no longer valid is refused; reading stays.
+      const est = actingFor ? sel.findEstablishment(actingFor) : undefined;
+      if (est && !licenceValid(est, sel.today)) return notify(t('msg.customer.licence'), UiTone.Danger);
       audit();
       return notify(t('portal.sample.submitted'), UiTone.Success);
     }

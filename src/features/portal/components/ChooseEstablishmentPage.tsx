@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { licenceKey } from '../../../core/data/utils/licence-label.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { AREA_HOME } from '../../../core/routes/constants/routes.constants';
 import { RouteArea } from '../../../core/routes/enums/route-area.enum';
@@ -20,7 +22,8 @@ const INDIVIDUAL = 'individual';
  * be changed later from the top bar without signing in again.
  */
 export function ChooseEstablishmentPage() {
-  const { t, local } = useI18n();
+  const { t, local, formatDate } = useI18n();
+  const { sel } = useAccessStore();
   const { person, actingFor, setActingFor } = useSession();
   const { notify } = useToast();
   const navigate = useNavigate();
@@ -57,7 +60,7 @@ export function ChooseEstablishmentPage() {
               ...linked.map((l) => ({
                 value: l.establishment.id,
                 label: local(l.establishment.name),
-                hint: t('establishment.roleIn', { role: local(l.delegation.capacity), licence: l.establishment.licence }),
+                hint: `${t('establishment.roleIn', { role: local(l.delegation.capacity), licence: l.establishment.licence })} · ${t(licenceKey(l.establishment, sel.today), { date: formatDate(l.establishment.licenceValidUntil) })}`,
                 art: <UiIcon name={IconName.Building} />,
               })),
             ]}

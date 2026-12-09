@@ -189,6 +189,7 @@ function deniedAs(reason: ReasonCode | null): { status: HttpStatus; code: ApiErr
     case ReasonCode.NotOwner:
       return { status: HttpStatus.NotFound, code: ApiErrorCode.NotFound };
     case ReasonCode.EstablishmentNotDelegated:
+    case ReasonCode.LicenceInvalid:
       return { status: HttpStatus.Forbidden, code: ApiErrorCode.DelegationInvalid };
     default:
       return { status: HttpStatus.Forbidden, code: ApiErrorCode.Forbidden };
