@@ -5,7 +5,7 @@ import { LEGACY_ACCOUNTS, RESET_OTP } from '../../../core/http/constants/mock-di
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiButton, UiButtonType, UiButtonVariant, UiIcon, UiInlineAlert, UiInput, UiInputType, UiTone } from '../../../shared/ui';
+import { IconName, UiButton, UiButtonType, UiButtonVariant, UiIcon, UiInlineAlert, UiInput, UiInputType, UiPasswordField, UiTone } from '../../../shared/ui';
 import { AccountStep } from '../enums/account-step.enum';
 import { FlowLook } from '../enums/flow-look.enum';
 import { useCompleteSignIn } from '../hooks/use-complete-sign-in.hook';
@@ -97,7 +97,7 @@ export function LocalAccountPage() {
               </div>
               {errors.form && <UiInlineAlert tone={UiTone.Danger} live>{errors.form}</UiInlineAlert>}
               <UiInput label={t('account.email')} type={UiInputType.Email} inputMode="email" autoComplete="username" dir="ltr" value={email} onChange={setEmail} error={errors.email} autoFocus />
-              <UiInput label={t('account.password')} type={UiInputType.Password} autoComplete="current-password" dir="ltr" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} />
+              <UiPasswordField label={t('account.password')} autoComplete="current-password" value={password} onChange={setPassword} error={errors.password} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
               <UiButton fullWidth type={UiButtonType.Submit} disabled={busy}>{busy ? t('account.checking') : t('account.submit')}</UiButton>
               <UiInlineAlert>{t('account.newUser')}</UiInlineAlert>
               <UaePassButton to={RoutePath.UaePass} />
@@ -112,7 +112,7 @@ export function LocalAccountPage() {
               </div>
               {errors.form && <UiInlineAlert tone={UiTone.Danger} live>{errors.form}</UiInlineAlert>}
               <UiInput label={t('account.reset.code')} hint={t('account.reset.codeHint', { code: RESET_OTP })} inputMode="numeric" autoComplete="one-time-code" dir="ltr" maxLength={6} value={code} onChange={setCode} error={errors.code} autoFocus />
-              <UiInput label={t('account.reset.newPassword')} hint={t('account.reset.passwordHint')} type={UiInputType.Password} autoComplete="new-password" dir="ltr" value={newPassword} onChange={setNewPassword} error={errors.newPassword} revealLabel={reveal} />
+              <UiPasswordField label={t('account.reset.newPassword')} hint={t('account.reset.passwordHint')} autoComplete="new-password" value={newPassword} onChange={setNewPassword} error={errors.newPassword} revealLabel={reveal} capsLockLabel={t('account.capsLock')} />
               <UiButton fullWidth type={UiButtonType.Submit} disabled={busy}>{t('account.reset.submit')}</UiButton>
               <UiButton fullWidth variant={UiButtonVariant.Ghost} onClick={() => setStep(AccountStep.SignIn)}>{t('account.reset.back')}</UiButton>
             </form>

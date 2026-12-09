@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { UiIcon } from '../../ui-icon/components/UiIcon';
+import { UiCheckbox } from '../../ui-checkbox/components/UiCheckbox';
 import { UiButton } from '../../ui-button/components/UiButton';
 import { UiButtonVariant } from '../../ui-button/enums/ui-button-variant.enum';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
@@ -45,11 +46,7 @@ export function UiColumnPicker<T>({ label, hint, columns, hidden, onToggle }: Ui
               const locked = index === 0 || c.primary === true;
               return (
                 <li key={c.id}>
-                  <label className="ui-columns__item">
-                    <input type="checkbox" checked={!hidden.has(c.id)} disabled={locked} onChange={() => onToggle(c.id)} />
-                    <span>{c.header}</span>
-                    {locked && <UiIcon name={IconName.Lock} className="ui-columns__lock" />}
-                  </label>
+                  <UiCheckbox label={c.header} checked={!hidden.has(c.id)} disabled={locked} onChange={() => onToggle(c.id)} end={locked ? <UiIcon name={IconName.Lock} /> : undefined} />
                 </li>
               );
             })}

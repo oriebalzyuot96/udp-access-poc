@@ -128,20 +128,6 @@
     @include text(13, 600);
     color: color(text-muted);
 
-    input {
-      min-block-size: size(tap);
-      padding-inline: space(3);
-      color: color(text);
-      font: inherit;
-      background: color(surface);
-      border: var(--border-width) solid color(border-strong);
-      border-radius: radius(md);
-
-      &:focus-visible {
-        outline: var(--focus-width) solid color(focus);
-        outline-offset: 1px;
-      }
-    }
   }
 
   &__status {
@@ -225,31 +211,6 @@
     @include stack(1);
   }
 
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: space(2);
-    min-block-size: size(tap);
-    padding-inline: space(2);
-    @include text(14);
-    border-radius: radius(sm);
-    cursor: pointer;
-
-    &:hover {
-      background: color(surface-2);
-    }
-
-    input {
-      inline-size: 1.1rem;
-      block-size: 1.1rem;
-      accent-color: color(primary);
-    }
-  }
-
-  &__lock {
-    margin-inline-start: auto;
-    color: color(text-muted);
-  }
 }
 
 .ui-cards {

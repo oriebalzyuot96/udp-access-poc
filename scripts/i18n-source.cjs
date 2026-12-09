@@ -184,6 +184,7 @@ const T = [
 ["account.password","Password","كلمة المرور"],
 ["account.showPassword","Show password","إظهار كلمة المرور"],
 ["account.hidePassword","Hide password","إخفاء كلمة المرور"],
+["account.capsLock","Caps Lock is on","مفتاح الأحرف الكبيرة (Caps Lock) مفعّل"],
 ["account.submit","Sign in","دخول"],
 ["account.checking","Checking…","جارٍ التحقق…"],
 ["account.newUser","New here? Accounts are no longer created with a password: sign in with UAE PASS.","جديد هنا؟ لم تعد الحسابات تُنشأ بكلمة مرور: ادخل عبر UAE PASS."],

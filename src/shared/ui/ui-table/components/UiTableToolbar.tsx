@@ -37,10 +37,10 @@ export function UiTableToolbar<T>(p: UiTableToolbarProps<T>) {
         <div id={panelId} className="ui-toolbar__panel">
           <div className="ui-toolbar__fields">
             {p.columns.map((c) => (
-              <label key={c.id} className="ui-toolbar__field">
-                <span>{c.header}</span>
-                <input type="search" value={p.columnText[c.id] ?? ''} placeholder={labels.byColumn} onChange={(e) => p.onColumnText(c.id, e.target.value)} />
-              </label>
+              <div key={c.id} className="ui-toolbar__field">
+                <span aria-hidden="true">{c.header}</span>
+                <UiSearchField label={c.header} placeholder={labels.byColumn} clearLabel={labels.clearSearch} value={p.columnText[c.id] ?? ''} onChange={(v) => p.onColumnText(c.id, v)} />
+              </div>
             ))}
           </div>
           {p.valueFilters.map((f) => (

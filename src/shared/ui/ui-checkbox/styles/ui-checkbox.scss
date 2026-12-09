@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+.ui-checkbox {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: size(tap);
+  padding-inline: space(2);
+  @include text(14);
+  border-radius: radius(btn);
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background: color(surface-2);
+  }
+
+  &__input {
+    flex: none;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    margin: 0;
+    accent-color: color(primary);
+    cursor: inherit;
+  }
+
+  &__label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  &__end {
+    display: inline-flex;
+    color: color(text-muted);
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    color: color(text-muted);
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}

@@ -11,12 +11,9 @@ export interface UiInputProps {
   lang?: string;
   dir?: 'ltr' | 'rtl';
   required?: boolean;
-  /** Password fields get a show/hide button. */
   type?: UiInputType;
   autoComplete?: string;
   inputMode?: 'text' | 'email' | 'tel' | 'numeric';
-  /** Labels the password show/hide button; needed when type is Password. */
-  revealLabel?: { show: string; hide: string };
   autoFocus?: boolean;
   maxLength?: number;
 }

@@ -303,6 +303,7 @@
     "password": "Password",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
+    "capsLock": "Caps Lock is on",
     "submit": "Sign in",
     "checking": "Checking…",
     "newUser": "New here? Accounts are no longer created with a password: sign in with UAE PASS.",
