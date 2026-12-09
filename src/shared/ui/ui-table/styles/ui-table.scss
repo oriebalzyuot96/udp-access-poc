@@ -3,6 +3,8 @@
 .ui-table {
   position: relative;
   overflow-x: auto;
+  // Only sideways: rows sliding in (ui-rise) must never bring up a vertical scrollbar.
+  overflow-y: hidden;
   border: var(--border-width) solid color(border);
   border-radius: radius(lg);
   background: color(surface);
