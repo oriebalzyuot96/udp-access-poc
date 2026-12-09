@@ -32,10 +32,78 @@
     "simulator": "Access simulator",
     "delegations": "Delegations",
     "audit": "Audit",
+    "saviynt": "Saviynt",
     "portal": "My records",
     "waitingCount": "{count} waiting",
     "scenarios": "SRS flows",
     "api": "API console"
+  },
+  "saviynt": {
+    "title": "Saviynt connector",
+    "lead": "Staff role assignments come from DGE Saviynt, the system of record.",
+    "note": "Simulated: there is no real connection to Saviynt. Staff roles are requested, approved and reviewed in Saviynt; UDP only receives the result.",
+    "syncNow": "Sync now",
+    "reconcileNow": "Run reconciliation",
+    "synced": "Synced: no new changes in Saviynt",
+    "reconciled": "Reconciliation done: UDP matches Saviynt",
+    "stats": "Saviynt in numbers",
+    "stat": {
+      "live": "Domains live on Saviynt",
+      "assignments": "Assignments from Saviynt",
+      "birthright": "Birthright rules published",
+      "findings": "Differences last night"
+    },
+    "connector": "Connector",
+    "system": "System",
+    "method": "Method",
+    "direction": "Direction",
+    "directionValue": "Saviynt to the Authorization Service, one way",
+    "schedule": "Sync",
+    "scheduleValue": "Every {minutes} minutes",
+    "reconcile": "Reconciliation",
+    "reconcileValue": "Every night at {time}",
+    "lastSync": "Last sync",
+    "lastReconcile": "Last reconciliation",
+    "domains": "Domains",
+    "domainsLead": "Interim mode is switched on per domain only while Saviynt is not live for it.",
+    "mode": {
+      "saviynt": "Saviynt live",
+      "interim": "Interim"
+    },
+    "liveSince": "Live since {date}",
+    "cutover": "Cut-over to Saviynt on {date}",
+    "findings": "Differences found",
+    "findingsLead": "Every night UDP is compared with Saviynt, and Saviynt wins.",
+    "noFindings": "UDP matches Saviynt.",
+    "finding": {
+      "notInSaviynt": "Held in UDP, not in Saviynt",
+      "added": "In Saviynt, missing in UDP",
+      "endDateChanged": "End date changed in Saviynt"
+    },
+    "outcome": {
+      "suspended": "Suspended",
+      "added": "Added",
+      "updated": "Updated"
+    },
+    "birthright": "Birthright rules",
+    "birthrightLead": "Defined and approved here, then published to Saviynt, which applies them.",
+    "published": "Published {date}",
+    "waiting": "Waiting for a second approver",
+    "runs": "Recent runs",
+    "run": {
+      "at": "When",
+      "kind": "Run",
+      "received": "Received",
+      "changed": "Changed",
+      "result": "Result",
+      "ok": "Succeeded",
+      "failed": "Failed"
+    },
+    "kind": {
+      "sync": "Sync",
+      "reconcile": "Reconciliation",
+      "birthright": "Birthright publish"
+    }
   },
   "shell": {
     "skip": "Skip to main content",

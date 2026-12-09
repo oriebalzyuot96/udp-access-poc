@@ -18,6 +18,7 @@ export enum RoutePath {
   Role = '/admin/roles/:id',
   Simulator = '/admin/simulator',
   Delegations = '/admin/delegations',
+  Saviynt = '/admin/saviynt',
   Audit = '/admin/audit',
   Portal = '/portal',
   Scenarios = '/scenarios',

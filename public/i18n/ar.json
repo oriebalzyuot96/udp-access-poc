@@ -32,10 +32,78 @@
     "simulator": "محاكي الوصول",
     "delegations": "التفويضات",
     "audit": "سجل التدقيق",
+    "saviynt": "Saviynt",
     "portal": "سجلاتي",
     "waitingCount": "{count} بانتظار الإجراء",
     "scenarios": "تدفقات المتطلبات",
     "api": "وحدة تحكم الواجهات"
+  },
+  "saviynt": {
+    "title": "ربط Saviynt",
+    "lead": "إسنادات أدوار الموظفين تأتي من Saviynt التابع لدائرة التمكين الحكومي، وهو المرجع الرسمي.",
+    "note": "محاكاة: لا يوجد اتصال حقيقي بـ Saviynt. أدوار الموظفين تُطلب وتُعتمد وتُراجع في Saviynt، وUDP تستقبل النتيجة فقط.",
+    "syncNow": "مزامنة الآن",
+    "reconcileNow": "تشغيل المطابقة",
+    "synced": "تمت المزامنة: لا تغييرات جديدة في Saviynt",
+    "reconciled": "اكتملت المطابقة: UDP مطابقة لـ Saviynt",
+    "stats": "Saviynt بالأرقام",
+    "stat": {
+      "live": "نطاقات تعمل عبر Saviynt",
+      "assignments": "إسنادات من Saviynt",
+      "birthright": "قواعد استحقاق منشورة",
+      "findings": "فروقات الليلة الماضية"
+    },
+    "connector": "الربط",
+    "system": "النظام",
+    "method": "الطريقة",
+    "direction": "الاتجاه",
+    "directionValue": "من Saviynt إلى خدمة التفويض، باتجاه واحد",
+    "schedule": "المزامنة",
+    "scheduleValue": "كل {minutes} دقيقة",
+    "reconcile": "المطابقة",
+    "reconcileValue": "كل ليلة الساعة {time}",
+    "lastSync": "آخر مزامنة",
+    "lastReconcile": "آخر مطابقة",
+    "domains": "النطاقات",
+    "domainsLead": "الوضع المؤقت يُفعَّل لكل نطاق فقط إلى أن يعمل Saviynt له.",
+    "mode": {
+      "saviynt": "يعمل عبر Saviynt",
+      "interim": "مؤقت"
+    },
+    "liveSince": "يعمل منذ {date}",
+    "cutover": "الانتقال إلى Saviynt في {date}",
+    "findings": "الفروقات المكتشفة",
+    "findingsLead": "كل ليلة تُقارن UDP مع Saviynt، والمرجع هو Saviynt.",
+    "noFindings": "UDP مطابقة لـ Saviynt.",
+    "finding": {
+      "notInSaviynt": "موجود في UDP وغير موجود في Saviynt",
+      "added": "موجود في Saviynt وناقص في UDP",
+      "endDateChanged": "تاريخ الانتهاء تغيّر في Saviynt"
+    },
+    "outcome": {
+      "suspended": "موقوف",
+      "added": "أُضيف",
+      "updated": "حُدِّث"
+    },
+    "birthright": "قواعد الاستحقاق التلقائي",
+    "birthrightLead": "تُعرَّف وتُعتمد هنا، ثم تُنشر إلى Saviynt الذي يطبّقها.",
+    "published": "نُشرت {date}",
+    "waiting": "بانتظار مُعتمِد ثانٍ",
+    "runs": "آخر العمليات",
+    "run": {
+      "at": "متى",
+      "kind": "العملية",
+      "received": "المستلم",
+      "changed": "المتغيّر",
+      "result": "النتيجة",
+      "ok": "نجحت",
+      "failed": "فشلت"
+    },
+    "kind": {
+      "sync": "مزامنة",
+      "reconcile": "مطابقة",
+      "birthright": "نشر قواعد الاستحقاق"
+    }
   },
   "shell": {
     "skip": "الانتقال إلى المحتوى الرئيسي",

@@ -63,6 +63,12 @@ export const ROUTES: AppRoute[] = [
     nav: { label: 'nav.delegations', icon: IconName.Link },
   },
   {
+    path: RoutePath.Saviynt,
+    area: RouteArea.Admin,
+    page: page(() => import('../../../features/admin/components/SaviyntPage'), 'SaviyntPage'),
+    nav: { label: 'nav.saviynt', icon: IconName.Rotate },
+  },
+  {
     path: RoutePath.Audit,
     area: RouteArea.Admin,
     feature: 'audit',
