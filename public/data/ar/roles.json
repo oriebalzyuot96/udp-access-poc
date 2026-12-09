@@ -160,12 +160,24 @@
       "ah.manage-farm",
       "lic.submit-permit"
     ],
-    "extra": [],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
     "createdBy": "p-khalid",
     "summary": "كل متعامل مسجّل الدخول: مزارعه وتصاريحه.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "يرى المالك، أو المفوّض بالتوقيع عن المنشأة المالكة، رقم الهوية كاملًا في سجل مزرعته (FR-DP-05)، والخطوة 6 تحصره في السجلات التي يملكها."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "يرى المالك هاتف التواصل في سجل مزرعته (FR-DP-05)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]
@@ -181,12 +193,24 @@
       "ah.manage-farm",
       "lic.submit-permit"
     ],
-    "extra": [],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
     "createdBy": "p-khalid",
     "summary": "يتصرف عن المنشأة بصفته المفوَّض بالتوقيع.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "يرى المالك، أو المفوّض بالتوقيع عن المنشأة المالكة، رقم الهوية كاملًا في سجل مزرعته (FR-DP-05)، والخطوة 6 تحصره في السجلات التي يملكها."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "يرى المالك هاتف التواصل في سجل مزرعته (FR-DP-05)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]

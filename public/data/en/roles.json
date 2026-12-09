@@ -160,12 +160,24 @@
       "ah.manage-farm",
       "lic.submit-permit"
     ],
-    "extra": [],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
     "createdBy": "p-khalid",
     "summary": "Every signed-in customer: their own farms and permits.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "The owner, or the signatory acting for the owning establishment, sees the full Emirates ID on their own farm record (FR-DP-05); step 6 keeps it to records they own."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "The owner sees the contact phone on their own farm record (FR-DP-05)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]
@@ -181,12 +193,24 @@
       "ah.manage-farm",
       "lic.submit-permit"
     ],
-    "extra": [],
+    "extra": [
+      "ah:farm:read-owner-id",
+      "ah:farm:read-contact"
+    ],
     "createdBy": "p-khalid",
     "summary": "Acts for an establishment as its signatory.",
     "scopeTypes": [],
     "owner": "p-noura",
-    "reasons": [],
+    "reasons": [
+      {
+        "permission": "ah:farm:read-owner-id",
+        "note": "The owner, or the signatory acting for the owning establishment, sees the full Emirates ID on their own farm record (FR-DP-05); step 6 keeps it to records they own."
+      },
+      {
+        "permission": "ah:farm:read-contact",
+        "note": "The owner sees the contact phone on their own farm record (FR-DP-05)."
+      }
+    ],
     "policies": [
       "OWN-01"
     ]

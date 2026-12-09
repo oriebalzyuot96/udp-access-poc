@@ -59,12 +59,6 @@
   font-style: italic;
 }
 
-// The sample services table: the help icon sits right after the service name.
-.portal-services__name {
-  display: inline-flex;
-  align-items: center;
-  gap: space(1);
-}
 
 .portal-prompt {
   @include stack(3);

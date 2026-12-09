@@ -29,7 +29,7 @@ export function PortalRecords({ items, caption }: { items: Row[]; caption: strin
             {masked.has(f.name) ? (
               <span className="masked"><UiIcon name={IconName.EyeOff} />{t('portal.hidden')}</span>
             ) : (
-              <span dir="ltr">{maskEmiratesIdsIn(record.fields[f.name] ?? '—')}</span>
+              <bdi dir="ltr">{maskEmiratesIdsIn(record.fields[f.name] ?? '—')}</bdi>
             )}
           </li>
         ))}

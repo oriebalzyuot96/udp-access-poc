@@ -3,44 +3,41 @@ import { userPermissions } from '../../../core/authz/services/permission.service
 import { canSeePage } from '../../../core/authz/utils/page-access.util';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
 import { RouteArea } from '../../../core/routes/enums/route-area.enum';
-import { APPROVAL_KIND_LABEL, DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
+import { APPROVAL_KIND_LABEL, DOMAIN_LABEL, SENSITIVITY_LABEL, SENSITIVITY_TONE } from '../../../core/authz/constants/labels.constants';
 import { ApprovalStatus } from '../../../core/data/enums/approval-status.enum';
 import type { Domain } from '../../../core/data/enums/domain.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
 import { ROUTES, routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { Page, PageGrid } from '../../layout/components/Page';
+import { Link } from 'react-router';
+import { Page } from '../../layout/components/Page';
 import {
   IconName,
   UiButton,
   UiButtonVariant,
-  UiCard,
-  UiCardElement,
-  UiCardVariant,
   UiEmptyState,
   UiInlineAlert,
   UiRowList,
   UiSection,
   UiStatGrid,
+  UiTable,
   UiTag,
   UiBadge,
   UiTone,
-  type UiRow,
 } from '../../../shared/ui';
 import { SaviyntFindingKind } from '../enums/saviynt-finding-kind.enum';
 import { useHomeRegistrationAlerts } from '../hooks/use-home-registration-alerts.hook';
 import { useSaviynt } from '../hooks/use-saviynt.hook';
 import { personIsExpiring } from '../utils/person-is-expiring.util';
-import { HomeDashboard } from './HomeDashboard';
+import type { Approval } from '../../../core/data/interfaces/approval.interface';
+import { AidLabel } from '../../layout/components/AidLabel';
+import { AidKind } from '../../layout/enums/aid-kind.enum';
 
-const START_CARDS: { to: RoutePath; icon: IconName; title: TranslationKey; text: TranslationKey }[] = [
-  { to: RoutePath.RoleNew, icon: IconName.Layers, title: 'home.card.role', text: 'home.card.role.text' },
-  { to: RoutePath.Simulator, icon: IconName.Flask, title: 'home.card.simulator', text: 'home.card.simulator.text' },
-  { to: RoutePath.Services, icon: IconName.Grid, title: 'home.card.services', text: 'home.card.services.text' },
-];
+import '../styles/home.scss';
+
+const DAY_MS = 86_400_000;
 
 /** How many items of the queue the home page shows. */
 const QUEUE_TOP = 5;
@@ -50,7 +47,7 @@ const QUEUE_TOP = 5;
  * domains, and items the person submitted never count as waiting for them (maker-checker).
  */
 export function HomePage() {
-  const { t, local, formatDate } = useI18n();
+  const { t, local } = useI18n();
   const { person } = useSession();
   const { approvals, data, sel } = useAccessStore();
   const { domains, role } = useAdminScope();
@@ -75,15 +72,8 @@ export function HomePage() {
   });
 
   const name = (id: string): string => local(sel.findPerson(id)?.name ?? { en: id, ar: id });
-  const queue: UiRow[] = [
-    ...forMe.map((a) => ({
-      id: a.id,
-      title: local(a.title),
-      to: routeTo(RoutePath.Approval, { id: a.id }),
-      meta: `${t(APPROVAL_KIND_LABEL[a.kind])} · ${t('approvals.by', { name: name(a.submittedBy) })} · ${formatDate(a.submittedAt)}`,
-      end: <UiTag>{a.id}</UiTag>,
-    })),
-  ];
+  const daysWaiting = (a: Approval): number => Math.max(0, Math.floor((Date.parse(sel.today) - Date.parse(a.submittedAt)) / DAY_MS));
+  const queue = forMe;
   const canInbox = canSeePage(RoutePath.Approvals, person);
 
   return (
@@ -98,7 +88,6 @@ export function HomePage() {
           { id: 'expiring', value: expiring.length, label: t('home.stat.expiring') },
         ]}
       />
-      <HomeDashboard />
       {domains !== null && <p className="u-muted">{t('home.scopeNote', { domains: domains.map((d) => t(DOMAIN_LABEL[d])).join(t('common.listSeparator')) })}</p>}
 
       <UiSection
@@ -110,6 +99,7 @@ export function HomePage() {
         defaultOpen={false}
         toggleLabel={(open) => t(open ? 'common.hide' : 'common.show')}
       >
+        <AidLabel kind={AidKind.Reviewer} />
         <UiRowList rows={myPages.map((p) => ({ id: p.path, icon: p.icon, title: t(p.label), to: p.path, end: <span className="u-cluster">{p.actions.map((a) => <UiTag key={a}>{t(ACTION_LABEL[a])}</UiTag>)}</span> }))} />
       </UiSection>
 
@@ -119,19 +109,24 @@ export function HomePage() {
         lead={queue.length > QUEUE_TOP ? t('home.queueTop', { shown: QUEUE_TOP, count: queue.length }) : undefined}
         actions={canInbox ? <UiButton to={RoutePath.Approvals} variant={UiButtonVariant.Secondary} icon={IconName.Inbox}>{t('home.openInbox')}</UiButton> : undefined}
       >
-        {queue.length === 0 ? <UiEmptyState text={t('home.nothingWaiting')} /> : <UiRowList rows={queue.slice(0, QUEUE_TOP)} />}
+        {queue.length === 0 ? (
+          <UiEmptyState text={t('home.nothingWaiting')} />
+        ) : (
+          // B-02: Type, Item, Submitted by, Risk, Waiting; each item opens its approval.
+          <UiTable<Approval>
+            caption={t('home.waitingForYou')}
+            rows={queue.slice(0, QUEUE_TOP)}
+            rowKey={(a) => a.id}
+            columns={[
+              { id: 'kind', header: t('approvals.col.kind'), cell: (a) => t(APPROVAL_KIND_LABEL[a.kind]) },
+              { id: 'item', header: t('approvals.col.item'), rowHeader: true, primary: true, cell: (a) => <Link className="home-queue__link" to={routeTo(RoutePath.Approval, { id: a.id })}>{local(a.title)}</Link> },
+              { id: 'by', header: t('home.col.submittedBy'), cell: (a) => name(a.submittedBy) },
+              { id: 'risk', header: t('approvals.col.risk'), cell: (a) => <UiBadge tone={SENSITIVITY_TONE[a.risk]}>{t(SENSITIVITY_LABEL[a.risk])}</UiBadge> },
+              { id: 'waiting', header: t('approvals.col.waiting'), cell: (a) => t('approvals.days', { count: daysWaiting(a) }) },
+            ]}
+          />
+        )}
         {submittedByMe > 0 && <UiInlineAlert>{t('home.yourSubmissions', { count: submittedByMe })}</UiInlineAlert>}
-      </UiSection>
-
-      <UiSection title={t('home.start')} icon={IconName.ArrowEnd}>
-        <PageGrid>
-          {START_CARDS.filter((card) => canSeePage(card.to, person)).map((card) => (
-            <UiCard key={card.to} as={UiCardElement.Li} variant={UiCardVariant.Interactive}>
-              <p className="u-muted">{t(card.text)}</p>
-              <UiButton to={card.to} icon={card.icon} variant={UiButtonVariant.Secondary}>{t(card.title)}</UiButton>
-            </UiCard>
-          ))}
-        </PageGrid>
       </UiSection>
 
       <UiInlineAlert icon={IconName.Info}>{t('home.saviyntNote')}</UiInlineAlert>
