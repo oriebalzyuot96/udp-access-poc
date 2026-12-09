@@ -80,14 +80,19 @@
 
   &__actions {
     // Two buttons of the same width and height, side by side, one under the other on a narrow screen.
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    // The text column centres its children at their own width; the buttons need the whole column to sit side by side.
+    align-self: stretch;
+    inline-size: 100%;
+    display: flex;
+    flex-wrap: wrap;
     gap: space(3);
     margin-block-start: space(2);
 
     .uae-btn,
     .ui-btn {
-      inline-size: 100%;
+      flex: 1 1 14rem;
+      inline-size: auto;
+      padding-inline: space(5);
       min-block-size: 3.5rem;
       justify-content: center;
       border-radius: 14px;
@@ -100,7 +105,8 @@
       background: transparent;
       border: 1.5px solid rgba(255, 255, 255, 0.7);
 
-      &:hover,
+      // As specific as the shared hover rule (which also has the :not() parts), so this one wins on the band.
+      &:hover:not(:disabled):not([aria-disabled='true']),
       &:focus-visible,
       &:active {
         color: #ffffff;
