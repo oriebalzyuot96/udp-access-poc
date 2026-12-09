@@ -6,6 +6,7 @@ import { ApprovalEventKind } from '../enums/approval-event-kind.enum';
 import { ApprovalKind } from '../enums/approval-kind.enum';
 import { ApprovalStatus } from '../enums/approval-status.enum';
 import { AuditKind } from '../enums/audit-kind.enum';
+import { AUDIT_SAMPLE } from '../constants/audit-sample.constants';
 import { RoleStatus } from '../enums/role-status.enum';
 import { loadAppData } from '../services/access-data.service';
 import type { AccessData } from '../interfaces/access-data.interface';
@@ -70,7 +71,7 @@ function closeItem(state: State, approval: Approval, status: ApprovalStatus, eve
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case StoreAction.Load:
-      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: [], suspensions: [] };
+      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: AUDIT_SAMPLE, suspensions: [] };
     case StoreAction.SaveRoleDraft: {
       const existing = state.roles.find((r) => r.id === action.role.id);
       // Only a draft can change; a published role changes through a new version, an item in approval is withdrawn first.

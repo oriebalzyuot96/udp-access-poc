@@ -1461,7 +1461,16 @@
     "kind": "الحدث",
     "actor": "من",
     "subject": "على",
-    "detail": "التفاصيل"
+    "detail": "التفاصيل",
+    "mode": {
+      "_": "بصفة",
+      "self": "بنفسه",
+      "actingFor": "عن منشأة",
+      "assisted": "خدمة مساعدة",
+      "emergency": "وصول طارئ"
+    },
+    "actedFor": "نيابةً عن",
+    "roleUsed": "الدور المستخدم"
   },
   "portal": {
     "title": "أهلًا، {name}",

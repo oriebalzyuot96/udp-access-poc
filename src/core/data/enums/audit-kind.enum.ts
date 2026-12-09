@@ -16,5 +16,7 @@ export enum AuditKind {
   ApprovalChangesRequested = 'Approval.ChangesRequested',
   ApprovalWithdrawn = 'Approval.Withdrawn',
   AccessSuspended = 'Access.Suspended',
+  PortalAction = 'Portal.Action',
+  EmergencyAccess = 'Emergency.Access',
   AccessRestored = 'Access.Restored',
 }

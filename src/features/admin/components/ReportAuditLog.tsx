@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
 import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
+import { AuditMode } from '../../../core/data/enums/audit-mode.enum';
+import { AUDIT_MODE_LABEL } from '../constants/audit-mode-label.constants';
 import type { AuditEvent } from '../../../core/data/interfaces/audit-event.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
@@ -11,7 +13,8 @@ import { IconName, UiDropdown, UiEmptyState, UiInlineAlert, UiTag } from '../../
 import { DataTable } from '../../layout/components/DataTable';
 
 /**
- * The audit log (AS-AUD-07, AS-RPT-02): this session's events, filtered to the reader's domains. Read-only:
+ * The audit log (AS-AUD-07, AS-RPT-02). Acting for an establishment, assisted service and emergency access show both
+ * the person who acted and the party acted for, with the role used (AS-AUD-05, FR-EST-07): this session's events, filtered to the reader's domains. Read-only:
  * nothing here can change or delete an entry.
  */
 export function ReportAuditLog({ canExport }: { canExport: boolean }) {
@@ -55,6 +58,24 @@ export function ReportAuditLog({ canExport }: { canExport: boolean }) {
               cell: (e) => {
                 const role = sel.findRole(e.subject);
                 return role ? <Link to={routeTo(RoutePath.Role, { id: role.id })}>{local(role.name)}</Link> : <UiTag>{e.subject}</UiTag>;
+              },
+            },
+            { id: 'mode', header: t('audit.mode'), cell: (e) => t(AUDIT_MODE_LABEL[e.mode ?? AuditMode.Self]) },
+            {
+              id: 'actedFor', header: t('audit.actedFor'),
+              cell: (e) => {
+                if (!e.actedFor) return '—';
+                const est = sel.findEstablishment(e.actedFor);
+                const p = sel.findPerson(e.actedFor);
+                return est ? local(est.name) : p ? <Link to={routeTo(RoutePath.Person, { id: p.id })}>{local(p.name)}</Link> : <UiTag>{e.actedFor}</UiTag>;
+              },
+            },
+            {
+              id: 'roleUsed', header: t('audit.roleUsed'),
+              cell: (e) => {
+                if (!e.roleUsed) return '—';
+                const role = sel.findRole(e.roleUsed);
+                return role ? <Link to={routeTo(RoutePath.Role, { id: role.id })}>{local(role.name)}</Link> : <UiTag>{e.roleUsed}</UiTag>;
               },
             },
             { id: 'detail', header: t('audit.detail'), cell: (e) => <UiTag>{e.detail}</UiTag> },

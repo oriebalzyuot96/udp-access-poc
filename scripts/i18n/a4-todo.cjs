@@ -43,4 +43,11 @@ module.exports = [
 ['profile.seen.userAdmins','The user; administrators within scope','المستخدم، والمسؤولون ضمن نطاقهم'],
 ['profile.seen.userAdminsAuditor','The user (their own); administrators within scope; auditor','المستخدم (بياناته)، والمسؤولون ضمن نطاقهم، والمدقق'],
 ['profile.seen.userOwnerAdmins','The user; the establishment owner; administrators within scope','المستخدم، ومالك المنشأة، والمسؤولون ضمن نطاقهم'],
+['audit.mode','Acted as','بصفة'],
+['audit.actedFor','Acted for','نيابةً عن'],
+['audit.roleUsed','Role used','الدور المستخدم'],
+['audit.mode.self','Themself','بنفسه'],
+['audit.mode.actingFor','For an establishment','عن منشأة'],
+['audit.mode.assisted','Assisted service','خدمة مساعدة'],
+['audit.mode.emergency','Emergency access','وصول طارئ'],
 ];

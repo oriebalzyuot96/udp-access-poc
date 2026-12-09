@@ -1461,7 +1461,16 @@
     "kind": "Event",
     "actor": "Who",
     "subject": "On",
-    "detail": "Detail"
+    "detail": "Detail",
+    "mode": {
+      "_": "Acted as",
+      "self": "Themself",
+      "actingFor": "For an establishment",
+      "assisted": "Assisted service",
+      "emergency": "Emergency access"
+    },
+    "actedFor": "Acted for",
+    "roleUsed": "Role used"
   },
   "portal": {
     "title": "Welcome, {name}",

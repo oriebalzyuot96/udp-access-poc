@@ -3,6 +3,11 @@ import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
+import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { useSession } from '../../../core/session/providers/SessionProvider';
+import { StoreAction } from '../../../core/data/enums/store-action.enum';
+import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
+import { AuditMode } from '../../../core/data/enums/audit-mode.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { IconName, UiBadge, UiTable, UiButton, UiButtonVariant, UiSection, UiTone, useToast } from '../../../shared/ui';
 import { CustomerStanding } from '../enums/customer-standing.enum';
@@ -29,11 +34,35 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
   const { notify } = useToast();
   const navigate = useNavigate();
   const [prompt, setPrompt] = useState<PortalPrompt | null>(null);
+  const { person, actingFor } = useSession();
+  const { sel, dispatch } = useAccessStore();
+
+  // FR-EST-07 / AS-AUD-05: the entry keeps the person, the establishment acted for and the role used.
+  const audit = (): void => {
+    if (!person) return;
+    const delegation = actingFor ? sel.activeDelegation(person.id, actingFor) : undefined;
+    dispatch({
+      type: StoreAction.Audit,
+      event: {
+        at: new Date().toISOString(),
+        kind: AuditKind.PortalAction,
+        actorId: person.id,
+        subject: 'lic:permit:submit',
+        detail: 'sample',
+        mode: actingFor ? AuditMode.ActingFor : AuditMode.Self,
+        actedFor: actingFor ?? undefined,
+        roleUsed: delegation?.roleId ?? person.platformRoles[0],
+      },
+    });
+  };
 
   const run = (action: PortalAction): void => {
     const blocked = PROMPT[status.standing][action];
     if (blocked) return setPrompt(blocked);
-    if (action === PortalAction.Submit) return notify(t('portal.sample.submitted'), UiTone.Success);
+    if (action === PortalAction.Submit) {
+      audit();
+      return notify(t('portal.sample.submitted'), UiTone.Success);
+    }
     navigate(RoutePath.ChooseEstablishment);
   };
 
