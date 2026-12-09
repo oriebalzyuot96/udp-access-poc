@@ -182,6 +182,37 @@
             "text": "The blocked attempt goes to the sign-in log the SOC watches."
           }
         ]
+      },
+      {
+        "id": "no-group",
+        "label": "Not in the portal’s access group",
+        "outcome": {
+          "tone": "danger",
+          "text": "Signing in to DGE is not enough: the portal also needs membership of its access group, provisioned by Saviynt (FR-GOV-06)."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "info",
+            "text": "A Food Safety officer opens the Animal Health portal."
+          },
+          {
+            "from": "portal",
+            "to": "entra",
+            "kind": "check",
+            "text": "DGE checks membership of the portal’s access group before it issues a token.",
+            "data": {
+              "group": "UDP-AH-Portal-Users"
+            }
+          },
+          {
+            "from": "entra",
+            "to": "user",
+            "kind": "fail",
+            "text": "Not a member: DGE refuses the sign-in to this portal. Saviynt adds the group only with an approved request."
+          }
+        ]
       }
     ]
   },
@@ -580,6 +611,50 @@
             "text": "Enters the code and a new password."
           }
         ]
+      },
+      {
+        "id": "supplier",
+        "label": "Supplier dashboard user",
+        "outcome": {
+          "tone": "info",
+          "text": "A local account’s owner set is its udp_cid plus the supplier record migrated with it; another supplier’s record answers not found (AS-APP-06, AS-AC-20)."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "extid",
+            "kind": "ok",
+            "text": "A supplier signs in with the local account of the Supplier dashboard.",
+            "data": {
+              "udp_apps": "supplier-dashboard",
+              "role": "Supplier User v1"
+            }
+          },
+          {
+            "from": "bff",
+            "to": "authz",
+            "kind": "check",
+            "text": "Step 6: the owner set is the udp_cid plus SUP-0042, the supplier record migrated with the account.",
+            "data": {
+              "ownerSet": "udp_cid + SUP-0042"
+            }
+          },
+          {
+            "from": "authz",
+            "to": "bff",
+            "kind": "ok",
+            "text": "SUP-0042 opens."
+          },
+          {
+            "from": "authz",
+            "to": "bff",
+            "kind": "fail",
+            "text": "SUP-0077, another supplier’s record: 404 not found, so its existence is not revealed.",
+            "data": {
+              "status": "404 NOT_FOUND"
+            }
+          }
+        ]
       }
     ]
   },
@@ -868,6 +943,128 @@
             "text": "Only birthright roles; anything else is requested again."
           }
         ]
+      },
+      {
+        "id": "review",
+        "label": "Removed in a review campaign",
+        "outcome": {
+          "tone": "info",
+          "text": "The assignment is ended in UDP within five minutes of the campaign decision (AC-UM-14)."
+        },
+        "steps": [
+          {
+            "from": "manager",
+            "to": "saviynt",
+            "kind": "info",
+            "text": "In the quarterly review campaign the manager revokes Omar’s Animal Health Approver role.",
+            "data": {
+              "campaign": "AH-2026-Q4",
+              "decision": "revoke"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "check",
+            "text": "Saviynt sends the removal to UDP straight away.",
+            "data": {
+              "sla": "5 min"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "authz",
+            "kind": "ok",
+            "text": "UDP ends the assignment and publishes a new bundle; the next call of Omar is denied."
+          }
+        ]
+      },
+      {
+        "id": "overdue",
+        "label": "Campaign ends without a decision",
+        "outcome": {
+          "tone": "warning",
+          "text": "The undecided assignment goes to the domain owner with a deadline and shows as overdue (AC-UM-19)."
+        },
+        "steps": [
+          {
+            "from": "saviynt",
+            "to": "manager",
+            "kind": "wait",
+            "text": "The campaign closes; the manager never decided on Hessa’s Licensing Reviewer role.",
+            "data": {
+              "campaign": "LIC-2026-Q4",
+              "decision": "none"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "approver",
+            "kind": "wait",
+            "text": "Saviynt escalates it to the Licensing domain owner with a 10-day deadline.",
+            "data": {
+              "escalatedTo": "domain owner",
+              "deadline": "10 days"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "admin",
+            "kind": "info",
+            "text": "The overdue report lists it until it is decided."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "fail",
+            "text": "At the deadline the rule validated by Information Security applies: the assignment is suspended.",
+            "data": {
+              "rule": "suspend at deadline (InfoSec)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "supplier-engineer",
+        "label": "Supplier engineer",
+        "outcome": {
+          "tone": "info",
+          "text": "A supplier engineer is a workforce user only after HR registration and security clearance, and loses access on the contract end date (UT-04, FR-WF-07)."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "saviynt",
+            "kind": "check",
+            "text": "HR registers Rajesh as a supplier engineer; security clearance is still pending, so no account is made.",
+            "data": {
+              "userType": "UT-04",
+              "clearance": "pending"
+            }
+          },
+          {
+            "from": "hr",
+            "to": "saviynt",
+            "kind": "ok",
+            "text": "Clearance granted: Saviynt creates the DGE account with the contract end date.",
+            "data": {
+              "clearance": "granted",
+              "end": "2027-06-30"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "ok",
+            "text": "He gets the supplier support role, like any staff member (UT-01)."
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "fail",
+            "text": "On 30 June 2027 the account is disabled and every assignment ends automatically."
+          }
+        ]
       }
     ]
   },
@@ -1126,6 +1323,51 @@
             "text": "Delegations for the establishment are ended or set to read-only."
           }
         ]
+      },
+      {
+        "id": "agent",
+        "label": "Owner grants an agent for 30 days",
+        "outcome": {
+          "tone": "info",
+          "text": "The agent sees the establishment and can submit import permits only; access ends on day 31 (AC-10, FR-EST-04)."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "portal",
+            "kind": "ok",
+            "text": "The owner gives Sara the Agent role, limited to import permits, for 30 days.",
+            "data": {
+              "role": "Agent",
+              "services": "lic.submit-permit",
+              "days": "30"
+            }
+          },
+          {
+            "from": "portal",
+            "to": "ias",
+            "kind": "ok",
+            "text": "UDP records the grant with its service limit and end date."
+          },
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "check",
+            "text": "Sara submits an import permit for the establishment: allowed."
+          },
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "fail",
+            "text": "Sara tries to update the farm record: denied, it is outside the service limit."
+          },
+          {
+            "from": "ias",
+            "to": "authz",
+            "kind": "fail",
+            "text": "Day 31: the grant ends and the establishment disappears from Sara’s list."
+          }
+        ]
       }
     ]
   },
@@ -1349,6 +1591,83 @@
             }
           }
         ]
+      },
+      {
+        "id": "timeout",
+        "label": "Session idle or closed",
+        "outcome": {
+          "tone": "info",
+          "text": "An assisted session ends after inactivity or when the agent closes it, and never carries over to the next customer (FR-AST-04)."
+        },
+        "steps": [
+          {
+            "from": "agent",
+            "to": "portal",
+            "kind": "ok",
+            "text": "The agent helps Ahmed with a permit in an assisted session.",
+            "data": {
+              "actor": "agent",
+              "for": "p-ahmed"
+            }
+          },
+          {
+            "from": "portal",
+            "to": "agent",
+            "kind": "wait",
+            "text": "No activity for 10 minutes: the session ends.",
+            "data": {
+              "idle": "10 min"
+            }
+          },
+          {
+            "from": "agent",
+            "to": "portal",
+            "kind": "fail",
+            "text": "The agent opens the next customer: Ahmed’s session cannot be reused; a new session needs the new customer’s confirmation."
+          }
+        ]
+      },
+      {
+        "id": "signature",
+        "label": "Needs the customer’s signature",
+        "outcome": {
+          "tone": "warning",
+          "text": "An ownership transfer or a payment is not completed in assisted mode until the customer confirms it in UAE PASS (FR-AST-05)."
+        },
+        "steps": [
+          {
+            "from": "agent",
+            "to": "api",
+            "kind": "check",
+            "text": "The agent prepares the transfer of FARM-101 to a new owner for Ahmed.",
+            "data": {
+              "action": "ah:farm:transfer",
+              "mode": "assisted"
+            }
+          },
+          {
+            "from": "api",
+            "to": "agent",
+            "kind": "wait",
+            "text": "The service holds it: this action needs the customer’s own confirmation."
+          },
+          {
+            "from": "api",
+            "to": "phone",
+            "kind": "wait",
+            "text": "UAE PASS asks Ahmed on his phone to approve the transfer."
+          },
+          {
+            "from": "phone",
+            "to": "api",
+            "kind": "ok",
+            "text": "Ahmed approves: the transfer completes and the audit shows the agent and Ahmed.",
+            "data": {
+              "actedBy": "agent",
+              "actedFor": "p-ahmed"
+            }
+          }
+        ]
       }
     ]
   },
@@ -1459,6 +1778,47 @@
             "text": "No extension: assignments removed on the end date."
           }
         ]
+      },
+      {
+        "id": "sponsor-leaves",
+        "label": "The sponsor leaves",
+        "outcome": {
+          "tone": "warning",
+          "text": "The sponsor hands over sponsorship before leaving; otherwise the contractors’ access is suspended (FR-CON-05)."
+        },
+        "steps": [
+          {
+            "from": "hr",
+            "to": "saviynt",
+            "kind": "info",
+            "text": "HR records that Khalid, sponsor of two auditors, leaves on 31 December.",
+            "data": {
+              "sponsor": "p-khalid",
+              "contractors": "2"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "manager",
+            "kind": "wait",
+            "text": "Saviynt asks Khalid to hand the sponsorship to another staff member."
+          },
+          {
+            "from": "manager",
+            "to": "saviynt",
+            "kind": "ok",
+            "text": "Handover: Fatima becomes sponsor of the first auditor.",
+            "data": {
+              "newSponsor": "p-fatima"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "fail",
+            "text": "No new sponsor for the second auditor: his access is suspended on Khalid’s last day."
+          }
+        ]
       }
     ]
   },
@@ -1527,6 +1887,83 @@
                 "actingFor": ""
               }
             }
+          }
+        ]
+      },
+      {
+        "id": "deceased",
+        "label": "A customer dies",
+        "outcome": {
+          "tone": "warning",
+          "text": "The account is locked on notification; heirs reach the records only through an approved process (FR-CID-04)."
+        },
+        "steps": [
+          {
+            "from": "icp",
+            "to": "ias",
+            "kind": "info",
+            "text": "ICP notifies the death of a farm owner.",
+            "data": {
+              "event": "deceased"
+            }
+          },
+          {
+            "from": "ias",
+            "to": "extid",
+            "kind": "fail",
+            "text": "UDP locks the account at once: no sign-in, no assisted session.",
+            "data": {
+              "status": "locked"
+            }
+          },
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "wait",
+            "text": "The heir asks for access to the farm records; a case is opened with the court document."
+          },
+          {
+            "from": "ias",
+            "to": "authz",
+            "kind": "ok",
+            "text": "An authorised officer approves (maker-checker): the heir becomes owner of those records only."
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "label": "Duplicate customer records",
+        "outcome": {
+          "tone": "info",
+          "text": "An authorised officer merges duplicate records of one person, and the merge is audited (FR-CID-06)."
+        },
+        "steps": [
+          {
+            "from": "ias",
+            "to": "admin",
+            "kind": "info",
+            "text": "Two customer records share one Emirates ID: one from the old application, one from UAE PASS."
+          },
+          {
+            "from": "admin",
+            "to": "ias",
+            "kind": "check",
+            "text": "The officer compares them and chooses the UAE PASS record to keep.",
+            "data": {
+              "keep": "udp_cid from UAE PASS"
+            }
+          },
+          {
+            "from": "approver",
+            "to": "ias",
+            "kind": "ok",
+            "text": "A second officer approves; records, delegations and history move to the kept record."
+          },
+          {
+            "from": "ias",
+            "to": "soc",
+            "kind": "info",
+            "text": "The merge is written to the audit trail with both ids."
           }
         ]
       }
@@ -1618,6 +2055,93 @@
             "to": "user",
             "kind": "fail",
             "text": "Locks; data stays encrypted on the device."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scheduled-operations",
+    "group": "operations",
+    "srs": "SRS-SS-IAMAUTH FR-AZ-10 · FRS AC-UM-24",
+    "icon": "clock",
+    "title": "Long-running and scheduled operations",
+    "summary": "Permissions are recorded when a report or export is requested and checked again before the result is delivered.",
+    "variants": [
+      {
+        "id": "lost-access",
+        "label": "Access lost before delivery",
+        "outcome": {
+          "tone": "danger",
+          "text": "The requester lost the permission while the export ran, so the result is not delivered (FR-AZ-10, AC-UM-24)."
+        },
+        "steps": [
+          {
+            "from": "user",
+            "to": "api",
+            "kind": "info",
+            "text": "Fatima asks for a full export of Animal Health farms; it will take an hour.",
+            "data": {
+              "job": "EXP-3301"
+            }
+          },
+          {
+            "from": "api",
+            "to": "authz",
+            "kind": "ok",
+            "text": "Her permissions are recorded with the request.",
+            "data": {
+              "recorded": "ah:farm:read, ah:farm:export"
+            }
+          },
+          {
+            "from": "saviynt",
+            "to": "ias",
+            "kind": "info",
+            "text": "Twenty minutes later she moves unit and loses the export permission."
+          },
+          {
+            "from": "job",
+            "to": "authz",
+            "kind": "check",
+            "text": "Before delivery the job checks her current permissions again."
+          },
+          {
+            "from": "authz",
+            "to": "job",
+            "kind": "fail",
+            "text": "ah:farm:export is no longer held: the file is deleted and not delivered; she is told why."
+          }
+        ]
+      },
+      {
+        "id": "owner-leaves",
+        "label": "Owner of scheduled reports leaves",
+        "outcome": {
+          "tone": "warning",
+          "text": "The scheduled operations a person owns stop when they leave (AC-UM-24)."
+        },
+        "steps": [
+          {
+            "from": "job",
+            "to": "user",
+            "kind": "info",
+            "text": "Omar owns a weekly denials report sent every Monday.",
+            "data": {
+              "schedule": "weekly"
+            }
+          },
+          {
+            "from": "hr",
+            "to": "saviynt",
+            "kind": "info",
+            "text": "Omar leaves; Saviynt removes his assignments."
+          },
+          {
+            "from": "job",
+            "to": "authz",
+            "kind": "fail",
+            "text": "Next Monday the job finds no valid owner: it stops and the domain admin is told."
           }
         ]
       }
