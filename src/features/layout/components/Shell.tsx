@@ -107,10 +107,11 @@ export function Shell({ children }: { children: ReactNode }) {
           <UiIconButton
             icon={isDark ? IconName.Sun : IconName.Moon}
             label={t(isDark ? 'shell.lightTheme' : 'shell.darkTheme')}
+            className="topbar__tool--wide"
             onClick={() => setTheme(isDark ? ThemePreference.Light : ThemePreference.Dark)}
           />
           {settings.features.sound && (
-            <UiIconButton icon={sound ? IconName.Volume : IconName.VolumeOff} label={t('a11y.sound')} aria-pressed={sound} onClick={() => setSound(!sound)} />
+            <UiIconButton icon={sound ? IconName.Volume : IconName.VolumeOff} label={t('a11y.sound')} className="topbar__tool--wide" aria-pressed={sound} onClick={() => setSound(!sound)} />
           )}
           {settings.features.accessibilityPanel && (
             <UiIconButton icon={IconName.Accessibility} label={t('a11y.title')} aria-haspopup="dialog" onClick={() => setPanelOpen(true)} />

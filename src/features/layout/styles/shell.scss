@@ -104,6 +104,42 @@
     }
   }
 
+  // Phones: everything must fit one row. Dark mode and sound are also in the accessibility panel, so they
+  // leave the bar; the logo, gaps and buttons get a little smaller.
+  @media (max-width: 47.99rem) {
+    gap: space(2);
+    padding-inline: space(2);
+
+    .topbar__tool--wide {
+      display: none;
+    }
+
+    .brand__logo {
+      block-size: 2.1rem;
+      padding: 0.15rem 0.3rem;
+    }
+
+    .topbar__actions {
+      gap: space(1);
+    }
+
+    .topbar__tools .ui-icon-btn,
+    .topbar__user .ui-icon-btn {
+      min-inline-size: 2.1rem;
+      min-block-size: 2.1rem;
+    }
+
+    .topbar__tools,
+    .topbar__user {
+      block-size: 2.5rem;
+    }
+
+    .topbar__user .ui-avatar {
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+  }
+
   &__menu {
     @include desktop-up {
       display: none;

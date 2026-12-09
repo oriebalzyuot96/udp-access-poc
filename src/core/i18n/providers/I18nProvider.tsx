@@ -4,7 +4,9 @@ import { Language } from '../../appearance/enums/language.enum';
 import { StorageKey } from '../../appearance/enums/storage-key.enum';
 import { parseEnum } from '../../appearance/utils/parse-enum.util';
 import { storage } from '../../appearance/services/storage.service';
+import { flattenDictionary } from '../utils/flatten-dictionary.util';
 import type { Dictionary } from '../types/dictionary.type';
+import type { NestedDictionary } from '../types/nested-dictionary.type';
 import type { I18nValue } from '../interfaces/i18n-value.interface';
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -15,7 +17,8 @@ const BOOT_TEXT: Record<Language, string> = { [Language.English]: 'Loading…', 
 async function fetchDictionary(lang: Language): Promise<Dictionary> {
   const response = await fetch(`${import.meta.env.BASE_URL}i18n/${lang}.json`, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`i18n/${lang}.json: ${response.status}`);
-  return (await response.json()) as Dictionary;
+  // The files are nested by area; the code asks for dotted keys.
+  return flattenDictionary((await response.json()) as NestedDictionary) as Dictionary;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

@@ -1,5 +1,7 @@
 // Writes public/i18n/en.json and public/i18n/ar.json from one table, so both files keep the same keys
-// in the same order. Edit the JSON files directly for small changes; use this to add many keys at once.
+// in the same order. The files are nested by the dots in each key: 'shell.menu' → { shell: { menu } }.
+// A key that is also a group (common.notFound and common.notFound.text) keeps its own text under "_".
+// Edit the JSON files directly for small changes; use this to add many keys at once.
 // Run: node scripts/i18n-source.cjs
 const fs = require('fs');
 const path = require('path');
@@ -621,8 +623,34 @@ const T = [
 ];
 
 const dir = path.join(__dirname, '..', 'public', 'i18n');
-for (const [column, lang] of [[1, 'en'], [2, 'ar']]) {
-  const dictionary = Object.fromEntries(T.map((row) => [row[0], row[column]]));
-  fs.writeFileSync(path.join(dir, `${lang}.json`), JSON.stringify(dictionary, null, 2) + '\n');
+
+/** Puts one dotted key into the nested object; a key that is also a group keeps its text under "_". */
+function place(tree, key, text) {
+  const parts = key.split('.');
+  let node = tree;
+  parts.forEach((part, i) => {
+    const last = i === parts.length - 1;
+    if (last) {
+      if (node[part] !== undefined && typeof node[part] === 'object') node[part]._ = text;
+      else node[part] = text;
+      return;
+    }
+    if (typeof node[part] === 'string') node[part] = { _: node[part] };
+    node[part] ??= {};
+    node = node[part];
+  });
 }
-console.log(`Wrote ${T.length} keys to en.json and ar.json`);
+
+// "_" first in every group, so a group reads: its own text, then its parts.
+function order(node) {
+  if (typeof node === 'string') return node;
+  const entries = Object.entries(node).sort(([a], [b]) => (a === '_' ? -1 : b === '_' ? 1 : 0));
+  return Object.fromEntries(entries.map(([k, v]) => [k, order(v)]));
+}
+
+for (const [column, lang] of [[1, 'en'], [2, 'ar']]) {
+  const tree = {};
+  for (const row of T) place(tree, row[0], row[column]);
+  fs.writeFileSync(path.join(dir, `${lang}.json`), JSON.stringify(order(tree), null, 2) + '\n');
+}
+console.log(`Wrote ${T.length} keys to en.json and ar.json (nested)`);
