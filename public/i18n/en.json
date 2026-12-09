@@ -1502,12 +1502,12 @@
     "toast": "{status} · {message}",
     "error": {
       "token": "You are not signed in, or your sign-in is no longer valid.",
-      "sessionEnded": "Your session has ended. Please sign in again.",
-      "audience": "This service does not accept that token: it was issued for another service.",
       "grant": "The token request was refused.",
       "scope": "The requested access is wider than allowed.",
       "request": "The request is missing something or has a wrong value.",
-      "reused": "An old refresh token was used again. Every token of this session is now revoked.",
+      "loa": "This action needs a stronger sign-in: multi-factor authentication or a verified UAE PASS account.",
+      "delegation": "You are not, or no longer, authorized to act for this establishment.",
+      "registration": "The service changed its permissions in a way that breaks existing roles, so it was not started.",
       "pkce": "The sign-in did not include PKCE, so it was refused.",
       "rateLimited": "Too many requests. Please wait a moment and try again.",
       "timeout": "The service took too long to answer.",
@@ -2448,7 +2448,6 @@
       "title": "Your records",
       "own": "You see only records you own, or records of an establishment you are currently authorised to act for.",
       "notFound": "A record that is not yours shows as \"not found\", not as \"refused\", so nobody can tell it exists.",
-      "previousOwner": "After a change of owner, the previous owner keeps read-only access to the records from before the transfer (the FRS says no access: to be confirmed).",
       "masked": "Sensitive fields are masked, for example the Emirates ID shows only its last four digits, and the page says the value is hidden."
     },
     "est": {
@@ -2470,7 +2469,7 @@
       "lead": "These points are open with ADAFSA; the POC shows a proposal.",
       "services": "Exactly which services are open to visitors and to basic (SOP1) accounts.",
       "profile": "Whether a customer needs a UDP profile or an onboarding step after the first UAE PASS sign-in.",
-      "previousOwner": "The SRS keeps read-only access for a previous owner; the FRS removes it. The client must choose.",
+      "previousOwner": "Open point, not a rule: after a farm is sold, may the previous owner still read the records from their period of ownership? SRS-SS-AUTHZ (AS-OWN-09) and SRS-SS-IAMAUTH (FR-CU-10) say yes, read only; the FRS (AC-UM-27) says no, unless the domain allows consulting history, with each reading recorded. ADAFSA must choose.",
       "registration": "How new users of the four existing applications register after the cut-over."
     },
     "note": "Dummy rules for the POC, from:"
@@ -2619,6 +2618,37 @@
       "local": "For users of the Training, Supplier dashboard, Self-inspector or SCIME applications: username, email or mobile, password and a one-time code. Repeated failures lock the account for a while (FR-LOC-01 to FR-LOC-05).",
       "tamm": "TAMM is a channel, not an identity provider. Arriving from TAMM, you are still signed in with UAE PASS; no TAMM token is used. This pattern is a proposal that needs an ADAFSA–TAMM agreement (DR-06).",
       "uaePass": "A simulation of UAE PASS: type your Emirates ID, email or mobile, tap the matching number on your phone and agree to share your data. Back at ADAFSA you are classified from the verified data (SRS-SS-IAMAUTH 5.3, FR-CU-02)."
+    }
+  },
+  "aid": {
+    "simulation": "Simulation: not a screen of the system",
+    "reviewer": "Reviewer aid: not a screen of the system",
+    "sample": "Sample: the documents name no such service",
+    "testOnly": "For testing only: in production staff go straight to DGE and customers to UAE PASS",
+    "proposal": "Proposal: waits for an ADAFSA–TAMM agreement",
+    "demo": "Demonstration: nothing is written to the system"
+  },
+  "localApp": {
+    "title": "{app}",
+    "lead": "Your {app} account opens this application and your own records only.",
+    "help": "This page stands in for the {app} application. A local account (an account moved from one of the four older applications) reaches only the application it belongs to, the records it owns and the records that application relates to it. The public portal is refused until you link UAE PASS and sign in with it (UC-14, FR-LOC-06, FR-LOC-07).",
+    "signedInWith": "Signed in with",
+    "account": "Your {app} account (LOCAL)",
+    "records": "Your records in this application",
+    "recordsLead": "The records you own and the records {app} relates to your account.",
+    "portal": {
+      "title": "The ADAFSA public portal",
+      "text": "Your {app} account does not open the public portal. Link UAE PASS to use its services.",
+      "open": "Open the public portal"
+    },
+    "refused": {
+      "pageTitle": "Public portal",
+      "lead": "This account cannot open the public portal.",
+      "title": "Link UAE PASS to open the public portal",
+      "text": "You signed in with your {app} account. It opens {app} only. Link your UAE PASS account, then sign in with UAE PASS to use the public portal.",
+      "linked": "Your {app} account is already linked to UAE PASS, but you signed in with the password. Sign in with UAE PASS to open the public portal.",
+      "useUaePass": "Sign in with UAE PASS",
+      "back": "Back to {app}"
     }
   }
 }

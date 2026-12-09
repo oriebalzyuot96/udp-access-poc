@@ -12,7 +12,7 @@ export const PORTAL_CLIENT_ID = 'udp-portal-bff';
 
 /** What each injected fault answers with. Timeout and Offline throw instead. */
 export const FAULT_ANSWER: Record<Exclude<SimulatedFault, SimulatedFault.None | SimulatedFault.Timeout | SimulatedFault.Offline>, { status: HttpStatus; code: ApiErrorCode }> = {
-  [SimulatedFault.ExpiredToken]: { status: HttpStatus.Unauthorized, code: ApiErrorCode.TokenExpired },
+  [SimulatedFault.ExpiredToken]: { status: HttpStatus.Unauthorized, code: ApiErrorCode.Unauthenticated },
   [SimulatedFault.Forbidden]: { status: HttpStatus.Forbidden, code: ApiErrorCode.Forbidden },
   [SimulatedFault.RateLimited]: { status: HttpStatus.TooManyRequests, code: ApiErrorCode.RateLimited },
   [SimulatedFault.ServerError]: { status: HttpStatus.ServerError, code: ApiErrorCode.ServerError },
@@ -28,14 +28,15 @@ export const LATENCY_FALLBACK_MS: Record<LatencyProfile, number> = {
 /** The toast for an error code; unknown codes fall back to the status. */
 export const ERROR_MESSAGE: Partial<Record<string, TranslationKey>> = {
   ...REASON_MESSAGE,
-  [ApiErrorCode.TokenMissing]: 'http.error.token',
-  [ApiErrorCode.TokenExpired]: 'http.error.sessionEnded',
-  [ApiErrorCode.TokenInvalid]: 'http.error.token',
-  [ApiErrorCode.InvalidAudience]: 'http.error.audience',
+  [ApiErrorCode.Unauthenticated]: 'http.error.token',
+  [ApiErrorCode.Forbidden]: 'http.error.forbidden',
+  [ApiErrorCode.LoaInsufficient]: 'http.error.loa',
+  [ApiErrorCode.DelegationInvalid]: 'http.error.delegation',
+  [ApiErrorCode.DependencyUnavailable]: 'http.error.unavailable',
+  [ApiErrorCode.RegistrationConflict]: 'http.error.registration',
   [ApiErrorCode.InvalidGrant]: 'http.error.grant',
   [ApiErrorCode.InvalidScope]: 'http.error.scope',
   [ApiErrorCode.InvalidRequest]: 'http.error.request',
-  [ApiErrorCode.RefreshTokenReused]: 'http.error.reused',
   [ApiErrorCode.PkceRequired]: 'http.error.pkce',
   [ApiErrorCode.RateLimited]: 'http.error.rateLimited',
   [ApiErrorCode.Timeout]: 'http.error.timeout',

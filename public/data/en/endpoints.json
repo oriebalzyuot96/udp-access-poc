@@ -16,17 +16,17 @@
     }
   },
   {
-    "id": "token-refresh-reuse",
+    "id": "token-refresh-rejected",
     "group": "tokens",
     "method": "POST",
     "path": "/oauth2/token",
     "anonymous": true,
-    "srs": "SRS-SS-IAMAUTH 10.6",
-    "title": "Reuse an old refresh token",
-    "note": "This refresh token was already used. Reuse revokes the whole token family.",
+    "srs": "SRS-SS-IAMAUTH 10.6 · FR-TOK-05",
+    "title": "Refresh token rejected",
+    "note": "Entra ID rejects this refresh token (sessions revoked). The BFF keeps only the latest refresh token and ends the session when a renewal fails (FR-TOK-05).",
     "body": {
       "grant_type": "refresh_token",
-      "refresh_token": "rt-demo-already-used"
+      "refresh_token": "rt-demo-rejected"
     }
   },
   {
@@ -71,7 +71,7 @@
     "body": {
       "idp": "uaepass",
       "userType": "SOP3",
-      "idn": "784-1990-1234567-1",
+      "idn": "•••-••••-••••567-1",
       "nationality": "ARE"
     }
   },
@@ -138,7 +138,7 @@
     "path": "/api/records/VAC-0415/actions/approve",
     "srs": "SRS-SS-AUTHZ 5.4 · SRS-SS-IAMAUTH 5.1",
     "title": "Act on a record",
-    "note": "A domain service asks for a decision. Denials come back as 401 (step-up), 403 (reason) or 503.",
+    "note": "A domain service asks for a decision. Denials come back as 403 AUTH_LOA_INSUFFICIENT (MFA or level), 403 AUTH_FORBIDDEN, 404 NOT_FOUND, 403 AUTH_DELEGATION_INVALID or 503 AUTH_DEPENDENCY_UNAVAILABLE (VE-003 to VE-007).",
     "body": {
       "staleInputs": false
     }

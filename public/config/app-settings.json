@@ -26,6 +26,6 @@
       "slow": 1600
     },
     "defaultLatency": "normal",
-    "tokenLifetimeMinutes": 60
+    "tokenLifetimeMinutes": 30
   }
 }

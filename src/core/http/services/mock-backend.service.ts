@@ -32,15 +32,24 @@ function match(route: MockRoute, path: string): Record<string, string> | null {
 
 const errorResult = (status: number, error: string, message?: string): MockResult => ({ status, body: { error, message } });
 
+/**
+ * One 401 body for every authentication failure, so a caller cannot learn why (VE-001, VE-002, SDK-AUTH-FR-050).
+ * The real reason goes only to the simulator's own header, a reviewer aid a real API never sends.
+ */
+const unauthenticated = (diagnostic: string): { result: MockResult } => ({
+  result: { status: HttpStatus.Unauthorized, body: { error: ApiErrorCode.Unauthenticated }, headers: { 'x-poc-diagnostic': diagnostic, 'www-authenticate': 'Bearer' } },
+});
+
 /** Checks the bearer token the way the BFF and each API do (SRS-SS-IAMAUTH 5.7). */
 function authenticate(request: HttpRequest, route: MockRoute, now: number): { caller: TokenClaims } | { result: MockResult } {
   const header = request.headers.authorization ?? '';
-  if (!header.startsWith('Bearer ')) return { result: errorResult(HttpStatus.Unauthorized, ApiErrorCode.TokenMissing, 'Authorization header missing') };
+  if (!header.startsWith('Bearer ')) return unauthenticated('token missing');
   const claims = decodeToken(header.slice(7));
-  if (!claims) return { result: errorResult(HttpStatus.Unauthorized, ApiErrorCode.TokenInvalid, 'Signature or format not valid') };
-  if (claims.exp * 1000 <= now) return { result: errorResult(HttpStatus.Unauthorized, ApiErrorCode.TokenExpired, 'Token expired') };
+  if (!claims) return unauthenticated('signature or format not valid');
+  if (claims.exp * 1000 <= now) return unauthenticated('token expired');
   if (claims.aud !== route.audience) {
-    return { result: errorResult(HttpStatus.Unauthorized, ApiErrorCode.InvalidAudience, `aud is ${claims.aud}, this API accepts ${route.audience}`) };
+    // AC-13: a token issued for another API is refused and logged as a security event.
+    return unauthenticated(`security event: aud is ${claims.aud}, this API accepts ${route.audience}`);
   }
   return { caller: claims };
 }

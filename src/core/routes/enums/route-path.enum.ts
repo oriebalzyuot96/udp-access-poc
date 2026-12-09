@@ -34,6 +34,8 @@ export enum RoutePath {
   Delegations = '/admin/delegations',
   Portal = '/portal',
   ChooseEstablishment = '/portal/choose',
+  /** UC-14 / FR-LOC-06: a local account lands on a stand-in for its own application. */
+  LocalApp = '/portal/app',
   Scenarios = '/scenarios',
   Scenario = '/scenarios/:id',
   ApiConsole = '/api-console',

@@ -28,9 +28,11 @@ const REASONS: ReadonlySet<string> = new Set(Object.values(ReasonCode));
 function errorText(error: HttpError, deps: ToastDeps): string {
   const body = (error.response?.body ?? null) as Partial<ApiErrorBody> | null;
   if (error.response?.headers['content-language'] && typeof body?.message === 'string' && body.message) return body.message;
-  if (REASONS.has(error.code)) {
+  // Staff callers get the decision reason next to the AUTH_* code; older answers put it in the code itself.
+  const reason = typeof body?.reason === 'string' && REASONS.has(body.reason) ? body.reason : REASONS.has(error.code) ? error.code : null;
+  if (reason) {
     const roleId = typeof body?.nearestRole === 'string' ? body.nearestRole : null;
-    return deps.failureMessage({ reason: error.code as ReasonCode, roleId }, MessageAudience.Staff);
+    return deps.failureMessage({ reason: reason as ReasonCode, roleId }, MessageAudience.Staff);
   }
   return deps.t(ERROR_MESSAGE[error.code] ?? STATUS_MESSAGE[error.status] ?? 'http.error.server');
 }

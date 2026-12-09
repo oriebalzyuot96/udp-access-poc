@@ -55,7 +55,6 @@ interface RuleLine { key: TranslationKey; sources: string[] }
 const RECORD_RULES: RuleLine[] = [
   { key: 'publicType.records.own', sources: ['FR-CU-07', 'FR-CU-08'] },
   { key: 'publicType.records.notFound', sources: ['DR-11', 'VE-005'] },
-  { key: 'publicType.records.previousOwner', sources: ['FR-CU-10', 'UM-FR-045'] },
   { key: 'publicType.records.masked', sources: ['FR-DP-02', 'NFR-09'] },
 ];
 const ESTABLISHMENT_RULES: RuleLine[] = [
@@ -73,7 +72,8 @@ const LEGACY_RULES: RuleLine[] = [
 const OPEN_POINTS: RuleLine[] = [
   { key: 'publicType.open.services', sources: ['Q-05'] },
   { key: 'publicType.open.profile', sources: ['UM-OP-02', 'UM-FR-034'] },
-  { key: 'publicType.open.previousOwner', sources: ['FR-CU-10', 'UM-FR-045'] },
+  // AS-OWN-09 / FR-CU-10 keep read access; AC-UM-27 / UM-FR-045 refuse it: an open point, never applied as a rule.
+  { key: 'publicType.open.previousOwner', sources: ['AS-OWN-09', 'FR-CU-10', 'AC-UM-27', 'UM-FR-045'] },
   { key: 'publicType.open.registration', sources: ['UM-OP-27', 'Q-LOC-03'] },
 ];
 

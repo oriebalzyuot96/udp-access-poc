@@ -38,7 +38,7 @@ import type { MockResult } from '../interfaces/mock-result.interface';
 import type { MockRoute } from '../interfaces/mock-route.interface';
 import type { TokenClaims } from '../interfaces/token-claims.interface';
 import type { TokenSet } from '../interfaces/token-set.interface';
-import { DEMO_USED_REFRESH_TOKEN } from './mock-state.service';
+import { DEMO_REJECTED_REFRESH_TOKEN } from './mock-state.service';
 import { decodeToken, encodeToken, randomId } from './token.service';
 
 const ok = (body: unknown, status: number = HttpStatus.Ok, headers?: Record<string, string>): MockResult => ({ status, body, headers });
@@ -102,7 +102,7 @@ function issue(ctx: MockContext, claims: TokenClaims, family: string | null, wit
   if (withId) set.id_token = encodeToken({ ...claims, aud: PORTAL_CLIENT_ID, scp: 'openid profile', jti: randomId('id') });
   if (family) {
     const refresh = randomId('rt');
-    ctx.state.refreshTokens.set(refresh, { family, used: false, claims });
+    ctx.state.refreshTokens.set(refresh, { family, claims });
     set.refresh_token = refresh;
   }
   return set;
@@ -121,17 +121,16 @@ function tokenEndpoint(ctx: MockContext): MockResult {
   }
 
   if (grant === GrantType.RefreshToken) {
+    // FR-TOK-05: Entra ID does not revoke a refresh token on use, so the BFF keeps only the latest one (the MSAL cache
+    // overwrites it at every renewal). A rejected refresh token ends the session and sends the person back to sign in.
     const token = str(ctx.body.refresh_token);
-    if (token === DEMO_USED_REFRESH_TOKEN) {
-      return fail(HttpStatus.BadRequest, ApiErrorCode.RefreshTokenReused, 'Refresh token already used: the whole token family is revoked', { revokedFamily: 'fam-demo' });
+    if (token === DEMO_REJECTED_REFRESH_TOKEN) {
+      return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidGrant, 'Refresh token rejected (revoked sessions, password reset or account disabled): the BFF ends the session', { session_ended: true });
     }
     const entry = ctx.state.refreshTokens.get(token);
-    if (!entry || ctx.state.revokedFamilies.has(entry.family)) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidGrant, 'Refresh token unknown or revoked');
-    if (entry.used) {
-      ctx.state.revokedFamilies.add(entry.family);
-      return fail(HttpStatus.BadRequest, ApiErrorCode.RefreshTokenReused, 'Refresh token already used: the whole token family is revoked', { revokedFamily: entry.family });
-    }
-    entry.used = true;
+    if (!entry || ctx.state.revokedFamilies.has(entry.family)) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidGrant, 'Refresh token unknown or revoked: the BFF ends the session', { session_ended: true });
+    // The BFF overwrites its cache: the token just used is no longer held anywhere on the UDP side.
+    ctx.state.refreshTokens.delete(token);
     const person = ctx.sel.findPerson(entry.claims.sub);
     if (!person) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidGrant, 'Account disabled');
     // Roles and account state are read again at each renewal (SRS-SS-IAMAUTH 4.1).
@@ -146,7 +145,7 @@ function tokenEndpoint(ctx: MockContext): MockResult {
     if (!allowed) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidScope, `${incoming.aud} may not call ${audience || '—'} on behalf of the user`);
     if (!allowed.includes(wanted)) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidScope, `Scope ${wanted} is wider than allowed (${allowed.join(', ')}): no privilege growth`);
     const iat = Math.floor(now / 1000);
-    const claims: TokenClaims = { ...incoming, aud: audience, azp: incoming.aud, scp: wanted, iat, exp: Math.min(incoming.exp, iat + 3600), jti: randomId('jti') };
+    const claims: TokenClaims = { ...incoming, aud: audience, azp: incoming.aud, scp: wanted, iat, exp: Math.min(incoming.exp, iat + ctx.settings.api.tokenLifetimeMinutes * 60), jti: randomId('jti') };
     return ok(issue(ctx, claims, null, false));
   }
 
@@ -157,7 +156,7 @@ function tokenEndpoint(ctx: MockContext): MockResult {
     const iat = Math.floor(now / 1000);
     const claims: TokenClaims = {
       iss: ISSUER_WORKFORCE, sub: client.clientId, aud: client.audience, azp: client.clientId, tid: 'dge', idp: 'workload-identity',
-      name: client.clientId, amr: ['fed'], acr: 'app', scp: '', roles: client.roles, iat, exp: iat + 3600, jti: randomId('jti'),
+      name: client.clientId, amr: ['fed'], acr: 'app', scp: '', roles: client.roles, iat, exp: iat + ctx.settings.api.tokenLifetimeMinutes * 60, jti: randomId('jti'),
     };
     return ok(issue(ctx, claims, null, false));
   }
@@ -173,30 +172,48 @@ const actingForOf = (ctx: MockContext, person: Person): string | null => ctx.req
  * What a public-portal caller is told when the action is denied (AS-DEC-15): a generic error code and the plain message
  * of the catalogue in the caller's language (Content-Language says so). A record the customer does not own is "not found".
  */
-function publicDenial(reason: ReasonCode, message: string, lang: string | undefined): MockResult {
-  const headers: Record<string, string> = { 'content-language': lang || 'en' };
-  if (reason === ReasonCode.StepUpRequired || reason === ReasonCode.UpgradeRequired) {
-    headers['www-authenticate'] = 'Bearer error="insufficient_claims", claims="acrs:c1"';
-    return { ...fail(HttpStatus.Unauthorized, ApiErrorCode.TokenInvalid, message), headers };
+/**
+ * The status and AUTH_* code of a denied decision, per the SRS-SS-IAMAUTH error table:
+ * VE-001 401 AUTH_UNAUTHENTICATED · VE-003 403 AUTH_FORBIDDEN · VE-004 403 AUTH_LOA_INSUFFICIENT ·
+ * VE-005 404 NOT_FOUND · VE-006 403 AUTH_DELEGATION_INVALID · VE-007 503 AUTH_DEPENDENCY_UNAVAILABLE.
+ */
+function deniedAs(reason: ReasonCode | null): { status: HttpStatus; code: ApiErrorCode } {
+  switch (reason) {
+    case ReasonCode.StepUpRequired:
+    case ReasonCode.UpgradeRequired:
+      return { status: HttpStatus.Forbidden, code: ApiErrorCode.LoaInsufficient };
+    case ReasonCode.TokenInvalid:
+      return { status: HttpStatus.Unauthorized, code: ApiErrorCode.Unauthenticated };
+    case ReasonCode.PolicyUnavailable:
+      return { status: HttpStatus.Unavailable, code: ApiErrorCode.DependencyUnavailable };
+    case ReasonCode.NotOwner:
+      return { status: HttpStatus.NotFound, code: ApiErrorCode.NotFound };
+    case ReasonCode.EstablishmentNotDelegated:
+      return { status: HttpStatus.Forbidden, code: ApiErrorCode.DelegationInvalid };
+    default:
+      return { status: HttpStatus.Forbidden, code: ApiErrorCode.Forbidden };
   }
-  if (reason === ReasonCode.TokenInvalid) return { ...fail(HttpStatus.Unauthorized, ApiErrorCode.TokenInvalid, message), headers };
-  if (reason === ReasonCode.PolicyUnavailable) return { ...fail(HttpStatus.Unavailable, ApiErrorCode.Unavailable, message), headers };
-  if (reason === ReasonCode.NotOwner) return { ...fail(HttpStatus.NotFound, ApiErrorCode.NotFound, message), headers };
-  return { ...fail(HttpStatus.Forbidden, ApiErrorCode.Forbidden, message), headers };
 }
 
-/** Maps a denied decision to the answer a domain service gives an admin-portal caller (SRS-SS-AUTHZ 5.4 error contract). */
+/** A 403 AUTH_LOA_INSUFFICIENT also carries a claims challenge, so the portal can send the person back for MFA or a higher level. */
+const loaChallenge = (code: ApiErrorCode): Record<string, string> =>
+  code === ApiErrorCode.LoaInsufficient ? { 'www-authenticate': 'Bearer error="insufficient_claims", claims="acrs:c1"' } : {};
+
+function publicDenial(reason: ReasonCode, message: string, lang: string | undefined): MockResult {
+  const { status, code } = deniedAs(reason);
+  // A 401 keeps the one generic body (SDK-AUTH-FR-050); the others carry the plain message of the catalogue.
+  if (status === HttpStatus.Unauthorized) return { status, body: { error: code } };
+  return { ...fail(status, code, message), headers: { 'content-language': lang || 'en', ...loaChallenge(code) } };
+}
+
+/**
+ * Maps a denied decision to the answer a domain service gives an admin-portal caller (SRS-SS-AUTHZ 5.4 error contract).
+ * Staff callers also get the decision reason and trace, so the portal can name the role that would allow it.
+ */
 function denial(reason: ReasonCode | null, trace: unknown, nearestRole: string | null = null): MockResult {
-  if (reason === ReasonCode.StepUpRequired) {
-    // A claims challenge tells the portal to send the person back to Entra ID for MFA (SRS-SS-IAMAUTH 5.1).
-    return {
-      ...fail(HttpStatus.Unauthorized, reason, 'Sign in again with MFA', { trace }),
-      headers: { 'www-authenticate': 'Bearer error="insufficient_claims", claims="acrs:c1"' },
-    };
-  }
-  if (reason === ReasonCode.TokenInvalid) return fail(HttpStatus.Unauthorized, reason, undefined, { trace });
-  if (reason === ReasonCode.PolicyUnavailable) return fail(HttpStatus.Unavailable, reason, undefined, { trace });
-  return fail(HttpStatus.Forbidden, reason ?? ApiErrorCode.Forbidden, undefined, { trace, ...(nearestRole ? { nearestRole } : {}) });
+  const { status, code } = deniedAs(reason);
+  if (status === HttpStatus.Unauthorized) return { status, body: { error: code } };
+  return { ...fail(status, code, undefined, { reason: reason ?? ReasonCode.MissingPermission, trace, ...(nearestRole ? { nearestRole } : {}) }), headers: loaChallenge(code) };
 }
 
 /** The identifier a legacy call names: username, e-mail or mobile (FR-LOC-02). `email` is still read for older callers. */
@@ -302,7 +319,7 @@ export const MOCK_ROUTES: MockRoute[] = [
       if (!person) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
       const establishment = str(ctx.body.establishmentId) || null;
       if (establishment && !ctx.sel.activeDelegation(person.id, establishment)) {
-        return fail(HttpStatus.Forbidden, ReasonCode.EstablishmentNotDelegated, `No active delegation for ${establishment}`);
+        return fail(HttpStatus.Forbidden, ApiErrorCode.DelegationInvalid, `No active delegation for ${establishment}`, { reason: ReasonCode.EstablishmentNotDelegated });
       }
       ctx.state.actingFor.set(person.id, establishment);
       return ok({ acting_for: establishment, reauthenticated: false });
@@ -352,6 +369,26 @@ export const MOCK_ROUTES: MockRoute[] = [
       const trace = decision.steps.map((s) => `${s.step}:${s.result}`);
       if (reason) return denial(reason, trace, decision.nearestRole);
       return ok({ permission: permissionKey, record: record.id, decision: 'allow', masked: decision.masked.map((f) => f.name), trace });
+    },
+  },
+
+  {
+    // VE-008 / AS-REG: a service registers its permissions at start-up. A change that removes or renames a permission
+    // that a published role or another operation still uses is breaking: 409 AUTH_REGISTRATION_CONFLICT, the service is not ready.
+    method: HttpMethod.Post,
+    path: '/authz/v1/registrations',
+    audience: null,
+    handle: (ctx) => {
+      const namespace = str(ctx.body.namespace);
+      const declared = Array.isArray(ctx.body.permissions) ? (ctx.body.permissions as unknown[]).map(str).filter(Boolean) : [];
+      if (!namespace || declared.length === 0) return fail(HttpStatus.BadRequest, ApiErrorCode.InvalidRequest, 'namespace and permissions are required');
+      const existing = ctx.data.permissions.filter((perm) => perm.key.startsWith(`${namespace}:`)).map((perm) => perm.key);
+      const removed = existing.filter((key) => !declared.includes(key));
+      const usedBy = removed.flatMap((key) => ctx.data.roles.filter((r) => ctx.sel.rolePermissions(r).includes(key)).map((r) => `${key} ← ${r.id}`));
+      if (usedBy.length) {
+        return fail(HttpStatus.Conflict, ApiErrorCode.RegistrationConflict, 'Breaking permission change: the service stays not ready until the roles are changed first', { removed, usedBy });
+      }
+      return ok({ namespace, registered: declared.length, added: declared.filter((key) => !existing.includes(key)), ready: true });
     },
   },
 
@@ -467,7 +504,7 @@ export const MOCK_ROUTES: MockRoute[] = [
       const person = callerPerson(ctx);
       if (!person) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
       const signedInAt = Number(ctx.body.signedInAt) || ctx.now();
-      if (ctx.now() - signedInAt > OFFLINE_WINDOW_HOURS * 3_600_000) return fail(HttpStatus.Unauthorized, ApiErrorCode.TokenExpired, `Offline window of ${OFFLINE_WINDOW_HOURS} hours ended: sign in again`);
+      if (ctx.now() - signedInAt > OFFLINE_WINDOW_HOURS * 3_600_000) return fail(HttpStatus.Unauthorized, ApiErrorCode.Unauthenticated, `Offline window of ${OFFLINE_WINDOW_HOURS} hours ended: sign in again`);
       const actions = Array.isArray(ctx.body.actions) ? (ctx.body.actions as { type?: string; recordId?: string }[]) : [];
       const results = actions.map((action) => {
         const record = ctx.data.records.find((r) => r.id === action.recordId);

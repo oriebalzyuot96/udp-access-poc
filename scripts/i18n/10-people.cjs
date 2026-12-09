@@ -33,7 +33,7 @@ module.exports = [
 ['people.lead','Every staff identity synced from DGE, including people with no access, so new joiners can be followed up.','كل هويات الموظفين المتزامنة من دائرة التمكين الحكومي، ومنهم من لا يملك وصولًا، لمتابعة الموظفين الجدد.'],
 ['people.stats','People by access status','الأشخاص حسب حالة الوصول'],
 ['people.scopeAll','Identities come from DGE and are read-only. You see every domain.','الهويات تأتي من دائرة التمكين الحكومي وهي للقراءة فقط. تظهر لك جميع النطاقات.'],
-['people.scopeDomain','Identities come from DGE and are read-only. You see people with roles in {domains}, and people with no access at all.','الهويات تأتي من دائرة التمكين الحكومي وهي للقراءة فقط. يظهر لك من لديهم أدوار في {domains}، ومن ليس لديهم أي وصول.'],
+['people.scopeDomain','Identities come from DGE and are read-only. You see only people who hold a role, or have a request waiting, in {domains} (AC-UM-12).','الهويات تأتي من دائرة التمكين الحكومي وهي للقراءة فقط. يظهر لك فقط من يحمل دورًا، أو لديه طلب قيد الانتظار، في {domains} (AC-UM-12).'],
 ['people.domain','Domain','النطاق'],
 ['people.roleCount','Roles','الأدوار'],
 ['people.lastSignIn','Last sign-in','آخر تسجيل دخول'],

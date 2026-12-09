@@ -5,7 +5,7 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useHttp } from '../../../core/http/providers/HttpProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiIcon, UiTag } from '../../../shared/ui';
+import { maskEmiratesId, IconName, UiIcon, UiTag } from '../../../shared/ui';
 import { RETURN_STEP_MS } from '../constants/sign-in-flow.constants';
 import { TAMM_LOGIN_URL, TAMM_MENTIONS } from '../constants/tamm-mentions.constants';
 import { FlowLook } from '../enums/flow-look.enum';
@@ -45,7 +45,7 @@ export function TammHandoverPage() {
     const plan: ReturnStep[] = [
       { id: 'handover', label: t('tamm.return.handover'), detail: 'GET /portal?from=tamm · no TAMM token (DR-06)', state: ReturnStepState.Waiting },
       { id: 'sso', label: t('tamm.return.sso'), detail: `UAE PASS SSO · prompt=none · userType=${account.userType}`, state: ReturnStepState.Waiting },
-      { id: 'token', label: t('uaePass.return.token'), detail: `userType=${account.userType} · ${account.emiratesId ? `idn=${account.emiratesId}` : `uuid=${account.unifiedNumber ?? '—'}`}`, state: ReturnStepState.Waiting },
+      { id: 'token', label: t('uaePass.return.token'), detail: `userType=${account.userType} · ${account.emiratesId ? `idn=${maskEmiratesId(account.emiratesId)}` : `uuid=${account.unifiedNumber ?? '—'}`}`, state: ReturnStepState.Waiting },
       { id: 'classify', label: t('uaePass.return.classify'), state: ReturnStepState.Waiting },
       { id: 'session', label: t('uaePass.return.session'), detail: 'channel=tamm · idp=uaepass', state: ReturnStepState.Waiting },
     ];

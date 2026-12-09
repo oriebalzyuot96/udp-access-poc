@@ -16,17 +16,17 @@
     }
   },
   {
-    "id": "token-refresh-reuse",
+    "id": "token-refresh-rejected",
     "group": "tokens",
     "method": "POST",
     "path": "/oauth2/token",
     "anonymous": true,
-    "srs": "SRS-SS-IAMAUTH 10.6",
-    "title": "إعادة استخدام رمز تجديد قديم",
-    "note": "هذا الرمز استُخدم من قبل. إعادة استخدامه تُلغي عائلة الرموز كلها.",
+    "srs": "SRS-SS-IAMAUTH 10.6 · FR-TOK-05",
+    "title": "رفض رمز التجديد",
+    "note": "يرفض Entra ID رمز التجديد هذا (أُلغيت الجلسات). يحتفظ BFF بآخر رمز تجديد فقط، وينهي الجلسة عند فشل التجديد (FR-TOK-05).",
     "body": {
       "grant_type": "refresh_token",
-      "refresh_token": "rt-demo-already-used"
+      "refresh_token": "rt-demo-rejected"
     }
   },
   {
@@ -71,7 +71,7 @@
     "body": {
       "idp": "uaepass",
       "userType": "SOP3",
-      "idn": "784-1990-1234567-1",
+      "idn": "•••-••••-••••567-1",
       "nationality": "ARE"
     }
   },
@@ -138,7 +138,7 @@
     "path": "/api/records/VAC-0415/actions/approve",
     "srs": "SRS-SS-AUTHZ 5.4 · SRS-SS-IAMAUTH 5.1",
     "title": "تنفيذ إجراء على سجل",
-    "note": "تطلب خدمة النطاق قرارًا. يعود الرفض بـ 401 (رفع المستوى) أو 403 (السبب) أو 503.",
+    "note": "تطلب خدمة النطاق قرارًا. يعود الرفض بـ 403 AUTH_LOA_INSUFFICIENT (تحقق متعدد أو مستوى) أو 403 AUTH_FORBIDDEN أو 404 NOT_FOUND أو 403 AUTH_DELEGATION_INVALID أو 503 AUTH_DEPENDENCY_UNAVAILABLE (VE-003 إلى VE-007).",
     "body": {
       "staleInputs": false
     }

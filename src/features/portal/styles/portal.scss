@@ -189,3 +189,12 @@
   margin-block-start: space(4);
   > summary { cursor: pointer; font-weight: 600; color: color(warning); }
 }
+
+// UC-14: the way out of a refused public portal for a local account.
+.portal-refusal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: space(2);
+  margin-block-start: space(3);
+}

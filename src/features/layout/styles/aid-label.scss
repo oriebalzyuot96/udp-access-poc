@@ -1,0 +1,14 @@
+@use 'abstracts' as *;
+
+.aid-label {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: space(1) space(2);
+  border: var(--border-width) dashed color(border-strong);
+  border-radius: radius(pill);
+  background: color(surface-2);
+  color: color(text-muted);
+  @include text(12, 600);
+  width: fit-content;
+}

@@ -1,19 +1,17 @@
-import { useMemo } from 'react';
-import { useDecide } from '../../../core/authz/hooks/access.hooks';
-import { DecideMode } from '../../../core/authz/enums/decide-mode.enum';
-import { REGION_LABEL } from '../../../core/authz/constants/labels.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { Portal } from '../../../core/data/enums/portal.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page } from '../../layout/components/Page';
-import { IconName, UiBadge, UiButton, UiButtonVariant, UiCard, UiCardElement, UiEmptyState, UiIcon, UiInlineAlert, UiKeyValue, UiSection, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, UiButton, UiButtonVariant, UiInlineAlert, UiSection, UiTone } from '../../../shared/ui';
 import { SignInChannel } from '../../sign-in/enums/sign-in-channel.enum';
 import { signInMemory } from '../../sign-in/services/sign-in-memory.service';
 import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
+import { useVisibleRecords } from '../hooks/use-visible-records.hook';
+import { LocalAccountRefusal } from './LocalAccountRefusal';
+import { PortalRecords } from './PortalRecords';
 import { PortalServices } from './PortalServices';
 import { PublicAccessSummary } from './PublicAccessSummary';
 import '../styles/portal.scss';
@@ -22,20 +20,21 @@ import '../styles/portal.scss';
 export function PortalPage() {
   const { t, local } = useI18n();
   const { person, actingFor } = useSession();
-  const { data, sel } = useAccessStore();
-  const decideFor = useDecide();
+  const { sel } = useAccessStore();
 
   const linked = useLinkedEstablishments(person);
   const status = customerStatus(person);
-  const visible = useMemo(() => {
-    if (!person) return [];
-    return data.records
-      .filter((r) => sel.findResource(r.resource)?.owned)
-      .map((record) => ({ record, decision: decideFor({ person, permissionKey: `${record.resource}:read`, record, portal: Portal.Public, actingFor, staleInputs: false, mode: DecideMode.Service }) }))
-      .filter((x) => x.decision.allowed);
-  }, [person, data.records, sel, decideFor, actingFor]);
+  const visible = useVisibleRecords(person, actingFor);
 
   if (!person) return null;
+  // UC-14 / FR-LOC-06: a local account signed in with its password reaches only its own application.
+  if (status && (status.standing === CustomerStanding.Local || status.standing === CustomerStanding.LocalLinked)) {
+    return (
+      <Page title={t('localApp.refused.pageTitle')} lead={t('localApp.refused.lead')} source="UC-14 · FR-LOC-06 · AC-UM-32">
+        <LocalAccountRefusal status={status} />
+      </Page>
+    );
+  }
   const establishment = actingFor ? sel.findEstablishment(actingFor) : undefined;
   const current = linked.find((l) => l.establishment.id === actingFor);
   const actingRole = current ? local(current.delegation.capacity) : '';
@@ -64,55 +63,13 @@ export function PortalPage() {
         <UiInlineAlert tone={UiTone.Warning}>{t('portal.delegationEnded')}</UiInlineAlert>
       )}
 
-      {status?.standing === CustomerStanding.Local && (
-        <UiInlineAlert tone={UiTone.Warning} icon={IconName.Lock}>
-          <p><strong>{t('portal.local.title', { app: status.app ?? '' })}</strong> {t('portal.local.text', { app: status.app ?? '' })}</p>
-          <div className="portal-acting__link">
-            <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Link} to={RoutePath.LinkUaePass}>{t('upgrade.link.button')}</UiButton>
-          </div>
-        </UiInlineAlert>
-      )}
-      {status?.standing === CustomerStanding.LocalLinked && <UiInlineAlert icon={IconName.Link}>{t('portal.localLinked.text', { app: status.app ?? '' })}</UiInlineAlert>}
       {status?.standing === CustomerStanding.Basic && <UiInlineAlert icon={IconName.Info}>{t('portal.basic.text')}</UiInlineAlert>}
 
 
       {status && <PortalServices status={status} establishments={linked.length} />}
 
       <UiSection title={t('portal.records')} icon={IconName.Layers} lead={t('portal.recordsLead')}>
-        {visible.length === 0 ? (
-          <UiEmptyState icon={IconName.Inbox} text={t('portal.empty')} />
-        ) : (
-          <ul className="portal-records">
-            {visible.map(({ record, decision }) => {
-              const resource = sel.findResource(record.resource);
-              const masked = new Set(decision.masked.map((f) => f.name));
-              return (
-                <UiCard key={record.id} as={UiCardElement.Li}>
-                  <div className="portal-records__head">
-                    <h3 className="portal-records__title">{local(record.title)}</h3>
-                    <UiTag>{record.id}</UiTag>
-                  </div>
-                  <UiKeyValue
-                    items={[
-                      { id: 'type', label: t('portal.type'), value: resource ? local(resource.name) : record.resource },
-                      { id: 'region', label: t('person.region'), value: t(REGION_LABEL[record.region]) },
-                      ...(resource?.fields ?? []).map((f) => ({
-                        id: f.name,
-                        label: local(f.label),
-                        value: masked.has(f.name) ? (
-                          <span className="masked"><UiIcon name={IconName.EyeOff} />{t('portal.hidden')}</span>
-                        ) : (
-                          <span dir="ltr">{record.fields[f.name] ?? '—'}</span>
-                        ),
-                      })),
-                    ]}
-                  />
-                  {masked.size > 0 && <UiBadge tone={UiTone.Warning}>{t('portal.maskedNote')}</UiBadge>}
-                </UiCard>
-              );
-            })}
-          </ul>
-        )}
+        <PortalRecords items={visible} />
       </UiSection>
     </Page>
   );

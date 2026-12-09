@@ -108,6 +108,7 @@ export const ROUTES: AppRoute[] = [
     page: page(() => import('../../../features/portal/components/PortalPage'), 'PortalPage'),
     nav: { label: 'nav.portal', icon: IconName.Building, end: true },
   },
+  { path: RoutePath.LocalApp, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/LocalAppPage'), 'LocalAppPage') },
   { path: RoutePath.ChooseEstablishment, area: RouteArea.Portal, page: page(() => import('../../../features/portal/components/ChooseEstablishmentPage'), 'ChooseEstablishmentPage') },
   {
     path: RoutePath.Scenarios,

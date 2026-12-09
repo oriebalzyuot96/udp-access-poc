@@ -6,7 +6,7 @@ import { useHttp } from '../../../core/http/providers/HttpProvider';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiButton, UiButtonVariant } from '../../../shared/ui';
+import { maskEmiratesId, IconName, UiButton, UiButtonVariant } from '../../../shared/ui';
 import { APPROVAL_SECONDS, PHONE_DONE_MS, RETURN_STEP_MS } from '../constants/sign-in-flow.constants';
 import { PhoneScreen } from '../enums/phone-screen.enum';
 import { ReturnStepState } from '../enums/return-step-state.enum';
@@ -98,7 +98,7 @@ export function UaePassPage() {
     const hasIdn = account.emiratesId !== null && account.userType !== 'SOP1';
     const plan: ReturnStep[] = [
       { id: 'code', label: t('uaePass.return.code'), detail: 'GET /callback?code=…&state=… · state ✓', state: ReturnStepState.Waiting },
-      { id: 'token', label: t('uaePass.return.token'), detail: `userType=${account.userType} · ${account.emiratesId ? `idn=${account.emiratesId}` : `uuid=${account.unifiedNumber ?? '—'}`}`, state: ReturnStepState.Waiting },
+      { id: 'token', label: t('uaePass.return.token'), detail: `userType=${account.userType} · ${account.emiratesId ? `idn=${maskEmiratesId(account.emiratesId)}` : `uuid=${account.unifiedNumber ?? '—'}`}`, state: ReturnStepState.Waiting },
       { id: 'icp', label: t('uaePass.return.icp'), detail: hasIdn ? `ICP → nationality=${account.nationality}` : undefined, state: ReturnStepState.Waiting },
       { id: 'classify', label: t('uaePass.return.classify'), state: ReturnStepState.Waiting },
       { id: 'record', label: t(account.firstSignIn ? 'uaePass.return.recordNew' : 'uaePass.return.record'), detail: person?.udpCid ? `udp_cid=${person.udpCid}` : undefined, state: ReturnStepState.Waiting },

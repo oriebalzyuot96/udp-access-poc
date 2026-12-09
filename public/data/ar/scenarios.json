@@ -95,7 +95,7 @@
         "label": "كلمة مرور فقط، ثم رفع المستوى",
         "outcome": {
           "tone": "warning",
-          "text": "القراءة تعمل بكلمة المرور، والإجراء الحساس يطلب التحقق متعدد العوامل أولًا (step_up_required)."
+          "text": "القراءة تعمل بكلمة المرور، والإجراء الحساس يطلب التحقق متعدد العوامل أولًا (403 AUTH_LOA_INSUFFICIENT)."
         },
         "steps": [
           {
@@ -117,7 +117,7 @@
             "from": "user",
             "to": "api",
             "kind": "fail",
-            "text": "يحاول اعتماد تطعيم (حساسية عالية). تفشل الخطوة 0: step_up_required.",
+            "text": "يحاول اعتماد تطعيم (حساسية عالية). تفشل الخطوة 0: ‏403 AUTH_LOA_INSUFFICIENT (السبب step_up_required).",
             "data": {
               "reason": "step_up_required"
             },
@@ -259,7 +259,7 @@
               "body": {
                 "idp": "uaepass",
                 "userType": "SOP3",
-                "idn": "784-1990-1234567-1",
+                "idn": "•••-••••-••••567-1",
                 "nationality": "ARE"
               }
             }
@@ -312,7 +312,7 @@
               "body": {
                 "idp": "uaepass",
                 "userType": "SOP2",
-                "idn": "784-1988-7654321-2",
+                "idn": "•••-••••-••••321-2",
                 "nationality": "IND"
               }
             }
@@ -586,10 +586,10 @@
   {
     "id": "tokens",
     "group": "runtime",
-    "srs": "SRS-SS-IAMAUTH 5.7 · 10.6",
+    "srs": "SRS-SS-IAMAUTH 5.7 · 10.6 · FR-TOK-05 · FR-TOK-06",
     "icon": "shield",
     "title": "الرموز والجلسات",
-    "summary": "رموز الهوية والوصول والتجديد؛ تدوير رمز التجديد، وكشف إعادة استخدامه، والمهل، وتسجيل الخروج.",
+    "summary": "رموز الهوية والوصول والتجديد؛ مدة رمزي الوصول والهوية 30 دقيقة، والاحتفاظ بآخر رمز تجديد فقط، والمهل، وتسجيل الخروج.",
     "variants": [
       {
         "id": "refresh",
@@ -603,7 +603,7 @@
             "from": "bff",
             "to": "bff",
             "kind": "check",
-            "text": "رمز الوصول قارب على الانتهاء (مدته 60 دقيقة).",
+            "text": "رمز الوصول قارب على الانتهاء (مدته 30 دقيقة، FR-TOK-06).",
             "data": {
               "exp": "+3 دقائق"
             }
@@ -612,42 +612,42 @@
             "from": "bff",
             "to": "entra",
             "kind": "info",
-            "text": "يستخدم رمز التجديد. يتوقف رمز التجديد القديم عن العمل (تدوير)."
+            "text": "يستخدم آخر رمز تجديد من ذاكرة MSAL المشفّرة."
           },
           {
             "from": "entra",
             "to": "bff",
             "kind": "ok",
-            "text": "يعيد رمز وصول جديدًا ورمز تجديد جديدًا، ويُعاد فحص حالة الحساب."
+            "text": "يعيد رمز وصول جديدًا ورمز تجديد جديدًا. يستبدل BFF رمز التجديد القديم في ذاكرته: لا يُحفظ إلا الأحدث، لأن Entra ID لا يُلغي القديم (FR-TOK-05). ويُعاد فحص حالة الحساب."
           }
         ]
       },
       {
-        "id": "reuse",
-        "label": "إعادة استخدام رمز تجديد مسروق",
+        "id": "rejected",
+        "label": "رفض رمز التجديد",
         "outcome": {
-          "tone": "danger",
-          "text": "يُكتشف الاستخدام المكرر: تُلغى عائلة الرموز كلها، ويجب على الشخص الدخول مجددًا."
+          "tone": "warning",
+          "text": "يفشل التجديد: ينهي BFF الجلسة ويعيد الشخص إلى تسجيل الدخول (FR-TOK-05)."
         },
         "steps": [
           {
-            "from": "bff",
+            "from": "entra",
             "to": "entra",
-            "kind": "ok",
-            "text": "الجلسة الحقيقية تتجدد: RT-2 يحل محل RT-1."
+            "kind": "info",
+            "text": "أُلغيت جلسات الشخص في Entra ID (تعطيل الحساب أو إعادة تعيين كلمة المرور أو «الخروج من كل الأجهزة»)."
           },
           {
-            "from": "user",
+            "from": "bff",
             "to": "entra",
-            "kind": "fail",
-            "text": "يقدّم مهاجم رمز RT-1 القديم.",
+            "kind": "info",
+            "text": "عند التجديد التالي يقدّم BFF آخر رمز تجديد لديه.",
             "call": {
               "method": "POST",
               "path": "/oauth2/token",
               "anonymous": true,
               "body": {
                 "grant_type": "refresh_token",
-                "refresh_token": "rt-demo-already-used"
+                "refresh_token": "rt-demo-rejected"
               }
             }
           },
@@ -655,13 +655,13 @@
             "from": "entra",
             "to": "bff",
             "kind": "fail",
-            "text": "RT-1 استُخدم من قبل: تُلغى كل رموز العائلة ومنها RT-2."
+            "text": "يرفضه Entra ID: invalid_grant."
           },
           {
-            "from": "entra",
-            "to": "soc",
+            "from": "bff",
+            "to": "user",
             "kind": "info",
-            "text": "يُرفع حدث خطر."
+            "text": "يحذف BFF الجلسة ورموزها، وتظهر شاشة تسجيل الدخول في الصفحة التالية."
           }
         ]
       },
@@ -1078,7 +1078,7 @@
         "label": "إلغاء التفويض أثناء الجلسة",
         "outcome": {
           "tone": "danger",
-          "text": "يُرفض الطلب التالي مباشرة: establishment_not_delegated."
+          "text": "يُرفض الطلب التالي مباشرة: ‏403 AUTH_DELEGATION_INVALID."
         },
         "steps": [
           {
@@ -1242,7 +1242,7 @@
             "from": "api2",
             "to": "api",
             "kind": "fail",
-            "text": "401: الجمهور api://permits، والمتوقع api://fees.",
+            "text": "‏401 AUTH_UNAUTHENTICATED: جمهور الرمز api://permits، وخدمة الرسوم تتوقع api://fees. ويُسجَّل حدثًا أمنيًا.",
             "call": {
               "method": "GET",
               "path": "/api/fees"

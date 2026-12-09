@@ -35,7 +35,6 @@ module.exports = [
 ['publicType.records.title','Your records','سجلاتك'],
 ['publicType.records.own','You see only records you own, or records of an establishment you are currently authorised to act for.','ترى السجلات التي تملكها فقط، أو سجلات منشأة مفوَّض حاليًا بالتصرف عنها.'],
 ['publicType.records.notFound','A record that is not yours shows as "not found", not as "refused", so nobody can tell it exists.','السجل الذي لا يخصك يظهر "غير موجود" وليس "مرفوض"، حتى لا يُعرف أنه موجود أصلًا.'],
-['publicType.records.previousOwner','After a change of owner, the previous owner keeps read-only access to the records from before the transfer (the FRS says no access: to be confirmed).','بعد نقل الملكية، يحتفظ المالك السابق بقراءة سجلات ما قبل النقل فقط (يقول FRS لا وصول له: بانتظار التأكيد).'],
 ['publicType.records.masked','Sensitive fields are masked, for example the Emirates ID shows only its last four digits, and the page says the value is hidden.','الحقول الحساسة مقنّعة، فمثلًا لا يظهر من رقم الهوية إلا آخر أربعة أرقام، وتذكر الصفحة أن القيمة مخفية.'],
 ['publicType.est.title','Acting for an establishment','التصرف عن منشأة'],
 ['publicType.est.list','After sign-in you see the establishments you are linked to: as owner, partner or authorised person in the registers, or through a delegation granted in UDP.','بعد الدخول ترى المنشآت المرتبطة بك: كمالك أو شريك أو مفوَّض في السجلات الرسمية، أو بتفويض ممنوح في UDP.'],
@@ -51,7 +50,7 @@ module.exports = [
 ['publicType.open.lead','These points are open with ADAFSA; the POC shows a proposal.','هذه النقاط مفتوحة مع الهيئة، والنموذج يعرض مقترحًا.'],
 ['publicType.open.services','Exactly which services are open to visitors and to basic (SOP1) accounts.','أي الخدمات بالتحديد مفتوحة للزوار ولحسابات SOP1.'],
 ['publicType.open.profile','Whether a customer needs a UDP profile or an onboarding step after the first UAE PASS sign-in.','هل يحتاج المتعامل بروفايلًا في UDP أو خطوة تسجيل بعد أول دخول بـ UAE PASS.'],
-['publicType.open.previousOwner','The SRS keeps read-only access for a previous owner; the FRS removes it. The client must choose.','SRS يُبقي للمالك السابق قراءة فقط، وFRS يلغيها. على العميل أن يختار.'],
+['publicType.open.previousOwner','Open point, not a rule: after a farm is sold, may the previous owner still read the records from their period of ownership? SRS-SS-AUTHZ (AS-OWN-09) and SRS-SS-IAMAUTH (FR-CU-10) say yes, read only; the FRS (AC-UM-27) says no, unless the domain allows consulting history, with each reading recorded. ADAFSA must choose.','نقطة مفتوحة وليست قاعدة: بعد بيع المزرعة، هل يقرأ المالك السابق سجلات فترة ملكيته؟ يقول SRS-SS-AUTHZ ‏(AS-OWN-09) وSRS-SS-IAMAUTH ‏(FR-CU-10) نعم، للقراءة فقط؛ وتقول FRS ‏(AC-UM-27) لا، إلا إن سمح النطاق بالاطلاع على التاريخ مع تسجيل كل قراءة. على الهيئة أن تختار.'],
 ['publicType.open.registration','How new users of the four existing applications register after the cut-over.','كيف يسجّل المستخدمون الجدد للتطبيقات الأربعة القائمة بعد الانتقال.'],
 ['publicType.note','Dummy rules for the POC, from:','قواعد تجريبية للنموذج، مصدرها:'],
 ];

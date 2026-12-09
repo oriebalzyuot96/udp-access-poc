@@ -9,8 +9,6 @@ import { LEGACY_ACCOUNTS } from '../../../core/http/constants/mock-directory.con
 import { useHttp } from '../../../core/http/providers/HttpProvider';
 import { HttpError } from '../../../core/http/services/http-error';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { AREA_HOME } from '../../../core/routes/constants/routes.constants';
-import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { cx, IconName, UiButton, UiButtonType, UiButtonVariant, UiIcon, UiInlineAlert, UiInput, UiKeyValue, UiTone, useToast } from '../../../shared/ui';
@@ -122,7 +120,7 @@ export function LinkUaePassPage() {
   }[refusal];
 
   return (
-    <FlowFrame help={<p>{t('help.flow.link')}</p>} look={FlowLook.Adafsa} title={t('link.title')} back={{ to: person ? AREA_HOME[RouteArea.Portal] : RoutePath.CustomerSignIn, label: t(person ? 'link.backToPortal' : 'account.back') }}>
+    <FlowFrame help={<p>{t('help.flow.link')}</p>} look={FlowLook.Adafsa} title={t('link.title')} back={{ to: person ? RoutePath.LocalApp : RoutePath.CustomerSignIn, label: t(person ? 'link.backToPortal' : 'account.back') }}>
       <div className="flow-door flow-door--form">
         <section className="flow-card flow-card--hero" aria-labelledby="link-title">
           <img className="flow-card__logo" src={`${import.meta.env.BASE_URL}brand/adafsa-logo.png`} alt={t('app.org')} />
@@ -198,7 +196,7 @@ export function LinkUaePassPage() {
                   { id: 'uae', label: t('link.linked.methodUaePass'), value: t('link.linked.loaUaePass', { level: result.loa['uae-pass'] ?? '' }) },
                 ]}
               />
-              <UiButton fullWidth to={AREA_HOME[RouteArea.Portal]}>{t('account.moved.continue')}</UiButton>
+              <UiButton fullWidth to={RoutePath.LocalApp}>{t('account.moved.continue')}</UiButton>
               <UiButton fullWidth variant={UiButtonVariant.Ghost} icon={IconName.Fingerprint} to={RoutePath.UaePass}>{t('link.linked.tryUaePass')}</UiButton>
             </div>
           )}
@@ -208,7 +206,7 @@ export function LinkUaePassPage() {
               <span className="flow-card__warn flow-card__warn--danger" aria-hidden="true"><UiIcon name={IconName.XCircle} /></span>
               <p className="flow-card__lead" role="alert">{refusalText}</p>
               <UiButton fullWidth onClick={() => { setTyped(''); backToIdentify(''); }}>{t('link.refused.again')}</UiButton>
-              <UiButton fullWidth variant={UiButtonVariant.Ghost} to={AREA_HOME[RouteArea.Portal]}>{t('link.backToPortal')}</UiButton>
+              <UiButton fullWidth variant={UiButtonVariant.Ghost} to={RoutePath.LocalApp}>{t('link.backToPortal')}</UiButton>
             </div>
           )}
         </section>

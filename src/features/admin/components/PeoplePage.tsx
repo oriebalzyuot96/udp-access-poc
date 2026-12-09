@@ -31,7 +31,7 @@ const STATUS_ORDER = [PeopleAccessStatus.NoAccess, PeopleAccessStatus.Active, Pe
 
 /**
  * Wireframe B-03: every staff identity from DGE (read-only), including people with no access so new joiners can be
- * followed up. A domain admin or owner sees only people with something in their domains, or with no access at all.
+ * followed up by platform admins. A domain admin or owner sees only people with a role or a waiting request in their domains (AC-UM-12).
  */
 export function PeoplePage() {
   const { t, local, formatDateTime } = useI18n();

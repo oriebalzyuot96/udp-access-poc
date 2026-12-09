@@ -95,7 +95,7 @@
         "label": "Password only, then step-up",
         "outcome": {
           "tone": "warning",
-          "text": "Reading works with a password; a sensitive action asks for MFA first (step_up_required)."
+          "text": "Reading works with a password; a sensitive action asks for MFA first (403 AUTH_LOA_INSUFFICIENT)."
         },
         "steps": [
           {
@@ -117,7 +117,7 @@
             "from": "user",
             "to": "api",
             "kind": "fail",
-            "text": "Tries to approve a vaccination (high sensitivity). Decision step 0 fails: step_up_required.",
+            "text": "Tries to approve a vaccination (high sensitivity). Decision step 0 fails: 403 AUTH_LOA_INSUFFICIENT (reason step_up_required).",
             "data": {
               "reason": "step_up_required"
             },
@@ -259,7 +259,7 @@
               "body": {
                 "idp": "uaepass",
                 "userType": "SOP3",
-                "idn": "784-1990-1234567-1",
+                "idn": "•••-••••-••••567-1",
                 "nationality": "ARE"
               }
             }
@@ -312,7 +312,7 @@
               "body": {
                 "idp": "uaepass",
                 "userType": "SOP2",
-                "idn": "784-1988-7654321-2",
+                "idn": "•••-••••-••••321-2",
                 "nationality": "IND"
               }
             }
@@ -586,10 +586,10 @@
   {
     "id": "tokens",
     "group": "runtime",
-    "srs": "SRS-SS-IAMAUTH 5.7 · 10.6",
+    "srs": "SRS-SS-IAMAUTH 5.7 · 10.6 · FR-TOK-05 · FR-TOK-06",
     "icon": "shield",
     "title": "Tokens and sessions",
-    "summary": "ID, access and refresh tokens; refresh rotation, reuse detection, timeouts and sign-out.",
+    "summary": "ID, access and refresh tokens; 30-minute access and ID tokens, only the latest refresh token kept, timeouts and sign-out.",
     "variants": [
       {
         "id": "refresh",
@@ -603,7 +603,7 @@
             "from": "bff",
             "to": "bff",
             "kind": "check",
-            "text": "The access token is close to expiry (lifetime 60 minutes).",
+            "text": "The access token is close to expiry (lifetime 30 minutes, FR-TOK-06).",
             "data": {
               "exp": "+3 min"
             }
@@ -612,42 +612,42 @@
             "from": "bff",
             "to": "entra",
             "kind": "info",
-            "text": "Uses the refresh token. The old refresh token stops working (rotation)."
+            "text": "Uses the latest refresh token from the encrypted MSAL cache."
           },
           {
             "from": "entra",
             "to": "bff",
             "kind": "ok",
-            "text": "Returns a new access token and a new refresh token. Account state is checked again."
+            "text": "Returns a new access token and a new refresh token. The BFF overwrites the old refresh token in its cache: only the latest is kept, because Entra ID does not revoke it (FR-TOK-05). Account state is checked again."
           }
         ]
       },
       {
-        "id": "reuse",
-        "label": "Stolen refresh token reused",
+        "id": "rejected",
+        "label": "Refresh token rejected",
         "outcome": {
-          "tone": "danger",
-          "text": "Reuse is detected: the whole token family is revoked and the person must sign in again."
+          "tone": "warning",
+          "text": "The renewal fails: the BFF ends the session and sends the person back to sign in (FR-TOK-05)."
         },
         "steps": [
           {
-            "from": "bff",
+            "from": "entra",
             "to": "entra",
-            "kind": "ok",
-            "text": "The real session renews: refresh token RT-2 replaces RT-1."
+            "kind": "info",
+            "text": "The person’s sessions were revoked in Entra ID (account disabled, password reset or “sign out everywhere”)."
           },
           {
-            "from": "user",
+            "from": "bff",
             "to": "entra",
-            "kind": "fail",
-            "text": "An attacker presents the old RT-1.",
+            "kind": "info",
+            "text": "At the next renewal the BFF presents the latest refresh token it holds.",
             "call": {
               "method": "POST",
               "path": "/oauth2/token",
               "anonymous": true,
               "body": {
                 "grant_type": "refresh_token",
-                "refresh_token": "rt-demo-already-used"
+                "refresh_token": "rt-demo-rejected"
               }
             }
           },
@@ -655,13 +655,13 @@
             "from": "entra",
             "to": "bff",
             "kind": "fail",
-            "text": "RT-1 was already used: every token in the family, including RT-2, is revoked."
+            "text": "Entra ID rejects it: invalid_grant."
           },
           {
-            "from": "entra",
-            "to": "soc",
+            "from": "bff",
+            "to": "user",
             "kind": "info",
-            "text": "A risk event is raised."
+            "text": "The BFF deletes the session and its tokens; the next page shows the sign-in screen."
           }
         ]
       },
@@ -1078,7 +1078,7 @@
         "label": "Delegation revoked mid-session",
         "outcome": {
           "tone": "danger",
-          "text": "The very next request is refused: establishment_not_delegated."
+          "text": "The very next request is refused: 403 AUTH_DELEGATION_INVALID."
         },
         "steps": [
           {
@@ -1242,7 +1242,7 @@
             "from": "api2",
             "to": "api",
             "kind": "fail",
-            "text": "401: audience is api://permits, expected api://fees.",
+            "text": "401 AUTH_UNAUTHENTICATED: the token’s audience is api://permits, the fee service expects api://fees. Logged as a security event.",
             "call": {
               "method": "GET",
               "path": "/api/fees"
