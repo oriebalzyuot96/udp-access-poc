@@ -15,12 +15,12 @@ const TEXT: Record<AidKind, TranslationKey> = {
 };
 
 /** A clear label on anything that is a simulation or a reviewer aid, not a screen of the system (out-extra "keep-aid"). */
-export function AidLabel({ kind }: { kind: AidKind }) {
+export function AidLabel({ kind, text }: { kind: AidKind; /** Overrides the kind’s default words. */ text?: string }) {
   const { t } = useI18n();
   return (
     <span className="aid-label" role="note">
       <UiIcon name={IconName.Flask} size={UiIconSize.Sm} />
-      <span>{t(TEXT[kind])}</span>
+      <span>{text ?? t(TEXT[kind])}</span>
     </span>
   );
 }

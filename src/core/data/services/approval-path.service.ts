@@ -55,6 +55,9 @@ export function approvalPath(input: SubmitApprovalInput): StepSpec[] {
     case ApprovalKind.AppMapping:
       // AS-APP-02: maker-checker; the platform admin proposes, Information Security checks before it goes in the bundle.
       return [step(ApproverKind.InfoSec)];
+    case ApprovalKind.PrivilegedActivation:
+      // FR-WF-06 / UC-11: Information Security approves every activation of an admin role.
+      return [step(ApproverKind.InfoSec)];
   }
 }
 
