@@ -15,6 +15,7 @@ import { REPORT_WHO_VIEW_LABEL } from '../constants/report-labels.constants';
 import { ReportWhoView } from '../enums/report-who-view.enum';
 import type { ReportWhoRow } from '../interfaces/report-who-row.interface';
 import { ReportDomainFilter } from './ReportDomainFilter';
+import { ReportHolders } from './ReportHolders';
 
 /** Who can do what, by person, role, permission, domain or unit (AS-RPT-01, FRS 11.5). Read-only, from the store. */
 export function ReportWhoTab({ canExport }: { canExport: boolean }) {
@@ -129,6 +130,7 @@ export function ReportWhoTab({ canExport }: { canExport: boolean }) {
         exportName={canExport ? t('reports.who.export') : null}
         columns={columns}
       />
+      {view === ReportWhoView.Permission && <ReportHolders canExport={canExport} />}
     </div>
   );
 }

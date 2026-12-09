@@ -1,6 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useToast } from '../../../shared/ui';
 import { useDecide } from '../../authz/hooks/access.hooks';
+import { DecideMode } from '../../authz/enums/decide-mode.enum';
+import type { Decision } from '../../authz/interfaces/decision.interface';
+import type { DecisionInput } from '../../authz/interfaces/decision-input.interface';
+import { denialReference } from '../../authz/utils/denial-reference.util';
+import { AuditKind } from '../../data/enums/audit-kind.enum';
+import { ReasonCode } from '../../data/enums/reason-code.enum';
+import { StepResult } from '../../data/enums/step-result.enum';
+import { StoreAction } from '../../data/enums/store-action.enum';
 import { useUserMessage } from '../../authz/hooks/use-user-message.hook';
 import { useAccessStore } from '../../data/providers/AccessStoreProvider';
 import { useI18n } from '../../i18n/providers/I18nProvider';
@@ -34,8 +42,20 @@ export function HttpProvider({ children }: { children: ReactNode }) {
   const { t, lang } = useI18n();
   const { notify } = useToast();
   const { person, actingFor } = useSession();
-  const { data, sel, settings } = useAccessStore();
-  const decide = useDecide();
+  const { data, sel, settings, dispatch } = useAccessStore();
+  const decideRaw = useDecide();
+  // AS-AUD-03 / FR-CH-04: every denied service decision is audited with its reason and reference; a request outside
+  // the portal’s group is also recorded as a security event.
+  const decide = useCallback((input: DecisionInput): Decision => {
+    const decision = decideRaw(input);
+    const failed = decision.steps.find((s) => s.result === StepResult.Fail);
+    if (input.mode === DecideMode.Service && !input.quiet && !decision.allowed && !decision.unavailable && failed?.reason) {
+      const event = { at: new Date().toISOString(), actorId: input.person.id, subject: input.permissionKey, actedFor: input.actingFor ?? undefined, correlationId: denialReference(decision) };
+      dispatch({ type: StoreAction.Audit, event: { ...event, kind: AuditKind.AccessDecisionDenied, detail: `${failed.reason} · ${input.record.id}` } });
+      if (failed.reason === ReasonCode.ChannelNotAllowed) dispatch({ type: StoreAction.Audit, event: { ...event, kind: AuditKind.SecurityChannel, detail: failed.evidence.join(' ') } });
+    }
+    return decision;
+  }, [decideRaw, dispatch]);
   const messages = useUserMessage();
   const [fault, setFault] = useState(SimulatedFault.None);
   const [latency, setLatency] = useState<LatencyProfile>(settings.api?.defaultLatency ?? LatencyProfile.Normal);

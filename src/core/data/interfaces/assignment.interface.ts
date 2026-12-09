@@ -11,6 +11,8 @@ export interface Assignment {
   source: AssignmentSource;
   start: string;
   end: string | null;
+  /** Who approved it (in Saviynt, or in the interim model); missing for a birthright rule (AS-AC-12). */
+  approvedBy?: string;
   /** The version of the role the assignment points to. */
   roleVersion?: number;
   /** FRS-UDP-UM 10.1. Missing means active. */

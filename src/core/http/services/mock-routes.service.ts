@@ -336,7 +336,7 @@ export const MOCK_ROUTES: MockRoute[] = [
       if (!person) return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
       const actingFor = actingForOf(ctx, person);
       const items = ctx.data.records.flatMap((record) => {
-        const decision = ctx.decide({ person, permissionKey: `${record.resource}:read`, record, portal: portalOf(person), actingFor, staleInputs: false, mode: DecideMode.Service });
+        const decision = ctx.decide({ person, permissionKey: `${record.resource}:read`, record, portal: portalOf(person), actingFor, staleInputs: false, mode: DecideMode.Service, quiet: true });
         if (!decision.allowed) return [];
         const hidden = new Set(decision.masked.map((f) => f.name));
         return [{ id: record.id, resource: record.resource, title: record.title, fields: Object.fromEntries(Object.entries(record.fields).map(([k, v]) => [k, hidden.has(k) ? '•••' : v])), masked: [...hidden] }];

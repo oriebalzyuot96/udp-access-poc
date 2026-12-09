@@ -25,4 +25,6 @@ export enum AuditKind {
   ExportAlert = 'Export.UnusualVolume',
   EmergencyAccess = 'Emergency.Access',
   AccessRestored = 'Access.Restored',
+  /** FR-CH-04: a request outside a portal’s group. */
+  SecurityChannel = 'Security.ChannelViolation',
 }

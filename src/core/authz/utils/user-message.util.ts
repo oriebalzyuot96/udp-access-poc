@@ -4,6 +4,7 @@ import { StepResult } from '../../data/enums/step-result.enum';
 import type { MessageAudience } from '../enums/message-audience.enum';
 import type { Decision } from '../interfaces/decision.interface';
 import type { UserMessageDeps } from '../interfaces/user-message-deps.interface';
+import { denialReference } from './denial-reference.util';
 import { reasonMessage } from './reason-message.util';
 
 /**
@@ -13,7 +14,7 @@ import { reasonMessage } from './reason-message.util';
 export function userMessage(decision: Decision, audience: MessageAudience, deps: UserMessageDeps): string | null {
   const failed = decision.steps.find((s) => s.result === StepResult.Fail || s.result === StepResult.Refuse);
   if (failed?.reason) {
-    return reasonMessage(
+    const text = reasonMessage(
       {
         reason: failed.reason,
         roleId: decision.nearestRole,
@@ -22,6 +23,8 @@ export function userMessage(decision: Decision, audience: MessageAudience, deps:
       audience,
       deps,
     );
+    // NFR-12: a denial (not a 503 refusal) carries a reference for the service desk.
+    return failed.result === StepResult.Fail ? `${text} ${deps.t('msg.reference', { ref: denialReference(decision) })}` : text;
   }
   if (decision.allowed && decision.masked.length) return reasonMessage({ reason: ReasonCode.FieldMasked }, audience, deps);
   return null;

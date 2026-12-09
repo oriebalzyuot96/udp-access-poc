@@ -181,9 +181,9 @@
   },
   {
     "id": "FR-CH-04",
-    "status": "partial",
-    "where": "/admin/reports",
-    "note": "الطلب خارج المجموعة يُرفض ويظهر في تقرير الرفض، لكن تسجيله كحدث أمني غير ظاهر."
+    "status": "done",
+    "where": "HttpProvider · /admin/reports (سجل التدقيق)",
+    "note": "الطلب خارج مجموعة البوابة يُرفض ويُسجَّل حدثًا أمنيًا Security.ChannelViolation إضافةً إلى حدث الرفض."
   },
   {
     "id": "FR-CH-05",

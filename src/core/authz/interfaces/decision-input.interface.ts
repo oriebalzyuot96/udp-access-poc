@@ -12,4 +12,6 @@ export interface DecisionInput {
   /** Pretend the policy bundle is older than its staleness bound (step 1). */
   staleInputs: boolean;
   mode: DecideMode;
+  /** A list filter: records the caller may not read are left out, not audited one by one as denials. */
+  quiet?: boolean;
 }

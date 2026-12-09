@@ -2097,7 +2097,8 @@
     },
     "unavailable": "This is temporarily unavailable. Please try again in a few minutes.",
     "policy": "This cannot be done on this record in its current state.",
-    "conflict": "Another person must complete this step on this record."
+    "conflict": "Another person must complete this step on this record.",
+    "reference": "If you need help, quote reference {ref} to the service desk."
   },
   "birthright": {
     "title": "Birthright rules",
@@ -2287,6 +2288,24 @@
       "establishment": "Establishment",
       "capacity": "Capacity",
       "until": "Valid until"
+    },
+    "holders": {
+      "title": "Who holds one permission",
+      "lead": "Choose a permission to list every holder with scope, role, approver, dates and last use (AS-AC-12).",
+      "permission": "Permission",
+      "caption": "Holders of {permission}",
+      "export": "holders",
+      "person": "Holder",
+      "role": "Through role",
+      "scope": "Scope",
+      "source": "Source",
+      "approver": "Approved by",
+      "byRule": "Automatic rule (birthright)",
+      "dates": "Dates",
+      "range": "{from} to {to}",
+      "open": "no end date",
+      "lastUsed": "Last used",
+      "never": "Never used"
     }
   },
   "forgot": {
