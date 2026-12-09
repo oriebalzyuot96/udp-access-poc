@@ -1100,7 +1100,8 @@
       "aggregated-operation": "Aggregated operation",
       "portal-group": "Portal group",
       "share-request": "Share request",
-      "task-change": "Task change"
+      "task-change": "Task change",
+      "app-mapping": "Application role mapping"
     },
     "status": {
       "changes-requested": "Changes requested",
@@ -1158,7 +1159,8 @@
       "aggregated-operation": "The operation becomes available and is reviewed yearly.",
       "portal-group": "The portal group changes in the policy bundle.",
       "share-request": "The task is accepted; roles may include it.",
-      "task-change": "The new BFF version becomes ready."
+      "task-change": "The new BFF version becomes ready.",
+      "app-mapping": "The new mapping goes into the next policy bundle; users of the application get the new role at their next sign-in."
     },
     "event": {
       "submitted": "Submitted",
@@ -1232,7 +1234,23 @@
       "text": "Nobody holds it. The retirement goes for approval like any role change."
     },
     "retireSent": "Retiring {name} was sent for approval.",
-    "retirePending": "Retirement in approval"
+    "retirePending": "Retirement in approval",
+    "apps": {
+      "title": "Application roles (udp_apps)",
+      "lead": "The platform role each of the four applications gives its users, by the udp_apps value. Held here and published in the bundle; a change needs a checker (AS-APP-01, AS-APP-02). Role names are proposed.",
+      "col": {
+        "value": "udp_apps value",
+        "role": "Platform role",
+        "version": "Version",
+        "change": "Change"
+      },
+      "propose": "Propose a change",
+      "waiting": "Change waiting for approval",
+      "dialogTitle": "Change the role for “{value}”?",
+      "dialogLead": "The change goes to Information Security for approval; the current mapping stays until it is approved.",
+      "send": "Send for approval",
+      "proposed": "Change {id} sent for approval."
+    }
   },
   "population": {
     "staff": "Staff",

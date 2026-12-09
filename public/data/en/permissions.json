@@ -236,5 +236,49 @@
       "external"
     ],
     "shareable": true
+  },
+  {
+    "key": "platform:training-app:use",
+    "resource": "platform:application",
+    "action": "use",
+    "name": "Use the Training application",
+    "sensitivity": "low",
+    "exposure": [
+      "external"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "platform:supplier-app:use",
+    "resource": "platform:application",
+    "action": "use",
+    "name": "Use the Supplier dashboard",
+    "sensitivity": "low",
+    "exposure": [
+      "external"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "platform:self-inspection-app:use",
+    "resource": "platform:application",
+    "action": "use",
+    "name": "Use the Self-inspection application",
+    "sensitivity": "low",
+    "exposure": [
+      "external"
+    ],
+    "shareable": false
+  },
+  {
+    "key": "platform:scime-app:use",
+    "resource": "platform:application",
+    "action": "use",
+    "name": "Use the SCIME application",
+    "sensitivity": "low",
+    "exposure": [
+      "external"
+    ],
+    "shareable": false
   }
 ]

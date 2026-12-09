@@ -363,5 +363,125 @@
     "policies": [
       "OWN-01"
     ]
+  },
+  {
+    "id": "r-app-training",
+    "domain": "platform",
+    "name": "Training Learner",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:training-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "Uses the Training application: courses, enrolments and certificates.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:training-app:use",
+        "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-supplier",
+    "domain": "platform",
+    "name": "Supplier User",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:supplier-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "Uses the Supplier dashboard for the supplier record migrated with the account.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:supplier-app:use",
+        "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-self-inspector",
+    "domain": "platform",
+    "name": "Self-Inspector",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:self-inspection-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "Uses the Self-inspection application to record their own farm’s checks.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:self-inspection-app:use",
+        "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-scime",
+    "domain": "platform",
+    "name": "SCIME User",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:scime-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "Uses the SCIME application.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:scime-app:use",
+        "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "Baseline: every platform role reads low-sensitivity reference data through this one permission (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
   }
 ]

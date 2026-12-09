@@ -27,6 +27,7 @@ import {
 } from '../../../shared/ui';
 import { ROLE_TEMPLATES } from '../constants/role-templates.constants';
 import { useRoleAccess } from '../hooks/use-role-access.hook';
+import { RolesAppMapping } from './RolesAppMapping';
 import { analyzeRole } from '../utils/role-analysis.util';
 import { roleHolders } from '../utils/role-holders.util';
 
@@ -163,6 +164,7 @@ export function RolesPage() {
       >
         {retiring && <strong>{local(retiring.name)}</strong>}
       </UiConfirmDialog>
+      <RolesAppMapping />
     </Page>
   );
 }

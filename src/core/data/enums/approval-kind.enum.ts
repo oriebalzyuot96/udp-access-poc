@@ -10,4 +10,6 @@ export enum ApprovalKind {
   ShareRequest = 'share-request',
   /** A task version that adds a permission to published roles (AS-TSK-05). */
   TaskChange = 'task-change',
+  /** A change to the udp_apps → platform role mapping (AS-APP-02). */
+  AppMapping = 'app-mapping',
 }

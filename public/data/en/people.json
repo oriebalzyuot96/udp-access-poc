@@ -300,7 +300,9 @@
     "orgUnit": null,
     "region": null,
     "customerType": null,
-    "platformRoles": [],
+    "platformRoles": [
+      "r-app-training"
+    ],
     "oid": "oid:f20c",
     "udpCid": "C-200311",
     "avatar": "avatars/uae/hessa.svg"
@@ -317,7 +319,9 @@
     "orgUnit": null,
     "region": null,
     "customerType": null,
-    "platformRoles": [],
+    "platformRoles": [
+      "r-app-supplier"
+    ],
     "oid": "oid:f377",
     "udpCid": "C-200412",
     "avatar": "avatars/uae/iqbal.svg"
@@ -334,7 +338,9 @@
     "orgUnit": null,
     "region": null,
     "customerType": null,
-    "platformRoles": [],
+    "platformRoles": [
+      "r-app-self-inspector"
+    ],
     "oid": "oid:f4a9",
     "udpCid": "C-200519",
     "avatar": "avatars/uae/aisha.svg"

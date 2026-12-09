@@ -247,5 +247,17 @@
     "parent": null,
     "publicReference": true,
     "attributes": []
+  },
+  {
+    "key": "platform:application",
+    "domain": "platform",
+    "name": "Application",
+    "owned": false,
+    "fields": [],
+    "service": "authorization-svc",
+    "owner": null,
+    "parent": null,
+    "publicReference": false,
+    "attributes": []
   }
 ]

@@ -363,5 +363,125 @@
     "policies": [
       "OWN-01"
     ]
+  },
+  {
+    "id": "r-app-training",
+    "domain": "platform",
+    "name": "متدرب",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:training-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "يستخدم تطبيق التدريب: الدورات والتسجيل والشهادات.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:training-app:use",
+        "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-supplier",
+    "domain": "platform",
+    "name": "مستخدم مورّد",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:supplier-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "يستخدم لوحة الموردين لسجل المورّد المرحّل مع الحساب.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:supplier-app:use",
+        "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-self-inspector",
+    "domain": "platform",
+    "name": "فاحص ذاتي",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:self-inspection-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "يستخدم تطبيق الفحص الذاتي لتسجيل فحوص مزرعته.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:self-inspection-app:use",
+        "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
+  },
+  {
+    "id": "r-app-scime",
+    "domain": "platform",
+    "name": "مستخدم SCIME",
+    "version": 1,
+    "status": "published",
+    "population": "customer",
+    "tasks": [],
+    "extra": [
+      "platform:scime-app:use",
+      "platform:reference:read"
+    ],
+    "createdBy": "p-noura",
+    "summary": "يستخدم تطبيق SCIME.",
+    "scopeTypes": [],
+    "owner": "p-noura",
+    "reasons": [
+      {
+        "permission": "platform:scime-app:use",
+        "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
+      },
+      {
+        "permission": "platform:reference:read",
+        "note": "أساسية: يقرأ كل دور منصة البيانات المرجعية منخفضة الحساسية عبر هذه الصلاحية الواحدة (AS-CMP-07)."
+      }
+    ],
+    "policies": [
+      "OWN-01"
+    ]
   }
 ]

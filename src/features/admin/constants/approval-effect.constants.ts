@@ -12,4 +12,5 @@ export const APPROVAL_EFFECT: Record<ApprovalKind, TranslationKey> = {
   [ApprovalKind.PortalGroup]: 'approval.effect.portal-group',
   [ApprovalKind.ShareRequest]: 'approval.effect.share-request',
   [ApprovalKind.TaskChange]: 'approval.effect.task-change',
+  [ApprovalKind.AppMapping]: 'approval.effect.app-mapping',
 };

@@ -117,6 +117,7 @@ export const APPROVAL_KIND_LABEL: Record<ApprovalKind, TranslationKey> = {
   [ApprovalKind.PortalGroup]: 'approval.kind.portal-group',
   [ApprovalKind.ShareRequest]: 'approval.kind.share-request',
   [ApprovalKind.TaskChange]: 'approval.kind.task-change',
+  [ApprovalKind.AppMapping]: 'approval.kind.app-mapping',
 };
 
 export const APPROVAL_STATUS_LABEL: Record<ApprovalStatus, TranslationKey> = {

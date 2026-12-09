@@ -21,6 +21,8 @@ export function approvalSubjectLink(approval: Approval): string | null {
       return routeTo(RoutePath.Task, { id: before('|') });
     case ApprovalKind.Registration:
       return RoutePath.Services;
+    case ApprovalKind.AppMapping:
+      return RoutePath.Roles;
     case ApprovalKind.InterimAssignment:
       return routeTo(RoutePath.Person, { id: approval.subjectId });
   }

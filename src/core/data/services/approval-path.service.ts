@@ -23,6 +23,7 @@ const step = (approver: ApproverKind, domain: Domain | null = null): StepSpec =>
  * - aggregated operation: the data owner of every source domain, then InfoSec (AS-CMP-06);
  * - portal group change: InfoSec when an external entry is added, otherwise a platform admin;
  * - share request: the data owner of the owning domain (AS-TSK-04);
+ * - udp_apps mapping change: Information Security as checker (AS-APP-02);
  * - task change: the owners of the roles using the task, then InfoSec when a role becomes high risk (AS-TSK-05).
  */
 export function approvalPath(input: SubmitApprovalInput): StepSpec[] {
@@ -51,6 +52,9 @@ export function approvalPath(input: SubmitApprovalInput): StepSpec[] {
       return [step(ApproverKind.DomainOwner, input.domain)];
     case ApprovalKind.TaskChange:
       return [...owners.map((d) => step(ApproverKind.DomainAdmin, d)), ...infoSec];
+    case ApprovalKind.AppMapping:
+      // AS-APP-02: maker-checker; the platform admin proposes, Information Security checks before it goes in the bundle.
+      return [step(ApproverKind.InfoSec)];
   }
 }
 
