@@ -56,7 +56,7 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
             <UiTag>{t('portal.sample.needs')}</UiTag>
           </div>
           <p className="portal-services__text">{t('portal.sample.permitText')}</p>
-          <SourceNote text={t('portal.sample.permitWhy')} refs={['FR-CU-05', 'BR-08', 'FR-CU-06', 'AC-09', 'FR-LOC-06', 'AC-21', 'AC-10', 'Q-05']} />
+          <SourceNote text={t('portal.sample.permitWhy')} refs={['FR-CU-05', 'BR-06', 'FR-CU-06', 'AC-09', 'FR-LOC-06', 'AC-21', 'AC-10', 'Q-05']} />
           <div className="portal-services__actions">
             <UiButton icon={IconName.Send} onClick={() => run(PortalAction.Submit)}>{t('portal.sample.submit')}</UiButton>
           </div>
@@ -69,7 +69,7 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
           <p className="portal-services__text">
             {status.standing === CustomerStanding.Verified ? t('portal.sample.establishmentCount', { count: String(establishments) }) : t('portal.sample.establishmentText')}
           </p>
-          <SourceNote text={t('portal.sample.establishmentWhy')} refs={['FR-EST-01', 'FR-EST-02', 'FR-EST-03', 'BR-08', 'FR-LOC-06', 'AC-10', 'AC-11']} />
+          <SourceNote text={t('portal.sample.establishmentWhy')} refs={['FR-EST-01', 'FR-EST-02', 'FR-EST-03', 'BR-06', 'FR-LOC-06', 'AC-10', 'AC-11']} />
           <div className="portal-services__actions">
             <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Building} onClick={() => run(PortalAction.ActForEstablishment)}>{t('portal.sample.actFor')}</UiButton>
           </div>
