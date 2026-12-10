@@ -1,3 +1,5 @@
+import { openSaviynt } from '../utils/open-saviynt.util';
+import { SaviyntSimMode } from '../enums/saviynt-sim-mode.enum';
 import { SuspendReason } from '../../../core/data/enums/suspend-reason.enum';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -11,7 +13,7 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiBadge, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiRowList, UiTabs, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiRowList, UiTabs, UiTag, UiTone } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import { PERSON_ASSIGNMENT_STATUS } from '../constants/person-assignment-status.constants';
 import { PERSON_SUSPEND_REASON } from '../constants/person-suspend-reason.constants';
@@ -29,7 +31,6 @@ import { scopeText as scopeWords } from '../utils/scope-text.util';
 export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
   const { t, local, formatDate, formatDateTime } = useI18n();
   const { sel } = useAccessStore();
-  const { notify } = useToast();
   const [tab, setTab] = useState<PersonTab>(PersonTab.Assignments);
   const { person, assignments } = row;
   const history = usePersonHistory(person, assignments);
@@ -114,7 +115,7 @@ export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
                   cell: (a) => (
                     <span className="u-cluster">
                       {a.source !== AssignmentSource.Interim && (
-                        <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Link} onClick={() => notify(t('person.saviyntOpened', { name: `${local(person.name)} · ${roleName(a)}` }), UiTone.Info)}>
+                        <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Link} onClick={() => openSaviynt(SaviyntSimMode.Person, person.id, a.roleId)}>
                           {t('person.openInSaviyntShort')}
                         </UiButton>
                       )}

@@ -3548,5 +3548,45 @@
       "lead": "Each relationship that ended, when it took effect and whether every service applied it (target: five minutes)."
     },
     "propagated": "Applied in every service"
+  },
+  "saviyntSim": {
+    "title": "Saviynt (simulated)",
+    "lead": "Staff roles for UDP are requested and approved here, in Saviynt, not in UDP.",
+    "note": "A stand-in for Saviynt, which is not part of this demonstration. Nothing sent from this tab changes the data of the demonstration.",
+    "request": {
+      "title": "New access request"
+    },
+    "col": {
+      "app": "Application",
+      "role": "Role",
+      "start": "Start",
+      "end": "End"
+    },
+    "preselected": "Chosen by UDP",
+    "for": "Requested for",
+    "rolePick": "Choose a UDP role",
+    "approvalBy": "Approval: {name}, the domain owner, after Saviynt checks for conflicting roles.",
+    "why": {
+      "_": "Business justification",
+      "placeholder": "For example: new duties in the Al Ain vaccination campaign"
+    },
+    "submit": "Submit request",
+    "error": {
+      "role": "Choose the role you need.",
+      "why": "Write the justification; the approver reads it."
+    },
+    "sent": {
+      "title": "Request {ref} sent",
+      "next": "When it is approved, Saviynt sends the assignment to UDP and the role works within minutes. Your UDP page then becomes the normal home."
+    },
+    "approver": "Approver",
+    "approverDomain": "Domain owner, {domain}",
+    "state": "Status",
+    "waiting": "Waiting for approval",
+    "person": {
+      "title": "UDP access of {name} in Saviynt",
+      "lead": "Saviynt is the system of record for staff assignments; UDP shows them read-only.",
+      "request": "Request another role"
+    }
   }
 }

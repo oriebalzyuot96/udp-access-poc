@@ -7,6 +7,8 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
+import { openSaviynt } from '../utils/open-saviynt.util';
+import { SaviyntSimMode } from '../enums/saviynt-sim-mode.enum';
 import { Page } from '../../layout/components/Page';
 import { PageWidth } from '../../layout/enums/page-width.enum';
 import { IconName, UiBadge, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiKeyValue, UiSection, UiTone, useToast } from '../../../shared/ui';
@@ -55,7 +57,7 @@ function NoAccessPage() {
       <UiSection title={t('noAccess.howTitle')} icon={IconName.Key} card>
         <p className="u-muted">{t('noAccess.how')}</p>
         <div className="u-cluster">
-          <UiButton icon={IconName.Link} onClick={() => notify(t('noAccess.saviyntOpened'), UiTone.Info)}>{t('noAccess.request')}</UiButton>
+          <UiButton icon={IconName.Link} onClick={() => openSaviynt(SaviyntSimMode.Request, person?.id)}>{t('noAccess.request')}</UiButton>
           <UiButton icon={IconName.Mail} variant={UiButtonVariant.Secondary} onClick={() => notify(t('noAccess.deskContacted'), UiTone.Info)}>{t('noAccess.contactDesk')}</UiButton>
         </div>
       </UiSection>

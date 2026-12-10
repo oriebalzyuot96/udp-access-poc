@@ -28,6 +28,8 @@ export enum RoutePath {
   Assisted = '/admin/assisted',
   External = '/admin/external',
   UdpAccess = '/admin/udp-access',
+  /** A stand-in for Saviynt, opened in a new tab (B-01, B-04). */
+  SaviyntSim = '/saviynt',
   Scenarios = '/scenarios',
   Scenario = '/scenarios/:id',
   ApiConsole = '/api-console',

@@ -1,3 +1,5 @@
+import { openSaviynt } from '../utils/open-saviynt.util';
+import { SaviyntSimMode } from '../enums/saviynt-sim-mode.enum';
 import { ActionType } from '../../../core/authz/enums/action-type.enum';
 import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
@@ -11,15 +13,14 @@ import { personExportCsv } from '../utils/person-export-csv.util';
 
 /** B-04 and B-05 actions. Saviynt is simulated; an action the admin may not take is not shown. */
 export function PersonActions({ row, canPropose, onExport }: Pick<PersonViewProps, 'row' | 'canPropose'> & { onExport: () => string[][] }) {
-  const { t, local } = useI18n();
+  const { t } = useI18n();
   const { can } = usePermission();
   const { notify } = useToast();
   const { person } = row;
   const noAccess = row.status === PeopleAccessStatus.NoAccess;
-  const name = local(person.name);
   return (
     <div className="u-cluster">
-      <UiButton icon={IconName.Link} onClick={() => notify(t(noAccess ? 'person.saviyntRequested' : 'person.saviyntOpened', { name }), UiTone.Info)}>
+      <UiButton icon={IconName.Link} onClick={() => openSaviynt(noAccess ? SaviyntSimMode.Request : SaviyntSimMode.Person, person.id)}>
         {t(noAccess ? 'person.requestInSaviynt' : 'person.openInSaviynt')}
       </UiButton>
       {can(PageKey.AdminSimulator) && (
