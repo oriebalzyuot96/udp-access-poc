@@ -238,7 +238,7 @@ function PortalGroupsView({ initial }: { initial: PortalGroupData }) {
                     const pendingItem = state === PortalGroupCellState.Pending && entry ? itemOf(entry) : undefined;
                     const approvable = canApprove && !!pendingItem && approvalAccess.canDecide(pendingItem) && !mine;
                     return (
-                      <td key={portal.id} data-cell={`${r}:${c}`} className={`portal-group-cell portal-group-cell--${state}`}>
+                      <td key={portal.id} data-cell={`${r}:${c}`} data-label={local(portal.name)} className={`portal-group-cell portal-group-cell--${state}`}>
                         {editable ? (
                           <button
                             type="button"

@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
-// B-18 portal resource groups: a real table that scrolls sideways on small screens, first column pinned.
+// B-18 portal resource groups: a real table on a wide screen, first column pinned. Below a wide desktop the
+// columns do not fit, so each action becomes a block that lists its portals one under another: nothing scrolls sideways.
 
 $cell-tones: (in-group: success, pending: warning, not-allowed: neutral);
 
@@ -167,5 +168,76 @@ $cell-tones: (in-group: success, pending: warning, not-allowed: neutral);
 
   > .portal-group-cell--not-in-group {
     color: color(text-muted);
+  }
+}
+
+// ---------- Phone and tablet: one block per action ----------
+
+@include mq-max(xl) {
+  .portal-group-grid {
+    overflow-x: visible;
+    border: 0;
+    background: none;
+
+    &__table {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    &__caption {
+      display: block;
+      padding-inline: 0;
+    }
+
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody {
+      @include stack(3);
+    }
+
+    tr {
+      display: block;
+      overflow: hidden;
+      background: color(surface);
+      border: 1px solid color(border);
+      border-radius: radius(md);
+    }
+
+    th,
+    td {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: space(2);
+      padding: space(2) space(3);
+    }
+
+    tr > :last-child {
+      border-block-end: 0;
+    }
+
+    &__action {
+      position: static;
+      min-inline-size: 0;
+      border-inline-end: 0;
+      background: color(surface-2);
+      font-weight: 600;
+    }
+
+    td::before {
+      content: attr(data-label);
+      flex: 1 1 8rem;
+      min-inline-size: 0;
+      color: color(text);
+      font-weight: 600;
+    }
+  }
+
+  .portal-group-cell__decide {
+    flex-basis: 100%;
+    margin-block-start: 0;
   }
 }

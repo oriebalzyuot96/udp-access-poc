@@ -135,8 +135,8 @@ export function PersonPage() {
       <PageSplit>
         <PersonIdentityCard row={row} />
         <PersonThreeStatuses person={person} />
-        {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
       </PageSplit>
+      {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
     </Page>
   );
 }
