@@ -2975,5 +2975,28 @@
     "matchedText": "Now from Saviynt, same id, with no gap in access.",
     "suspended": "Suspended",
     "suspendedText": "The approver ({approver}) and the manager are told, and a Saviynt request is opened. It ends on {date} unless approved within ten working days."
+  },
+  "stale": {
+    "title": "When the data is old",
+    "lead": "If the decision service cannot refresh its rules and data, it keeps answering on what it last held, then refuses rather than guess: after {est} minutes for establishment and delegation data, after {all} minutes for everything.",
+    "age": "Minutes since the last successful refresh",
+    "minutes": "{count} min",
+    "table": "Answers when the data is {count} min old",
+    "col": {
+      "request": "Request",
+      "limit": "May be old for up to",
+      "answer": "Answer",
+      "check": "Check during a 20-minute outage"
+    },
+    "row": {
+      "staff": "A staff member on their own work",
+      "customer": "A customer on their own records",
+      "acting": "Acting for an establishment"
+    },
+    "fresh": "Answered on current data",
+    "lastKnown": "Answered on the last rules held",
+    "refused": "Refused: try again shortly",
+    "outage": "A 20-minute outage of the policy and data feed, checked at 1, 10 and 16 minutes",
+    "changes": "A change to a role, an assignment or a delegation applies to the next request once the service refreshes, within {est} minutes; nobody needs to sign in again."
   }
 }

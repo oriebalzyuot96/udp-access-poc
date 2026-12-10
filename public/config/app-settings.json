@@ -17,7 +17,8 @@
   },
   "decision": {
     "policyBundle": "v42",
-    "stalenessMinutes": 15
+    "stalenessMinutes": 15,
+    "establishmentStalenessMinutes": 5
   },
   "api": {
     "latencyMs": {
