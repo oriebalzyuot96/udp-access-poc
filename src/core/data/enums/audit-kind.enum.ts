@@ -57,6 +57,10 @@ export enum AuditKind {
   /** AS-OWN-05: a change of owner of a farm, requested and then approved. */
   FarmTransferRequested = 'Farm.TransferRequested',
   FarmTransferApproved = 'Farm.TransferApproved',
+  /** UC-04 / UC-08: a foreign partner registration decided; a supplier engineer’s access extended or ended. */
+  PartnerRegistrationDecided = 'Partner.RegistrationDecided',
+  SupplierAccessExtended = 'Supplier.AccessExtended',
+  SupplierAccessEnded = 'Supplier.AccessEnded',
   AssistedStarted = 'Assisted.Started',
   AssistedEnded = 'Assisted.Ended',
   CapacityMappingChanged = 'CapacityMapping.Changed',

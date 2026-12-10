@@ -13,5 +13,7 @@ export enum PageKey {
   AdminDelegations = 'AdminDelegations',
   /** Service-centre staff serving a walk-in customer (SRS-SS-IAMAUTH 5.13, FR-AST-01/02). */
   AdminAssisted = 'AdminAssisted',
+  /** Foreign trade partners and supplier engineers (FRS UC-04, UC-08; IAM UT-09). */
+  AdminExternal = 'AdminExternal',
   AdminReports = 'AdminReports',
 }

@@ -26,6 +26,7 @@ export enum RoutePath {
   Simulator = '/admin/simulator',
   Delegations = '/admin/delegations',
   Assisted = '/admin/assisted',
+  External = '/admin/external',
   Scenarios = '/scenarios',
   Scenario = '/scenarios/:id',
   ApiConsole = '/api-console',

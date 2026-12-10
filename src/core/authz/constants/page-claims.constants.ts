@@ -29,6 +29,7 @@ export const PAGE_CLAIMS: Partial<Record<RoutePath, PageClaim>> = {
   [RoutePath.Simulator]: { pageKey: PageKey.AdminSimulator },
   [RoutePath.Delegations]: { pageKey: PageKey.AdminDelegations },
   [RoutePath.Assisted]: { pageKey: PageKey.AdminAssisted },
+  [RoutePath.External]: { pageKey: PageKey.AdminExternal },
 };
 
 export const ACTION_LABEL: Record<ActionType, TranslationKey> = {

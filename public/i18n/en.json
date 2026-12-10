@@ -43,7 +43,8 @@
     "reports": "Reports",
     "myData": "My data",
     "representatives": "Representatives",
-    "assisted": "Assisted service"
+    "assisted": "Assisted service",
+    "external": "External accounts"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -3358,5 +3359,50 @@
     "try": "Try: approve a vaccination from the public portal",
     "refused": "Refused: the action is not offered on the public portal. The denial and a security event are in the audit log.",
     "other": "Result: {reason}"
+  },
+  "external": {
+    "title": "External accounts",
+    "lead": "People outside ADAFSA who cannot use UAE PASS: foreign trade partners and supplier engineers.",
+    "sample": "Sample registrations and engineers.",
+    "partner": {
+      "title": "Foreign trade partner registrations",
+      "lead": "A partner registers a local account. ADAFSA approves or rejects it. After approval the partner signs in with their e-mail address and multi-factor authentication.",
+      "exception": "This depends on ADAFSA approving the foreign-partner exception. Until then it is out of scope; this shows how it would work.",
+      "approved": "Approved: customer type foreign partner",
+      "rejected": "Rejected: no account is created",
+      "waiting": "Waiting for ADAFSA",
+      "approvedNow": "{company} is approved and can now sign in.",
+      "rejectedNow": "{company} is rejected.",
+      "after": "An approved partner can use: {services}."
+    },
+    "col": {
+      "company": "Company",
+      "country": "Country",
+      "email": "Sign-in e-mail",
+      "evidence": "Evidence",
+      "submitted": "Submitted",
+      "decision": "Decision",
+      "engineer": "Engineer",
+      "supplier": "Supplier",
+      "sponsor": "Sponsor",
+      "assignment": "Assignment and evidence",
+      "end": "Access ends",
+      "state": "State",
+      "extend": "Extension"
+    },
+    "approve": "Approve",
+    "reject": "Reject",
+    "supplier": {
+      "title": "Supplier engineers",
+      "lead": "Access only on approved evidence and a named sponsor, linked to an assignment. It ends on the assignment end date. Only the sponsor can extend it, by at most {days} days at a time; nothing renews on its own.",
+      "active": "Active",
+      "ended": "Ended on the end date",
+      "extend": "Extend",
+      "newEnd": "New end date",
+      "confirm": "Approve the extension",
+      "sponsorOnly": "Sponsor only",
+      "extendedNow": "Access for {name} now ends on {date}.",
+      "missingEvent": "If the end event from the supplier system is missing or late, access still ends on the recorded date and the sponsor is told to confirm the offboarding."
+    }
   }
 }
