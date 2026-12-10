@@ -464,5 +464,24 @@
     "workforce": "contractor",
     "sponsorId": "p-ali",
     "contractEnd": "2027-02-28"
+  },
+  {
+    "id": "p-omar-c",
+    "name": "Omar Hamdan Al Hammadi",
+    "population": "customer",
+    "userTypeId": "2",
+    "externalTypeId": "1",
+    "provider": "uae-pass",
+    "assurance": "SOP3",
+    "title": "Resident",
+    "orgUnit": null,
+    "region": null,
+    "customerType": "resident",
+    "platformRoles": [
+      "r-customer"
+    ],
+    "oid": "oid:c90e",
+    "udpCid": "UDP-C-100902",
+    "avatar": "avatars/uae/omar.svg"
   }
 ]

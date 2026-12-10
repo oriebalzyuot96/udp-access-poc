@@ -169,3 +169,16 @@ $cell-tones: (in-group: success, pending: warning, not-allowed: neutral);
     color: color(text-muted);
   }
 }
+
+// AS-AC-10: the release build output.
+.build-log {
+  margin: 0;
+  padding: space(3);
+  border-radius: radius(md);
+  background: color(surface);
+  border: 1px solid color(border);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}

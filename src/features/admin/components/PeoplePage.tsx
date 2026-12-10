@@ -26,6 +26,7 @@ import { PersonActions } from './PersonActions';
 import { PersonIdentityCard } from './PersonIdentityCard';
 import { PersonProfileSources } from './PersonProfileSources';
 import { PersonLifecycle } from './PersonLifecycle';
+import { PersonTwoAccounts } from './PersonTwoAccounts';
 import { PersonNoAccess } from './PersonNoAccess';
 import { scopeText as scopeWords } from '../utils/scope-text.util';
 
@@ -141,6 +142,7 @@ export function PersonPage() {
         <PersonIdentityCard row={row} />
         {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
         <PersonLifecycle person={person} />
+        <PersonTwoAccounts person={person} />
         <PersonProfileSources />
       </PageSplit>
     </Page>

@@ -3331,5 +3331,32 @@
     "approvedNow": "Transfer approved and recorded.",
     "result": "{farm} now belongs to {owner}, and {count} records followed it.",
     "notSelf": "You submitted this transfer, so another approver must approve it."
+  },
+  "buildCheck": {
+    "title": "Release build check",
+    "lead": "A service team changes portal groups in its manifest. The release build refuses an internal action in the public portal’s group, so the change is never deployed.",
+    "action": "Action added to the public portal group",
+    "pick": "Choose an action",
+    "run": "Run the build",
+    "step": {
+      "read": "Reading the manifest and the action exposure list…",
+      "fail": "{key} is internal only and cannot be in the public portal group",
+      "ok": "{key} may be offered on the public portal"
+    },
+    "result": {
+      "fail": "Build failed: nothing was deployed.",
+      "ok": "Build passed: the change goes to InfoSec for approval before it is deployed."
+    }
+  },
+  "twoAcc": {
+    "title": "Also a customer",
+    "lead": "This person has a staff account and a separate customer account. The two are never joined.",
+    "staff": "Staff account",
+    "customer": "Customer account",
+    "rule": "Rule",
+    "ruleText": "Signed in as a customer, the person has customer access only. Internal actions are not in the public portal’s group.",
+    "try": "Try: approve a vaccination from the public portal",
+    "refused": "Refused: the action is not offered on the public portal. The denial and a security event are in the audit log.",
+    "other": "Result: {reason}"
   }
 }
