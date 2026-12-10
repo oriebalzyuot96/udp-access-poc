@@ -5,6 +5,8 @@ export enum ReportTab {
   Dormant = 'dormant',
   Denials = 'denials',
   Audit = 'audit',
+  /** The existing applications whose accounts move to External ID (UC-14). */
+  Accounts = 'accounts',
   /** The only tab the delegation officer sees (B.1). */
   Delegations = 'delegations',
 }

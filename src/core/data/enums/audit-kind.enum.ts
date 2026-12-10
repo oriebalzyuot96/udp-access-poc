@@ -47,4 +47,7 @@ export enum AuditKind {
   PrivilegedActivated = 'Privileged.Activated',
   /** FR-DP-01 / AS-FLD-04: a domain owner approved the data classes of a resource. */
   DataClassesApproved = 'DataClasses.Approved',
+  /** UM-FR-056 / FR-LOC-02: two application accounts merged into one, or kept apart, after review. */
+  AccountsMerged = 'Account.Merged',
+  AccountsKeptApart = 'Account.KeptApart',
 }

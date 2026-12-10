@@ -2229,7 +2229,8 @@
       "dormant": "Dormant access",
       "denials": "Denials",
       "audit": "Audit log",
-      "delegations": "Delegations"
+      "delegations": "Delegations",
+      "accounts": "Application accounts"
     },
     "domain": "Domain",
     "allDomains": "All my domains",
@@ -3025,5 +3026,60 @@
       "class": "Class"
     },
     "export": "Exports follow the same rule: a field hidden on screen is hidden in the exported file."
+  },
+  "accounts": {
+    "sample": "Sample figures: the documents do not give account counts or dates.",
+    "apps": {
+      "title": "Existing applications moving to the new sign-in",
+      "lead": "Each application’s users keep their sign-in details; their password moves to External ID at their first sign-in. After the closing date the old sign-in no longer works."
+    },
+    "col": {
+      "app": "Application",
+      "from": "Moving from",
+      "closed": "Old sign-in closes",
+      "state": "State",
+      "moved": "Accounts moved",
+      "role": "Platform role it gives",
+      "username": "Username",
+      "person": "Person",
+      "cid": "UDP number",
+      "record": "Record kept",
+      "first": "Account",
+      "second": "Possible match",
+      "basis": "In common",
+      "decision": "Decision"
+    },
+    "state": {
+      "closed": "Old sign-in closed",
+      "moving": "Moving now",
+      "planned": "Planned"
+    },
+    "movedOf": "{moved} of {total}",
+    "list": {
+      "title": "Accounts and what they keep",
+      "lead": "Each account gets one UDP number, the platform role of its application, and keeps the records it owned there."
+    },
+    "record": {
+      "kept": "Supplier record {id}, moved with its owner",
+      "none": "No record of its own",
+      "note": "A moved account sees its own supplier record only; another supplier’s record answers as if it did not exist."
+    },
+    "match": {
+      "title": "Same person in two applications?",
+      "lead": "Accounts of one person in several applications become one account. Only a verified Emirates ID merges them on its own; a weaker match waits for a person to decide."
+    },
+    "basis": {
+      "eid": "Verified Emirates ID",
+      "nameMobile": "Same name and mobile",
+      "name": "Same name only"
+    },
+    "mergedAuto": "Merged on its own",
+    "merged": "Merged after review",
+    "keptApart": "Kept apart: different people",
+    "review": "Waiting for review",
+    "merge": "Same person: merge",
+    "notSame": "Not the same person",
+    "mergedNow": "The two accounts are now one.",
+    "keptApartNow": "Kept as two accounts."
   }
 }
