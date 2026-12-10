@@ -1,46 +1,26 @@
-import { ApprovalKind } from '../../../core/data/enums/approval-kind.enum';
-import { ApprovalStatus } from '../../../core/data/enums/approval-status.enum';
-import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
-import type { Approval } from '../../../core/data/interfaces/approval.interface';
-import type { AuditEvent } from '../../../core/data/interfaces/audit-event.interface';
 import type { ConflictRule } from '../../../core/data/interfaces/conflict-rule.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
-import { addDays } from '../../../core/data/utils/add-days.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { IconName, UiBadge, UiSection, UiTable, UiTag, UiTone } from '../../../shared/ui';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
-import { ESCALATION_DAYS } from '../constants/review-escalation.constants';
 import { CONFLICT_EXCEPTIONS, CONFLICT_RULE_META, REVIEW_CAMPAIGNS, SAVIYNT_SOD_REFUSALS } from '../constants/controls-sample.constants';
 
 type ExceptionRow = (typeof CONFLICT_EXCEPTIONS)[number];
 type RefusalRow = (typeof SAVIYNT_SOD_REFUSALS)[number];
 type CampaignRow = (typeof REVIEW_CAMPAIGNS)[number];
-type HistoryRow = { id: string; at: string; what: string; subject: string; by: string; approvedBy: string | null };
-
-const CHANGE_KINDS = new Set<AuditKind>([
-  AuditKind.IdentityJoined, AuditKind.IdentityMoved, AuditKind.IdentityLeft, AuditKind.AssignmentRemoved, AuditKind.AssignmentGranted,
-  AuditKind.InterimAssignmentApproved, AuditKind.RegistrationPublished, AuditKind.SaviyntCutover, AuditKind.AccessSuspended, AuditKind.AccessEnded,
-]);
 
 /**
  * Controls (FRS UM-FR-048, UM-FR-050; SRS-SS-AUTHZ AS-RPT-02; IAM AC-05): conflict rules with their owner, version and
- * exceptions; requests Saviynt refused for a conflict; access review campaigns and their results; one history of
- * assignment and registration changes with who approved each.
+ * exceptions; requests Saviynt refused for a conflict; access review campaigns and their results.
  */
 export function ReportControlsTab({ canExport }: { canExport: boolean }) {
   const { t, local, formatDate, formatDateTime } = useI18n();
-  const { data, sel, audit, approvals } = useAccessStore();
+  const { data, sel } = useAccessStore();
   const person = (id: string | null): string => { if (!id) return '—'; const p = sel.findPerson(id); return p ? local(p.name) : id; };
   const role = (id: string): string => { const r = sel.findRole(id); return r ? local(r.name) : id; };
   const rule = (id: string): string => { const c = data.conflicts.find((x) => x.id === id); return c ? local(c.name) : id; };
 
-  const decided = approvals.filter((a: Approval) => (a.kind === ApprovalKind.InterimAssignment || a.kind === ApprovalKind.Registration) && a.status === ApprovalStatus.Approved);
-  const history: HistoryRow[] = [
-    ...audit.filter((e: AuditEvent) => CHANGE_KINDS.has(e.kind)).map((e) => ({ id: e.id, at: e.at, what: e.kind, subject: e.subject, by: e.actorId, approvedBy: null })),
-    ...data.assignments.filter((x) => x.approvedBy).map((x) => ({ id: x.id, at: `${x.start}T00:00:00+04:00`, what: `Assignment.${x.source}`, subject: `${person(x.personId)} · ${role(x.roleId)}`, by: x.source === 'interim' ? '' : 'Saviynt', approvedBy: x.approvedBy ?? null })),
-    ...decided.map((a) => ({ id: a.id, at: a.history[a.history.length - 1]?.at ?? a.submittedAt, what: a.kind, subject: local(a.title), by: a.submittedBy, approvedBy: a.decidedBy })),
-  ].sort((x, y) => y.at.localeCompare(x.at));
 
   return (
     <div className="u-stack">
@@ -100,29 +80,12 @@ export function ReportControlsTab({ canExport }: { canExport: boolean }) {
             { id: 'due', header: t('controls.col.due'), cell: (c) => formatDate(c.due) },
             { id: 'res', header: t('controls.col.results'), cell: (c) => t('controls.results', { kept: c.kept, removed: c.removed, open: c.open, total: c.total }) },
             { id: 'state', header: t('controls.col.state'), cell: (c) => (c.open === 0 ? <UiBadge tone={UiTone.Success}>{t('controls.done')}</UiBadge> : <UiBadge tone={UiTone.Warning}>{t('controls.open')}</UiBadge>) },
-            // FRS-UDP-UM V1.0 UM-FR-051: an assignment left without decision at the end of a campaign is escalated to the domain owner with a deadline.
-            { id: 'escalation', header: t('controls.col.escalation'), cell: (c) => (c.open === 0 ? '—' : t('controls.escalation', { count: c.open, date: formatDate(addDays(c.due, ESCALATION_DAYS)) })) },
+            // FRS-UDP-UM V1.0 UM-FR-050: an assignment left without decision at the end of a campaign is escalated to the domain owner with a deadline.
+            { id: 'escalation', header: t('controls.col.escalation'), cell: (c) => (c.open === 0 ? '—' : t('controls.escalation', { count: c.open })) },
           ]}
         />
       </UiSection>
 
-      <UiSection card icon={IconName.Clock} title={t('controls.history.title')} lead={t('controls.history.lead')}>
-        {history.length === 0 ? <p>{t('controls.history.none')}</p> : (
-          <UiTable<HistoryRow>
-            caption={t('controls.history.title')}
-            rows={history}
-            rowKey={(h) => h.id}
-            exportName={canExport ? t('controls.history.title') : undefined}
-            columns={[
-              { id: 'at', header: t('controls.col.at'), cell: (h) => formatDateTime(h.at) },
-              { id: 'what', header: t('controls.col.what'), cell: (h) => <UiTag>{h.what}</UiTag> },
-              { id: 'subject', header: t('controls.col.subject'), rowHeader: true, primary: true, cell: (h) => h.subject },
-              { id: 'by', header: t('controls.col.by'), cell: (h) => person(h.by) },
-              { id: 'approved', header: t('controls.col.approvedBy'), cell: (h) => person(h.approvedBy) },
-            ]}
-          />
-        )}
-      </UiSection>
     </div>
   );
 }

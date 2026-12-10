@@ -20,6 +20,4 @@ export enum StoreAction {
   SuspendPerson = 'suspend-person',
   RestorePerson = 'restore-person',
   EndAccess = 'end-access',
-  /** Plays an identity or assignment event from DGE or Saviynt (see LifecycleKind). */
-  Lifecycle = 'lifecycle',
 }

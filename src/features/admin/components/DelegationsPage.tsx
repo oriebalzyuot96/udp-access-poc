@@ -5,28 +5,25 @@ import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { DelegationStatus } from '../../../core/data/enums/delegation-status.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
-import { licenceKey, licenceValid } from '../../../core/data/utils/licence-label.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { DataTable } from '../../layout/components/DataTable';
 import { Page } from '../../layout/components/Page';
 import {
-  IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDialog, UiDialogPlacement, UiDropdown, UiInlineAlert, UiTag, UiTone, useToast,
+  IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDialog, UiDialogPlacement, UiDropdown, UiInlineAlert, UiTag, UiTone,
 } from '../../../shared/ui';
 import '../styles/simulator.scss';
 import '../styles/delegations.scss';
 import type { DelegationCase } from '../interfaces/delegation-case.interface';
 import type { DelegationFilters } from '../interfaces/delegation-filters.interface';
 import { DelegationWhatTheySee } from './DelegationWhatTheySee';
-import { DelegationCapacities } from './DelegationCapacities';
 import { DelegationNightly } from './DelegationNightly';
-import { DelegationAuditTrail } from './DelegationAuditTrail';
-import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
-import { DelegationStatus as EndedStatus } from '../../../core/data/enums/delegation-status.enum';
-import { StoreAction } from '../../../core/data/enums/store-action.enum';
-import { useSession } from '../../../core/session/providers/SessionProvider';
+import { DELEGATION_NIGHTLY } from '../constants/delegation-nightly.constants';
+import { openDelegationCase } from '../utils/open-delegation-case.util';
 
 const NO_FILTERS: DelegationFilters = { establishmentId: '', personId: '', status: '' };
+/** AS-DLG-08: delegations the nightly reconciliation ended because the Delegation service no longer holds them. */
+const ENDED_BY_NIGHTLY = new Set(DELEGATION_NIGHTLY.map((r) => r.delegationId));
 
 /**
  * Wireframe B-17: who may act for each establishment right now, as received from the Delegation service (section 5.11).
@@ -34,22 +31,12 @@ const NO_FILTERS: DelegationFilters = { establishmentId: '', personId: '', statu
  */
 export function DelegationsPage() {
   const { t, local, formatDate } = useI18n();
-  const { data, sel, dispatch } = useAccessStore();
-  const { person: me } = useSession();
-  const [ended, setEnded] = useState<Set<string>>(new Set());
+  const { data, sel } = useAccessStore();
   const { can } = usePermission();
-  const { notify } = useToast();
   const [filters, setFilters] = useState<DelegationFilters>(NO_FILTERS);
   const [open, setOpen] = useState<DelegationCase | null>(null);
 
-  const all = (data.delegations as DelegationCase[]).map((d) => (ended.has(d.id) ? { ...d, status: EndedStatus.Ended } : d));
-  const endDelegation = (id: string): void => {
-    const d = all.find((x) => x.id === id);
-    if (!d || !me) return;
-    setEnded((x) => new Set(x).add(id));
-    dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind: AuditKind.DelegationEnded, actorId: me.id, subject: d.caseRef ?? d.id, detail: local(d.capacity), actedFor: d.establishmentId, roleUsed: d.roleId } });
-    notify(t('nightly.endedNow'), UiTone.Success);
-  };
+  const all = (data.delegations as DelegationCase[]).map((d) => (ENDED_BY_NIGHTLY.has(d.id) ? { ...d, status: DelegationStatus.Ended } : d));
   const rows = all.filter(
     (d) =>
       (!filters.establishmentId || d.establishmentId === filters.establishmentId) &&
@@ -63,7 +50,6 @@ export function DelegationsPage() {
   const establishmentName = (id: string): string => { const e = sel.findEstablishment(id); return e ? local(e.name) : id; };
   const simulatorLink = (d: DelegationCase): string =>
     `${RoutePath.Simulator}?${new URLSearchParams({ person: d.personId, actingFor: d.establishmentId }).toString()}`;
-  const openCase = (d: DelegationCase): void => notify(t('delegations.caseOpened', { case: d.caseRef ?? d.id }), UiTone.Info);
 
   return (
     <Page title={t('delegations.title')} lead={t('delegations.lead')} source="Wireframe B-17 · SRS-SS-AUTHZ 5.11">
@@ -101,10 +87,7 @@ export function DelegationsPage() {
           {
             id: 'establishment', rowHeader: true,
             header: t('delegations.establishment'),
-            cell: (d) => {
-              const est = sel.findEstablishment(d.establishmentId);
-              return est ? <>{local(est.name)} <UiTag>{est.licence}</UiTag> <UiBadge tone={licenceValid(est, sel.today) ? UiTone.Success : UiTone.Warning}>{t(licenceKey(est, sel.today), { date: formatDate(est.licenceValidUntil) })}</UiBadge></> : d.establishmentId;
-            },
+            cell: (d) => establishmentName(d.establishmentId),
           },
           { id: 'person', primary: true, header: t('delegations.person'), cell: (d) => personName(d.personId) },
           { id: 'capacity', header: t('delegations.capacity'), cell: (d) => local(d.capacity) },
@@ -128,7 +111,7 @@ export function DelegationsPage() {
             cell: (d) => (
               <div className="delegations__actions">
                 <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.Eye} onClick={() => setOpen(d)}>{t('delegations.sees')}</UiButton>
-                <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} icon={IconName.Link} onClick={() => openCase(d)}>{t('delegations.openCase')}</UiButton>
+                <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} icon={IconName.Link} onClick={() => openDelegationCase(d.id)}>{t('delegations.openCase')}</UiButton>
                 {canSimulate && <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} icon={IconName.Flask} to={simulatorLink(d)}>{t('delegations.simulate')}</UiButton>}
               </div>
             ),
@@ -136,9 +119,7 @@ export function DelegationsPage() {
         ]}
       />
 
-      <DelegationNightly ended={ended} onEnd={endDelegation} />
-      <DelegationCapacities />
-      <DelegationAuditTrail />
+      <DelegationNightly />
 
       <UiDialog
         open={open !== null}

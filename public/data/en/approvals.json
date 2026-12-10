@@ -358,7 +358,7 @@
     "decidedBy": null,
     "changes": [
       "Role AH Officer, scope Al Ain, until 31.01.2027",
-      "Cut-over: ends when Saviynt is live for Animal Health"
+      "At cut-over it is loaded into Saviynt as existing access"
     ],
     "steps": [
       {
@@ -393,8 +393,8 @@
       },
       {
         "id": "saviynt",
-        "ok": false,
-        "text": "Not held by Saviynt: it ends at cut-over"
+        "ok": true,
+        "text": "At cut-over it is loaded into Saviynt as existing access"
       }
     ],
     "peopleAffected": 1,

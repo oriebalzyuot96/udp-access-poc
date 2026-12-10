@@ -9,7 +9,7 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiBadge, UiEmptyState, UiInlineAlert, UiStatGrid } from '../../../shared/ui';
+import { IconName, UiBadge, UiEmptyState, UiInlineAlert } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import { Page, PageSplit } from '../../layout/components/Page';
 import { PEOPLE_ACCESS_STATUS } from '../constants/people-access-status.constants';
@@ -25,9 +25,6 @@ import { PersonAccessTabs } from './PersonAccessTabs';
 import { PersonActions } from './PersonActions';
 import { PersonThreeStatuses } from './PersonThreeStatuses';
 import { PersonIdentityCard } from './PersonIdentityCard';
-import { PersonProfileSources } from './PersonProfileSources';
-import { PersonLifecycle } from './PersonLifecycle';
-import { PersonTwoAccounts } from './PersonTwoAccounts';
 import { PersonNoAccess } from './PersonNoAccess';
 import { scopeText as scopeWords } from '../utils/scope-text.util';
 
@@ -45,10 +42,6 @@ export function PeoplePage() {
 
   return (
     <Page title={t('people.title')} lead={t('people.lead')} source="Wireframe B-03">
-      <UiStatGrid
-        label={t('people.stats')}
-        items={STATUS_ORDER.map((s) => ({ id: s, value: rows.filter((r) => r.status === s).length, label: t(PEOPLE_ACCESS_STATUS[s].label) }))}
-      />
       <UiInlineAlert>{t(domains ? 'people.scopeDomain' : 'people.scopeAll', { domains: (domains ?? []).map((d) => t(DOMAIN_LABEL[d])).join(t('common.listSeparator')) })}</UiInlineAlert>
       <DataTable<PeopleRow>
         caption={t('people.title')}
@@ -102,7 +95,7 @@ export function PersonPage() {
   const row = rows.find((r) => r.person.id === person.id);
   if (!row) {
     return (
-      <Page title={t('person.outOfScope')} source="AC-UM-11">
+      <Page title={t('person.outOfScope')} source="AC-UM-18">
         <UiEmptyState icon={IconName.Lock} text={t('person.outOfScopeText')} />
       </Page>
     );
@@ -143,9 +136,6 @@ export function PersonPage() {
         <PersonIdentityCard row={row} />
         <PersonThreeStatuses person={person} />
         {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
-        <PersonLifecycle person={person} />
-        <PersonTwoAccounts person={person} />
-        <PersonProfileSources />
       </PageSplit>
     </Page>
   );

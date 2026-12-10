@@ -38,7 +38,6 @@ import { AidLabel } from '../../layout/components/AidLabel';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
 
 import '../styles/home.scss';
-import { HomePrivilegedAccess } from './HomePrivilegedAccess';
 
 const DAY_MS = 86_400_000;
 
@@ -134,9 +133,6 @@ export function HomePage() {
         {submittedByMe > 0 && <UiInlineAlert>{t('home.yourSubmissions', { count: submittedByMe })}</UiInlineAlert>}
       </UiSection>
 
-      <HomePrivilegedAccess />
-
-      <UiInlineAlert icon={IconName.Info}>{t('home.saviyntNote')}</UiInlineAlert>
     </Page>
   );
 }

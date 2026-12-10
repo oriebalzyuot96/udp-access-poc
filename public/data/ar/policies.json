@@ -262,7 +262,7 @@
   {
     "id": "LIC-POL-02",
     "version": 1,
-    "name": "اعتماد التصاريح خلال 30 يومًا من تقديمها",
+    "name": "اعتماد التصريح فقط وهو مقدَّم",
     "domain": "lic",
     "appliesTo": [
       "lic:permit:approve"
@@ -274,23 +274,30 @@
         "conditions": [
           {
             "id": "c1",
-            "attribute": "record.submittedAt",
-            "operator": "within-days",
-            "value": "30",
+            "attribute": "record.status",
+            "operator": "equals",
+            "value": "submitted",
             "valueAttribute": null
           }
         ]
       }
     ],
-    "message": "قُدّم هذا التصريح قبل أكثر من 30 يومًا. اطلب من مقدّم الطلب إعادة تقديمه.",
+    "message": "لا يُعتمد إلا تصريح مقدَّم.",
     "tests": [
       {
         "id": "t1",
-        "label": "قُدّم الأسبوع الماضي",
+        "label": "تصريح مقدَّم",
         "expected": "allow",
         "inputs": {
-          "record.submittedAt": "2026-12-01",
-          "context.now": "2026-12-09"
+          "record.status": "submitted"
+        }
+      },
+      {
+        "id": "t2",
+        "label": "تصريح مسودة",
+        "expected": "deny",
+        "inputs": {
+          "record.status": "draft"
         }
       }
     ],
@@ -332,7 +339,7 @@
           },
           {
             "id": "c3",
-            "attribute": "record.ownerId",
+            "attribute": "record.ownerRef",
             "operator": "equals",
             "value": "",
             "valueAttribute": "subject.id"
@@ -357,7 +364,7 @@
         "expected": "allow",
         "inputs": {
           "context.portal": "public",
-          "record.ownerId": "c-101",
+          "record.ownerRef": "c-101",
           "subject.id": "c-101"
         }
       },
@@ -390,7 +397,7 @@
         "conditions": [
           {
             "id": "c1",
-            "attribute": "record.submittedBy",
+            "attribute": "record.recordedBy",
             "operator": "equals",
             "value": "",
             "valueAttribute": "subject.id"
@@ -405,7 +412,7 @@
         "label": "المنشئ يعتمد",
         "expected": "deny",
         "inputs": {
-          "record.submittedBy": "p-1",
+          "record.recordedBy": "p-1",
           "subject.id": "p-1"
         }
       },
@@ -414,7 +421,7 @@
         "label": "المراجع يعتمد",
         "expected": "allow",
         "inputs": {
-          "record.submittedBy": "p-1",
+          "record.recordedBy": "p-1",
           "subject.id": "p-2"
         }
       }

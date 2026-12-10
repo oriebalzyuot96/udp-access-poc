@@ -13,8 +13,6 @@ import type { AccessData } from '../interfaces/access-data.interface';
 import type { AppSettings } from '../interfaces/app-settings.interface';
 import { createSelectors } from '../services/access.selectors';
 import { applySuspensions } from '../services/apply-suspensions.service';
-import { applyLifecycle, lifecycleDetail } from '../services/apply-lifecycle.service';
-import { LIFECYCLE_AUDIT } from '../constants/lifecycle-audit.constants';
 import { APPROVED_AUDIT } from '../constants/approved-audit.constants';
 import { currentStep, mayDecide, mayWithdraw } from '../services/approval-rules.service';
 import { nextStoreId } from '../services/store-id.service';
@@ -74,7 +72,7 @@ function closeItem(state: State, approval: Approval, status: ApprovalStatus, eve
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case StoreAction.Load:
-      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: AUDIT_SAMPLE, suspensions: [], lifecycle: [] };
+      return { roles: action.roles.map(normalizeRole), approvals: action.approvals.map(normalizeApproval), audit: AUDIT_SAMPLE, suspensions: [] };
     case StoreAction.SaveRoleDraft: {
       const existing = state.roles.find((r) => r.id === action.role.id);
       // Only a draft can change; a published role changes through a new version, an item in approval is withdrawn first.
@@ -172,16 +170,11 @@ function reducer(state: State, action: Action): State {
       // UC-17: an ended access is not restored here.
       if (state.suspensions.some((s) => s.personId === action.personId && s.ended)) return state;
       const next = { ...state, suspensions: state.suspensions.filter((s) => s.personId !== action.personId) };
-      return withAudit(next, { at: action.at, kind: AuditKind.AccessRestored, actorId: action.actorId, subject: action.personId, detail: '' });
+      return withAudit(next, { at: action.at, kind: AuditKind.AccessRestored, actorId: action.actorId, subject: action.personId, detail: action.reason });
     }
     case StoreAction.EndAccess: {
       const next = { ...state, suspensions: [...state.suspensions.filter((s) => s.personId !== action.personId), { personId: action.personId, actorId: action.actorId, at: action.at, reason: action.reason, ended: true }] };
       return withAudit(next, { at: action.at, kind: AuditKind.AccessEnded, actorId: action.actorId, subject: action.personId, detail: action.reason });
-    }
-    case StoreAction.Lifecycle: {
-      const event = { ...action.event, id: nextStoreId('LC') };
-      const next = { ...state, lifecycle: [...state.lifecycle, event] };
-      return withAudit(next, { at: event.at, kind: LIFECYCLE_AUDIT[event.kind], actorId: event.actorId, subject: event.personId || (event.domain ?? ''), detail: lifecycleDetail(event), correlationId: event.id });
     }
   }
 }
@@ -195,7 +188,7 @@ export function AccessStoreProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<LoadStatus>(LoadStatus.Loading);
   const [loaded, setLoaded] = useState<{ settings: AppSettings; data: AccessData } | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [state, dispatch] = useReducer(reducer, { roles: [], approvals: [], audit: [], suspensions: [], lifecycle: [] });
+  const [state, dispatch] = useReducer(reducer, { roles: [], approvals: [], audit: [], suspensions: [] });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -228,7 +221,7 @@ export function AccessStoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue | null>(() => {
     if (!loaded) return null;
-    const data = applySuspensions(applyLifecycle(loaded.data, state.lifecycle, loaded.settings.today), state.suspensions);
+    const data = applySuspensions(loaded.data, state.suspensions);
     return { ...state, data, settings: loaded.settings, sel: createSelectors(data, state.roles, loaded.settings.today), dispatch };
   }, [loaded, state]);
 

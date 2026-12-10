@@ -69,7 +69,8 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Approve),
-    // FRS-UDP-UM V1.0 UM-FR-031: an alternative identity route (foreign trade partners) is approved by Information Security.
+    // SRS-SS-IAMAUTH UT-09: ADAFSA approves or rejects each foreign trade partner registration. Who approves is still open
+    // (FRS-UDP-UM V1.0 UC-04); in this demonstration, Information Security.
     page(P.AdminExternal, A.Approve, A.Reject),
   ],
   [AdminRole.Auditor]: [

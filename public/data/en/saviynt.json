@@ -41,12 +41,6 @@
       "kind": "added",
       "personId": "p-mariam",
       "roleId": "r-fs-inspector"
-    },
-    {
-      "id": "f-3",
-      "kind": "end-date-changed",
-      "personId": "p-omar",
-      "roleId": "r-ah-approver"
     }
   ],
   "runs": [

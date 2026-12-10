@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActionType } from '../../../core/authz/enums/action-type.enum';
 import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
+import { AccountStatus } from '../../../core/data/enums/account-status.enum';
 import { AssignmentStatus } from '../../../core/data/enums/assignment-status.enum';
 import { DelegationStatus } from '../../../core/data/enums/delegation-status.enum';
 import { StoreAction } from '../../../core/data/enums/store-action.enum';
@@ -48,12 +49,13 @@ export function UdpAccessPage() {
     if (!target || !me) return;
     const name = local(target.person.name);
     const at = new Date().toISOString();
+    // FRS 9.5, UC-17: suspend, restore and end each need a reason.
+    if (!reason.trim()) return setError(t('person.suspendReasonRequired'));
     if (target.action === UdpAccessAction.Restore) {
-      dispatch({ type: StoreAction.RestorePerson, personId: target.person.id, actorId: me.id, at });
+      dispatch({ type: StoreAction.RestorePerson, personId: target.person.id, actorId: me.id, at, reason: reason.trim() });
       notify(t('udpAccess.restored', { name }), UiTone.Success);
       return close();
     }
-    if (!reason.trim()) return setError(t('person.suspendReasonRequired'));
     dispatch({ type: target.action === UdpAccessAction.End ? StoreAction.EndAccess : StoreAction.SuspendPerson, personId: target.person.id, actorId: me.id, at, reason: reason.trim() });
     notify(t(target.action === UdpAccessAction.End ? 'udpAccess.ended' : 'udpAccess.suspended', { name }), UiTone.Warning);
     close();
@@ -83,7 +85,7 @@ export function UdpAccessPage() {
         columns={[
           { id: 'name', header: t('people.name'), rowHeader: true, primary: true, cell: (p) => local(p.name) },
           { id: 'population', header: t('udpAccess.col.population'), cell: (p) => t(p.population === UserPopulation.Staff ? 'udpAccess.staff' : 'udpAccess.customer') },
-          { id: 'identity', header: t('udpAccess.col.identity'), cell: (p) => <span>{t('udpAccess.identityActive')} <small>· {t(PROVIDER_LABEL[p.provider])}</small></span> },
+          { id: 'identity', header: t('udpAccess.col.identity'), cell: (p) => <span><UiBadge tone={p.accountStatus === AccountStatus.Disabled ? UiTone.Danger : UiTone.Success}>{t(p.accountStatus === AccountStatus.Disabled ? 'person.account.disabled' : 'person.account.active')}</UiBadge> <small>· {t(PROVIDER_LABEL[p.provider])}</small></span> },
           {
             id: 'access',
             header: t('udpAccess.col.access'),
@@ -104,7 +106,6 @@ export function UdpAccessPage() {
             header: t('udpAccess.col.action'),
             cell: (p) => {
               const h = holdOf(p.id);
-              if (!me || p.id === me.id) return t('udpAccess.notOwn');
               if (h?.ended) return t('udpAccess.endedNote');
               return (
                 <div className="u-cluster">
@@ -135,7 +136,7 @@ export function UdpAccessPage() {
         onConfirm={confirm}
         onCancel={close}
       >
-        {target && target.action !== UdpAccessAction.Restore && (
+        {target && (
           <UiTextarea label={t('person.suspendReason')} placeholder={t('person.suspendReasonPlaceholder')} value={reason} onChange={setReason} error={error} rows={3} />
         )}
       </UiConfirmDialog>

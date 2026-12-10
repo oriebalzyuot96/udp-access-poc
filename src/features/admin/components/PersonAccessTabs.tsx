@@ -3,7 +3,7 @@ import { SaviyntSimMode } from '../enums/saviynt-sim-mode.enum';
 import { SuspendReason } from '../../../core/data/enums/suspend-reason.enum';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { DELEGATION_STATUS_LABEL, DOMAIN_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
+import { DELEGATION_STATUS_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
 import { AssignmentSource } from '../../../core/data/enums/assignment-source.enum';
 import { AssignmentStatus } from '../../../core/data/enums/assignment-status.enum';
 import { RoleStatus } from '../../../core/data/enums/role-status.enum';
@@ -78,7 +78,6 @@ export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
                   },
                   sortValue: roleName,
                 },
-                { id: 'domain', header: t('people.domain'), cell: (a) => { const role = sel.findRole(a.roleId); return role ? t(DOMAIN_LABEL[role.domain]) : '—'; } },
                 { id: 'scope', header: t('person.scope'), cell: scopeText },
                 { id: 'source', header: t('person.source'), cell: (a) => <UiBadge tone={a.source === AssignmentSource.Interim ? UiTone.Warning : UiTone.Info}>{t(SOURCE_LABEL[a.source])}</UiBadge> },
                 { id: 'start', header: t('person.start'), dateValue: (a) => a.start, sortValue: (a) => a.start, cell: (a) => formatDate(a.start) },

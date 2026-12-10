@@ -5,6 +5,6 @@ export interface SaviyntFinding {
   kind: SaviyntFindingKind;
   personId: string;
   roleId: string;
-  /** False when UDP could not apply the change; it is counted as "Failed to apply" (B-19) and retried the next night. */
+  /** False when UDP could not apply the change; it is counted as "Failed to apply" (B-19) and checked with DGE. */
   applied?: boolean;
 }

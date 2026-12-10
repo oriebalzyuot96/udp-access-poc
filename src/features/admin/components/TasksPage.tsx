@@ -10,7 +10,7 @@ import type { Domain } from '../../../core/data/enums/domain.enum';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiEmptyState, UiInlineAlert, UiKeyValue, UiRowList, UiSection, UiStatGrid, UiTag, UiTone, useToast, type UiRow } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiEmptyState, UiInlineAlert, UiKeyValue, UiRowList, UiSection, UiTag, UiTone, useToast, type UiRow } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import { Page } from '../../layout/components/Page';
 import { TASK_SHARE_STATUS } from '../constants/task-share-status.constants';
@@ -45,7 +45,6 @@ export function TasksPanel() {
   const { can } = usePermission();
   const { inScope } = useAdminScope();
   const isDataOwner = can(PageKey.AdminTasks, ActionType.ApproveShare);
-  const count = (status: TaskStatus): number => tasks.filter((task) => statusOf(task) === status).length;
 
   // Share requests waiting for this data owner: another domain's task needs a read of the owner's domain.
   const requests = isDataOwner
@@ -60,15 +59,6 @@ export function TasksPanel() {
     <>
       <p className="u-muted">{t('tasks.lead')}</p>
       <UiInlineAlert>{t('tasks.note')}</UiInlineAlert>
-      <UiStatGrid
-        label={t('tasks.stats')}
-        items={[
-          { id: 'tasks', value: tasks.length, label: t('tasks.stat.tasks') },
-          { id: 'active', value: count(TaskStatus.Active), label: t('tasks.status.active') },
-          { id: 'share', value: count(TaskStatus.WaitingShare), label: t('tasks.status.waitingShare') },
-          { id: 'owners', value: count(TaskStatus.WaitingOwners), label: t('tasks.status.waitingOwners') },
-        ]}
-      />
 
       {isDataOwner && (
         <UiSection card icon={IconName.Inbox} title={t('tasks.requests')} lead={t('tasks.requestsLead')}>

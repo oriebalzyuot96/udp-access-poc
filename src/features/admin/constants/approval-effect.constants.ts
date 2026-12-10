@@ -13,6 +13,4 @@ export const APPROVAL_EFFECT: Record<ApprovalKind, TranslationKey> = {
   [ApprovalKind.ShareRequest]: 'approval.effect.share-request',
   [ApprovalKind.TaskChange]: 'approval.effect.task-change',
   [ApprovalKind.AppMapping]: 'approval.effect.app-mapping',
-  [ApprovalKind.PrivilegedActivation]: 'approval.effect.privileged-activation',
-  [ApprovalKind.CapacityMapping]: 'approval.effect.capacityMapping',
 };

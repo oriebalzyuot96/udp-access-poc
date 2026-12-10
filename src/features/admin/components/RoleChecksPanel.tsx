@@ -1,32 +1,19 @@
 import { SENSITIVITY_LABEL, SENSITIVITY_TONE } from '../../../core/authz/constants/labels.constants';
-import { ApprovalKind } from '../../../core/data/enums/approval-kind.enum';
 import { Domain } from '../../../core/data/enums/domain.enum';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
-import { approvalPath } from '../../../core/data/services/approval-path.service';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { heldTogetherConflicts } from '../utils/held-together.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { IconName, UiBadge, UiInlineAlert, UiKeyValue, UiSection, UiTone } from '../../../shared/ui';
 import { ROLE_OWNERSHIP_POLICY_ID } from '../constants/role-ownership-policy.constants';
-import { useApprovalText } from '../hooks/use-approval-text.hook';
 import type { RoleChecksPanelProps } from '../interfaces/role-checks-panel-props.interface';
 
-/** B.6.13 live checks: risk, conflicts, fields revealed, attached policies, holders, and who will approve. */
+/** B.6.13 live checks: risk, conflicts, fields revealed, attached policies, and holders. */
 export function RoleChecksPanel({ role, analysis, holders }: RoleChecksPanelProps) {
   const { t, local } = useI18n();
-  const { stepLabel } = useApprovalText();
   const sep = t('common.listSeparator');
   const { data, roles, sel } = useAccessStore();
   const together = heldTogetherConflicts(role, analysis.keys, data, roles, sel.rolePermissions);
-  const path = approvalPath({
-    kind: ApprovalKind.RoleChange,
-    subjectId: role.id,
-    title: role.name,
-    domain: role.domain,
-    risk: analysis.risk,
-    infoSec: analysis.infoSec,
-    ownerDomains: analysis.ownerDomains,
-  });
   const holdersText = !holders
     ? t('builder.check.holdersNew')
     : role.population === UserPopulation.Customer
@@ -51,7 +38,6 @@ export function RoleChecksPanel({ role, analysis, holders }: RoleChecksPanelProp
           { id: 'fields', label: t('builder.check.fields'), value: analysis.fields.length ? analysis.fields.map((f) => local(f.label)).join(sep) : t('builder.check.none') },
           { id: 'policies', label: t('builder.check.policies'), value: analysis.policies.length ? analysis.policies.map((p) => policyName(p.id, p.name)).join(sep) : t('builder.check.none') },
           { id: 'holders', label: t('builder.check.holders'), value: holdersText },
-          { id: 'approvers', label: t('builder.check.approvers'), value: path.map(stepLabel).join(' → ') },
         ]}
       />
       {analysis.sameHolder.map((c) => (

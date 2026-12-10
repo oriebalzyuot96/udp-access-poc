@@ -10,7 +10,6 @@ import { REPORT_TAB } from '../constants/report-labels.constants';
 import { ReportTab } from '../enums/report-tab.enum';
 import { useReportData } from '../hooks/use-report-data.hook';
 import { ReportAuditLog } from './ReportAuditLog';
-import { ReportAccountsTab } from './ReportAccountsTab';
 import { ReportExternalTab } from './ReportExternalTab';
 import { ReportControlsTab } from './ReportControlsTab';
 import { ReportDelegationsTab } from './ReportDelegationsTab';
@@ -19,7 +18,7 @@ import { ReportDormantTab } from './ReportDormantTab';
 import { ReportReconcileTab } from './ReportReconcileTab';
 import { ReportWhoTab } from './ReportWhoTab';
 
-const STAFF_TABS = [ReportTab.WhoCanDo, ReportTab.Reconciliation, ReportTab.Dormant, ReportTab.Denials, ReportTab.Audit, ReportTab.Controls, ReportTab.Accounts, ReportTab.External];
+const STAFF_TABS = [ReportTab.WhoCanDo, ReportTab.Reconciliation, ReportTab.Dormant, ReportTab.Denials, ReportTab.Audit, ReportTab.Controls, ReportTab.External];
 
 /**
  * Wireframe B-19 (SRS-SS-AUTHZ B.6.18, AS-RPT-01..04, AS-AUD-07; FRS 11.5): who can do what, the reconciliation
@@ -43,7 +42,6 @@ export function ReportsPage() {
       case ReportTab.Audit: return <ReportAuditLog canExport={canExport} />;
       case ReportTab.Delegations: return <ReportDelegationsTab canExport={canExport} />;
       case ReportTab.Controls: return <ReportControlsTab canExport={canExport} />;
-      case ReportTab.Accounts: return <ReportAccountsTab canExport={canExport} />;
       case ReportTab.External: return <ReportExternalTab canExport={canExport} />;
     }
   };

@@ -58,7 +58,7 @@ export function BirthrightPage() {
 }
 
 function BirthrightView({ data, saviyntDomains }: { data: BirthrightData; saviyntDomains: SaviyntDomain[] }) {
-  const { t, local, formatDate } = useI18n();
+  const { t, local } = useI18n();
   const store = useAccessStore();
   const { sel } = store;
   const { person } = useSession();
@@ -140,7 +140,6 @@ function BirthrightView({ data, saviyntDomains }: { data: BirthrightData; saviyn
               { id: 'domain', header: t('birthright.domain'), cell: (r) => t(DOMAIN_LABEL[r.domain]) },
               { id: 'status', primary: true, header: t('birthright.statusHeader'), cell: (r) => <UiBadge tone={BIRTHRIGHT_STATUS_TONE[r.status]}>{t(BIRTHRIGHT_STATUS_LABEL[r.status])}</UiBadge> },
               { id: 'version', header: t('birthright.version'), sortValue: (r) => r.version, cell: (r) => t('birthright.versionValue', { version: r.version }) },
-              { id: 'date', header: t('birthright.date'), dateValue: (r) => r.date, sortValue: (r) => r.date, cell: (r) => formatDate(r.date) },
             ]}
           />
         )}
@@ -190,7 +189,6 @@ function BirthrightView({ data, saviyntDomains }: { data: BirthrightData; saviyn
           <UiCode
             label={t('birthright.policyTitle')}
             value={{
-              policy: `UDP-BR-${selected.ruleKey.toUpperCase()}-V${selected.version}`,
               type: 'Birthright',
               domain: selected.domain,
               criteria: { designation: selected.title.en, minimumGrade: selected.minGrade, orgUnit: data.units.find((u) => u.id === selected.unitId)?.name.en ?? selected.unitId, includeChildUnits: selected.includeBelow },

@@ -6,7 +6,6 @@ import '../styles/simulator.scss';
 import { SimulatorMode } from '../enums/simulator-mode.enum';
 import { SimulatorActionMode } from './SimulatorActionMode';
 import { SimulatorTaskMode } from './SimulatorTaskMode';
-import { SimulatorStaleness } from './SimulatorStaleness';
 
 /**
  * Wireframes B-15 and B-16: explain why a person can or cannot do an action on a record, or a whole business task.
@@ -50,7 +49,6 @@ export function SimulatorPage() {
           <SimulatorActionMode key={`action-${personId ?? ''}-${roleId ?? ''}`} initialPersonId={personId} initialActingFor={actingFor} initialRoleId={roleId} />
         )}
       </UiTabs>
-      <SimulatorStaleness />
     </Page>
   );
 }

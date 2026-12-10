@@ -12,7 +12,6 @@ export const REPORT_TAB: Record<ReportTab, { label: TranslationKey; icon: IconNa
   [ReportTab.Denials]: { label: 'reports.tab.denials', icon: IconName.XCircle },
   [ReportTab.Audit]: { label: 'reports.tab.audit', icon: IconName.List },
   [ReportTab.Delegations]: { label: 'reports.tab.delegations', icon: IconName.Building },
-  [ReportTab.Accounts]: { label: 'reports.tab.accounts', icon: IconName.Key },
   [ReportTab.Controls]: { label: 'reports.tab.controls', icon: IconName.Shield },
   [ReportTab.External]: { label: 'reports.tab.external', icon: IconName.Building },
 };

@@ -15,8 +15,8 @@ const SIGNATORY_ROLE = 'r-est-signatory';
 
 /**
  * FRS-UDP-UM V1.0 11.5: the reports on external access. Company representation (company, signatory, representative,
- * capacity, status, expiry); legacy migration reconciliation (linked, conflicting, assisted, excluded, unresolved) with the
- * cut-over gate of 10.6; alternative identity routes (population, authorization reference, expiry); corporate access
+ * capacity, status, expiry); legacy migration reconciliation (linked, conflicting, assisted, excluded, unresolved, 10.6);
+ * alternative identity routes (population, authorization reference, expiry); corporate access
  * revocations (relationship, effective time, propagation outcome).
  */
 export function ReportExternalTab({ canExport }: { canExport: boolean }) {
@@ -51,7 +51,6 @@ export function ReportExternalTab({ canExport }: { canExport: boolean }) {
             { id: 'capacity', header: t('extReport.col.capacity'), cell: (d) => local(d.capacity) },
             { id: 'status', header: t('extReport.col.status'), cell: (d) => <UiBadge tone={d.status === DelegationStatus.Active ? UiTone.Success : UiTone.Neutral}>{t(d.status === DelegationStatus.Active ? 'extReport.active' : 'extReport.ended')}</UiBadge> },
             { id: 'until', header: t('extReport.col.until'), cell: (d) => formatDate(d.validUntil) },
-            { id: 'case', header: t('extReport.col.reference'), cell: (d) => d.caseRef ?? '—' },
           ]}
         />
       </UiSection>
@@ -71,12 +70,6 @@ export function ReportExternalTab({ canExport }: { canExport: boolean }) {
             { id: 'excluded', header: t('extReport.col.excluded'), cell: (r) => String(r.excluded) },
             { id: 'unresolved', header: t('extReport.col.unresolved'), cell: (r) => String(r.unresolved) },
             { id: 'shared', header: t('extReport.col.shared'), cell: (r) => String(r.shared) },
-            {
-              id: 'gate', header: t('extReport.col.gate'),
-              cell: (r) => r.critical > 0 || r.shared > 0
-                ? <UiBadge tone={UiTone.Danger}>{t('extReport.gate.blocked', { count: r.critical + r.shared })}</UiBadge>
-                : r.unresolved > 0 && r.linked === 0 ? <UiBadge>{t('extReport.gate.notStarted')}</UiBadge> : <UiBadge tone={UiTone.Success}>{t('extReport.gate.ok')}</UiBadge>,
-            },
           ]}
         />
         <UiInlineAlert>{t('extReport.legacy.note')}</UiInlineAlert>
@@ -92,7 +85,6 @@ export function ReportExternalTab({ canExport }: { canExport: boolean }) {
           columns={[
             { id: 'population', header: t('extReport.col.population'), rowHeader: true, primary: true, cell: (r) => t(r.population) },
             { id: 'reference', header: t('extReport.col.authorization'), cell: (r) => <bdi dir="ltr">{r.reference}</bdi> },
-            { id: 'users', header: t('extReport.col.users'), cell: (r) => String(r.users) },
             { id: 'until', header: t('extReport.col.expiry'), cell: (r) => formatDate(r.until) },
           ]}
         />
@@ -106,12 +98,11 @@ export function ReportExternalTab({ canExport }: { canExport: boolean }) {
           exportName={exportName(t('extReport.revoked.title'))}
           columns={[
             { id: 'rel', header: t('extReport.col.relationship'), rowHeader: true, primary: true, cell: (d) => `${name(d.personId)} · ${company(d.establishmentId)}` },
-            { id: 'ref', header: t('extReport.col.reference'), cell: (d) => d.caseRef ?? d.id },
             {
               id: 'when', header: t('extReport.col.effective'),
               cell: (d) => { const e = endedEvents.find((x) => x.subject === d.id || x.subject === d.personId); return e ? formatDateTime(e.at) : formatDate(d.validUntil); },
             },
-            { id: 'propagation', header: t('extReport.col.propagation'), cell: () => <UiBadge tone={UiTone.Success}>{t('extReport.propagated')}</UiBadge> },
+            { id: 'propagation', header: t('extReport.col.propagation'), cell: () => <UiBadge tone={UiTone.Success}>{t('extReport.propagated')}</UiBadge> }, // Sample value: no service reports back in this POC.
           ]}
         />
       </UiSection>

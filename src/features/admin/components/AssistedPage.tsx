@@ -10,18 +10,16 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonVariant, UiDropdown, UiInlineAlert, UiSection, UiSegmented, UiTable, UiTag, UiInput, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiButton, UiButtonVariant, UiDropdown, UiInlineAlert, UiSection, UiSegmented, UiTable, UiTag, UiInput, UiTone, useToast } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
-import { ASSISTED_SERVICES } from '../constants/assisted-services.constants';
-
-type ServiceRow = (typeof ASSISTED_SERVICES)[number];
 
 const STATUS_LABEL: Record<string, TranslationKey | undefined> = { approved: 'assisted.status.approved', submitted: 'assisted.status.submitted', draft: 'assisted.status.draft', active: 'assisted.status.active' };
 
 /**
- * SRS-SS-IAMAUTH 5.13 FR-AST-01 / FR-AST-02, IAM UT-11: a service-centre employee serves a walk-in customer. The
- * customer confirms with a UAE PASS approval or a one-time code; the employee then sees that customer’s own records only
- * and only the services allowed in assisted mode. Every step is audited with both people.
+ * SRS-SS-IAMAUTH 5.9 FR-AST-01 / FR-AST-02 / FR-AST-05, IAM UT-11: a service-centre employee serves a walk-in customer. The
+ * customer confirms with a UAE PASS approval, or an Emirates ID check and a one-time code to the registered mobile; the
+ * employee then sees that customer’s own records only. An action that needs the customer’s signature or the highest
+ * assurance is not completed without the customer’s confirmation (FR-AST-05). Every step is audited with both people.
  */
 export function AssistedPage() {
   const { t, local } = useI18n();
@@ -37,7 +35,6 @@ export function AssistedPage() {
   const customers = data.people.filter((p) => p.population === UserPopulation.Customer && p.udpCid);
   const customer = sessionFor ? sel.findPerson(sessionFor) : undefined;
   const records = sessionFor ? data.records.filter((r) => r.ownerKind === 'person' && r.ownerId === sessionFor) : [];
-  const permName = (key: string): string => { const p = data.permissions.find((x) => x.key === key); return p ? local(p.name) : key; };
 
   const audit = (kind: AuditKind, subject: string, detail: string): void => {
     if (!me) return;
@@ -59,7 +56,7 @@ export function AssistedPage() {
   };
 
   return (
-    <Page title={t('assisted.title')} lead={t('assisted.lead')} source="SRS-SS-IAMAUTH 5.13 · FR-AST-01 · FR-AST-02 · UT-11">
+    <Page title={t('assisted.title')} lead={t('assisted.lead')} source="SRS-SS-IAMAUTH 5.9 · FR-AST-01 · FR-AST-02 · UT-11">
       {!customer ? (
         <UiSection card icon={IconName.Users} title={t('assisted.start.title')} lead={t('assisted.start.lead')}>
           <UiDropdown
@@ -105,17 +102,6 @@ export function AssistedPage() {
               />
             )}
             <UiInlineAlert>{t('assisted.records.note')}</UiInlineAlert>
-          </UiSection>
-          <UiSection card icon={IconName.List} title={t('assisted.services.title')} lead={t('assisted.services.lead')}>
-            <UiTable<ServiceRow>
-              caption={t('assisted.services.title')}
-              rows={ASSISTED_SERVICES}
-              rowKey={(s) => s.permission}
-              columns={[
-                { id: 'service', header: t('assisted.col.service'), rowHeader: true, primary: true, cell: (s) => permName(s.permission) },
-                { id: 'allowed', header: t('assisted.col.allowed'), cell: (s) => <UiBadge tone={s.allowed ? UiTone.Success : UiTone.Neutral}>{t(s.allowed ? 'assisted.allowed' : 'assisted.notAllowed')}</UiBadge> },
-              ]}
-            />
           </UiSection>
           <div className="u-cluster">
             <UiButton variant={UiButtonVariant.Secondary} icon={IconName.XCircle} onClick={end}>{t('assisted.end')}</UiButton>

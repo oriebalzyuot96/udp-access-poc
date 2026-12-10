@@ -137,8 +137,9 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
         },
       ]
     : [];
-  const risk = interimRisk(rolePerms.map((k) => sel.findPermission(k)), scopeKind);
-  const approvers = data.people.filter((p) => p.id !== me?.id && (p.adminRole === AdminRole.DomainAdmin || p.adminRole === AdminRole.DomainOwner) && p.adminDomains?.includes(domain.domain));
+  const risk = interimRisk(rolePerms.map((k) => sel.findPermission(k)));
+  // B.6.6, B.5: an interim assignment is approved by a domain admin of the domain.
+  const approvers = data.people.filter((p) => p.id !== me?.id && p.adminRole === AdminRole.DomainAdmin && p.adminDomains?.includes(domain.domain));
   const ready = !!role && checks.every((c) => c.ok) && justification.trim().length > 0;
 
   const dateLabels: UiDatePickerLabels = {
@@ -196,7 +197,7 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
               options={[
                 { value: ScopeKind.OrgUnit, label: t('scope.orgUnit'), hint: t('interim.scope.orgUnitHint') },
                 { value: ScopeKind.Region, label: t('interim.scope.region'), hint: t('interim.scope.regionHint') },
-                { value: ScopeKind.Sector, label: t('scope.sector'), hint: t('interim.scope.sectorHint') },
+                { value: ScopeKind.Sector, label: t('scope.sector') },
                 { value: ScopeKind.Everywhere, label: t('scope.everywhere'), hint: t('interim.scope.everywhereHint') },
               ]}
             />

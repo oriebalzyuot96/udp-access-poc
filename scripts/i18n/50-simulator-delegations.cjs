@@ -115,6 +115,10 @@ module.exports = [
 ['delegations.roleMissing','The capacity maps to a platform role that is not published, so it gives no access.','تقابل هذه الصفة دورًا في المنصّة غير منشور، لذا لا تمنح أي وصول.'],
 ['delegations.roleMissingShort','Role not published','الدور غير منشور'],
 ['delegations.openCase','Open case','فتح الملف'],
-['delegations.caseOpened','Simulated: case {case} would open in the Delegation service.','محاكاة: سيُفتح الملف {case} في خدمة التفويض.'],
+['delegationSim.title','Delegation service (simulated)','خدمة التفويض (محاكاة)'],
+['delegationSim.lead','A delegation case as the Delegation service holds it. Read-only.','ملف تفويض كما تحتفظ به خدمة التفويض. للاطلاع فقط.'],
+['delegationSim.note','The case is managed in the Delegation service, not in UDP (B.6.16).','يُدار الملف في خدمة التفويض، وليس في UDP (B.6.16).'],
+['delegationSim.case','Case {ref}','الملف {ref}'],
+['delegationSim.notFound','This delegation case was not found.','لم يُعثر على ملف التفويض هذا.'],
 ['delegations.simulate','Simulate','محاكاة'],
 ];

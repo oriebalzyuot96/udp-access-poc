@@ -27,19 +27,11 @@ export enum AuditKind {
   Exported = 'Export.Done',
   ExportRefused = 'Export.OverLimit',
   ExportAlert = 'Export.UnusualVolume',
-  EmergencyAccess = 'Emergency.Access',
+  EmergencyAccess = 'EmergencyAccess.Used',
   AccessRestored = 'Access.Restored',
   AccessEnded = 'Access.Ended',
-  FormerOwnerHistoryRead = 'Ownership.FormerOwnerHistoryRead',
   /** FR-CH-04: a request outside a portal’s group. */
   SecurityChannel = 'Security.ChannelViolation',
-  /** Identity events from DGE and assignment events from Saviynt (UC-05 to UC-07, AS-ASG-09 to 11). */
-  IdentityJoined = 'Identity.Joined',
-  IdentityMoved = 'Identity.Moved',
-  IdentityLeft = 'Identity.Left',
-  AssignmentRemoved = 'Assignment.RemovedInSaviynt',
-  AssignmentGranted = 'Assignment.GrantedInSaviynt',
-  SaviyntCutover = 'Saviynt.Cutover',
   /** AS-AUD-01: each kind of approved item writes its own event, not only the generic approval step. */
   InterimAssignmentApproved = 'Assignment.InterimApproved',
   PolicyPublished = 'Policy.Published',
@@ -47,28 +39,15 @@ export enum AuditKind {
   RegistrationPublished = 'Registration.Published',
   CompositePublished = 'CompositeOperation.Published',
   PortalGroupChanged = 'PortalGroup.Changed',
-  ShareApproved = 'Share.Approved',
+  ShareApproved = 'PermissionShare.Approved',
   TaskPublished = 'Task.Published',
   AppMappingChanged = 'AppMapping.Changed',
-  PrivilegedActivated = 'Privileged.Activated',
-  /** FR-DP-01 / AS-FLD-04: a domain owner approved the data classes of a resource. */
-  DataClassesApproved = 'DataClasses.Approved',
-  /** UM-FR-056 / FR-LOC-02: two application accounts merged into one, or kept apart, after review. */
-  AccountsMerged = 'Account.Merged',
   /** AS-DLG-08: the nightly comparison with the Delegation service ended a delegation it no longer holds. */
   DelegationEnded = 'Delegation.Ended',
-  /** FR-AST-01/02: a service-centre employee started or ended a session for a walk-in customer. */
-  /** AS-ROL-07: a request to Saviynt to move a role’s holders to another role before it is retired. */
-  HoldersMoveRequested = 'Role.HoldersMoveRequested',
-  /** AS-OWN-05: a change of owner of a farm, requested and then approved. */
-  FarmTransferRequested = 'Farm.TransferRequested',
-  FarmTransferApproved = 'Farm.TransferApproved',
-  /** UC-04 / UC-08: a foreign partner registration decided; a supplier engineer’s access extended or ended. */
+  /** UC-04 / UC-08: a foreign partner registration decided; a supplier engineer’s access ended. */
   PartnerRegistrationDecided = 'Partner.RegistrationDecided',
-  SupplierAccessExtended = 'Supplier.AccessExtended',
   SupplierAccessEnded = 'Supplier.AccessEnded',
-  AssistedStarted = 'Assisted.Started',
-  AssistedEnded = 'Assisted.Ended',
-  CapacityMappingChanged = 'CapacityMapping.Changed',
-  AccountsKeptApart = 'Account.KeptApart',
+  /** FR-AST-01/02: a service-centre employee started or ended a session for a walk-in customer (SRS-SS-AUTHZ action keys). */
+  AssistedStarted = 'AssistedService.Started',
+  AssistedEnded = 'AssistedService.Ended',
 }

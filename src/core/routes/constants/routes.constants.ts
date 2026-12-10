@@ -12,6 +12,7 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 
 export const ROUTES: AppRoute[] = [
   { path: RoutePath.SaviyntSim, area: RouteArea.Shared, page: page(() => import('../../../features/admin/components/SaviyntSimPage'), 'SaviyntSimPage') },
+  { path: RoutePath.DelegationSim, area: RouteArea.Shared, page: page(() => import('../../../features/admin/components/DelegationSimPage'), 'DelegationSimPage') },
   { path: RoutePath.SignIn, area: RouteArea.Public, page: page(() => import('../../../features/sign-in/components/SignInPage'), 'SignInPage') },
   {
     path: RoutePath.AdminHome,

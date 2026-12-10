@@ -65,8 +65,8 @@ export function PolicyEditorPage() {
 }
 
 function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: boolean }) {
-  const { t, local, formatDateTime } = useI18n();
-  const { data, sel, approvals } = useAccessStore();
+  const { t, local } = useI18n();
+  const { data, approvals } = useAccessStore();
   const { submitApproval } = useApprovalActions();
   const { person } = useSession();
   const { can } = usePermission();
@@ -141,7 +141,6 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
     notify(t('policy.toast.newVersion', { id: next.id, version: next.version }), UiTone.Info);
   };
 
-  const updater = sel.findPerson(draft.updatedBy);
   const domainOptions = (domains ?? Object.values(Domain)).map((d) => ({ value: d, label: t(DOMAIN_LABEL[d]) }));
   const title = isNew && !draft.id ? t('policy.newTitle') : `${draft.id} v${draft.version}`;
 
@@ -164,7 +163,6 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
           items={[
             { id: 'status', label: t('policies.col.status'), value: <UiBadge tone={POLICY_LABELS.statusTone[draft.status]}>{t(POLICY_LABELS.status[draft.status])}</UiBadge> },
             { id: 'domain', label: t('policies.col.domain'), value: t(DOMAIN_LABEL[draft.domain]) },
-            ...(isNew ? [] : [{ id: 'updated', label: t('policy.updated'), value: `${formatDateTime(draft.updatedAt)} · ${updater ? local(updater.name) : '—'}` }]),
           ]}
         />
         {!editable && !isNew && (

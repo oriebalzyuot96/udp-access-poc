@@ -13,7 +13,7 @@ import { PageKey } from '../../../core/authz/enums/page-key.enum';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiPageSkeleton, UiSection, UiStatGrid, UiTabs, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiPageSkeleton, UiSection, UiTabs, UiTag, UiTone, useToast } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import { Page } from '../../layout/components/Page';
 import { REGISTRATION_DEMO } from '../constants/registration-demo.constants';
@@ -28,7 +28,6 @@ import type { ServiceRecord } from '../interfaces/service-record.interface';
 import type { ServiceListViewProps } from '../interfaces/service-list-view-props.interface';
 import { ServiceVersionPanel } from './ServiceVersionPanel';
 import '../styles/service-registry.scss';
-import { ServiceRegistrationChecks } from './ServiceRegistrationChecks';
 
 /**
  * Wireframe B-09: which services registered which permissions, and any registration that is blocked.
@@ -80,10 +79,7 @@ export function ServicesPage() {
         {tab === ServicesTab.Tasks ? (
           <TasksPanel />
         ) : data ? (
-          <>
-            <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
-            {isPlatformAdmin && <ServiceRegistrationChecks />}
-          </>
+          <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
         ) : (
           <UiPageSkeleton label={t('loader.page')} />
         )}
@@ -109,15 +105,6 @@ function ServicesView({ registry, selected, onSelect, showLog, detailRef }: Serv
   return (
     <>
       <UiInlineAlert>{t('services.registeredNote')}</UiInlineAlert>
-      <UiStatGrid
-        label={t('services.stats')}
-        items={[
-          { id: 'services', value: services.length, label: t('services.stat.services') },
-          { id: 'permissions', value: permissions.length, label: t('services.stat.permissions') },
-          { id: 'blocked', value: blocked.length, label: t('services.stat.blocked') },
-          { id: 'notPromoted', value: services.filter((s) => s.status === ServiceStatus.NotPromoted).length, label: t('services.stat.notPromoted') },
-        ]}
-      />
       {blocked.length > 0 && (
         <UiInlineAlert tone={UiTone.Warning}>
           {t('services.blockedAlert', { services: blocked.map((s) => s.id).join(t('common.listSeparator')) })}

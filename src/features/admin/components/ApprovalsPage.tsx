@@ -23,7 +23,7 @@ const DAY_MS = 86_400_000;
 
 /** Wireframe B-07: one queue for every item that needs a person's approval (B.5). Saviynt requests are not here. */
 export function ApprovalsPage() {
-  const { t, local, formatDate } = useI18n();
+  const { t, local } = useI18n();
   const { approvals, sel } = useAccessStore();
   const { can } = usePermission();
   const access = useApprovalAccess();
@@ -90,13 +90,6 @@ export function ApprovalsPage() {
                 header: t('approvals.col.risk'),
                 cell: (a) => <UiBadge tone={SENSITIVITY_TONE[a.risk]}>{t(SENSITIVITY_LABEL[a.risk])}</UiBadge>,
                 sortValue: (a) => ['low', 'medium', 'high'].indexOf(a.risk),
-              },
-              {
-                id: 'submitted',
-                header: t('approvals.col.submitted'),
-                cell: (a) => formatDate(a.submittedAt),
-                dateValue: (a) => a.submittedAt,
-                sortValue: (a) => a.submittedAt,
               },
               {
                 id: 'waiting',

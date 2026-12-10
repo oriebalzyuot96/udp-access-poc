@@ -1,3 +1,4 @@
+import { AccountStatus } from '../../../core/data/enums/account-status.enum';
 import { AssignmentStatus } from '../../../core/data/enums/assignment-status.enum';
 import type { Person } from '../../../core/data/interfaces/person.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
@@ -20,7 +21,7 @@ export function PersonThreeStatuses({ person }: { person: Person }) {
     <UiSection title={t('threeStatus.title')} icon={IconName.Shield} lead={t('threeStatus.lead')} card>
       <UiKeyValue
         items={[
-          { id: 'identity', label: t('threeStatus.identity'), value: <span><UiBadge tone={UiTone.Success}>{t('udpAccess.identityActive')}</UiBadge> {t('threeStatus.heldBy', { provider: t(PROVIDER_LABEL[person.provider]) })}</span> },
+          { id: 'identity', label: t('threeStatus.identity'), value: <span><UiBadge tone={person.accountStatus === AccountStatus.Disabled ? UiTone.Danger : UiTone.Success}>{t(person.accountStatus === AccountStatus.Disabled ? 'person.account.disabled' : 'person.account.active')}</UiBadge> {t('threeStatus.heldBy', { provider: t(PROVIDER_LABEL[person.provider]) })}</span> },
           {
             id: 'udp',
             label: t('threeStatus.udp'),

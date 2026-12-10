@@ -30,6 +30,8 @@ export enum RoutePath {
   UdpAccess = '/admin/udp-access',
   /** A stand-in for Saviynt, opened in a new tab (B-01, B-04). */
   SaviyntSim = '/saviynt',
+  /** A stand-in for the Delegation service, opened in a new tab by “Open case” (B.6.16). */
+  DelegationSim = '/delegation-service',
   Scenarios = '/scenarios',
   Scenario = '/scenarios/:id',
   ApiConsole = '/api-console',

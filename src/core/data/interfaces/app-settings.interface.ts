@@ -15,8 +15,7 @@ export interface AppSettings {
     scenarios: boolean;
     apiConsole: boolean;
   };
-  /** BR-UM-16: establishment and delegation data may be this old (minutes); anything else up to stalenessMinutes. */
-  decision: { policyBundle: string; stalenessMinutes: number; establishmentStalenessMinutes: number };
+  decision: { policyBundle: string };
   /** The simulated services (core/http). */
   api: {
     latencyMs: Record<LatencyProfile, number>;

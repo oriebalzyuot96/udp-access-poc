@@ -7,33 +7,28 @@ import { StoreAction } from '../../../core/data/enums/store-action.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDatePicker, UiInlineAlert, UiSection, UiTable, UiTag, UiTone, useToast, type UiDatePickerLabels } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiInlineAlert, UiSection, UiTable, UiTag, UiTone, useToast } from '../../../shared/ui';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { Page } from '../../layout/components/Page';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
-import { PARTNER_REGISTRATIONS, PARTNER_SERVICES, SUPPLIER_ENGINEERS, SUPPLIER_MAX_EXTENSION_DAYS } from '../constants/external-accounts.constants';
+import { PARTNER_REGISTRATIONS, SUPPLIER_ENGINEERS } from '../constants/external-accounts.constants';
 
 type PartnerRow = (typeof PARTNER_REGISTRATIONS)[number];
 type EngineerRow = (typeof SUPPLIER_ENGINEERS)[number];
 
-const addDays = (iso: string, days: number): string => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
-
 /**
  * FRS UC-04 / IAM UT-09: a foreign trade partner registers a local account, ADAFSA approves it, and the partner then signs
  * in with e-mail and MFA to the services open to them. FRS UC-08: a supplier engineer gets access only on approved evidence
- * and a named sponsor; it ends on the assignment end date, and an extension needs the sponsor’s explicit approval.
+ * and a named sponsor; it ends on the assignment end date, and the sponsor extends it through Saviynt (FR-CON-02).
  */
 export function ExternalAccountsPage() {
-  const { t, local, formatDate, lang } = useI18n();
-  const { data, sel, dispatch } = useAccessStore();
+  const { t, local, formatDate } = useI18n();
+  const { sel, dispatch } = useAccessStore();
   const { person: me } = useSession();
   const { can } = usePermission();
   const { notify } = useToast();
   const mayDecide = can(PageKey.AdminExternal, ActionType.Approve);
   const [decided, setDecided] = useState<Record<string, 'approved' | 'rejected'>>({});
-  const [ends, setEnds] = useState<Record<string, string>>({});
-  const [extending, setExtending] = useState<string | null>(null);
-  const [newEnd, setNewEnd] = useState('');
 
   const audit = (kind: AuditKind, subject: string, detail: string): void => {
     if (me) dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind, actorId: me.id, subject, detail } });
@@ -43,20 +38,6 @@ export function ExternalAccountsPage() {
     audit(AuditKind.PartnerRegistrationDecided, r.id, d);
     notify(t(d === 'approved' ? 'external.partner.approvedNow' : 'external.partner.rejectedNow', { company: r.company }), UiTone.Success);
   };
-  const endOf = (e: EngineerRow): string => ends[e.id] ?? e.end;
-  const extend = (e: EngineerRow): void => {
-    if (!newEnd) return;
-    setEnds((x) => ({ ...x, [e.id]: newEnd }));
-    audit(AuditKind.SupplierAccessExtended, e.id, `${endOf(e)} → ${newEnd}`);
-    notify(t('external.supplier.extendedNow', { name: e.name, date: formatDate(newEnd) }), UiTone.Success);
-    setExtending(null);
-    setNewEnd('');
-  };
-  const dateLabels: UiDatePickerLabels = {
-    placeholder: t('date.placeholder'), calendar: t('date.calendar'), previous: t('date.previous'), next: t('date.next'),
-    chooseMonth: t('date.chooseMonth'), chooseYear: t('date.chooseYear'), today: t('date.today'), clear: t('date.clear'),
-  };
-  const permName = (key: string): string => { const p = data.permissions.find((x) => x.key === key); return p ? local(p.name) : key; };
   const person = (id: string): string => { const p = sel.findPerson(id); return p ? local(p.name) : id; };
 
   return (
@@ -71,7 +52,6 @@ export function ExternalAccountsPage() {
           rowKey={(r) => r.id}
           columns={[
             { id: 'company', header: t('external.col.company'), rowHeader: true, primary: true, cell: (r) => <>{r.company} <UiTag>{r.id}</UiTag></> },
-            { id: 'country', header: t('external.col.country'), cell: (r) => local(r.country) },
             { id: 'email', header: t('external.col.email'), cell: (r) => <bdi dir="ltr">{r.email}</bdi> },
             { id: 'evidence', header: t('external.col.evidence'), cell: (r) => r.evidence },
             { id: 'submitted', header: t('external.col.submitted'), cell: (r) => formatDate(r.submitted) },
@@ -88,10 +68,10 @@ export function ExternalAccountsPage() {
             },
           ]}
         />
-        <p>{t('external.partner.after', { services: PARTNER_SERVICES.map(permName).join(t('common.listSeparator')) })}</p>
+        <p>{t('external.partner.after')}</p>
       </UiSection>
 
-      <UiSection card icon={IconName.Key} title={t('external.supplier.title')} lead={t('external.supplier.lead', { days: SUPPLIER_MAX_EXTENSION_DAYS })}>
+      <UiSection card icon={IconName.Key} title={t('external.supplier.title')} lead={t('external.supplier.lead')}>
         <UiTable<EngineerRow>
           caption={t('external.supplier.title')}
           rows={SUPPLIER_ENGINEERS}
@@ -101,26 +81,12 @@ export function ExternalAccountsPage() {
             { id: 'supplier', header: t('external.col.supplier'), cell: (e) => e.supplier },
             { id: 'sponsor', header: t('external.col.sponsor'), cell: (e) => person(e.sponsorId) },
             { id: 'assignment', header: t('external.col.assignment'), cell: (e) => <>{e.assignment} · {e.evidence}</> },
-            { id: 'end', header: t('external.col.end'), cell: (e) => formatDate(endOf(e)) },
+            { id: 'end', header: t('external.col.end'), cell: (e) => formatDate(e.end) },
             {
               id: 'state', header: t('external.col.state'),
-              cell: (e) => endOf(e) < sel.today
+              cell: (e) => e.end < sel.today
                 ? <UiBadge>{t('external.supplier.ended')}</UiBadge>
                 : <UiBadge tone={UiTone.Success}>{t('external.supplier.active')}</UiBadge>,
-            },
-            {
-              id: 'extend', header: t('external.col.extend'),
-              cell: (e) => extending === e.id ? (
-                <span className="u-stack">
-                  <UiDatePicker label={t('external.supplier.newEnd')} value={newEnd} onChange={setNewEnd} labels={dateLabels} locale={lang} min={sel.today} max={addDays(sel.today, SUPPLIER_MAX_EXTENSION_DAYS)} />
-                  <span className="u-cluster">
-                    <UiButton size={UiButtonSize.Sm} icon={IconName.Check} onClick={() => extend(e)}>{t('external.supplier.confirm')}</UiButton>
-                    <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} onClick={() => setExtending(null)}>{t('common.cancel')}</UiButton>
-                  </span>
-                </span>
-              ) : me?.id === e.sponsorId
-                ? <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.Calendar} onClick={() => { setExtending(e.id); setNewEnd(''); }}>{t('external.supplier.extend')}</UiButton>
-                : <span className="u-muted">{t('external.supplier.sponsorOnly')}</span>,
             },
           ]}
         />

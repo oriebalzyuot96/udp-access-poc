@@ -1,5 +1,4 @@
 import { DOMAIN_LABEL } from '../../../core/authz/constants/labels.constants';
-import { ApprovalStatus } from '../../../core/data/enums/approval-status.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
@@ -11,16 +10,13 @@ import { personExpectedBirthright } from '../utils/person-expected-birthright.ut
 
 /**
  * Wireframe B-04: no assignment; the birthright role expected from the designation (pending until Saviynt applies it);
- * open requests; and, only where interim mode is on for the domain, the interim option (AS-ASG-05, AC-UM-16).
+ * and, only where interim mode is on for the domain, the interim option (AS-ASG-05, AC-UM-16).
  */
 export function PersonNoAccess({ row, interimDomain, canPropose, birthright }: PersonViewProps) {
   const { t, local, formatDate } = useI18n();
-  const { approvals, sel } = useAccessStore();
+  const { sel } = useAccessStore();
   const { person } = row;
   const rules = personExpectedBirthright(person, birthright);
-  const pending = approvals
-    .filter((a) => a.subjectId === person.id && a.status === ApprovalStatus.Waiting)
-    .map((a) => ({ id: a.id, title: local(a.title), meta: formatDate(a.submittedAt) }));
 
   return (
     <div className="u-stack">
@@ -48,10 +44,6 @@ export function PersonNoAccess({ row, interimDomain, canPropose, birthright }: P
             )}
           />
         )}
-      </UiSection>
-
-      <UiSection title={t('person.requests')} icon={IconName.Inbox} card>
-        {pending.length === 0 ? <p className="u-muted">{t('person.requestsNone')}</p> : <UiRowList rows={pending.map((p) => ({ ...p, end: <UiBadge tone={UiTone.Warning}>{t('person.pendingApproval')}</UiBadge> }))} />}
       </UiSection>
 
       {interimDomain ? (

@@ -843,7 +843,7 @@
         "label": "Extra access requested",
         "outcome": {
           "tone": "success",
-          "text": "Role effective at the next sign-in or token renewal, within an hour of approval."
+          "text": "Role effective within five minutes of approval, without signing in again."
         },
         "steps": [
           {
@@ -1131,7 +1131,7 @@
         "label": "Assignment not in Saviynt",
         "outcome": {
           "tone": "danger",
-          "text": "Suspended at the nightly check: UDP gives no access that Saviynt does not hold."
+          "text": "Never effective; the nightly check confirms and reports it (AC-UM-21)."
         },
         "steps": [
           {

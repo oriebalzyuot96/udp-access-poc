@@ -7,7 +7,6 @@ export interface SimulatorRequest {
   recordId: string;
   portal: Portal;
   actingFor: string | null;
-  stale: boolean;
   /** What-if: a draft or in-approval role, as if published and held. */
   draftRoleId: string | null;
   /** What-if: a draft or in-approval policy version, as `id@version`, as if published. */

@@ -38,10 +38,10 @@ export function evaluatePolicy(policy: Pick<PolicyDefinition, 'effect' | 'groups
         return c.operator === PolicyOperator.Before ? a < b : a > b;
       }
       case PolicyOperator.WithinDays: {
-        // Within N days of context.now (the request time), or of today when no test gives it.
+        // Within N days of today.
         const a = time(left);
         const days = Number(right);
-        const now = time(read('context.now')) || Date.parse(new Date().toISOString().slice(0, 10));
+        const now = Date.parse(new Date().toISOString().slice(0, 10));
         if (Number.isNaN(a) || !Number.isFinite(days)) return false;
         return Math.abs(now - a) <= days * DAY_MS;
       }

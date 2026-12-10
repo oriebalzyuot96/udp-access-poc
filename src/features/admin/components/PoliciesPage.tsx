@@ -18,7 +18,7 @@ import { policyLatestVersions } from '../utils/policy-latest-versions.util';
 
 /** Wireframe B-14 list: the policies of the admin's domains, latest version of each (SRS-SS-AUTHZ B.4). */
 export function PoliciesPage() {
-  const { t, local, formatDate } = useI18n();
+  const { t, local } = useI18n();
   const { data } = useAccessStore();
   const { can } = usePermission();
   const { inScope } = useAdminScope();
@@ -81,13 +81,6 @@ export function PoliciesPage() {
               cell: (p) => <UiBadge tone={POLICY_LABELS.statusTone[p.status]}>{t(POLICY_LABELS.status[p.status])}</UiBadge>,
             },
             { id: 'domain', header: t('policies.col.domain'), sortValue: (p) => t(DOMAIN_LABEL[p.domain]), cell: (p) => t(DOMAIN_LABEL[p.domain]) },
-            {
-              id: 'updated',
-              header: t('policies.col.updated'),
-              dateValue: (p) => p.updatedAt,
-              sortValue: (p) => p.updatedAt,
-              cell: (p) => formatDate(p.updatedAt),
-            },
           ]}
         />
       )}

@@ -121,8 +121,6 @@ export const APPROVAL_KIND_LABEL: Record<ApprovalKind, TranslationKey> = {
   [ApprovalKind.ShareRequest]: 'approval.kind.share-request',
   [ApprovalKind.TaskChange]: 'approval.kind.task-change',
   [ApprovalKind.AppMapping]: 'approval.kind.app-mapping',
-  [ApprovalKind.PrivilegedActivation]: 'approval.kind.privileged-activation',
-  [ApprovalKind.CapacityMapping]: 'approval.kind.capacityMapping',
 };
 
 export const APPROVAL_STATUS_LABEL: Record<ApprovalStatus, TranslationKey> = {

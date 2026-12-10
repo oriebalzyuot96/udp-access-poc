@@ -4,6 +4,4 @@ export enum SaviyntFindingKind {
   NotInSaviynt = 'not-in-saviynt',
   /** Saviynt holds an assignment UDP did not have yet: it is added. */
   Added = 'added',
-  /** Saviynt changed the end date: UDP follows it. */
-  EndDateChanged = 'end-date-changed',
 }

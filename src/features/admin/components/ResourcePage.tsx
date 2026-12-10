@@ -3,7 +3,6 @@ import { DOMAIN_LABEL, SENSITIVITY_LABEL, SENSITIVITY_TONE } from '../../../core
 import { Exposure } from '../../../core/data/enums/exposure.enum';
 import { FieldClass } from '../../../core/data/enums/field-class.enum';
 import { OwnerKind } from '../../../core/data/enums/owner-kind.enum';
-import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { routeTo } from '../../../core/routes/constants/routes.constants';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
@@ -14,8 +13,6 @@ import { ResourceFieldMask } from '../enums/resource-field-mask.enum';
 import { useServiceCatalogue } from '../hooks/use-service-catalogue.hook';
 import type { ServicePermission } from '../interfaces/service-permission.interface';
 import { ResourceConflicts } from './ResourceConflicts';
-import { ResourceFarmTransfer } from './ResourceFarmTransfer';
-import { ResourceClassification } from './ResourceClassification';
 import '../styles/service-registry.scss';
 
 /**
@@ -25,7 +22,6 @@ import '../styles/service-registry.scss';
 export function ResourcePage() {
   const { t, local } = useI18n();
   const { key = '' } = useParams();
-  const { data } = useAccessStore();
   const { findResource, permissions, rolesUsingPermission } = useServiceCatalogue();
   const resource = findResource(key);
   const back = <UiButton variant={UiButtonVariant.Ghost} icon={IconName.ArrowStart} to={routeTo(RoutePath.Services)}>{t('resource.back')}</UiButton>;
@@ -37,7 +33,6 @@ export function ResourcePage() {
   const actions = permissions.filter((p) => p.resource === resource.key);
   const customerFacing = actions.some((p) => p.exposure.includes(Exposure.External));
   const parent = resource.parent ? findResource(resource.parent) : undefined;
-  const policiesOf = (permission: string) => data.policies.filter((p) => p.permission === permission);
 
   const ownership = resource.owner
     ? t('resource.owner.attribute', { attribute: resource.owner.attribute, kind: t(resource.owner.kind === OwnerKind.Person ? 'resource.owner.person' : 'resource.owner.establishment') })
@@ -84,7 +79,6 @@ export function ResourcePage() {
               sortValue: (p) => p.exposure.join(),
             },
             { id: 'sensitivity', header: t('services.sensitivity'), cell: (p) => <UiBadge tone={SENSITIVITY_TONE[p.sensitivity]}>{t(SENSITIVITY_LABEL[p.sensitivity])}</UiBadge>, sortValue: (p) => p.sensitivity },
-            { id: 'shareable', header: t('resource.shareable'), cell: (p) => t(p.shareable ? 'resource.yes' : 'resource.no') },
             {
               id: 'roles',
               header: t('resource.roles'),
@@ -98,15 +92,6 @@ export function ResourcePage() {
                     {roles.map((r) => <Link key={r.id} to={routeTo(RoutePath.Role, { id: r.id })}>{local(r.name)}</Link>)}
                   </span>
                 );
-              },
-            },
-            {
-              id: 'policies',
-              header: t('services.policies'),
-              sortValue: (p) => policiesOf(p.key).length,
-              cell: (p) => {
-                const policies = policiesOf(p.key);
-                return policies.length === 0 ? '—' : <span className="svc-reg__links">{policies.map((x) => <Link key={x.id} to={routeTo(RoutePath.Policy, { id: x.id })}>{x.id}</Link>)}</span>;
               },
             },
           ]}
@@ -154,9 +139,7 @@ export function ResourcePage() {
         )}
       </UiSection>
 
-      <ResourceClassification resource={resource} />
       <ResourceConflicts actions={actions.map((p) => p.key)} />
-      {resource.key === 'ah:farm' && <ResourceFarmTransfer />}
     </Page>
   );
 }

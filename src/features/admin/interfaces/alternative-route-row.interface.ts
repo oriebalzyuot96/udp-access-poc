@@ -6,5 +6,4 @@ export interface AlternativeRouteRow {
   population: TranslationKey;
   reference: string;
   until: string;
-  users: number;
 }

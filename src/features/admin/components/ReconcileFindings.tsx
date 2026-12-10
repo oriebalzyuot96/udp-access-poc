@@ -38,7 +38,7 @@ export function ReconcileFindings({ findings, canExport }: { findings: SaviyntFi
               header: t('saviynt.col.action'),
               cell: (f) => (failed(f) ? <UiBadge tone={UiTone.Danger}>{t('saviynt.outcome.failed')}</UiBadge> : <UiBadge tone={RECONCILE_FINDING[f.kind].tone}>{t(RECONCILE_FINDING[f.kind].outcome)}</UiBadge>),
             },
-            { id: 'followUp', header: t('saviynt.col.followUp'), cell: (f) => t(failed(f) ? 'saviynt.followUp.retry' : RECONCILE_FINDING[f.kind].followUp) },
+            { id: 'followUp', header: t('saviynt.col.followUp'), cell: (f) => t(failed(f) ? 'saviynt.followUp.checkDge' : RECONCILE_FINDING[f.kind].followUp) },
           ]}
         />
       )}

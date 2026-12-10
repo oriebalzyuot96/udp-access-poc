@@ -26,7 +26,7 @@ export function useExportGuard(name: string): (rows: number) => boolean {
       const limit = person?.adminRole ? EXPORT_ROW_LIMIT[person.adminRole] : EXPORT_ROW_LIMIT_DEFAULT;
       if (rows > limit) {
         dispatch({ type: StoreAction.Audit, event: { at, kind: AuditKind.ExportRefused, actorId, subject: name, detail: `${rows} > ${limit}` } });
-        notify(t('export.overLimit', { rows: String(rows), limit: String(limit) }), UiTone.Warning);
+        notify(t('export.overLimit'), UiTone.Warning);
         return false;
       }
       const now = Date.now();
@@ -34,8 +34,8 @@ export function useExportGuard(name: string): (rows: number) => boolean {
       recent.push(now);
       dispatch({ type: StoreAction.Audit, event: { at, kind: AuditKind.Exported, actorId, subject: name, detail: String(rows) } });
       if (recent.length > EXPORT_ALERT_COUNT) {
-        dispatch({ type: StoreAction.Audit, event: { at, kind: AuditKind.ExportAlert, actorId, subject: name, detail: `${recent.length} / 10 min` } });
-        notify(t('export.alert', { count: String(recent.length) }), UiTone.Warning);
+        dispatch({ type: StoreAction.Audit, event: { at, kind: AuditKind.ExportAlert, actorId, subject: name, detail: String(recent.length) } });
+        notify(t('export.alert'), UiTone.Warning);
       }
       return true;
     },

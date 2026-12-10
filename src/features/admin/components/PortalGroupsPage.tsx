@@ -23,7 +23,6 @@ import { Page } from '../../layout/components/Page';
 import { PortalGroupCellState } from '../enums/portal-group-cell-state.enum';
 import { useApprovalAccess } from '../hooks/use-approval-access.hook';
 import { usePortalGroups } from '../hooks/use-portal-groups.hook';
-import { PortalGroupBuildCheck } from './PortalGroupBuildCheck';
 import type { PortalGroupData } from '../interfaces/portal-group-data.interface';
 import type { PortalGroupEntry } from '../interfaces/portal-group-entry.interface';
 import type { PortalGroupPortal } from '../interfaces/portal-group-portal.interface';
@@ -46,7 +45,6 @@ export function PortalGroupsPage() {
   return (
     <Page title={t('portalGroups.title')} lead={t('portalGroups.lead')} source="Wireframe B-18">
       {groups ? <PortalGroupsView initial={groups} /> : <UiPageSkeleton label={t('loader.page')} />}
-      <PortalGroupBuildCheck />
     </Page>
   );
 }
