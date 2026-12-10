@@ -63,7 +63,7 @@
     "id": "CR-1047",
     "kind": "registration",
     "subjectId": "animal-health-svc@3.3.0",
-    "title": "خدمة صحة الحيوان 3.3.0 تحذف «عرض هاتف التواصل»",
+    "title": "خدمة صحة الحيوان تحذف «عرض هاتف التواصل»",
     "domain": "ah",
     "submittedBy": "pipeline",
     "submittedAt": "2026-12-08T06:40:00Z",

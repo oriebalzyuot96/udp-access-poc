@@ -30,10 +30,9 @@ export function ServiceVersionPanel({ service }: ServiceVersionPanelProps) {
     return {
       id: key,
       icon,
-      title: permission ? local(permission.name) : <UiTag>{key}</UiTag>,
+      title: permission ? local(permission.name) : key,
       meta: (
         <>
-          {permission && <UiTag>{key}</UiTag>}
           {removed && roles.length > 0 && <span>{t('services.diff.usedBy', { count: roles.length })}</span>}
         </>
       ),

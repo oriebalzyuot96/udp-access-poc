@@ -152,8 +152,8 @@ export function TaskPage() {
     return {
       id: r.permission,
       icon: r.domain === task.domain ? IconName.Key : IconName.Link,
-      title: p ? local(p.name) : <UiTag>{r.permission}</UiTag>,
-      meta: <><UiTag>{r.permission}</UiTag> {t('task.ownedBy', { domain: t(DOMAIN_LABEL[r.domain]) })}</>,
+      title: p ? local(p.name) : r.permission,
+      meta: t('task.ownedBy', { domain: t(DOMAIN_LABEL[r.domain]) }),
       end: (
         <span className="u-cluster">
           <UiBadge tone={share.tone}>{t(share.label)}</UiBadge>
@@ -208,7 +208,7 @@ export function TaskPage() {
             <p>{t('task.pendingText', { version: task.pending.version, current: task.version, since: formatDateTime(task.pending.since) })}</p>
             <p className="svc-reg__links">
               {t('task.pendingAdds')}
-              {task.pending.adds.map((k) => { const p = findPermission(k); return <UiTag key={k}>{p ? `${local(p.name)} (${k})` : k}</UiTag>; })}
+              {task.pending.adds.map((k) => { const p = findPermission(k); return <UiTag key={k}>{p ? local(p.name) : k}</UiTag>; })}
             </p>
             <p className="svc-reg__links">
               {t('task.pendingRoles')}

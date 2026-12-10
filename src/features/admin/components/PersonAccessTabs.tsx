@@ -137,7 +137,6 @@ export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
               id: key,
               title: local(sel.findPermission(key)?.name ?? { en: key, ar: key }),
               meta: t('person.through', { roles: (effective.get(key) ?? []).join(t('common.listSeparator')) }),
-              end: <UiTag>{key}</UiTag>,
             }))}
           />
         );

@@ -1,7 +1,7 @@
 import type { ConflictRule } from '../../../core/data/interfaces/conflict-rule.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { IconName, UiBadge, UiEmptyState, UiSection, UiTable, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, UiBadge, UiEmptyState, UiSection, UiTable, UiTone } from '../../../shared/ui';
 import { ROLE_SAME_HOLDER_CONFLICTS } from '../constants/role-same-holder-conflicts.constants';
 
 /**
@@ -10,7 +10,8 @@ import { ROLE_SAME_HOLDER_CONFLICTS } from '../constants/role-same-holder-confli
  */
 export function ResourceConflicts({ actions }: { actions: string[] }) {
   const { t, local } = useI18n();
-  const { data } = useAccessStore();
+  const { data, sel } = useAccessStore();
+  const perm = (key: string): string => local(sel.findPermission(key)?.name ?? { en: key, ar: key });
   const touches = (c: ConflictRule): boolean => actions.includes(c.first) || actions.includes(c.second);
   const rows = [
     ...ROLE_SAME_HOLDER_CONFLICTS.filter(touches).map((rule) => ({ rule, sameHolder: true })),
@@ -28,7 +29,7 @@ export function ResourceConflicts({ actions }: { actions: string[] }) {
           rowKey={(r) => r.rule.id}
           columns={[
             { id: 'rule', header: t('resource.conflicts.rule'), rowHeader: true, primary: true, cell: (r) => local(r.rule.name) },
-            { id: 'pair', header: t('resource.conflicts.pair'), cell: (r) => <span className="u-cluster"><UiTag>{r.rule.first}</UiTag><UiTag>{r.rule.second}</UiTag></span> },
+            { id: 'pair', header: t('resource.conflicts.pair'), cell: (r) => `${perm(r.rule.first)} + ${perm(r.rule.second)}` },
             { id: 'mode', header: t('resource.conflicts.mode'), cell: (r) => <UiBadge tone={r.sameHolder ? UiTone.Danger : UiTone.Warning}>{t(r.sameHolder ? 'resource.conflicts.sameHolder' : 'resource.conflicts.sameRecord')}</UiBadge> },
             { id: 'message', header: t('resource.conflicts.message'), cell: (r) => local(r.rule.message) },
           ]}

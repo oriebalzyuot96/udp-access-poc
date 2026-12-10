@@ -16,7 +16,7 @@ import type { TranslationKey } from '../../../core/i18n/types/translation-key.ty
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import {
-  IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDropdown, UiEmptyState, UiIcon, UiInlineAlert, UiPageSkeleton, UiTag, UiTone, useToast,
+  IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDropdown, UiEmptyState, UiIcon, UiInlineAlert, UiPageSkeleton, UiTone, useToast,
 } from '../../../shared/ui';
 import { downloadCsv } from '../../../shared/ui/utils/csv.util';
 import { Page } from '../../layout/components/Page';
@@ -227,7 +227,6 @@ function PortalGroupsView({ initial }: { initial: PortalGroupData }) {
                 <tr key={p.key}>
                   <th scope="row" className="portal-group-grid__action">
                     <span>{local(p.name)}</span>
-                    <UiTag>{p.key}</UiTag>
                     {exposureBadges(p)}
                   </th>
                   {portals.map((portal, c) => {

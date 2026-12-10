@@ -493,10 +493,10 @@
     "externalTypeId": "1",
     "provider": "uae-pass",
     "assurance": "SOP3",
-    "title": "مقيم",
+    "title": "مواطن",
     "orgUnit": null,
     "region": null,
-    "customerType": "resident",
+    "customerType": "citizen",
     "platformRoles": [
       "r-customer"
     ],

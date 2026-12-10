@@ -71,7 +71,6 @@ export function ResourcePage() {
           rowKey={(p) => p.key}
           columns={[
             { id: 'action', header: t('services.action'), rowHeader: true, primary: true, cell: (p) => local(p.name), sortValue: (p) => local(p.name) },
-            { id: 'permission', header: t('services.permission'), cell: (p) => <UiTag>{p.key}</UiTag>, sortValue: (p) => p.key },
             {
               id: 'portals',
               header: t('services.portals'),
@@ -126,7 +125,7 @@ export function ResourcePage() {
               title: local(f.label),
               meta: (
                 <>
-                  {t(f.mask === ResourceFieldMask.Last4 ? 'resource.mask.last4' : 'resource.mask.full')} · {t('services.revealedBy')} <UiTag>{f.permission}</UiTag>
+                  {t(f.mask === ResourceFieldMask.Last4 ? 'resource.mask.last4' : 'resource.mask.full')} · {t('services.revealedBy')} {local(permissions.find((p) => p.key === f.permission)?.name ?? { en: f.permission, ar: f.permission })}
                 </>
               ),
               end: (

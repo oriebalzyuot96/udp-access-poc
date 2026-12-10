@@ -63,7 +63,7 @@
     "id": "CR-1047",
     "kind": "registration",
     "subjectId": "animal-health-svc@3.3.0",
-    "title": "Animal Health service 3.3.0 removes “See contact phone”",
+    "title": "Animal Health service removes “See contact phone”",
     "domain": "ah",
     "submittedBy": "pipeline",
     "submittedAt": "2026-12-08T06:40:00Z",

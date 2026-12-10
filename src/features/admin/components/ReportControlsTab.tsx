@@ -19,6 +19,7 @@ export function ReportControlsTab({ canExport }: { canExport: boolean }) {
   const { data, sel } = useAccessStore();
   const person = (id: string | null): string => { if (!id) return '—'; const p = sel.findPerson(id); return p ? local(p.name) : id; };
   const role = (id: string): string => { const r = sel.findRole(id); return r ? local(r.name) : id; };
+  const perm = (key: string): string => local(sel.findPermission(key)?.name ?? { en: key, ar: key });
   const rule = (id: string): string => { const c = data.conflicts.find((x) => x.id === id); return c ? local(c.name) : id; };
 
 
@@ -32,7 +33,7 @@ export function ReportControlsTab({ canExport }: { canExport: boolean }) {
           exportName={canExport ? t('controls.rules.title') : undefined}
           columns={[
             { id: 'id', header: t('controls.col.rule'), rowHeader: true, primary: true, cell: (c) => <><UiTag>{c.id}</UiTag> {local(c.name)}</> },
-            { id: 'pair', header: t('controls.col.pair'), cell: (c) => <><UiTag>{c.first}</UiTag> + <UiTag>{c.second}</UiTag></> },
+            { id: 'pair', header: t('controls.col.pair'), cell: (c) => `${perm(c.first)} + ${perm(c.second)}` },
             { id: 'owner', header: t('controls.col.owner'), cell: (c) => person(CONFLICT_RULE_META[c.id]?.ownerId ?? null) },
             { id: 'version', header: t('controls.col.version'), cell: (c) => { const m = CONFLICT_RULE_META[c.id]; return m ? t('controls.version', { v: m.version, date: formatDate(m.approvedAt) }) : '—'; } },
           ]}

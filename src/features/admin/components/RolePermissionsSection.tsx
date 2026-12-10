@@ -88,7 +88,7 @@ export function RolePermissionsSection({ role, analysis, editable, onRemove, onA
             id: line.key,
             title: (
               <>
-                {line.permission ? local(line.permission.name) : line.key} <UiTag>{line.key}</UiTag>
+                {line.permission ? local(line.permission.name) : line.key}
               </>
             ),
             meta: line.direct
@@ -137,7 +137,7 @@ export function RolePermissionsSection({ role, analysis, editable, onRemove, onA
         }}
         onCancel={() => setRemoving(null)}
       >
-        {removing && <UiTag>{removing.key}</UiTag>}
+        {removing && <UiTag>{removing.permission ? local(removing.permission.name) : removing.key}</UiTag>}
       </UiConfirmDialog>
     </UiSection>
   );

@@ -1,29 +1,10 @@
 import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
-import type { Person } from '../../../core/data/interfaces/person.interface';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { UiAvatar, UiAvatarSize, UiBadge, UiButton, UiButtonVariant, UiKeyValue, UiTag, UiTone } from '../../../shared/ui';
+import { UiAvatar, UiAvatarSize, UiBadge, UiButton, UiButtonVariant, UiTag, UiTone } from '../../../shared/ui';
 import { PROVIDER_LABEL } from '../constants/sign-in-page.constants';
 import { ADMIN_ROLE_LABEL } from '../../../core/authz/constants/page-claims.constants';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import type { PersonaCardProps } from '../interfaces/persona-card-props.interface';
-
-/** The token claims the services read (SRS-SS-IAMAUTH), shown so testers see what each persona carries. */
-function Claims({ person }: { person: Person }) {
-  const { t } = useI18n();
-  const claims: [string, string | null][] = [
-    ['oid', person.oid],
-    ['loa', person.assurance],
-    ['udp_cid', person.udpCid],
-    ['customer_type', person.customerType],
-  ];
-  return (
-    <details className="claims">
-      <summary>{t('signIn.claims')}</summary>
-      <UiKeyValue items={claims.filter(([, v]) => v).map(([name, v]) => ({ id: name, label: name, value: <UiTag>{v ?? ''}</UiTag> }))} />
-      <p className="u-muted">{t('signIn.claimsNote')}</p>
-    </details>
-  );
-}
 
 /** One test persona: who they are, how they sign in, and a one-click sign-in. */
 export function PersonaCard({ person, onSignIn }: PersonaCardProps) {
@@ -45,7 +26,6 @@ export function PersonaCard({ person, onSignIn }: PersonaCardProps) {
           <UiBadge tone={person.adminRole ? UiTone.Info : UiTone.Neutral}>{t(person.adminRole ? ADMIN_ROLE_LABEL[person.adminRole] : 'adminRole.none')}</UiBadge>
         )}
       </p>
-      <Claims person={person} />
       <UiButton fullWidth variant={UiButtonVariant.Secondary} className="persona__go" onClick={() => onSignIn(person)}>{t('signIn.as', { name })}</UiButton>
     </li>
   );

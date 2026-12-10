@@ -65,9 +65,7 @@ export function PoliciesPage() {
               cell: (p) => (
                 <span className="u-cluster">
                   {p.appliesTo.map((k) => (
-                    <span key={k} title={permissionName(k)}>
-                      <UiTag>{k}</UiTag>
-                    </span>
+                    <UiTag key={k}>{permissionName(k)}</UiTag>
                   ))}
                 </span>
               ),

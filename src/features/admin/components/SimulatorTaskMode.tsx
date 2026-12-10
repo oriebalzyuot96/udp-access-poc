@@ -134,7 +134,7 @@ export function SimulatorTaskMode({ initialPersonId, initialActingFor }: { initi
                 columns={[
                   {
                     id: 'permission', rowHeader: true, header: t('simulator.task.col.permission'),
-                    cell: (r) => <>{local(sel.findPermission(r.permissionKey)?.name ?? { en: r.permissionKey, ar: r.permissionKey })} <span dir="ltr"><UiTag>{r.permissionKey}</UiTag></span></>,
+                    cell: (r) => <>{local(sel.findPermission(r.permissionKey)?.name ?? { en: r.permissionKey, ar: r.permissionKey })}</>,
                   },
                   { id: 'need', header: t('simulator.task.col.need'), cell: (r) => <UiBadge tone={r.required ? UiTone.Info : UiTone.Neutral}>{t(r.required ? 'simulator.task.required' : 'simulator.task.optional')}</UiBadge> },
                   { id: 'domain', header: t('simulator.task.col.domain'), cell: (r) => (r.domain in DOMAIN_LABEL ? t(DOMAIN_LABEL[r.domain as Domain]) : r.domain) },

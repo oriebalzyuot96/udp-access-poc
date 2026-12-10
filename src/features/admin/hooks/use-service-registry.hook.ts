@@ -111,7 +111,7 @@ export function useServiceRegistry() {
         submitApproval({
           kind: ApprovalKind.Registration,
           subjectId,
-          title: { en: `${REGISTRATION_DEMO.service} ${version.version} removes a permission still in use`, ar: `الإصدار ${version.version} من ${REGISTRATION_DEMO.service} يحذف صلاحية ما زالت مستخدمة` },
+          title: { en: `${REGISTRATION_DEMO.service} removes a permission still in use`, ar: `${REGISTRATION_DEMO.service} تحذف صلاحية ما زالت مستخدمة` },
           domain: service?.domain ?? Domain.AnimalHealth,
           risk: Sensitivity.High,
           ownerDomains: owners.length ? owners : [service?.domain ?? Domain.AnimalHealth],

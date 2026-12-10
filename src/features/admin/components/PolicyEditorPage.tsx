@@ -16,7 +16,7 @@ import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import {
   IconName, UiBadge, UiButton, UiButtonVariant, UiCheckbox, UiDropdown, UiEmptyState, UiInlineAlert, UiInput, UiKeyValue, UiPageSkeleton, UiRadioGroup, UiSection,
-  UiTag, UiTone, useToast,
+  UiTone, useToast,
 } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
 import { POLICY_LABELS } from '../constants/policy-labels.constants';
@@ -220,7 +220,7 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
               {domainPermissions.map((p) => (
                 <li key={p.key}>
                   <UiCheckbox
-                    label={<span>{local(p.name)} <UiTag>{p.key}</UiTag></span>}
+                    label={local(p.name)}
                     end={policyIsListPermission(p.key) ? <UiBadge tone={UiTone.Info}>{t('policy.listPermission')}</UiBadge> : undefined}
                     checked={draft.appliesTo.includes(p.key)}
                     onChange={(on) => update({ appliesTo: on ? [...draft.appliesTo, p.key] : draft.appliesTo.filter((k) => k !== p.key) })}
@@ -232,7 +232,7 @@ function PolicyEditor({ initial, isNew }: { initial: PolicyDefinition; isNew: bo
             <ul className="u-cluster" aria-label={t('policy.section.appliesTo')}>
               {draft.appliesTo.map((k) => {
                 const p = data.permissions.find((x) => x.key === k);
-                return <li key={k}>{p ? `${local(p.name)} ` : ''}<UiTag>{k}</UiTag></li>;
+                return <li key={k}>{p ? local(p.name) : k}</li>;
               })}
             </ul>
           )}
