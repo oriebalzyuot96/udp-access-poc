@@ -156,6 +156,26 @@
     "grade": "G9"
   },
   {
+    "id": "p-reem",
+    "name": "ريم سالم الظاهري",
+    "population": "staff",
+    "userTypeId": "1",
+    "provider": "dge-entra-id",
+    "assurance": "mfa",
+    "title": "مسؤولة وصول UDP",
+    "orgUnit": "عمليات UDP",
+    "region": "abu-dhabi",
+    "customerType": null,
+    "platformRoles": [],
+    "oid": "oid:7e21",
+    "udpCid": null,
+    "adminRole": "udp-access-admin",
+    "homeDomain": "platform",
+    "lastSignIn": "2026-12-09T08:30:00+04:00",
+    "employeeNumber": "E-104455",
+    "grade": "G11"
+  },
+  {
     "id": "p-omar",
     "name": "عمر حمدان الحمادي",
     "population": "staff",

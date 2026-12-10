@@ -2,6 +2,10 @@ export enum AuditKind {
   SignIn = 'SignIn',
   AccessDecisionDenied = 'AccessDecision.Denied',
   AccessDecisionAllowed = 'AccessDecision.Allowed',
+  /** FRS-UDP-UM V1.0 UM-FR-068: kept apart from a refusal; an invalid or insufficient token is an authentication failure. */
+  AuthenticationFailed = 'Authentication.Failed',
+  /** UM-FR-068, BR-UM-16: the decision could not be made in time; recorded as an unavailability, not as an absence of right. */
+  AccessDecisionUnavailable = 'AccessDecision.TemporarilyUnavailable',
   RoleSubmitted = 'Role.Submitted',
   RoleApproved = 'Role.Approved',
   RoleRejected = 'Role.Rejected',
@@ -25,6 +29,8 @@ export enum AuditKind {
   ExportAlert = 'Export.UnusualVolume',
   EmergencyAccess = 'Emergency.Access',
   AccessRestored = 'Access.Restored',
+  AccessEnded = 'Access.Ended',
+  FormerOwnerHistoryRead = 'Ownership.FormerOwnerHistoryRead',
   /** FR-CH-04: a request outside a portal’s group. */
   SecurityChannel = 'Security.ChannelViolation',
   /** Identity events from DGE and assignment events from Saviynt (UC-05 to UC-07, AS-ASG-09 to 11). */

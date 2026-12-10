@@ -165,12 +165,18 @@ function reducer(state: State, action: Action): State {
     case StoreAction.Audit:
       return withAudit(state, action.event);
     case StoreAction.SuspendPerson: {
-      const next = { ...state, suspensions: [...state.suspensions.filter((s) => s.personId !== action.personId), { personId: action.personId, actorId: action.actorId, at: action.at, reason: action.reason }] };
+      const next = { ...state, suspensions: [...state.suspensions.filter((s) => s.personId !== action.personId), { personId: action.personId, actorId: action.actorId, at: action.at, reason: action.reason, ended: false }] };
       return withAudit(next, { at: action.at, kind: AuditKind.AccessSuspended, actorId: action.actorId, subject: action.personId, detail: action.reason });
     }
     case StoreAction.RestorePerson: {
+      // UC-17: an ended access is not restored here.
+      if (state.suspensions.some((s) => s.personId === action.personId && s.ended)) return state;
       const next = { ...state, suspensions: state.suspensions.filter((s) => s.personId !== action.personId) };
       return withAudit(next, { at: action.at, kind: AuditKind.AccessRestored, actorId: action.actorId, subject: action.personId, detail: '' });
+    }
+    case StoreAction.EndAccess: {
+      const next = { ...state, suspensions: [...state.suspensions.filter((s) => s.personId !== action.personId), { personId: action.personId, actorId: action.actorId, at: action.at, reason: action.reason, ended: true }] };
+      return withAudit(next, { at: action.at, kind: AuditKind.AccessEnded, actorId: action.actorId, subject: action.personId, detail: action.reason });
     }
     case StoreAction.Lifecycle: {
       const event = { ...action.event, id: nextStoreId('LC') };
@@ -222,7 +228,7 @@ export function AccessStoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue | null>(() => {
     if (!loaded) return null;
-    const data = applySuspensions(applyLifecycle(loaded.data, state.lifecycle, loaded.settings.today), state.suspensions, loaded.settings.today);
+    const data = applySuspensions(applyLifecycle(loaded.data, state.lifecycle, loaded.settings.today), state.suspensions);
     return { ...state, data, settings: loaded.settings, sel: createSelectors(data, state.roles, loaded.settings.today), dispatch };
   }, [loaded, state]);
 

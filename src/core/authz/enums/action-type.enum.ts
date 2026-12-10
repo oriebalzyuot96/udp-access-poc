@@ -20,4 +20,6 @@ export enum ActionType {
   ApproveExternal = 16,
   /** Suspend a person’s access and restore it later (FRS-UDP-UM UM-FR-011). */
   Suspend = 17,
+  /** End a user’s access to the UDP; reactivation follows a separate authorised process (FRS-UDP-UM V1.0 UM-FR-069, UC-17). */
+  EndAccess = 18,
 }

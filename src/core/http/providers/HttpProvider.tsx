@@ -49,9 +49,14 @@ export function HttpProvider({ children }: { children: ReactNode }) {
   const decide = useCallback((input: DecisionInput): Decision => {
     const decision = decideRaw(input);
     const failed = decision.steps.find((s) => s.result === StepResult.Fail);
+    // FRS-UDP-UM V1.0 UM-FR-068: authentication failure, authorization refusal and temporary unavailability are recorded apart.
+    if (input.mode === DecideMode.Service && !input.quiet && decision.unavailable) {
+      dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), actorId: input.person.id, subject: input.permissionKey, actedFor: input.actingFor ?? undefined, kind: AuditKind.AccessDecisionUnavailable, detail: input.record.id } });
+    }
     if (input.mode === DecideMode.Service && !input.quiet && !decision.allowed && !decision.unavailable && failed?.reason) {
       const event = { at: new Date().toISOString(), actorId: input.person.id, subject: input.permissionKey, actedFor: input.actingFor ?? undefined, correlationId: denialReference(decision) };
-      dispatch({ type: StoreAction.Audit, event: { ...event, kind: AuditKind.AccessDecisionDenied, detail: `${failed.reason} · ${input.record.id}` } });
+      const authFailure = failed.reason === ReasonCode.TokenInvalid || failed.reason === ReasonCode.StepUpRequired || failed.reason === ReasonCode.UpgradeRequired;
+      dispatch({ type: StoreAction.Audit, event: { ...event, kind: authFailure ? AuditKind.AuthenticationFailed : AuditKind.AccessDecisionDenied, detail: `${failed.reason} · ${input.record.id}` } });
       if (failed.reason === ReasonCode.ChannelNotAllowed) dispatch({ type: StoreAction.Audit, event: { ...event, kind: AuditKind.SecurityChannel, detail: failed.evidence.join(' ') } });
     }
     return decision;

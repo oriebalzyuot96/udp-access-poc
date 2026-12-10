@@ -129,10 +129,10 @@
     "where": "#/portal - scripts/i18n/80-public-types.cjs (publicType.records.previousOwner)",
     "what": "نص يقرر أن المالك السابق يحتفظ بقراءة السجلات بعد النقل.",
     "why": "SRS-SS-AUTHZ AS-OWN-09 وIAMAUTH FR-CU-10 تبقيان القراءة، بينما FRS (AC-UM-27) ترفضها إلا إن سمح النطاق؛ الوثيقتان متعارضتان.",
-    "recommendation": "يُصاغ كنقطة مفتوحة تعرض الرأيين، لا كقاعدة نافذة.",
+    "recommendation": "كان يُصاغ كنقطة مفتوحة، ثم حسمت FRS-UDP-UM V1.0 (UM-FR-045) القاعدة.",
     "action": "change",
     "status": "done",
-    "result": "صار نص المالك السابق نقطة مفتوحة تعرض رأي SRS ورأي FRS، لا قاعدة."
+    "result": "صار النص القاعدة المحسومة: لا وصول تلقائيًا، ويجوز للنطاق السماح بتاريخ فترة الملكية فقط مع مبرر وتسجيل كل قراءة."
   },
   {
     "where": "#/portal مع حساب محلي - PortalPage.tsx (CustomerStanding.Local)",

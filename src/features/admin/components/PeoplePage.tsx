@@ -23,6 +23,7 @@ import type { PeopleRow } from '../interfaces/people-row.interface';
 import { personAssignmentStatus } from '../utils/person-assignment-status.util';
 import { PersonAccessTabs } from './PersonAccessTabs';
 import { PersonActions } from './PersonActions';
+import { PersonThreeStatuses } from './PersonThreeStatuses';
 import { PersonIdentityCard } from './PersonIdentityCard';
 import { PersonProfileSources } from './PersonProfileSources';
 import { PersonLifecycle } from './PersonLifecycle';
@@ -140,6 +141,7 @@ export function PersonPage() {
     >
       <PageSplit>
         <PersonIdentityCard row={row} />
+        <PersonThreeStatuses person={person} />
         {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
         <PersonLifecycle person={person} />
         <PersonTwoAccounts person={person} />

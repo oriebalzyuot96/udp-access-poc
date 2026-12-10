@@ -1,22 +1,11 @@
-import { AssignmentStatus } from '../enums/assignment-status.enum';
-import { SuspendReason } from '../enums/suspend-reason.enum';
 import type { AccessData } from '../interfaces/access-data.interface';
 import type { Suspension } from '../interfaces/suspension.interface';
 
 /**
- * UM-FR-011: a person an administrator suspended has every running assignment suspended until it is restored.
- * Ended assignments stay ended, and assignments already suspended keep their own reason.
+ * FRS-UDP-UM V1.0 10.1 and UM-FR-038: the status of the access to the UDP is kept apart from each role assignment.
+ * A suspension does not change any assignment; decide() refuses every protected operation while the access is not active,
+ * and a restoration makes usable again only what is still valid at that time.
  */
-export function applySuspensions(data: AccessData, suspensions: Suspension[], today: string): AccessData {
-  if (suspensions.length === 0) return data;
-  const byPerson = new Map(suspensions.map((s) => [s.personId, s]));
-  return {
-    ...data,
-    assignments: data.assignments.map((a) => {
-      const s = byPerson.get(a.personId);
-      const running = a.end === null || a.end >= today;
-      if (!s || !running || a.status === AssignmentStatus.Suspended) return a;
-      return { ...a, status: AssignmentStatus.Suspended, suspendedReason: SuspendReason.ByAdministrator, checkedAt: s.at };
-    }),
-  };
+export function applySuspensions(data: AccessData, suspensions: Suspension[]): AccessData {
+  return suspensions.length === 0 ? data : { ...data, accessHolds: suspensions };
 }

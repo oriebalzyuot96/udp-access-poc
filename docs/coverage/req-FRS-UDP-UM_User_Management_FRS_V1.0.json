@@ -1,0 +1,967 @@
+[
+  {
+    "id": "AC-UM-01",
+    "page": 69,
+    "text": "A staff member without the required role calls a protected function Refused; the refusal is recorded UM-FR-014;"
+  },
+  {
+    "id": "AC-UM-02",
+    "page": 69,
+    "text": "An administrator prepares an assignment and tries to approve it himself Not possible; another approver is required UM-FR-037;"
+  },
+  {
+    "id": "AC-UM-03",
+    "page": 69,
+    "text": "A role is built with two permissions in a same-holder conflict, or requested for a person who holds the other one Refused; the conflict is named UM-FR-042,"
+  },
+  {
+    "id": "AC-UM-04",
+    "page": 69,
+    "text": "A user holds submit and approve through two roles, in a same-record conflict, and tries to approve his own submission Refused on this record; another holder can approve it"
+  },
+  {
+    "id": "AC-UM-05",
+    "page": 69,
+    "text": "An inspector moves to the same unit of another region with the same designation; he also holds one requested role scoped to the former unit and one with an approved scope dynamically derived from the organization unit Within one hour: the default roles apply to the new unit, without interruption where no conflict exists; a record of the former unit is refused; the role scoped to the former unit is suspended and flagged for review; the role whose scope is derived from the organization unit is recalculated for the new unit. An assignment with missing or invalid scope information grants no implicit access"
+  },
+  {
+    "id": "AC-UM-06",
+    "page": 69,
+    "text": "The exit of a staff member is recorded Two measures. From the time of the HR exit event to the time the identity account is disabled: within the delay set by ADAFSA with DGE. From the time the account is disabled: within one hour no channel accepts the person and open sessions end"
+  },
+  {
+    "id": "AC-UM-07",
+    "page": 69,
+    "text": "The access to the UDP of a staff member or of an external customer is suspended, then restored No protected operation while suspended, even with a valid session of the identity provider; after restoration, only the assignments and relationships still valid apply again. The restoration of a role assignment or of an authority relationship while the access to the UDP remains suspended does not restore the access to protected operations"
+  },
+  {
+    "id": "AC-UM-08",
+    "page": 69,
+    "text": "An external user signs in and selects an establishment for which he holds no valid right to act No operation is possible for this establishment"
+  },
+  {
+    "id": "AC-UM-09",
+    "page": 69,
+    "text": "A right to act reaches its end date, or is revoked before it After the end date no operation is accepted for the establishment, including during an outage. After a revocation, the person can no longer act within five minutes at most, where the Delegation model applies"
+  },
+  {
+    "id": "AC-UM-10",
+    "page": 69,
+    "text": "A reader opens a record that contains a sensitive item for which he holds no specific permission The item is masked on screen, in exports and in exchanges; the reader is told that a value is hidden"
+  },
+  {
+    "id": "AC-UM-11",
+    "page": 69,
+    "text": "A user starts an operation for which one of the required permissions is missing The operation is refused as a whole before any data is read"
+  },
+  {
+    "id": "AC-UM-12",
+    "page": 70,
+    "text": "A domain administrator searches for a user who holds no role and no request in his domain The user is not returned by the search UM-FR-049 Reach functional proposal"
+  },
+  {
+    "id": "AC-UM-13",
+    "page": 70,
+    "text": "An auditor asks who can perform a given action The report lists each holder with scope, role, approver and dates"
+  },
+  {
+    "id": "AC-UM-14",
+    "page": 70,
+    "text": "An assignment is removed in a Saviynt review campaign The assignment is ended in the UDP within five minutes"
+  },
+  {
+    "id": "AC-UM-15",
+    "page": 70,
+    "text": "The service that provides the access rules is unavailable for twenty minutes while change events continue to arrive Users whose access rules are in cache keep working within the approved limits of the cache; acting for an establishment is refused after five minutes; after fifteen minutes every request is answered as temporarily unavailable, except approved reads of low sensitivity. When change events stop as well, the shorter limit set by the technical specification applies. Nothing is recorded as a denial. Public read operations remain subject to their publication, policy freshness and public data projection controls"
+  },
+  {
+    "id": "AC-UM-16",
+    "page": 70,
+    "text": "A service domain that never switched the interim mode on goes live The Admin Portal offers no interim assignment; staff get access only through Saviynt and the default roles"
+  },
+  {
+    "id": "AC-UM-17",
+    "page": 70,
+    "text": "A service domain with interim assignments goes through the cut- over to Saviynt; one assignment stays unmatched The matched assignments are held by Saviynt with the same reference and nobody loses access. The unmatched one is notified, stays effective ten working days at most, then is suspended. The domain enters Enforced mode only when no unmatched assignment is effective"
+  },
+  {
+    "id": "AC-UM-18",
+    "page": 70,
+    "text": "A domain administrator opens a user who holds roles in his domain and in another domain Only the roles of his own domain are shown; he cannot act on the others"
+  },
+  {
+    "id": "AC-UM-19",
+    "page": 70,
+    "text": "A review campaign ends while an assignment has received no decision The assignment is escalated to the domain owner with a deadline and reported as overdue; its treatment at the deadline follows the rule validated by Information Security"
+  },
+  {
+    "id": "AC-UM-20",
+    "page": 70,
+    "text": "A new staff member arrives with a designation covered by a rule of default roles The default roles are active without any request, scoped to his unit"
+  },
+  {
+    "id": "AC-UM-21",
+    "page": 70,
+    "text": "An assignment is inserted directly in the UDP in a domain where Saviynt is enforced The unauthorized assignment is rejected, or remains ineffective immediately. The discrepancy is reported and verified by the next scheduled comparison. No access is granted at any time"
+  },
+  {
+    "id": "AC-UM-22",
+    "page": 70,
+    "text": "A new version of a business task adds a required permission No published role is widened until the owners of the roles that use the task approve"
+  },
+  {
+    "id": "AC-UM-23",
+    "page": 70,
+    "text": "A rule of default roles is changed Before approval, the people who gain or lose a role and the conflicts are shown; after approval, every holder of the designation is updated"
+  },
+  {
+    "id": "AC-UM-24",
+    "page": 70,
+    "text": "A staff member who started a long- running or scheduled operation loses the required access before it ends The result is not delivered; the scheduled operations he owns stop when he leaves"
+  },
+  {
+    "id": "AC-UM-25",
+    "page": 70,
+    "text": "A business task of one domain requires a permission of another domain that is neither shareable nor approved for sharing The task is not accepted; a request to share goes to the owner of the other domain"
+  },
+  {
+    "id": "AC-UM-26",
+    "page": 71,
+    "text": "A staff member moves to a position whose default roles conflict, in same- holder mode, with a default role of his former position At no moment can he use both: the former role ceases to be effective before the new one becomes usable"
+  },
+  {
+    "id": "AC-UM-27",
+    "page": 71,
+    "text": "A farm is transferred; the previous owner opens a record of the farm Refused, unless the domain allows consultation of history: then only the records of his period of ownership are readable, and each reading is recorded"
+  },
+  {
+    "id": "AC-UM-28",
+    "page": 71,
+    "text": "A person who is both a staff member and a customer uses the private and the external portals Staff authentication uses the government identity route. External authentication resolves the customer profile. No staff role or entitlement applies on the external portal"
+  },
+  {
+    "id": "AC-UM-29",
+    "page": 71,
+    "text": "A customer without an Emirates ID registers for a service that allows it The registration and the sign-in succeed; authentication assurance and business eligibility are checked separately"
+  },
+  {
+    "id": "AC-UM-30",
+    "page": 71,
+    "text": "The same customer asks for an operation that requires an Emirates ID Only this operation is refused, with the reason; his account remains"
+  },
+  {
+    "id": "AC-UM-31",
+    "page": 71,
+    "text": "A visitor opens the latest ZADNA Rating result and attempts to access protected history, submit an inquiry or provide feedback without signing in Only the published result is available anonymously. Protected operations require the applicable authenticated access. Public access creates no protected entitlement"
+  },
+  {
+    "id": "AC-UM-32",
+    "page": 71,
+    "text": "An authorized establishment owner opens his own historical ratings and the inquiries and feedback received, then attempts to access the private records of another establishment Access to the authorized establishment is permitted, subject to the applicable permissions. Access to the private records of the other establishment is refused"
+  },
+  {
+    "id": "AC-UM-33",
+    "page": 71,
+    "text": "A customer signs in through two authorized UDP external applications and presents a documented matching key One stable Profile ID is reused after verified identity linkage. Application-specific sign-in does not create a second customer profile. The customer reaches the second application under the same sign-in, without an application-specific sign-in. No application-specific authentication is required while the approved common session remains valid and satisfies the applicable assurance policy"
+  },
+  {
+    "id": "AC-UM-34",
+    "page": 71,
+    "text": "A verified signatory nominates a representative with a defined task scope; another user attempts to grant authority to himself The legitimate representative obtains only the approved rights after validation. Self- grant is refused. Licence association alone grants no authority"
+  },
+  {
+    "id": "AC-UM-35",
+    "page": 71,
+    "text": "A representative acts for two companies and opens a record of the first while the second is selected Refused; nothing is shared between the two companies"
+  },
+  {
+    "id": "AC-UM-36",
+    "page": 71,
+    "text": "A signatory removes a representative Where the existing Delegation model applies, the person can no longer act for the company within five minutes of the authorized revocation. His personal access and his other valid company relationships remain unaffected. Where a different corporate authority mechanism is approved, its applicable revocation target is confirmed"
+  },
+  {
+    "id": "AC-UM-37",
+    "page": 72,
+    "text": "Two existing accounts of different persons share the same e-mail address They are not merged; neither holder sees the records of the other"
+  },
+  {
+    "id": "AC-UM-38",
+    "page": 72,
+    "text": "A shared company account is replaced by named representatives The shared credential proves neither personal identity nor company authority. The signatory and the representatives are validated and legitimate access is reconciled before the retirement of the old route"
+  },
+  {
+    "id": "AC-UM-39",
+    "page": 72,
+    "text": "An in-scope application is transitioned to the UDP with unresolved customer accounts Legitimate access and associated records are preserved without unauthorized expansion of rights. Cut-over does not proceed where critical unresolved cases lack an approved continuity mechanism"
+  },
+  {
+    "id": "AC-UM-40",
+    "page": 72,
+    "text": "A customer presents a validated Emirates ID and date of birth, or Unified Number and date of birth The existing Profile ID is reused following unique matching and verified identity linkage. No historical date-based restriction is applied"
+  },
+  {
+    "id": "AC-UM-41",
+    "page": 72,
+    "text": "Several profiles match, or the identity keys conflict No automatic merge. The case follows manual resolution"
+  },
+  {
+    "id": "AC-UM-42",
+    "page": 72,
+    "text": "An authenticated customer does not satisfy a service-specific nationality, residence, age or other eligibility condition Only the relevant business operation is refused. Authentication and unrelated eligible access remain valid"
+  },
+  {
+    "id": "AC-UM-43",
+    "page": 72,
+    "text": "A representative relationship has been nominated but not yet validated No right to act becomes effective before the applicable authority validation is completed"
+  },
+  {
+    "id": "AC-UM-44",
+    "page": 72,
+    "text": "A visitor uses a public operation through an unapproved caller context, or requests information outside the approved public projection The applicable caller and public projection controls are enforced. No private data and no protected entitlement is returned"
+  },
+  {
+    "id": "AC-UM-45",
+    "page": 72,
+    "text": "A protected operation receives an invalid user token, an invalid caller context or an insufficient authentication assurance The protected operation is not authorized. An invalid user token requires the applicable authentication or session recovery process. Insufficient authentication assurance requires the approved step-up or remediation process. An invalid caller context is rejected without granting access and without offering an end-user step-up as a substitute for caller authorization. The applicable decision outcome is recorded"
+  },
+  {
+    "id": "AC-UM-46",
+    "page": 72,
+    "text": "The authority of a representative expires while the person retains another valid company relationship The expired authority cannot be used, including during an outage. Other legitimate access remains unaffected"
+  },
+  {
+    "id": "AC-UM-47",
+    "page": 72,
+    "text": "A legacy application not included in the confirmed migration scope is identified No migration is committed without explicit PMO qualification"
+  },
+  {
+    "id": "AC-UM-48",
+    "page": 72,
+    "text": "An authenticated external customer whose access to the UDP is suspended asks for an operation for a company he represents Refused, as every protected operation under that customer; the other representatives of the company are not affected"
+  },
+  {
+    "id": "AC-UM-49",
+    "page": 72,
+    "text": "The access of an external customer is restored after one of his rights to act has expired Only the rights and relationships still valid become usable again; the expired right is not revived"
+  },
+  {
+    "id": "AC-UM-50",
+    "page": 72,
+    "text": "The same user name exists in two legacy applications The accounts remain distinguished by their source application; no automatic merge"
+  },
+  {
+    "id": "AC-UM-51",
+    "page": 72,
+    "text": "A signatory nominates a representative for tasks beyond his own validated authority The nomination is not activated UM-FR-062 Reach functional proposal"
+  },
+  {
+    "id": "AC-UM-52",
+    "page": 73,
+    "text": "A new customer is authenticated but is not sufficiently verified for the approval of a profile The applicable registration and verification process is followed; the sign-in alone approves no profile and grants no access to a service"
+  },
+  {
+    "id": "ASM-01",
+    "page": 74,
+    "text": "Staff identities (ADAFSA employees, inspectors and administrators) are held in the Abu Dhabi Government Entra ID tenant, managed by DGE. The UDP does not create staff accounts. (Concerns DGE.) It decides whether the UDP must create, change and deactivate staff accounts, or only manage the access of staff to the UDP. IT Architecture Section; Human Resources Division Reach functional proposal"
+  },
+  {
+    "id": "ASM-02",
+    "page": 74,
+    "text": "External users (individual customers and the persons acting for a company) sign in with UAE PASS by default, through Entra External ID, on every external application of the UDP. TAMM and ATLP are service channels, not identity providers. The common external sign-in experience applies to UDP-native external applications. Government channels retain their applicable channel authentication. The exclusivity of UAE PASS is not established. (Concerns DGE.) It decides the sign-in route of external users. The Scope of Work (§3.3.2) states UAE PASS integration for all users, citizens and corporates; this assumption, with ASM-01, proposes a split between staff and external users, to be confirmed explicitly as the target for the UDP. IT Architecture Section; Customer Happiness Section ADAFSA input required"
+  },
+  {
+    "id": "ASM-03",
+    "page": 74,
+    "text": "The UDP defines its own application roles. The assignment of these roles to users, and their withdrawal, are governed by ADAFSA. The channel that executes them (administration of the identity system, the UDP Admin Portal acting on the identity system, or an access-governance tool) may differ before and after Saviynt. It decides what the UDP Admin Portal must do: assign roles, or only show roles that are assigned elsewhere. Cybersecurity Section; IT Applications Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-04",
+    "page": 74,
+    "text": "Once its integration with the UDP is in place, Saviynt, implemented by DGE for ADAFSA, governs the roles of staff on the UDP (requests, approvals, reviews). The UDP synchronises its roles and organization definitions with Saviynt. (Concerns DGE.) It decides who governs the access of staff to the UDP over time: before Saviynt is in place, during the transition, and after the integration. IT Architecture Section; Cybersecurity Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-05",
+    "page": 74,
+    "text": "The identity and access management system is a module external to the UDP. ADAFSA, with DGE, holds the institutional responsibility for it; the UDP holds the responsibility for access inside the UDP. (Concerns DGE.) It decides where the responsibility of the UDP stops and where the responsibility of the identity system starts. IT Architecture Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-06",
+    "page": 74,
+    "text": "The UDP uses the existing Abu Dhabi Government tenant, with delegated administration for the UDP. A separate tenant for staff is used only if this delegation is refused. (Concerns DGE.) It decides who can administer the roles and groups of the UDP in the tenant. IT Architecture Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-07",
+    "page": 74,
+    "text": "Supplier engineers obtain an account only after registration in the HR system and clearance, and lose it when they leave the assignment. (Concerns DGE.) It decides how the access of supplier staff starts and ends. Human Resources Division; IT Operations Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-08",
+    "page": 74,
+    "text": "A staff member who leaves loses access to the UDP within one hour of his account being disabled at source. (Concerns DGE.) It sets the acceptance criterion for the removal of access. Cybersecurity Section; Human Resources Division Reach functional proposal"
+  },
+  {
+    "id": "ASM-09",
+    "page": 75,
+    "text": "An external customer uses an approved alternative identity route only where the applicable ADAFSA Information Security and DGE policy permits it, for the approved population, circumstances and period. Alternative identity routes apply the approved authentication assurance mapping and credential governance controls. It is an exception to sign-in with UAE PASS; it requires an explicit decision. Owners of the services concerned; Cybersecurity Section Reach functional proposal"
+  },
+  {
+    "id": "ASM-10",
+    "page": 75,
+    "text": "An application reached directly by external users, outside the government channel, needs an exception approved for that channel. Direct access on the UDP is planned only for the applications that hold this approval. One direct-access government exception was reported during the workshop of 7 December 2026. The application concerned remains to be identified. No authorization for other applications is inferred. It decides which external applications can open on the UDP outside TAMM, and when. IT Applications Section; IT Architecture Section ADAFSA input required"
+  },
+  {
+    "id": "BR-UM-01",
+    "page": 49,
+    "text": "A user holds only the access rights necessary for his tasks. Contract Documented UM-FR-014"
+  },
+  {
+    "id": "BR-UM-02",
+    "page": 49,
+    "text": "No single user holds control over all aspects of a sensitive process. Contract Documented UM-FR-016, UM- FR-042"
+  },
+  {
+    "id": "BR-UM-03",
+    "page": 49,
+    "text": "Access to protected business operations is granted through approved roles and the applicable authorization controls, not through direct individual permission grants. Explicitly declared public read operations follow BR-UM-18 and do not require an end-user role. Contract Documented UM-FR-013"
+  },
+  {
+    "id": "BR-UM-04",
+    "page": 49,
+    "text": "A change in the status of a user is reflected in his access rights without manual action. Contract Documented UM-FR-010"
+  },
+  {
+    "id": "BR-UM-05",
+    "page": 49,
+    "text": "Every change to a user account or to its permissions is recorded. Contract Documented UM-FR-023"
+  },
+  {
+    "id": "BR-UM-06",
+    "page": 49,
+    "text": "Nothing is allowed unless explicitly authorized. A protected operation requires the applicable permissions and authorization controls. A public read operation is permitted only where it is explicitly declared public and its approved public-access controls are satisfied. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-07",
+    "page": 49,
+    "text": "A permission exists only for an action that a UDP service has declared. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-08",
+    "page": 49,
+    "text": "A domain role belongs to one service domain and contains only the permissions of that domain and the reads it shares. A platform role (customer, establishment) may contain permissions of several domains, each approved by the owner of that domain. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-09",
+    "page": 49,
+    "text": "Nobody approves a change of the catalogue (role, business task, access condition, conflict rule, rule of default roles) or an interim assignment that he prepared himself. An assignment made through Saviynt follows the business approval workflow of Saviynt. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-10",
+    "page": 49,
+    "text": "Saviynt is the system of record for the role assignments of staff once a service domain is in Enforced mode. During the cut-over, an interim assignment not yet matched in Saviynt may remain effective for ten working days at most, under an approved transition policy and with audit. Before the domain enters Enforced mode, each assignment is reconciled into Saviynt or suspended. In Enforced mode an assignment that Saviynt does not hold is never effective, and the nightly comparison verifies it as a second control; the only access outside Saviynt is then the time-limited activation of an administrative role through privileged access. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-11",
+    "page": 49,
+    "text": "Permissions in a same-holder conflict can never be held by one person, in one role or in two. Permissions in a same-record conflict may be held by one person, who can never use both on the same record. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-12",
+    "page": 49,
+    "text": "An external portal offers only the actions declared open to external users. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-13",
+    "page": 49,
+    "text": "Platform administrators manage the platform, not the business roles of the domains. The platform roles of customers and establishments are changed only by platform administrators, with the approval of Information Security. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-14",
+    "page": 49,
+    "text": "Customers hold no stored assignment; their access comes from their customer type and from their active authority relationships (delegations and validated company representations). Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-15",
+    "page": 50,
+    "text": "A leaver loses access to the UDP within one hour of the disabling of his account, open sessions included. The unavailability of a service does not extend this delay. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-16",
+    "page": 50,
+    "text": "Where a required check cannot be completed within the approved limits of validity, the operation is not authorized. When the source of the access rules is unavailable, the UDP services may continue to enforce the rules already obtained within the approved period of validity of the cache, provided the applicable revocation and security controls remain effective. After that period, the operation is treated as temporarily unavailable, which is not a denial of access, except for read operations of low sensitivity that are explicitly approved. For explicitly declared public read operations, degraded-mode behaviour remains subject to the approved publication, policy freshness and public data projection controls. Public exposure does not constitute an automatic exception to policy validity or revocation requirements. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-17",
+    "page": 50,
+    "text": "Eligibility for a service is never decided by the sign-in, and the sign-in is never refused for a reason of eligibility. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-18",
+    "page": 50,
+    "text": "An operation is protected unless its service explicitly declares it as a public read. Public access does not authorize write operations, protected functions or private customer records. Reach proposal Pending technical confirmation"
+  },
+  {
+    "id": "BR-UM-19",
+    "page": 50,
+    "text": "A company never signs in: named persons do, each with a right to act for it. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "BR-UM-20",
+    "page": 50,
+    "text": "No profile and no account is merged automatically. Reach proposal Reach functional proposal"
+  },
+  {
+    "id": "UC-01",
+    "page": 21,
+    "text": "A staff member signs in"
+  },
+  {
+    "id": "UC-02",
+    "page": 21,
+    "text": "An individual customer signs in"
+  },
+  {
+    "id": "UC-03",
+    "page": 21,
+    "text": "A named person acts for a company or an establishment"
+  },
+  {
+    "id": "UC-04",
+    "page": 21,
+    "text": "An external user signs in through an approved alternative route"
+  },
+  {
+    "id": "UC-05",
+    "page": 21,
+    "text": "A new staff member obtains access"
+  },
+  {
+    "id": "UC-06",
+    "page": 21,
+    "text": "A staff member changes position"
+  },
+  {
+    "id": "UC-07",
+    "page": 21,
+    "text": "A staff member leaves"
+  },
+  {
+    "id": "UC-08",
+    "page": 21,
+    "text": "A supplier engineer obtains and loses access"
+  },
+  {
+    "id": "UC-09",
+    "page": 21,
+    "text": "A staff member is given a UDP role, or loses it"
+  },
+  {
+    "id": "UC-10",
+    "page": 21,
+    "text": "An administrator looks up a user and manages his UDP roles"
+  },
+  {
+    "id": "UC-11",
+    "page": 21,
+    "text": "An administrator uses a privileged access"
+  },
+  {
+    "id": "UC-12",
+    "page": 21,
+    "text": "A user manages his own profile and his credentials"
+  },
+  {
+    "id": "UC-13",
+    "page": 21,
+    "text": "A reviewer consults the history of identity and access changes"
+  },
+  {
+    "id": "UC-14",
+    "page": 21,
+    "text": "A signatory nominates, changes or removes a representative of his company"
+  },
+  {
+    "id": "UC-15",
+    "page": 21,
+    "text": "The holder of an existing account continues on the UDP"
+  },
+  {
+    "id": "UC-16",
+    "page": 21,
+    "text": "A visitor uses a public operation without signing in"
+  },
+  {
+    "id": "UC-17",
+    "page": 21,
+    "text": "The access of an external customer to the UDP is suspended, restored or ended"
+  },
+  {
+    "id": "UM-FR-001",
+    "page": 39,
+    "text": "The UDP serves two populations of users: staff and external users."
+  },
+  {
+    "id": "UM-FR-002",
+    "page": 39,
+    "text": "Each authenticated identity is identified by the stable subject identifier issued by its approved identity provider. Each external customer has one stable ADAFSA Profile ID, independent of the application, the channel, the approved identity route and the mutable sign-in identifiers such as user name, e-mail address or mobile number. The authenticated external identity is associated with the customer profile through a verified identity linkage. Profile matching uses the documented identity matching keys defined in UC-02. A person who is both a staff member and a customer has two separate access contexts. No automatic identity merge and no transfer of roles or permissions takes place between them."
+  },
+  {
+    "id": "UM-FR-003",
+    "page": 40,
+    "text": "User profiles are managed through a directory. UC-12 Contract Documented"
+  },
+  {
+    "id": "UM-FR-004",
+    "page": 40,
+    "text": "User profiles are maintained under defined rights: some information by the user, some by an administrator."
+  },
+  {
+    "id": "UM-FR-005",
+    "page": 40,
+    "text": "A user manages his own profile without the help of an administrator."
+  },
+  {
+    "id": "UM-FR-006",
+    "page": 41,
+    "text": "Each item of profile information has an owner, a rule for who may change it and a source."
+  },
+  {
+    "id": "UM-FR-007",
+    "page": 41,
+    "text": "User Management covers the journey of a user from registration to deactivation."
+  },
+  {
+    "id": "UM-FR-008",
+    "page": 41,
+    "text": "Accounts and access rights are provided automatically when an approved event requires it."
+  },
+  {
+    "id": "UM-FR-009",
+    "page": 41,
+    "text": "Access rights are withdrawn automatically when an approved event requires it."
+  },
+  {
+    "id": "UM-FR-010",
+    "page": 41,
+    "text": "The access of a user reflects the changes of his status."
+  },
+  {
+    "id": "UM-FR-011",
+    "page": 41,
+    "text": "An authorized person may suspend the access of a user and restore it later. The suspension applies to the access to the UDP of a staff member or of an external customer; it does not disable the identity account."
+  },
+  {
+    "id": "UM-FR-013",
+    "page": 43,
+    "text": "Access to the resources and operations of the UDP is granted through approved roles made of permissions. Role assignments are limited by approved scopes and validity periods. A hierarchy or inheritance between roles is defined only where a business requirement justifies it and the solution design agrees it. Explicitly declared public read operations follow the separate authorization path defined in UM-FR-060."
+  },
+  {
+    "id": "UM-FR-014",
+    "page": 43,
+    "text": "A user reaches only the protected functions and the data that his approved roles allow. Explicitly declared public read operations follow UM-FR-060."
+  },
+  {
+    "id": "UM-FR-015",
+    "page": 43,
+    "text": "Staff roles are requested and approved in Saviynt, which sends the assignments to the UDP. In a service domain where the optional interim mode is on, domain administrators assign roles in the Admin Portal with the approval of a second administrator. Elsewhere, staff assignments are read-only in the Admin Portal."
+  },
+  {
+    "id": "UM-FR-016",
+    "page": 43,
+    "text": "Roles that must not be held together by one person are not combined."
+  },
+  {
+    "id": "UM-FR-019",
+    "page": 39,
+    "text": "The identity of a user is verified before he reaches a protected function. For protected operations, identity verification follows the applicable authentication assurance policy. It does not impose a universal Emirates ID requirement."
+  },
+  {
+    "id": "UM-FR-020",
+    "page": 39,
+    "text": "A user who has signed in reaches the other UDP services he is entitled to without signing in again."
+  },
+  {
+    "id": "UM-FR-021",
+    "page": 39,
+    "text": "One identity can be used across the connected systems, where approved."
+  },
+  {
+    "id": "UM-FR-022",
+    "page": 39,
+    "text": "Access follows the approved policies for multi- factor authentication and access conditions."
+  },
+  {
+    "id": "UM-FR-023",
+    "page": 47,
+    "text": "Significant actions on users and on their access are recorded."
+  },
+  {
+    "id": "UM-FR-024",
+    "page": 47,
+    "text": "The recorded information supports review and compliance reporting by authorized persons."
+  },
+  {
+    "id": "UM-FR-025",
+    "page": 47,
+    "text": "The personal data of users is protected according to ADAFSA policy."
+  },
+  {
+    "id": "UM-FR-026",
+    "page": 44,
+    "text": "An authorized administrator finds a user and consults his account."
+  },
+  {
+    "id": "UM-FR-027",
+    "page": 44,
+    "text": "The Admin Portal shows an administrator only the actions he is allowed to perform."
+  },
+  {
+    "id": "UM-FR-029",
+    "page": 45,
+    "text": "An external user is linked to the establishment he acts for by a validated link."
+  },
+  {
+    "id": "UM-FR-031",
+    "page": 39,
+    "text": "UAE PASS integration is provided for in the contractual baseline. Reach proposes UAE PASS as the default sign-in route for external users of UDP- native applications. Alternative identity routes are permitted only for populations, circumstances and periods explicitly approved by ADAFSA Information Security, in coordination with DGE. The approved alternative route is not restricted to foreign trade partners: it may also support eligible users for whom UAE PASS is unavailable, and holders of existing accounts during an approved transition. Whether UAE PASS becomes the exclusive external identity route remains an ADAFSA policy decision (UM-OP-25)."
+  },
+  {
+    "id": "UM-FR-032",
+    "page": 41,
+    "text": "An eligible user regains access through a self- service password reset, performed by the identity provider that holds his credential."
+  },
+  {
+    "id": "UM-FR-033",
+    "page": 44,
+    "text": "The approved identity and access administration functions are administered in a centralised manner, with one view of the access of a user."
+  },
+  {
+    "id": "UM-FR-034",
+    "page": 44,
+    "text": "An individual customer obtains access to the UDP through an approved identity route. At first use, the UDP resolves or creates the customer profile through a common lookup, registration and verified identity-linking process. Existing approved registration pathways, including TAMM, DED and DMT, are preserved in accordance with the Customer Happiness BRD. Each application collects only the additional business information it requires. Customers whose identity cannot be verified follow the applicable review or assisted verification process. Authentication alone does not approve a customer profile and does not grant access to a service."
+  },
+  {
+    "id": "UM-FR-035",
+    "page": 45,
+    "text": "An establishment is held on the UDP as a record, distinct from the identity of the persons who act for it. It has no sign-in account of its own; a person acts for it only through a validated right to act (UM- FR-040). A company account shared by several persons, as it exists in some applications today, is not carried into the UDP (UM-FR-067)."
+  },
+  {
+    "id": "UM-FR-036",
+    "page": 43,
+    "text": "Access is expressed in one shared vocabulary: a permission is an action on a resource; a role is a named set of business tasks, and so of permissions; an assignment gives a role to a person with a scope and validity dates (section 5.3)."
+  },
+  {
+    "id": "UM-FR-037",
+    "page": 43,
+    "text": "A role is created or changed by a domain administrator and approved by a second administrator of the same domain before it takes effect; a role combining a permission of high sensitivity with the widest scope also needs the approval of Information Security. The person who prepares a role or an interim assignment does not approve it."
+  },
+  {
+    "id": "UM-FR-038",
+    "page": 41,
+    "text": "Three statuses are kept apart for each user: the status of the identity account, the status of the access to the UDP, and the status of each role assignment (section 10.1). For every protected operation, the UDP verifies that the access of the signed-in user to the UDP is active. A valid session with the identity provider does not override a suspended or ended access to the UDP."
+  },
+  {
+    "id": "UM-FR-039",
+    "page": 42,
+    "text": "When a staff member changes organization unit or designation, the default roles are calculated again for the new position. Continuity of access is preserved where the transition complies with the approved separation-of-duties rules; where an old and a new permission would conflict, the old one ceases to be effective before the new one becomes usable. A requested assignment explicitly limited to the former unit is suspended and flagged for review; a requested assignment whose scope is calculated from the unit of the person follows him to the new unit; an assignment with no scope stated is never read as a global access; the other requested assignments stay active and are flagged for review."
+  },
+  {
+    "id": "UM-FR-040",
+    "page": 45,
+    "text": "The right of a person to act for a company or an establishment is established through the applicable validated authority process. Reach proposes the Delegation service as the authoritative source of these relationships, including any extension required to support corporate representatives, subject to confirmation under UM-OP-09. The UDP services consume and enforce only active, valid and verifiable authority relationships, including the person, the establishment, the capacity, the permitted business tasks, the validity period and the authoritative relationship reference. No operation is performed for an establishment without such a relationship. An expired relationship is never accepted, including in degraded mode. A relationship revoked before its end date ceases to be usable within five minutes at most, where the Delegation model applies."
+  },
+  {
+    "id": "UM-FR-041",
+    "page": 45,
+    "text": "Signing in, holding a UDP profile, or being associated with an establishment for another purpose (a training, an employment) never gives by itself the right to act for that establishment."
+  },
+  {
+    "id": "UM-FR-042",
+    "page": 44,
+    "text": "Conflicts of duties are declared with each resource, in one of two modes. Same holder: one person may never hold both permissions, in one role or in two. Same record: one person may hold both, but may never use both on the same record."
+  },
+  {
+    "id": "UM-FR-043",
+    "page": 44,
+    "text": "A same-holder conflict admits no derogation. A role that contains two permissions in a same- record conflict is accepted only when the conflict is enforced at the time of the operation."
+  },
+  {
+    "id": "UM-FR-044",
+    "page": 45,
+    "text": "The roles of customers and of establishments are platform roles. A platform role may contain permissions of several service domains, each approved by the owner of that domain. An external portal reaches only the actions declared open to external users."
+  },
+  {
+    "id": "UM-FR-045",
+    "page": 45,
+    "text": "A change of owner of a business record is a separate operation with its own permission and approval; the records that depend on it follow the new owner. Where a record has several owners, a change of ownership needs the confirmation of each of them. The previous owner keeps no automatic access after the transfer. A service domain may allow him to consult history, limited to the records and the period of his ownership, with a justification and audit."
+  },
+  {
+    "id": "UM-FR-046",
+    "page": 47,
+    "text": "Each item of information of a record carries one of four classes: public, internal, personal or sensitive. Reading a personal or sensitive item needs a specific permission; without it the item is masked or removed in the same way on screens, in exports and in exchanges with other systems. Who may hold that permission (staff, the customer, a person acting for him) is set through the roles, the channel and the conditions attached to the permission. The classes are approved by the domain owners."
+  },
+  {
+    "id": "UM-FR-047",
+    "page": 44,
+    "text": "When an operation of a service needs several permissions, all of them are checked before any data is read and the operation is refused if one is missing. What happens when part of the data is refused is declared with the operation."
+  },
+  {
+    "id": "UM-FR-048",
+    "page": 44,
+    "text": "Each access rule (condition, conflict, exception) has an owner, a reviewer, an approval, an effective date and a recorded history."
+  },
+  {
+    "id": "UM-FR-049",
+    "page": 44,
+    "text": "The Admin Portal offers each category of administrator only the actions of section 9.5: search, view, request, approve, modify, revoke and export, within his scope."
+  },
+  {
+    "id": "UM-FR-050",
+    "page": 47,
+    "text": "The assignments of staff are reviewed periodically in Saviynt campaigns, with the information on last use provided by the UDP. An assignment removed in a campaign is ended in the UDP. Proposed frequency: every quarter for roles of higher risk, every six months for the others. Governance proposal, to be validated by ADAFSA Information Security: an assignment left without decision at the end of a campaign is escalated to the domain owner with a deadline; the treatment of a role of higher risk at that deadline, and any operational exception, are set by Information Security."
+  },
+  {
+    "id": "UM-FR-051",
+    "page": 47,
+    "text": "The events of section 11.4 are recorded as a minimum."
+  },
+  {
+    "id": "UM-FR-052",
+    "page": 42,
+    "text": "Standard staff roles are granted automatically under approved rules of default roles (birthright rules), from the designation and the organization unit of the user, without an individual request. The rules are defined and approved per service domain, with the additional approval of Information Security for roles of higher risk. Before a rule is approved, its effect is shown: who gains or loses each role, and any conflict with roles already held. Approved rules are applied through Saviynt, or through the interim or fallback mechanism authorized for the domain. A change of a rule is applied to everyone who holds the designation. A default assignment is not edited for one person: a different need is raised as a request. In Enforced mode, no default assignment produced through a fallback mechanism becomes effective unless Saviynt, as the authoritative source of staff assignments, recognizes it."
+  },
+  {
+    "id": "UM-FR-053",
+    "page": 43,
+    "text": "The UDP maintains a catalogue of business tasks, each being an operation as the user sees it. A task states its owning service domain, its required and optional permissions and the audience it applies to. A task that needs a permission of another service domain is accepted only if that domain marks the permission as shareable or approves the share. For domain roles, permissions of another domain are limited to approved shared read permissions; a write operation across domains requires a separately approved authorization model and the approval of the owners of the domains concerned. Domain roles are built from approved business tasks. Adding or changing a task never widens the effective access of an existing role without the approval of the owners of the roles that use it. Before a screen of a task opens, all its required permissions are checked at once. A permission given directly to a role, outside a"
+  },
+  {
+    "id": "UM-FR-054",
+    "page": 42,
+    "text": "A long-running or scheduled operation checks the access of its requester again before it delivers its result. The scheduled operations of a staff member stop when he leaves."
+  },
+  {
+    "id": "UM-FR-055",
+    "page": 39,
+    "text": "An external customer is classified as either an individual or a company. Customer classification is independent of nationality, residence, possession of identity evidence and authentication assurance."
+  },
+  {
+    "id": "UM-FR-056",
+    "page": 40,
+    "text": "A customer without an Emirates ID is a legitimate user where the service allows it, for an existing and for a new registration. The absence of an Emirates"
+  },
+  {
+    "id": "UM-FR-057",
+    "page": 40,
+    "text": "An external user signs in the same way on every external application of the UDP. No application of the UDP keeps a sign-in of its own, except through the approved alternative route during the transition (UM-FR-031)."
+  },
+  {
+    "id": "UM-FR-058",
+    "page": 40,
+    "text": "Each external operation distinguishes operation exposure, required identity evidence, authentication assurance and business eligibility. The service declares whether an operation is public or protected and specifies its applicable authentication assurance requirement. Business eligibility, including Emirates ID, GCC nationality, residence, age, gender and licence conditions, is determined by the business service from its applicable business rules. These conditions are evaluated independently of the authentication outcome (section 5.4)."
+  },
+  {
+    "id": "UM-FR-059",
+    "page": 40,
+    "text": "Protected operations apply the existing authentication assurance model, including UAE PASS SOP1, SOP2 and SOP3 and the approved assurance mapping for alternative identity routes. The minimum assurance required by an operation is defined through the applicable security policy. Where the required assurance is not met, the customer is informed of the approved remediation or step-up process. The customer retains access to unrelated services for which the applicable assurance and eligibility requirements are met."
+  },
+  {
+    "id": "UM-FR-060",
+    "page": 40,
+    "text": "An operation explicitly declared as a public read by its service is available without an end-user sign-in. The operation remains subject to the applicable caller trust, channel, policy freshness and public data projection controls. It exposes only approved published information and never returns personal data, private customer records or establishment history not declared public. Anonymous access does not create a customer profile, a customer role, an ownership context or a right to act. Every operation not explicitly declared public requires the applicable authenticated access and authorization controls."
+  },
+  {
+    "id": "UM-FR-061",
+    "page": 41,
+    "text": "ICP is the authoritative source of the personal identity information defined in the Customer Happiness BRD, including name, Emirates ID, Unified Number, passport information and date of birth. Identity information is retrieved or validated through the approved integration and is not modified directly in the UDP. The customer profile reference, the identity provider subject and the sign-in identifiers remain distinct from personal identity evidence. Contact details are maintained according to their approved ownership rules. Application-specific information is collected by the application concerned. Company and establishment information is obtained from the applicable authoritative sources defined in the Customer Happiness BRD, including DED and DMT where relevant."
+  },
+  {
+    "id": "UM-FR-062",
+    "page": 46,
+    "text": "A person acts for a company in an authorized capacity, including signatory or named representative. The authority of a signatory is established from validated company records and applicable legal evidence. The authority of a representative is established through the applicable corporate validation process, for an approved scope of business tasks and validity period. No right to act becomes effective before the required validation is completed; the validated relationship is the one consumed under UM-FR-"
+  },
+  {
+    "id": "UM-FR-063",
+    "page": 46,
+    "text": "An authorized signatory initiates the addition, the modification or the removal of the named representatives of his company. The applicable corporate authority process validates the relationship and its scope. Nobody grants a right to himself. An authorized signatory or a competent authority may revoke the relationship. Where the existing Delegation model applies, an early revocation takes effect within the five-minute target defined in UM-FR-040. An expired authority cannot be used after its end date. The removal of the relationship does not affect the own customer profile of the person or his rights for other companies."
+  },
+  {
+    "id": "UM-FR-064",
+    "page": 46,
+    "text": "A user who can legitimately use an application today can use the equivalent service on the UDP, for the applications in the scope of the programme. An exclusion is an explicit decision of ADAFSA. Continuity applies to the contractually confirmed implementation and migration scope. Additional or unlisted legacy systems require explicit PMO qualification."
+  },
+  {
+    "id": "UM-FR-065",
+    "page": 46,
+    "text": "An existing account is linked to the stable Profile ID of the customer only after proof of ownership of the existing account and verification of the target authenticated identity. Where a documented matching key uniquely identifies a customer profile, the account is linked to that profile after verification. Former user names may be retained as source-specific aliases during an approved transition period; their use to sign in is permitted only through an explicitly approved transition route. Conflicting or unmatched accounts follow manual resolution or assisted verification. No password is transferred to the UDP business services or to the Authorization Service."
+  },
+  {
+    "id": "UM-FR-066",
+    "page": 46,
+    "text": "Accounts and profiles are never merged on the basis of an e-mail address, a user name or a name alone. Legacy identifiers are distinguished by their source application. Conflicting identity evidence or multiple matching profiles require manual resolution."
+  },
+  {
+    "id": "UM-FR-067",
+    "page": 47,
+    "text": "A shared company account of an existing application is replaced by named representatives: the company and its signatory are verified, the representatives are named (UC-14), and the shared account is retired once they are active. A shared credential proves neither a person nor a right to act. The existing shared authentication route is retired only after the named replacement relationships are validated and legitimate business access has been reconciled. Any temporary exception requires explicit authorization under the applicable security policy."
+  },
+  {
+    "id": "UM-FR-068",
+    "page": 48,
+    "text": "Identity proof and profile-linking attempts, including successful linkage, conflicting matches, assisted verification and exclusion outcomes, are recorded. The addition, modification, validation and removal of company representative relationships are recorded with the named actor, company, capacity, scope, decision and outcome. The use of approved alternative identity routes and the applicable public operation access classes are traceable. An action performed through a historical shared company account is recorded as such and is not attributed to an individual. Audit records distinguish authentication failure, authorization refusal and temporary policy unavailability. Credentials, raw identity documents and sensitive identity attribute values are not recorded in authorization audit events. The suspension, restoration and termination of the access of an external customer are recorded with the"
+  },
+  {
+    "id": "UM-FR-069",
+    "page": 42,
+    "text": "The UDP manages the access of an external customer to the UDP independently of the status of his identity-provider account and of his individual company relationships. The suspension of the access of an external customer prevents all protected operations under that customer context, including the access derived from active authority relationships. Restoration reinstates only the access rights and the relationships that remain valid at the time of restoration. Changes to role assignments or to corporate authority relationships never automatically restore a suspended or ended access to the UDP. The activation, suspension, restoration and termination of the access to the UDP follow their own authorized lifecycle. When the access of a customer is ended, protected operations remain unavailable; any subsequent reactivation follows an explicitly authorized process. The retention of the profile, records and history of the customer"
+  },
+  {
+    "id": "UM-OP-01",
+    "page": 76,
+    "text": "P0 Which user populations are served in the first delivery wave (staff, inspectors, administrators, supplier engineers, individual customers, company representatives, users on an alternative route), and which identity assurance level does each service require from an external user? The specification covers the seven user types. Each service defines its eligible populations and the authentication assurance required by each protected operation, using the existing approved assurance model. Reach functional proposal IT Applications Section; Customer Happiness Section"
+  },
+  {
+    "id": "UM-OP-02",
+    "page": 76,
+    "text": "P0 Which system is the authoritative source for each piece of user information? Does the UDP hold a user profile of its own beyond the identity reference? How is a person who is both a staff member and a customer treated? Each authenticated identity carries the stable subject issued by its identity provider. Each customer has one stable ADAFSA Profile ID, independent of the sign-in route. Personal identity information comes from ICP (UM-FR- 061). A person who is both staff and customer keeps two separate access contexts; staff roles never apply on the external portal. The UDP holds only what its services need (section 11.2). Reach functional proposal IT Architecture Section; Data Management & Governance Section"
+  },
+  {
+    "id": "UM-OP-03",
+    "page": 77,
+    "text": "P0 Which user-management operations are performed within the UDP, and which remain within the external identity management system? In particular, how are identity account activation and deactivation, authentication lockout and unlock, and suspension and restoration of access to the UDP application distinguished and governed? Activation and deactivation of the identity account, and lockout and unlock of the sign-in, stay with the identity service. The UDP suspends or ends role assignments; it never disables an account. The UDP also suspends, restores or ends the access of a user to the UDP, staff or external customer (UM-FR-011, UM-FR-069); this does not disable the identity account. ADAFSA identifies the competent authorities and the permitted grounds for suspending, restoring and ending the access of an external customer. Reach functional proposal IT Architecture Section; Cybersecurity"
+  },
+  {
+    "id": "UM-OP-04",
+    "page": 77,
+    "text": "P0 Which user information can be viewed or changed in the Admin Portal, and by whom? The table of section 11.2 is proposed: each item of profile information with its source, who may change it and who may see it. Reach functional proposal IT Applications Section; Data Management & Governance Section"
+  },
+  {
+    "id": "UM-OP-05",
+    "page": 77,
+    "text": "P0 How are UDP roles structured (hierarchy, scope by organization unit), and who owns the role catalogue of each service? A domain role is defined for one service domain and applies within a scope (organization unit, region or sector). A platform role, for customers and establishments, may cover several domains. Roles are not organized in a hierarchy; each domain starts from template roles. The contractual text asks for hierarchical role-based access control for the identity management system; how this capability is met is to be recorded (UM-FR-013). Pending technical confirmation Cybersecurity Section; IT Applications Section"
+  },
+  {
+    "id": "UM-OP-06",
+    "page": 77,
+    "text": "P0 Who requests and who approves a role for a staff user? Which changes need a second approver? Which combinations of roles are prohibited? Staff roles are requested in Saviynt and approved by the domain owner, after the conflict check by Saviynt (section 9.2). Conflicts are declared with each resource, in same-holder or same- record mode (section 9.3). Reach functional proposal Cybersecurity Section; owners of the services"
+  },
+  {
+    "id": "UM-OP-07",
+    "page": 77,
+    "text": "P0 Which lifecycle events change the access to the UDP (joiner, mover, leaver, exit of a supplier engineer, blocking of an external account)? What is the target delay for the loss of access, and from which event is it measured? The events and target delays of section"
+  },
+  {
+    "id": "UM-OP-08",
+    "page": 78,
+    "text": "P0 How is an external person linked to an establishment: who validates the link, can a person act for several establishments, what happens when a representation ends or an establishment closes? The right to act is established through the applicable validated authority process and consumed by the UDP as an active authority relationship (UM-FR- 040). Capacities proposed: signatory; representative named by a signatory, for a company; farm manager; farm worker. The authority relationship ends upon effective revocation or expiry of its validity period. Changes to the supporting evidence, to the establishment or to the licence status trigger a reassessment and the applicable business restrictions. Operations explicitly permitted for renewal, closure or remediation remain subject to the corresponding business eligibility rules. The sources of signatories and the legal triggers are to be confirmed against the business"
+  },
+  {
+    "id": "UM-OP-09",
+    "page": 78,
+    "text": "P0 Which service checks the right to act for an establishment in the first wave? Proposed: two separate stages. The Delegation service, proposed as the authoritative source, establishes a delegation (request, evidence, verification by a delegation officer). The UDP services use the active delegation and check it at each operation. ADAFSA is asked to confirm this split and the retirement of the name Empowerment and Delegation, and to state whether the delegation of authority between teams and departments is also expected and in which service. The applicability of the Delegation model to company representatives is to be confirmed; the rules of individual or family delegation are not automatically reused for them. ADAFSA input required IT Architecture Section"
+  },
+  {
+    "id": "UM-OP-10",
+    "page": 78,
+    "text": "P0 Which identity and access events must be recorded, with which information, and who may consult them? The minimum list of events of section"
+  },
+  {
+    "id": "UM-OP-11",
+    "page": 78,
+    "text": "P0 What is expected when the information between the identity system and the UDP is late, missing or inconsistent? When the access rules in use cannot be confirmed as current, the services keep deciding on the last known rules for fifteen minutes at most, then answer that the service is temporarily unavailable. Acting for an establishment is never decided on information older than five minutes (chapter 12). For explicitly declared public read operations, degraded-mode behaviour remains subject to the approved publication, policy freshness and public data projection controls. Public exposure does not constitute an automatic exception to policy validity or revocation requirements. Reach functional proposal IT Operations Section; Data Management & Governance Section"
+  },
+  {
+    "id": "UM-OP-12",
+    "page": 79,
+    "text": "P0 Which UDP services use User Management in the first delivery wave? Every UDP service uses User Management from its first release. The applications reached by external users are listed in section 3.6; the list of services of the first wave follows the delivery plan of the programme. Reach functional proposal IT Applications Section"
+  },
+  {
+    "id": "UM-OP-13",
+    "page": 79,
+    "text": "P0 Who is the formal ADAFSA approver of this specification? To be named by ADAFSA. ADAFSA input required PM ADAFSA"
+  },
+  {
+    "id": "UM-OP-14",
+    "page": 79,
+    "text": "P1 Which self-service functions (profile, password) are provided by the identity system, and for which populations? The password reset is performed by the identity provider that holds the credential (UM-FR-032). The self-service of the profile is offered by the UDP for the items the user may change (section 11.2). Reach functional proposal IT Architecture Section; Cybersecurity Section"
+  },
+  {
+    "id": "UM-OP-15",
+    "page": 79,
+    "text": "P0 Are the identities of systems (government agencies, partner systems, connected devices) managed with User Management, or separately? Identities of systems and services are managed separately and are outside this specification (section 3.2). Reach functional proposal IT Architecture Section"
+  },
+  {
+    "id": "UM-OP-16",
+    "page": 79,
+    "text": "P0 Who administers UDP users and roles: a central team, or administrators in each division? Which operations does the Admin Portal offer before, during and after the integration of Saviynt? What is the scope of the authority of each administrator: can an authorized administrator manage users and role assignments of another organizational unit or administrative scope, or are additional restrictions and approvals required? Administration is delegated per service domain: domain administrators act within their domain; a platform administrator manages domains, administrators and platform roles. The operations offered are those of sections"
+  },
+  {
+    "id": "UM-OP-17",
+    "page": 79,
+    "text": "P1 Is the detection of conflict of interest, a function of the current identity application, expected on the UDP? Kept as a candidate. It is not specified until ADAFSA describes the expected behaviour of the current function. ADAFSA input required Internal Audit Office; Cybersecurity Section"
+  },
+  {
+    "id": "UM-OP-18",
+    "page": 79,
+    "text": "P1 How are duplicate or conflicting user records handled? The documented customer matching keys are Emirates ID and date of birth, or Unified Number and date of birth. A unique validated match is reused after verification of the identity linkage. No automatic merge is performed based on an e-mail address, user name, name or record age. Multiple matches, conflicting identity evidence and unmatched accounts follow the applicable manual resolution or assisted verification process. The applicable historical identifier conversion rules, if any, are established through source data profiling and validated before implementation. Reach functional proposal Data Management & Governance Section; IT Architecture Section"
+  },
+  {
+    "id": "UM-OP-19",
+    "page": 76,
+    "text": ", 27, 28, 30 Source data, migration, ownership and retention External programme dependencies"
+  },
+  {
+    "id": "UM-OP-20",
+    "page": 79,
+    "text": "P0 In which delivery wave is User Management delivered? User Management is delivered before, or with, the first UDP service that needs it. The wave is to be confirmed by ADAFSA with the delivery plan. ADAFSA input required PM ADAFSA"
+  },
+  {
+    "id": "UM-OP-21",
+    "page": 76,
+    "text": ", 22 HR source and Saviynt Candidate requirement UM-OP-17 Qualification of the need"
+  },
+  {
+    "id": "UM-OP-22",
+    "page": 80,
+    "text": "P0 Is the UDP in the first Saviynt wave, who builds the integration, and who is responsible during the transition? To be confirmed by ADAFSA with DGE, per service domain. The interim mode of section 14.2 is used only for a domain where Saviynt is not yet live. ADAFSA input required IT Architecture Section; PM ADAFSA"
+  },
+  {
+    "id": "UM-OP-23",
+    "page": 80,
+    "text": "P0 Who administers the roles of UDP staff before Saviynt is in place, and how do these duties pass to Saviynt? Applies only in a domain where the interim mode is on (section 14.2): domain administrators assign the roles of staff in the Admin Portal, with the approval of a second administrator. An interim assignment has an expiry date consistent with the approved cut-over plan. An extension during the cut-over is explicitly authorized, limited in time, audited, and never goes beyond the approved transition window. Reach functional proposal Cybersecurity Section; IT Operations Section"
+  },
+  {
+    "id": "UM-OP-24",
+    "page": 80,
+    "text": "P0 Who creates the Entra External ID tenants and handles the UAE PASS onboarding? Proposed: ADAFSA, with DGE, leads the creation of the external tenant and the UAE PASS onboarding; the project provides the technical elements required. ADAFSA input required IT Architecture Section; PM ADAFSA"
+  },
+  {
+    "id": "UM-OP-25",
+    "page": 76,
+    "text": "Decision of Information Security, with DGE Programme and PMO UM-OP-12, 13, 20, 26 Delivery waves, formal approver, scope and channels Data profiling and governance"
+  },
+  {
+    "id": "UM-OP-26",
+    "page": 80,
+    "text": "P0 Which applications reached by external users are in the implementation and migration scope of the UDP, and which hold, or will request, the approval of direct access outside TAMM? The inventory of section 3.6 is proposed. Self Inspection is classified as a system in the signed Project Charter, with a transition to TAMM discussed; SMAEA is classified as an integration. ADAFSA is asked to confirm the approval of direct access for each application. The implementation and migration scope is qualified by the PMO. ADAFSA input required IT Applications Section; PM ADAFSA"
+  },
+  {
+    "id": "UM-OP-27",
+    "page": 80,
+    "text": "P1 Which type of account do the external users of ZADNA Rating (establishment owners), of the Complex Feed Management System and of the Learning Hub (training and exam centres) hold today: personal, or shared by a company? The model of named representatives (UM-FR-062, UM-FR-063) is written for every company. The current account type of these three applications is needed to plan their transition. ADAFSA input required IT Applications Section; owners of the services concerned"
+  },
+  {
+    "id": "UM-OP-28",
+    "page": 80,
+    "text": "P0 How many external accounts exist in each application in scope, and among them how many duplicates, accounts without an Emirates ID and shared company accounts? Are some accounts excluded by an explicit decision? The counts are provided by ADAFSA from the existing databases, per application: matched, conflicting, unmatched, shared and excluded accounts, with the rights and the records to reconcile. The transition of section"
+  },
+  {
+    "id": "UM-OP-29",
+    "page": 81,
+    "text": "P1 Which operations does each service declare public? Proposed: an operation is protected unless declared public. For ZADNA Rating, only the view of the latest evaluation result is public. The other services declare their public operations in their own specification. Each public read operation and its approved public data projection are validated explicitly. Reach functional proposal Owners of the services concerned"
+  },
+  {
+    "id": "UM-OP-30",
+    "page": 81,
+    "text": "P0 How is the stable Customer Happiness Profile ID reused or referenced across UDP applications and approved identity routes? The UDP maintains one stable customer profile reference per customer, aligned with the documented Customer Happiness profile model. The implementation is reconciled with the Customer Happiness Section and Data Governance to avoid the creation of independent customer profiles for different UDP applications. The exact technical ownership, identity linkage and synchronization mechanisms remain subject to confirmation. ADAFSA input required Customer Happiness Section; Data Management & Governance Section"
+  }
+]

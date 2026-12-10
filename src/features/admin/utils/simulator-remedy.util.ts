@@ -16,6 +16,9 @@ export function simulatorRemedy(step: StepTrace, deps: SimulatorRemedyDeps): str
       return null;
     case ReasonCode.TokenInvalid:
       return t('simulator.remedy.token');
+    case ReasonCode.AccessSuspended:
+    case ReasonCode.AccessEnded:
+      return t('simulator.remedy.udpAccess');
     case ReasonCode.StepUpRequired:
       return t('simulator.remedy.stepUp');
     case ReasonCode.UpgradeRequired:

@@ -25,10 +25,10 @@ const BASIS_LABEL: Record<MatchBasis, TranslationKey> = {
 };
 
 /**
- * The existing applications whose accounts move to External ID (FRS-UDP-UM UC-14, UM-FR-056, UM-FR-059, AC-UM-29;
- * SRS-SS-IAMAUTH FR-LOC-02, FR-LOC-08; SRS-SS-AUTHZ AS-APP-03): when each application’s old sign-in closes, each account
- * with the platform role its udp_apps value gives and the record it keeps, and the possible duplicates across
- * applications. A verified Emirates ID merges on its own; a weaker match waits for a person to decide.
+ * FRS-UDP-UM V1.0 UC-15, UM-FR-064 to UM-FR-066, AC-UM-37, AC-UM-50 (with SRS-SS-IAMAUTH FR-LOC-02, FR-LOC-08 and SRS-SS-AUTHZ
+ * AS-APP-03): the existing applications whose accounts are linked to a stable ADAFSA Profile ID, the former user name kept as
+ * an alias of its application, and the possible duplicates. Nothing is merged automatically: a unique documented key links
+ * after verification; anything else is resolved by a person.
  */
 export function ReportAccountsTab({ canExport }: { canExport: boolean }) {
   const { t, local, formatDate } = useI18n();

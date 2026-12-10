@@ -247,9 +247,9 @@
   },
   {
     "id": "FR-CU-10",
-    "status": "partial",
-    "where": "/portal",
-    "note": "القاعدة معروضة كنقطة مفتوحة تقابل AC-UM-27، لا كقاعدة نافذة."
+    "status": "done",
+    "where": "/admin/services/resources/ah:farm",
+    "note": "حسمته FRS-UDP-UM V1.0 (UM-FR-045، AC-UM-27): قراءة تاريخ فترة الملكية فقط حين يسمح النطاق، مع مبرر وتسجيل كل قراءة؛ وإلا فلا وصول."
   },
   {
     "id": "FR-EST-01",

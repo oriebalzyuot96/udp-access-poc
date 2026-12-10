@@ -40,9 +40,11 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   const stopped = (): boolean => failed && mode === DecideMode.Service;
   const skip = (step: DecisionStep): void => push(step, StepResult.Skipped);
 
-  // 0. Caller and token
-  const stepUp = permission ? assuranceMeets(person, permission.sensitivity) : ReasonCode.TokenInvalid;
-  push(DecisionStep.CallerAndToken, stepUp ? StepResult.Fail : StepResult.Pass, stepUp, [person.oid, person.assurance]);
+  // 0. Caller and token. FRS-UDP-UM V1.0 UM-FR-038: a suspended or ended access to the UDP refuses every protected operation,
+  // acting for an establishment included, even with a valid session at the identity provider (AC-UM-08, AC-UM-48).
+  const hold = data.accessHolds?.find((h) => h.personId === person.id);
+  const stepUp = hold ? (hold.ended ? ReasonCode.AccessEnded : ReasonCode.AccessSuspended) : permission ? assuranceMeets(person, permission.sensitivity) : ReasonCode.TokenInvalid;
+  push(DecisionStep.CallerAndToken, stepUp ? StepResult.Fail : StepResult.Pass, stepUp, hold ? [person.oid, `udp-access:${hold.ended ? 'ended' : 'suspended'}`] : [person.oid, person.assurance]);
 
   // 1. Current inputs
   if (stopped()) skip(DecisionStep.CurrentInputs);

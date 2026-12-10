@@ -1,5 +1,9 @@
 export enum ReasonCode {
   TokenInvalid = 'token_invalid',
+  /** FRS-UDP-UM V1.0 UM-FR-038: the user’s access to the UDP is suspended; a valid identity session does not override it. */
+  AccessSuspended = 'access_suspended',
+  /** UM-FR-069: the user’s access to the UDP has ended. */
+  AccessEnded = 'access_ended',
   StepUpRequired = 'step_up_required',
   UpgradeRequired = 'upgrade_required',
   PolicyUnavailable = 'policy_unavailable',

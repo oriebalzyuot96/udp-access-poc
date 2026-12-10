@@ -30,6 +30,7 @@ export const PAGE_CLAIMS: Partial<Record<RoutePath, PageClaim>> = {
   [RoutePath.Delegations]: { pageKey: PageKey.AdminDelegations },
   [RoutePath.Assisted]: { pageKey: PageKey.AdminAssisted },
   [RoutePath.External]: { pageKey: PageKey.AdminExternal },
+  [RoutePath.UdpAccess]: { pageKey: PageKey.AdminUdpAccess },
 };
 
 export const ACTION_LABEL: Record<ActionType, TranslationKey> = {
@@ -50,6 +51,7 @@ export const ACTION_LABEL: Record<ActionType, TranslationKey> = {
   [ActionType.ApproveShare]: 'action.approveShare',
   [ActionType.ApproveExternal]: 'action.approveExternal',
   [ActionType.Suspend]: 'action.suspend',
+  [ActionType.EndAccess]: 'action.endAccess',
 };
 
 export const ADMIN_ROLE_LABEL: Record<AdminRole, TranslationKey> = {
@@ -59,4 +61,5 @@ export const ADMIN_ROLE_LABEL: Record<AdminRole, TranslationKey> = {
   [AdminRole.InfoSec]: 'adminRole.infoSec',
   [AdminRole.Auditor]: 'adminRole.auditor',
   [AdminRole.DelegationOfficer]: 'adminRole.delegationOfficer',
+  [AdminRole.AccessAdmin]: 'adminRole.accessAdmin',
 };

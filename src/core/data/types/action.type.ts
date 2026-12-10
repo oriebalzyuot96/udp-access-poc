@@ -19,4 +19,5 @@ export type Action =
   | { type: StoreAction.Audit; event: Omit<AuditEvent, 'id'> }
   | { type: StoreAction.SuspendPerson; personId: string; actorId: string; at: string; reason: string }
   | { type: StoreAction.RestorePerson; personId: string; actorId: string; at: string }
+  | { type: StoreAction.EndAccess; personId: string; actorId: string; at: string; reason: string }
   | { type: StoreAction.Lifecycle; event: Omit<LifecycleEvent, 'id'> };

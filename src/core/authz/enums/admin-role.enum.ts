@@ -9,4 +9,6 @@ export enum AdminRole {
   InfoSec = 'information-security',
   Auditor = 'auditor',
   DelegationOfficer = 'delegation-officer',
+  /** FRS-UDP-UM V1.0 9.5, UC-17: acts on the status of a user’s access to the UDP only (suspend, restore, end). */
+  AccessAdmin = 'udp-access-admin',
 }

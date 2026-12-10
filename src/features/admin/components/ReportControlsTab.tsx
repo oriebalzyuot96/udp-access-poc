@@ -5,10 +5,12 @@ import type { Approval } from '../../../core/data/interfaces/approval.interface'
 import type { AuditEvent } from '../../../core/data/interfaces/audit-event.interface';
 import type { ConflictRule } from '../../../core/data/interfaces/conflict-rule.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { addDays } from '../../../core/data/utils/add-days.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { IconName, UiBadge, UiSection, UiTable, UiTag, UiTone } from '../../../shared/ui';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
+import { ESCALATION_DAYS } from '../constants/review-escalation.constants';
 import { CONFLICT_EXCEPTIONS, CONFLICT_RULE_META, REVIEW_CAMPAIGNS, SAVIYNT_SOD_REFUSALS } from '../constants/controls-sample.constants';
 
 type ExceptionRow = (typeof CONFLICT_EXCEPTIONS)[number];
@@ -18,7 +20,7 @@ type HistoryRow = { id: string; at: string; what: string; subject: string; by: s
 
 const CHANGE_KINDS = new Set<AuditKind>([
   AuditKind.IdentityJoined, AuditKind.IdentityMoved, AuditKind.IdentityLeft, AuditKind.AssignmentRemoved, AuditKind.AssignmentGranted,
-  AuditKind.InterimAssignmentApproved, AuditKind.RegistrationPublished, AuditKind.SaviyntCutover, AuditKind.AccessSuspended,
+  AuditKind.InterimAssignmentApproved, AuditKind.RegistrationPublished, AuditKind.SaviyntCutover, AuditKind.AccessSuspended, AuditKind.AccessEnded,
 ]);
 
 /**
@@ -98,6 +100,8 @@ export function ReportControlsTab({ canExport }: { canExport: boolean }) {
             { id: 'due', header: t('controls.col.due'), cell: (c) => formatDate(c.due) },
             { id: 'res', header: t('controls.col.results'), cell: (c) => t('controls.results', { kept: c.kept, removed: c.removed, open: c.open, total: c.total }) },
             { id: 'state', header: t('controls.col.state'), cell: (c) => (c.open === 0 ? <UiBadge tone={UiTone.Success}>{t('controls.done')}</UiBadge> : <UiBadge tone={UiTone.Warning}>{t('controls.open')}</UiBadge>) },
+            // FRS-UDP-UM V1.0 UM-FR-051: an assignment left without decision at the end of a campaign is escalated to the domain owner with a deadline.
+            { id: 'escalation', header: t('controls.col.escalation'), cell: (c) => (c.open === 0 ? '—' : t('controls.escalation', { count: c.open, date: formatDate(addDays(c.due, ESCALATION_DAYS)) })) },
           ]}
         />
       </UiSection>

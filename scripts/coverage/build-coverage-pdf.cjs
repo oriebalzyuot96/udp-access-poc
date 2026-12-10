@@ -17,7 +17,7 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
 
 const DOCUMENTS = [
   { code: 'SRS-SS-AUTHZ', title: 'خدمة التفويض (الإصدار 0.6)', req: 'req-SRS-SS-AUTHZ_Authorization_Service_SRS_Rev0.6.json', out: 'out-authz.json' },
-  { code: 'FRS-UDP-UM', title: 'إدارة المستخدمين (الإصدار 1.1)', req: 'req-FRS-UDP-UM_User_Management_FRS_Rev1.1.json', out: 'out-frs.json' },
+  { code: 'FRS-UDP-UM', title: 'إدارة المستخدمين (الإصدار 1.0، 9 ديسمبر 2026)', req: 'req-FRS-UDP-UM_User_Management_FRS_V1.0.json', out: 'out-frs.json' },
   { code: 'SRS-SS-IAMAUTH', title: 'المتطلبات الوظيفية', req: 'IAMAUTH-FR.json', out: 'out-iam-fr.json' },
   { code: 'SRS-SS-IAMAUTH', title: 'الحالات والقواعد والمتطلبات الأخرى', req: 'IAMAUTH-OTHER.json', out: 'out-iam-other.json' },
 ];

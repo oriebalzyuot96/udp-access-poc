@@ -1,3 +1,4 @@
+import type { Suspension } from './suspension.interface';
 import type { ResourceType } from './resource-type.interface';
 import type { Permission } from './permission.interface';
 import type { BusinessTask } from './business-task.interface';
@@ -13,6 +14,8 @@ import type { Approval } from './approval.interface';
 
 /** Everything the POC shows. It lives in public/data/en and public/data/ar, so it can change without touching code. */
 export interface AccessData {
+  /** Users whose access to the UDP is suspended or ended (FRS-UDP-UM V1.0 UM-FR-038); checked before every protected operation. */
+  accessHolds?: Suspension[];
   resources: ResourceType[];
   permissions: Permission[];
   tasks: BusinessTask[];

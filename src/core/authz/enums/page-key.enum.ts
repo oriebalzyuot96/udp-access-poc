@@ -15,5 +15,6 @@ export enum PageKey {
   AdminAssisted = 'AdminAssisted',
   /** Foreign trade partners and supplier engineers (FRS UC-04, UC-08; IAM UT-09). */
   AdminExternal = 'AdminExternal',
+  AdminUdpAccess = 'AdminUdpAccess',
   AdminReports = 'AdminReports',
 }

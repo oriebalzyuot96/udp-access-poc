@@ -8,6 +8,8 @@ export const EXPORT_ROW_LIMIT: Record<AdminRole, number> = {
   [AdminRole.InfoSec]: 5000,
   [AdminRole.Auditor]: 5000,
   [AdminRole.DelegationOfficer]: 500,
+  // FRS-UDP-UM V1.0 9.5: the UDP Access Administrator does not export.
+  [AdminRole.AccessAdmin]: 0,
 };
 
 /** Without an admin role (portal users): their own records only. */

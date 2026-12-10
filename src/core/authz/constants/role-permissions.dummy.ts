@@ -22,7 +22,8 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminTasks, A.Export),
     page(P.AdminDelegations, A.Export, A.Edit, A.Reconcile),
     page(P.AdminAssisted),
-    page(P.AdminExternal, A.Approve, A.Reject),
+    // FRS-UDP-UM V1.0 9.5: the platform administrator approves nothing; he sees the external accounts.
+    page(P.AdminExternal),
     page(P.AdminPortalGroups, A.Edit, A.Export),
     page(P.AdminReports, A.Export, A.Reconcile),
     page(P.AdminSimulator, A.Simulate),
@@ -30,7 +31,8 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
   ],
   [AdminRole.DomainAdmin]: [
     page(P.AdminHome),
-    page(P.AdminPeople, A.InterimAssign, A.Suspend, A.Export),
+    // FRS-UDP-UM V1.0 9.5: suspending a user’s access belongs to the UDP Access Administrator only.
+    page(P.AdminPeople, A.InterimAssign, A.Export),
     page(P.AdminApprovals, ...DECIDE, A.Withdraw),
     page(P.AdminRoles, A.Create, A.Edit, A.Retire),
     page(P.AdminPolicies, A.Create, A.Edit, A.Retire),
@@ -56,7 +58,7 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
   ],
   [AdminRole.InfoSec]: [
     page(P.AdminHome),
-    page(P.AdminPeople, A.Suspend, A.Export),
+    page(P.AdminPeople, A.Export),
     page(P.AdminApprovals, ...DECIDE),
     page(P.AdminRoles),
     page(P.AdminPolicies),
@@ -67,6 +69,8 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminReports, A.Export),
     page(P.AdminSimulator, A.Simulate),
     page(P.AdminBirthright, A.Approve),
+    // FRS-UDP-UM V1.0 UM-FR-031: an alternative identity route (foreign trade partners) is approved by Information Security.
+    page(P.AdminExternal, A.Approve, A.Reject),
   ],
   [AdminRole.Auditor]: [
     page(P.AdminHome),
@@ -89,5 +93,10 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminAssisted),
     // B.1: "Reports: delegations only". The Reports page shows only its delegations tab to this role.
     page(P.AdminReports, A.Export),
+  ],
+  // FRS-UDP-UM V1.0 9.5, UC-17: search and view users, suspend, restore or end their access to the UDP. No request, no approval, no export.
+  [AdminRole.AccessAdmin]: [
+    page(P.AdminHome),
+    page(P.AdminUdpAccess, A.Suspend, A.EndAccess),
   ],
 };

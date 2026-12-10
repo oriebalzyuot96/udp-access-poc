@@ -14,6 +14,8 @@ export const USER_MESSAGES: Record<ReasonCode, UserMessageEntry> = {
   [ReasonCode.ChannelNotAllowed]: { staff: 'msg.staff.channel', customer: 'msg.customer.channel' },
   [ReasonCode.EstablishmentNotDelegated]: { staff: 'msg.staff.delegation', customer: 'msg.customer.delegation' },
   [ReasonCode.LicenceInvalid]: { staff: 'msg.staff.licence', customer: 'msg.customer.licence' },
+  [ReasonCode.AccessSuspended]: { staff: 'msg.accessSuspended', customer: 'msg.accessSuspended' },
+  [ReasonCode.AccessEnded]: { staff: 'msg.accessEnded', customer: 'msg.accessEnded' },
   [ReasonCode.MissingPermission]: { staff: 'msg.staff.role', staffWithRole: 'msg.staff.roleNamed', customer: 'msg.customer.role' },
   [ReasonCode.OutOfScope]: { staff: 'msg.staff.scope', staffWithRole: 'msg.staff.scopeNamed', customer: 'msg.customer.scope' },
   // A customer asking for a record he does not own is told it is not found (FRS-UDP-UM 12).

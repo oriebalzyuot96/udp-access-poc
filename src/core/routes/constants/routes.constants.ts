@@ -101,6 +101,12 @@ export const ROUTES: AppRoute[] = [
     nav: { label: 'nav.external', icon: IconName.Building },
   },
   {
+    path: RoutePath.UdpAccess,
+    area: RouteArea.Admin,
+    page: page(() => import('../../../features/admin/components/UdpAccessPage'), 'UdpAccessPage'),
+    nav: { label: 'nav.udpAccess', icon: IconName.Lock },
+  },
+  {
     path: RoutePath.Reports,
     area: RouteArea.Admin,
     page: page(() => import('../../../features/admin/components/ReportsPage'), 'ReportsPage'),

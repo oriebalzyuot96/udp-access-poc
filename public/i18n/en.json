@@ -44,7 +44,8 @@
     "myData": "My data",
     "representatives": "Representatives",
     "assisted": "Assisted service",
-    "external": "External accounts"
+    "external": "External accounts",
+    "udpAccess": "Access to the UDP"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -823,7 +824,8 @@
     "infoSec": "Information Security",
     "auditor": "Auditor",
     "delegationOfficer": "Delegation officer",
-    "none": "No access"
+    "none": "No access",
+    "accessAdmin": "UDP Access Administrator"
   },
   "action": {
     "view": "View",
@@ -842,7 +844,8 @@
     "retire": "Retire",
     "approveShare": "Approve share",
     "approveExternal": "Approve external",
-    "suspend": "Suspend and restore"
+    "suspend": "Suspend and restore",
+    "endAccess": "End access"
   },
   "noAccess": {
     "title": "You have no access to UDP yet",
@@ -1357,7 +1360,8 @@
       "policy": "The record must meet the policy \"{policy}\".",
       "conflict": "Another holder of the role must act on this record.",
       "masked": "A role with these field permissions would reveal them: {fields}.",
-      "licence": "Renew the establishment’s licence at the register; until then only read actions are allowed."
+      "licence": "Renew the establishment’s licence at the register; until then only read actions are allowed.",
+      "udpAccess": "The UDP Access Administrator restores the access on the Access to the UDP page; until then nothing is allowed, whatever the roles."
     },
     "task": {
       "request": "Task check",
@@ -1420,7 +1424,9 @@
     "policy_failed": "The record is not in a state that allows this yet.",
     "sod_violation": "You recorded this item, so someone else must approve it.",
     "field_masked": "Some details are hidden from you.",
-    "licence_invalid": "Licence not valid"
+    "licence_invalid": "Licence not valid",
+    "access_suspended": "Access to the UDP is suspended",
+    "access_ended": "Access to the UDP has ended"
   },
   "domain": {
     "ah": "Animal health",
@@ -2134,7 +2140,9 @@
     "unavailable": "This is temporarily unavailable. Please try again in a few minutes.",
     "policy": "This cannot be done on this record in its current state.",
     "conflict": "Another person must complete this step on this record.",
-    "reference": "If you need help, quote reference {ref} to the service desk."
+    "reference": "If you need help, quote reference {ref} to the service desk.",
+    "accessSuspended": "Your access to the platform is suspended. Your profile and history are kept. Contact ADAFSA support.",
+    "accessEnded": "Your access to the platform has ended. Your profile and history are kept according to the retention policy."
   },
   "birthright": {
     "title": "Birthright rules",
@@ -2242,7 +2250,8 @@
       "audit": "Audit log",
       "delegations": "Delegations",
       "accounts": "Application accounts",
-      "controls": "Controls"
+      "controls": "Controls",
+      "external": "External access"
     },
     "domain": "Domain",
     "allDomains": "All my domains",
@@ -3042,19 +3051,19 @@
   "accounts": {
     "sample": "Sample figures: the documents do not give account counts or dates.",
     "apps": {
-      "title": "Existing applications moving to the new sign-in",
-      "lead": "Each application’s users keep their sign-in details; their password moves to External ID at their first sign-in. After the closing date the old sign-in no longer works."
+      "title": "Existing applications moving to the UDP",
+      "lead": "Each holder proves once that the existing account is his, then signs in through UAE PASS, and the account is linked to his stable ADAFSA Profile ID. No password moves to the UDP services. After the closing date the old sign-in no longer works (FRS-UDP-UM V1.0 UC-15, UM-FR-065)."
     },
     "col": {
       "app": "Application",
-      "from": "Moving from",
+      "from": "Transition from",
       "closed": "Old sign-in closes",
       "state": "State",
-      "moved": "Accounts moved",
+      "moved": "Accounts linked",
       "role": "Platform role it gives",
-      "username": "Username",
+      "username": "Former user name (alias of its application)",
       "person": "Person",
-      "cid": "UDP number",
+      "cid": "ADAFSA Profile ID",
       "record": "Record kept",
       "first": "Account",
       "second": "Possible match",
@@ -3063,35 +3072,35 @@
     },
     "state": {
       "closed": "Old sign-in closed",
-      "moving": "Moving now",
+      "moving": "Transition running",
       "planned": "Planned"
     },
     "movedOf": "{moved} of {total}",
     "list": {
       "title": "Accounts and what they keep",
-      "lead": "Each account gets one UDP number, the platform role of its application, and keeps the records it owned there."
+      "lead": "Each linked account keeps one ADAFSA Profile ID, the platform role of its application and the records it owned there. Its former user name stays as an alias of that application during the transition."
     },
     "record": {
       "kept": "Supplier record {id}, moved with its owner",
       "none": "No record of its own",
-      "note": "A moved account sees its own supplier record only; another supplier’s record answers as if it did not exist."
+      "note": "A linked account sees its own supplier record only; another supplier’s record answers as if it did not exist."
     },
     "match": {
       "title": "Same person in two applications?",
-      "lead": "Accounts of one person in several applications become one account. Only a verified Emirates ID merges them on its own; a weaker match waits for a person to decide."
+      "lead": "Nothing is merged automatically (BR-UM-20). An e-mail address, a user name or a name never shows that two accounts belong to one person (UM-FR-066). A unique match on a documented key links the account to that profile after verification; anything else is resolved by a person."
     },
     "basis": {
       "eid": "Verified Emirates ID",
       "nameMobile": "Same name and mobile",
       "name": "Same name only"
     },
-    "mergedAuto": "Merged on its own",
-    "merged": "Merged after review",
+    "mergedAuto": "Linked: unique documented key, verified",
+    "merged": "Linked to one profile after review",
     "keptApart": "Kept apart: different people",
     "review": "Waiting for review",
-    "merge": "Same person: merge",
+    "merge": "Same person: link to one profile",
     "notSame": "Not the same person",
-    "mergedNow": "The two accounts are now one.",
+    "mergedNow": "The two accounts now point to one ADAFSA Profile ID.",
     "keptApartNow": "Kept as two accounts."
   },
   "capacity": {
@@ -3245,7 +3254,8 @@
       "state": "State",
       "what": "Change",
       "subject": "About",
-      "by": "Made by"
+      "by": "Made by",
+      "escalation": "Undecided at the end"
     },
     "version": "v{v}, approved {date}",
     "refusals": {
@@ -3263,7 +3273,8 @@
       "title": "History of assignment and registration changes",
       "lead": "One list of every change to assignments and registrations, with who made it and who approved it.",
       "none": "No changes yet."
-    }
+    },
+    "escalation": "{count} escalated to the domain owner, deadline {date}; a higher-risk role follows the rule set by Information Security"
   },
   "moveHolders": {
     "button": "Move holders",
@@ -3321,7 +3332,7 @@
     "follow": "Records that follow the new owner",
     "followNone": "None",
     "former": "Former owner",
-    "formerOpen": "Open point waiting for an ADAFSA decision: keep read access to history or lose all access (AS-OWN-09, AC-UM-27).",
+    "formerRule": "No automatic access after the transfer. The domain may allow reading the history of his period of ownership only, with a justification, and each reading is recorded (FRS-UDP-UM V1.0 UM-FR-045, AC-UM-27).",
     "state": "State",
     "draft": "Not submitted",
     "waiting": "Waiting for approval",
@@ -3366,7 +3377,7 @@
     "sample": "Sample registrations and engineers.",
     "partner": {
       "title": "Foreign trade partner registrations",
-      "lead": "A partner registers a local account. ADAFSA approves or rejects it. After approval the partner signs in with their e-mail address and multi-factor authentication.",
+      "lead": "A partner registers through the approved alternative route. ADAFSA Information Security approves or rejects it, for a stated population and period (FRS-UDP-UM V1.0 UM-FR-031). After approval the partner signs in with their e-mail address and multi-factor authentication.",
       "exception": "This depends on ADAFSA approving the foreign-partner exception. Until then it is out of scope; this shows how it would work.",
       "approved": "Approved: customer type foreign partner",
       "rejected": "Rejected: no account is created",
@@ -3404,5 +3415,138 @@
       "extendedNow": "Access for {name} now ends on {date}.",
       "missingEvent": "If the end event from the supplier system is missing or late, access still ends on the recorded date and the sponsor is told to confirm the offboarding."
     }
+  },
+  "udpAccess": {
+    "title": "Access to the UDP",
+    "lead": "Find a staff member or a customer, and suspend, restore or end their access to the UDP, with the reason.",
+    "limits": "This page changes the access to the UDP only. It cannot disable an identity account, grant a role or export (FRS-UDP-UM V1.0 section 9.5). Each action is recorded with you, the reason, the time and the outcome.",
+    "search": {
+      "_": "Search people",
+      "placeholder": "Name, employee number or Profile ID"
+    },
+    "clear": "Clear search",
+    "col": {
+      "population": "Population",
+      "identity": "Identity account",
+      "access": "Access to the UDP",
+      "assignments": "Assignments",
+      "action": "Action"
+    },
+    "staff": "Staff",
+    "customer": "External customer",
+    "identityActive": "Active",
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "ended": "Ended"
+    },
+    "assignments": "{active} active, {suspended} suspended",
+    "customerRights": "No stored assignment; {count} active relationships",
+    "notOwn": "Not on your own record",
+    "endedNote": "Reactivation follows a separate authorised process",
+    "end": "End access",
+    "suspended": "The access of {name} to the UDP is suspended.",
+    "restored": "The access of {name} to the UDP is restored.",
+    "ended": "The access of {name} to the UDP has ended.",
+    "dialog": {
+      "suspend": {
+        "title": "Suspend the access of {name} to the UDP?",
+        "lead": "Every protected operation is refused, acting for a company included, even with a valid UAE PASS or DGE session. The identity account, the profile, the history and each assignment keep their own status."
+      },
+      "restore": {
+        "title": "Restore the access of {name} to the UDP?",
+        "lead": "Only the rights and relationships still valid now become usable again. A right that expired or was revoked meanwhile is not revived."
+      },
+      "end": {
+        "title": "End the access of {name} to the UDP?",
+        "lead": "Protected operations stay unavailable. The profile, records and history are kept according to the retention policy. It cannot be restored here: reactivation follows a separate authorised process."
+      }
+    }
+  },
+  "threeStatus": {
+    "title": "Three statuses",
+    "lead": "Kept apart: the identity account, the access to the UDP and each role assignment (FRS-UDP-UM V1.0 10.1).",
+    "identity": "Identity account",
+    "heldBy": "held by {provider}; the UDP only reads it",
+    "udp": "Access to the UDP",
+    "assignments": "Role assignments"
+  },
+  "former": {
+    "title": "What the previous owner can open",
+    "lead": "No automatic access after the transfer. The domain may allow consulting the history of his period of ownership only, with a justification; each reading is recorded.",
+    "allow": "Animal Health allows the previous owner to consult history",
+    "why": {
+      "_": "Justification",
+      "placeholder": "For example: insurance claim for the 2026 season"
+    },
+    "whyRequired": "Give the justification; it is recorded with each reading.",
+    "newRecord": "Inspection recorded by the new owner after the transfer (sample)",
+    "col": {
+      "record": "Record",
+      "period": "Created",
+      "try": "Previous owner opens it",
+      "result": "Result"
+    },
+    "during": "During his ownership",
+    "after": "After the transfer",
+    "try": "Try",
+    "readable": "Readable, recorded",
+    "refused": "Refused",
+    "audit": "Each attempt is in the audit trail: a reading as Ownership.FormerOwnerHistoryRead with the justification, a refusal as a denied decision."
+  },
+  "extReport": {
+    "sample": "Sample figures.",
+    "rep": {
+      "title": "Company representation",
+      "lead": "Who acts for each company, in which capacity, until when, and who is its signatory (FRS-UDP-UM V1.0 11.5, UC-14)."
+    },
+    "col": {
+      "company": "Company",
+      "signatory": "Signatory",
+      "representative": "Representative",
+      "capacity": "Capacity",
+      "status": "Status",
+      "until": "Expiry",
+      "reference": "Reference",
+      "linked": "Linked",
+      "conflicting": "Conflicting",
+      "assisted": "Assisted verification",
+      "excluded": "Excluded",
+      "unresolved": "Unresolved",
+      "shared": "Shared company accounts",
+      "gate": "Old sign-in can be retired?",
+      "population": "Population",
+      "authorization": "Authorization reference",
+      "users": "Users",
+      "expiry": "Expiry",
+      "relationship": "Relationship",
+      "effective": "Effective",
+      "propagation": "Propagation"
+    },
+    "active": "Active",
+    "ended": "Ended",
+    "legacy": {
+      "title": "Existing accounts: reconciliation before cut-over",
+      "lead": "For each application: linked, conflicting, waiting for assisted verification, excluded and unresolved accounts (FRS-UDP-UM V1.0 10.6).",
+      "note": "The old sign-in is never retired on the counts alone. A shared company account is retired only after its named representatives are validated (UM-FR-067)."
+    },
+    "gate": {
+      "blocked": "No: {count} critical cases open",
+      "notStarted": "Not started",
+      "ok": "Yes, once ADAFSA approves the cut-over"
+    },
+    "routes": {
+      "title": "Alternative identity routes",
+      "lead": "Routes other than UAE PASS, each approved by Information Security for a population and a period (FRS-UDP-UM V1.0 UM-FR-031)."
+    },
+    "route": {
+      "partners": "Foreign trade partners",
+      "legacy": "Holders of existing accounts during the transition"
+    },
+    "revoked": {
+      "title": "Corporate access revocations",
+      "lead": "Each relationship that ended, when it took effect and whether every service applied it (target: five minutes)."
+    },
+    "propagated": "Applied in every service"
   }
 }
