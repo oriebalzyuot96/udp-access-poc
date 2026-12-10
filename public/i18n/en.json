@@ -1376,7 +1376,8 @@
       "missing": "Missing",
       "wouldGrant": "Would be granted by: {roles}",
       "noRole": "No published role open to this person"
-    }
+    },
+    "exportSeen": "Export the record as this person sees it"
   },
   "step": {
     "0": "Caller and token",
@@ -1476,7 +1477,14 @@
       "records": "Establishment records they can open",
       "recordsLead": "Decided now, as the public portal would.",
       "noRecords": "No records of this establishment are open to them.",
-      "masked": "{count} details hidden"
+      "masked": "{count} details hidden",
+      "export": "Export what they see",
+      "exportNote": "Protected fields stay hidden in the file, as on screen.",
+      "exported": "Exported, with protected fields hidden.",
+      "col": {
+        "record": "Record",
+        "title": "Title"
+      }
     },
     "roleMissing": "The capacity maps to a platform role that is not published, so it gives no access.",
     "roleMissingShort": "Role not published",
@@ -2998,5 +3006,24 @@
     "refused": "Refused: try again shortly",
     "outage": "A 20-minute outage of the policy and data feed, checked at 1, 10 and 16 minutes",
     "changes": "A change to a role, an assignment or a delegation applies to the next request once the service refreshes, within {est} minutes; nobody needs to sign in again."
+  },
+  "dataClass": {
+    "title": "Data classes",
+    "lead": "Every attribute and field of the resource is public, internal, personal or sensitive. Personal and sensitive fields are hidden unless the role reveals them.",
+    "public": "Public",
+    "internal": "Internal",
+    "personal": "Personal",
+    "sensitive": "Sensitive",
+    "approvedBy": "Classes approved by the domain owner, {name}, on {date}.",
+    "waiting": "Waiting for the domain owner to approve these classes.",
+    "approve": "Approve the data classes",
+    "approved": "Data classes approved.",
+    "none": "This resource declares no attribute or field.",
+    "table": "Attributes and fields by class",
+    "col": {
+      "name": "Attribute or field",
+      "class": "Class"
+    },
+    "export": "Exports follow the same rule: a field hidden on screen is hidden in the exported file."
   }
 }

@@ -53,7 +53,11 @@
         "filterable": false,
         "policies": []
       }
-    ]
+    ],
+    "classification": {
+      "approvedBy": "p-khalid",
+      "approvedAt": "2026-09-14"
+    }
   },
   {
     "key": "ah:vaccination",
@@ -83,7 +87,8 @@
         "filterable": false,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "lic:permit",
@@ -116,7 +121,8 @@
         "filterable": false,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "ins:inspection",
@@ -149,7 +155,8 @@
         "filterable": false,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "platform:role",
@@ -172,7 +179,8 @@
         "filterable": true,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "lic:owner",
@@ -206,7 +214,8 @@
         "filterable": true,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "fs:inspection",
@@ -234,7 +243,8 @@
         "filterable": true,
         "policies": []
       }
-    ]
+    ],
+    "classification": null
   },
   {
     "key": "platform:reference",
@@ -246,7 +256,8 @@
     "owner": null,
     "parent": null,
     "publicReference": true,
-    "attributes": []
+    "attributes": [],
+    "classification": null
   },
   {
     "key": "platform:application",
@@ -258,6 +269,7 @@
     "owner": null,
     "parent": null,
     "publicReference": false,
-    "attributes": []
+    "attributes": [],
+    "classification": null
   }
 ]

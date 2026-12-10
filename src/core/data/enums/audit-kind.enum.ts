@@ -45,4 +45,6 @@ export enum AuditKind {
   TaskPublished = 'Task.Published',
   AppMappingChanged = 'AppMapping.Changed',
   PrivilegedActivated = 'Privileged.Activated',
+  /** FR-DP-01 / AS-FLD-04: a domain owner approved the data classes of a resource. */
+  DataClassesApproved = 'DataClasses.Approved',
 }

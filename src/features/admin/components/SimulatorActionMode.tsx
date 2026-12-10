@@ -25,8 +25,13 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
 import { PageSplit } from '../../layout/components/Page';
 import {
-  cx, IconName, UiBadge, UiButton, UiDropdown, UiIcon, UiInlineAlert, UiRowList, UiSection, UiSegmented, UiTag, UiToggle, UiTone, useToast,
+  cx, IconName, UiBadge, UiButton, UiButtonVariant, UiDropdown, UiIcon, UiInlineAlert, UiRowList, UiSection, UiSegmented, UiTag, UiToggle, UiTone, useToast,
 } from '../../../shared/ui';
+import type { UdpRecord } from '../../../core/data/interfaces/udp-record.interface';
+import { ResourceFieldMask } from '../enums/resource-field-mask.enum';
+import type { ResourceField } from '../interfaces/resource-field.interface';
+import { maskValue } from '../utils/mask-value.util';
+import { personExportCsv } from '../utils/person-export-csv.util';
 import { PolicyStatus } from '../enums/policy-status.enum';
 import { Verdict } from '../enums/verdict.enum';
 import { usePolicies } from '../hooks/use-policies.hook';
@@ -56,6 +61,15 @@ const NONE = '';
 
 const verdictOf = (d: Decision): Verdict => (d.unavailable ? Verdict.Unavailable : d.allowed ? Verdict.Allow : Verdict.Deny);
 const findDraft = (list: PolicyDefinition[], ref: string | null): PolicyDefinition | undefined => list.find((p) => simulatorPolicyRef(p) === ref);
+/** AS-FLD-03 / UM-FR-046: the record exported as the person sees it, protected fields hidden as on screen. */
+function exportRecordAsSeen(record: UdpRecord, masked: ResourceField[], who: string, header: string): void {
+  const names = Object.keys(record.fields);
+  personExportCsv(`${record.id}-${who}.csv`, [
+    [header, ...names],
+    [record.id, ...names.map((n) => { const f = masked.find((m) => m.name === n); return f ? maskValue(record.fields[n] ?? '', f.mask ?? ResourceFieldMask.Full) : (record.fields[n] ?? ''); })],
+  ]);
+}
+
 const isFailure = (result: StepResult): boolean => result === StepResult.Fail || result === StepResult.Refuse;
 
 /** Wireframe B-15: one person, one action, one record, one portal; every step, the message the user sees and what would allow it. */
@@ -301,6 +315,11 @@ export function SimulatorActionMode({ initialPersonId, initialActingFor, initial
               <UiInlineAlert tone={UiTone.Warning} icon={IconName.EyeOff}>
                 {t('simulator.masked', { fields: outcome.decision.masked.map((f) => `${local(f.label)} (${f.permission})`).join(t('common.listSeparator')) })}
               </UiInlineAlert>
+            )}
+            {outcome.decision.allowed && outcome.record && Object.keys(outcome.record.fields).length > 0 && (
+              <div className="u-cluster">
+                <UiButton icon={IconName.Download} variant={UiButtonVariant.Secondary} onClick={() => exportRecordAsSeen(outcome.record, outcome.decision.masked as ResourceField[], local(outcome.person.name), t('delegations.sees.col.record'))}>{t('simulator.exportSeen')}</UiButton>
+              </div>
             )}
 
             <UiSection title={t('simulator.trace')} icon={IconName.List} lead={t('simulator.traceLead')} card>

@@ -14,6 +14,7 @@ import { ResourceFieldMask } from '../enums/resource-field-mask.enum';
 import { useServiceCatalogue } from '../hooks/use-service-catalogue.hook';
 import type { ServicePermission } from '../interfaces/service-permission.interface';
 import { ResourceConflicts } from './ResourceConflicts';
+import { ResourceClassification } from './ResourceClassification';
 import '../styles/service-registry.scss';
 
 /**
@@ -152,6 +153,7 @@ export function ResourcePage() {
         )}
       </UiSection>
 
+      <ResourceClassification resource={resource} />
       <ResourceConflicts actions={actions.map((p) => p.key)} />
     </Page>
   );

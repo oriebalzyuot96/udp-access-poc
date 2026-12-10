@@ -9,4 +9,6 @@ export interface ResourceType {
   /** Owned resources are filtered by the person's owner set (decision step 6). */
   owned: boolean;
   fields: ProtectedField[];
+  /** FR-DP-01 / AS-FLD-04: the domain owner approved the data classes of this resource; null while waiting. */
+  classification?: { approvedBy: string; approvedAt: string } | null;
 }
