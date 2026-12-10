@@ -1,3 +1,4 @@
+import { useApprovalAccess } from '../hooks/use-approval-access.hook';
 import { ACTION_LABEL, ADMIN_ROLE_LABEL, PAGE_CLAIMS } from '../../../core/authz/constants/page-claims.constants';
 import { userPermissions } from '../../../core/authz/services/permission.service';
 import { canSeePage } from '../../../core/authz/utils/page-access.util';
@@ -53,13 +54,15 @@ export function HomePage() {
   const { person } = useSession();
   const { approvals, data, sel } = useAccessStore();
   const { domains, role } = useAdminScope();
+  const approvalAccess = useApprovalAccess();
   const saviynt = useSaviynt();
   const registrationAlerts = useHomeRegistrationAlerts();
 
   // An item with no known domain counts only for roles that see every domain.
   const mine = (domain: Domain | null): boolean => domains === null || (domain !== null && domains.includes(domain));
   const waiting = approvals.filter((a) => a.status === ApprovalStatus.Waiting && mine(a.domain));
-  const forMe = waiting.filter((a) => a.submittedBy !== person?.id);
+  // The same rule as the approvals inbox (B-07): only items whose current step this person may decide, never their own.
+  const forMe = approvals.filter((a) => approvalAccess.inScope(a) && approvalAccess.canDecide(a));
   const submittedByMe = waiting.filter((a) => a.submittedBy === person?.id).length;
   const notInSaviynt = (saviynt?.findings ?? []).filter((f) => f.kind === SaviyntFindingKind.NotInSaviynt && mine(sel.findRole(f.roleId)?.domain ?? null));
   const expiring = data.assignments.filter((a) => personIsExpiring(a, sel.today) && mine(sel.findRole(a.roleId)?.domain ?? null));
