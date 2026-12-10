@@ -13,6 +13,7 @@ export const REPORT_TAB: Record<ReportTab, { label: TranslationKey; icon: IconNa
   [ReportTab.Audit]: { label: 'reports.tab.audit', icon: IconName.List },
   [ReportTab.Delegations]: { label: 'reports.tab.delegations', icon: IconName.Building },
   [ReportTab.Accounts]: { label: 'reports.tab.accounts', icon: IconName.Key },
+  [ReportTab.Controls]: { label: 'reports.tab.controls', icon: IconName.Shield },
 };
 
 export const REPORT_WHO_VIEW_LABEL: Record<ReportWhoView, TranslationKey> = {

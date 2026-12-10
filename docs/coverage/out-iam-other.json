@@ -445,9 +445,9 @@
   },
   {
     "id": "AC-05",
-    "status": "partial",
-    "where": "/admin/people/:id/interim",
-    "note": "التعيين المؤقت يفحص التعارض والقرار يرفض SoD ويُحصى في التقارير؛ رفض Saviynt والتسجيل عند الفرض غير ظاهرين."
+    "status": "done",
+    "where": "/admin/reports → الضوابط؛ /admin/simulator",
+    "note": "طلبات رفضها Saviynt بسبب تعارض تظهر مع الدورين والقاعدة، وخدمة القرار ترفض الإجراء الثاني وتسجّله."
   },
   {
     "id": "AC-06",

@@ -2233,7 +2233,8 @@
       "denials": "Denials",
       "audit": "Audit log",
       "delegations": "Delegations",
-      "accounts": "Application accounts"
+      "accounts": "Application accounts",
+      "controls": "Controls"
     },
     "domain": "Domain",
     "allDomains": "All my domains",
@@ -3205,6 +3206,55 @@
       "submitted": "Submitted",
       "draft": "Draft",
       "active": "Active"
+    }
+  },
+  "controls": {
+    "sample": "Sample exceptions, refusals and campaigns: Saviynt is not connected in this proof of concept.",
+    "rules": {
+      "title": "Conflict rules and exceptions",
+      "lead": "Each rule has an owner and a version. An exception names the person, the reason, who approved it and when it ends."
+    },
+    "exceptions": {
+      "title": "Exceptions in force"
+    },
+    "col": {
+      "rule": "Rule",
+      "pair": "Permissions that may not be used together",
+      "owner": "Owner",
+      "version": "Version",
+      "person": "Person",
+      "reason": "Reason",
+      "approvedBy": "Approved by",
+      "until": "Ends",
+      "at": "When",
+      "requested": "Role requested",
+      "held": "Role held",
+      "ref": "Saviynt request",
+      "campaign": "Campaign",
+      "reviewer": "Reviewer",
+      "due": "Due",
+      "results": "Results",
+      "state": "State",
+      "what": "Change",
+      "subject": "About",
+      "by": "Made by"
+    },
+    "version": "v{v}, approved {date}",
+    "refusals": {
+      "title": "Requests Saviynt refused for a conflict",
+      "lead": "Saviynt refuses a role that conflicts with one the person holds. The decision service also refuses the second action on the same record and records it."
+    },
+    "campaigns": {
+      "title": "Access review campaigns",
+      "lead": "Saviynt runs the reviews. Each reviewer keeps or removes each assignment; removals go back to Saviynt."
+    },
+    "results": "{kept} kept, {removed} removed, {open} open of {total}",
+    "done": "Done",
+    "open": "Open",
+    "history": {
+      "title": "History of assignment and registration changes",
+      "lead": "One list of every change to assignments and registrations, with who made it and who approved it.",
+      "none": "No changes yet."
     }
   }
 }

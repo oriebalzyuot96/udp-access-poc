@@ -7,6 +7,8 @@ export enum ReportTab {
   Audit = 'audit',
   /** The existing applications whose accounts move to External ID (UC-14). */
   Accounts = 'accounts',
+  /** Conflict rules, Saviynt refusals, review campaigns, change history (UM-FR-048, UM-FR-050, AS-RPT-02, AC-05). */
+  Controls = 'controls',
   /** The only tab the delegation officer sees (B.1). */
   Delegations = 'delegations',
 }
