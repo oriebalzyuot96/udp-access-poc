@@ -21,6 +21,7 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminServices, A.Reconcile, A.Export),
     page(P.AdminTasks, A.Export),
     page(P.AdminDelegations, A.Export, A.Edit, A.Reconcile),
+    page(P.AdminAssisted),
     page(P.AdminPortalGroups, A.Edit, A.Export),
     page(P.AdminReports, A.Export, A.Reconcile),
     page(P.AdminSimulator, A.Simulate),
@@ -83,6 +84,8 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
   [AdminRole.DelegationOfficer]: [
     page(P.AdminHome),
     page(P.AdminDelegations),
+    // UT-11: the delegation officer sits in Customer Services and serves walk-in customers.
+    page(P.AdminAssisted),
     // B.1: "Reports: delegations only". The Reports page shows only its delegations tab to this role.
     page(P.AdminReports, A.Export),
   ],

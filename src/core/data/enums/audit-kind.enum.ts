@@ -51,6 +51,9 @@ export enum AuditKind {
   AccountsMerged = 'Account.Merged',
   /** AS-DLG-08: the nightly comparison with the Delegation service ended a delegation it no longer holds. */
   DelegationEnded = 'Delegation.Ended',
+  /** FR-AST-01/02: a service-centre employee started or ended a session for a walk-in customer. */
+  AssistedStarted = 'Assisted.Started',
+  AssistedEnded = 'Assisted.Ended',
   CapacityMappingChanged = 'CapacityMapping.Changed',
   AccountsKeptApart = 'Account.KeptApart',
 }

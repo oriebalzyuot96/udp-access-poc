@@ -89,6 +89,12 @@ export const ROUTES: AppRoute[] = [
     nav: { label: 'nav.delegations', icon: IconName.Link },
   },
   {
+    path: RoutePath.Assisted,
+    area: RouteArea.Admin,
+    page: page(() => import('../../../features/admin/components/AssistedPage'), 'AssistedPage'),
+    nav: { label: 'nav.assisted', icon: IconName.Users },
+  },
+  {
     path: RoutePath.Reports,
     area: RouteArea.Admin,
     page: page(() => import('../../../features/admin/components/ReportsPage'), 'ReportsPage'),

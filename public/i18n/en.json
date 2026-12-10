@@ -42,7 +42,8 @@
     "portalGroups": "Portal groups",
     "reports": "Reports",
     "myData": "My data",
-    "representatives": "Representatives"
+    "representatives": "Representatives",
+    "assisted": "Assisted service"
   },
   "saviynt": {
     "title": "Saviynt connector",
@@ -3145,6 +3146,65 @@
       "est": "Establishment",
       "what": "Action",
       "role": "Role used"
+    }
+  },
+  "assisted": {
+    "title": "Serve a walk-in customer",
+    "lead": "Act for a customer who visits a service centre. The customer confirms first; you then see only that customer’s records and the services allowed in assisted mode.",
+    "start": {
+      "_": "Start the session",
+      "title": "Start an assisted session",
+      "lead": "Choose the customer and how they confirm. The customer sees the session in their own account."
+    },
+    "customer": {
+      "_": "Customer",
+      "pick": "Choose a customer"
+    },
+    "method": {
+      "_": "How the customer confirms",
+      "uaePass": "UAE PASS approval",
+      "otp": "One-time code by SMS"
+    },
+    "uaePass": {
+      "note": "The customer approves the request in the UAE PASS app on their phone. In this proof of concept the approval is taken as given."
+    },
+    "otp": {
+      "_": "One-time code",
+      "placeholder": "6 digits",
+      "hint": "Sent to the customer’s mobile. Test code: 111111."
+    },
+    "err": {
+      "customer": "Choose a customer first.",
+      "otp": "The code is not right. Ask the customer to read it again."
+    },
+    "started": "Session started and recorded in the audit log.",
+    "banner": "You are acting for {customer}. Every action records both {me} and the customer.",
+    "records": {
+      "title": "This customer’s records",
+      "lead": "Only the records the customer owns.",
+      "none": "This customer owns no records.",
+      "note": "Records of other customers and establishments do not appear, even to staff who could see them in their own work."
+    },
+    "col": {
+      "record": "Record",
+      "title": "Title",
+      "status": "Status",
+      "service": "Service",
+      "allowed": "In assisted mode"
+    },
+    "services": {
+      "title": "Services in assisted mode",
+      "lead": "A farm transfer and changes to a farm need the owner’s own signature, so they are not offered here."
+    },
+    "allowed": "Allowed",
+    "notAllowed": "Customer only",
+    "end": "End the session",
+    "endedDetail": "ended by staff",
+    "status": {
+      "approved": "Approved",
+      "submitted": "Submitted",
+      "draft": "Draft",
+      "active": "Active"
     }
   }
 }

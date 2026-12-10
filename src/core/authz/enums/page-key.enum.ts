@@ -11,5 +11,7 @@ export enum PageKey {
   AdminBirthright = 'AdminBirthright',
   AdminSimulator = 'AdminSimulator',
   AdminDelegations = 'AdminDelegations',
+  /** Service-centre staff serving a walk-in customer (SRS-SS-IAMAUTH 5.13, FR-AST-01/02). */
+  AdminAssisted = 'AdminAssisted',
   AdminReports = 'AdminReports',
 }
