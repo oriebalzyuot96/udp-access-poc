@@ -3274,5 +3274,62 @@
     "noLoss": "They keep every permission they have now.",
     "send": "Send to Saviynt",
     "sent": "Request sent to Saviynt to move {count} people to {role}."
+  },
+  "composite": {
+    "title": "Data from other domains",
+    "lead": "This operation needs permissions owned by other domains. Its registration declares how it reads their data.",
+    "readMode": "How it reads",
+    "mode": {
+      "delegated": "Delegated: each read is checked against the person’s own permissions",
+      "aggregated": "Aggregated: the service reads and combines the data, then shows only what the person may see"
+    },
+    "partial": {
+      "_": "When part is denied",
+      "refuse": "The whole operation is refused and the reason is shown",
+      "omit": "The denied part is left out and the screen says so"
+    },
+    "depends": "Permissions from other domains",
+    "guard": "Protection",
+    "guardText": "Their domains cannot remove these permissions while this operation depends on them."
+  },
+  "regcheck": {
+    "title": "Registration checks",
+    "lead": "Registration rejects a declaration that needs a permission that does not exist, and blocks removing a permission other operations depend on.",
+    "key": "Permission a declaration needs",
+    "check": "Check",
+    "exists": "{key} exists: the declaration is accepted.",
+    "unknown": "{key} does not exist: registration rejects the declaration.",
+    "remove": "Permission a domain wants to remove",
+    "removePick": "Choose a permission",
+    "blocked": "Blocked: {operations} depend on {key}.",
+    "free": "{key} can be removed: no operation from another domain depends on it."
+  },
+  "transfer": {
+    "title": "Change of owner",
+    "lead": "A sale or transfer of a farm is its own operation, with its own permission and approval. When it is approved, the records that come from the farm follow the new owner.",
+    "proposed": "Proposed rules: the ADAFSA business owners still have to confirm them (AS-Q-13).",
+    "farm": "Farm",
+    "farmPick": "Choose a farm",
+    "to": "New owner",
+    "toPick": "Choose the new owner",
+    "from": "Current owner",
+    "newOwner": "New owner",
+    "permission": "Permission needed",
+    "approval": "Approval",
+    "approvalBy": "An Animal Health approver, a different person from the one who submits",
+    "follow": "Records that follow the new owner",
+    "followNone": "None",
+    "former": "Former owner",
+    "formerOpen": "Open point waiting for an ADAFSA decision: keep read access to history or lose all access (AS-OWN-09, AC-UM-27).",
+    "state": "State",
+    "draft": "Not submitted",
+    "waiting": "Waiting for approval",
+    "done": "Approved",
+    "submit": "Submit the transfer",
+    "approve": "Approve as the second person",
+    "sent": "Transfer submitted for approval and recorded.",
+    "approvedNow": "Transfer approved and recorded.",
+    "result": "{farm} now belongs to {owner}, and {count} records followed it.",
+    "notSelf": "You submitted this transfer, so another approver must approve it."
   }
 }

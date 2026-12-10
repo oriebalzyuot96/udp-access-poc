@@ -54,6 +54,9 @@ export enum AuditKind {
   /** FR-AST-01/02: a service-centre employee started or ended a session for a walk-in customer. */
   /** AS-ROL-07: a request to Saviynt to move a role’s holders to another role before it is retired. */
   HoldersMoveRequested = 'Role.HoldersMoveRequested',
+  /** AS-OWN-05: a change of owner of a farm, requested and then approved. */
+  FarmTransferRequested = 'Farm.TransferRequested',
+  FarmTransferApproved = 'Farm.TransferApproved',
   AssistedStarted = 'Assisted.Started',
   AssistedEnded = 'Assisted.Ended',
   CapacityMappingChanged = 'CapacityMapping.Changed',

@@ -28,6 +28,7 @@ import type { ServiceRecord } from '../interfaces/service-record.interface';
 import type { ServiceListViewProps } from '../interfaces/service-list-view-props.interface';
 import { ServiceVersionPanel } from './ServiceVersionPanel';
 import '../styles/service-registry.scss';
+import { ServiceRegistrationChecks } from './ServiceRegistrationChecks';
 
 /**
  * Wireframe B-09: which services registered which permissions, and any registration that is blocked.
@@ -79,7 +80,10 @@ export function ServicesPage() {
         {tab === ServicesTab.Tasks ? (
           <TasksPanel />
         ) : data ? (
-          <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
+          <>
+            <ServicesView registry={data} selected={selected} onSelect={select} showLog={isPlatformAdmin} detailRef={detail} />
+            {isPlatformAdmin && <ServiceRegistrationChecks />}
+          </>
         ) : (
           <UiPageSkeleton label={t('loader.page')} />
         )}

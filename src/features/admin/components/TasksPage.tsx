@@ -25,6 +25,7 @@ import type { TaskRequirement } from '../interfaces/task-requirement.interface';
 import { buildTaskManifest } from '../utils/task-manifest.util';
 import { RegistrationManifestDialog } from './RegistrationManifestDialog';
 import '../styles/service-registry.scss';
+import { TaskCompositeDeclaration } from './TaskCompositeDeclaration';
 
 const domainOf = (permission: string): Domain => permission.split(':')[0] as Domain;
 
@@ -234,6 +235,8 @@ export function TaskPage() {
       <UiSection card icon={IconName.Key} title={t('task.optional', { count: optional.length })} lead={t('task.optionalLead')}>
         {optional.length === 0 ? <UiEmptyState icon={IconName.Check} text={t('task.noOptional')} /> : <UiRowList rows={optional.map(row)} />}
       </UiSection>
+
+      <TaskCompositeDeclaration taskId={task.id} domain={task.id.split('.')[0] ?? ''} requires={task.requires} />
 
       <div className="svc-reg__diff">
         <UiSection card icon={IconName.Grid} title={t('task.screens')}>
