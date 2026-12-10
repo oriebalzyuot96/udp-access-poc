@@ -30,6 +30,7 @@ import { useRoleAccess } from '../hooks/use-role-access.hook';
 import { RolesAppMapping } from './RolesAppMapping';
 import { analyzeRole } from '../utils/role-analysis.util';
 import { roleHolders } from '../utils/role-holders.util';
+import { RoleMoveHolders } from './RoleMoveHolders';
 
 /** Wireframe B-12: the roles of a domain and their state. Domain admins see and change only their own domain. */
 export function RolesPage() {
@@ -40,6 +41,7 @@ export function RolesPage() {
   const actions = useApprovalActions();
   const { notify } = useToast();
   const [retiring, setRetiring] = useState<Role | null>(null);
+  const [moving, setMoving] = useState<Role | null>(null);
 
   const rows = roles.filter((r) => access.inScope(r.domain));
   const holdersOf = (r: Role) => roleHolders(r, data, sel.today);
@@ -131,12 +133,18 @@ export function RolesPage() {
             cell: (r) => {
               const canVersion = r.status === RoleStatus.Published && access.canEdit(r);
               const canRetire = r.status === RoleStatus.Published && access.canRetire(r) && holdersOf(r).total === 0 && !retirementPending(r) && !openVersion(r);
-              if (!canVersion && !canRetire) return null;
+              const canMove = r.status === RoleStatus.Published && access.canRetire(r) && holdersOf(r).staff > 0;
+              if (!canVersion && !canRetire && !canMove) return null;
               return (
                 <div className="u-cluster">
                   {canVersion && (
                     <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.Layers} onClick={() => startVersion(r)}>
                       {openVersion(r) ? t('roles.openVersion', { version: r.version + 1 }) : t('roles.newVersion')}
+                    </UiButton>
+                  )}
+                  {canMove && (
+                    <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} icon={IconName.Users} onClick={() => setMoving(r)}>
+                      {t('moveHolders.button')}
                     </UiButton>
                   )}
                   {canRetire && (
@@ -164,6 +172,7 @@ export function RolesPage() {
       >
         {retiring && <strong>{local(retiring.name)}</strong>}
       </UiConfirmDialog>
+      <RoleMoveHolders role={moving} onClose={() => setMoving(null)} />
       <RolesAppMapping />
     </Page>
   );

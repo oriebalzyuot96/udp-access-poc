@@ -1,11 +1,10 @@
 import { SuspendReason } from '../../../core/data/enums/suspend-reason.enum';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { DELEGATION_STATUS_LABEL, DOMAIN_LABEL, REGION_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
+import { DELEGATION_STATUS_LABEL, DOMAIN_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
 import { AssignmentSource } from '../../../core/data/enums/assignment-source.enum';
 import { AssignmentStatus } from '../../../core/data/enums/assignment-status.enum';
 import { RoleStatus } from '../../../core/data/enums/role-status.enum';
-import { ScopeKind } from '../../../core/data/enums/scope-kind.enum';
 import type { Assignment } from '../../../core/data/interfaces/assignment.interface';
 import type { Delegation } from '../../../core/data/interfaces/delegation.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
@@ -21,6 +20,7 @@ import { usePersonHistory } from '../hooks/use-person-history.hook';
 import type { PersonViewProps } from '../interfaces/person-view-props.interface';
 import { personAssignmentStatus } from '../utils/person-assignment-status.util';
 import { personIsExpiring } from '../utils/person-is-expiring.util';
+import { scopeText as scopeWords } from '../utils/scope-text.util';
 
 /**
  * Wireframe B-05: assignments (read-only: they change in Saviynt, or through the interim form where interim mode is on),
@@ -46,7 +46,7 @@ export function PersonAccessTabs({ row, interimDomain }: PersonViewProps) {
 
   const roleName = (a: Assignment): string => local(sel.findRole(a.roleId)?.name ?? { en: a.roleId, ar: a.roleId });
   const scopeText = (a: Assignment): string =>
-    a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(t('common.listSeparator'));
+    scopeWords(a.scope, t, t('common.listSeparator'));
 
   const panel = (() => {
     switch (tab) {

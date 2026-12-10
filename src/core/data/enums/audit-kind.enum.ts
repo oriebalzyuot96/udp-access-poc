@@ -52,6 +52,8 @@ export enum AuditKind {
   /** AS-DLG-08: the nightly comparison with the Delegation service ended a delegation it no longer holds. */
   DelegationEnded = 'Delegation.Ended',
   /** FR-AST-01/02: a service-centre employee started or ended a session for a walk-in customer. */
+  /** AS-ROL-07: a request to Saviynt to move a role’s holders to another role before it is retired. */
+  HoldersMoveRequested = 'Role.HoldersMoveRequested',
   AssistedStarted = 'Assisted.Started',
   AssistedEnded = 'Assisted.Ended',
   CapacityMappingChanged = 'CapacityMapping.Changed',

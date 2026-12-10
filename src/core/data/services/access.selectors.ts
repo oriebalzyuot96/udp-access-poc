@@ -8,8 +8,17 @@ import type { Delegation } from '../interfaces/delegation.interface';
 import type { Role } from '../interfaces/role.interface';
 import type { Scope } from '../interfaces/scope.interface';
 
-export function scopeCovers(scope: Scope, region: string): boolean {
-  return scope.kind === ScopeKind.Everywhere || scope.regions.some((r) => r === region);
+/**
+ * FR-AZ-03 / AS-ASG-02: whether a scope covers a record. An org-unit scope uses the person’s current region, so it moves
+ * with them; a sector scope covers every region for records of the role’s own domain.
+ */
+export function scopeCovers(scope: Scope, region: string, ctx: { personRegion?: string | null; sameSector?: boolean } = {}): boolean {
+  switch (scope.kind) {
+    case ScopeKind.Everywhere: return true;
+    case ScopeKind.Sector: return ctx.sameSector ?? false;
+    case ScopeKind.OrgUnit: return !!ctx.personRegion && ctx.personRegion === region;
+    case ScopeKind.Region: return scope.regions.some((r) => r === region);
+  }
 }
 
 /** Lookups over the loaded data. `roles` is passed separately because roles change at run time. */

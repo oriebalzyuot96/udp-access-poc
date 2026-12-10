@@ -759,7 +759,8 @@
       "noConflicts": "No conflict between the permissions.",
       "infoSec": "A high-sensitivity permission with scope Everywhere: Information Security approves too.",
       "infoSecPlatform": "A platform role: the owner of each domain whose permissions it holds approves, then Information Security.",
-      "ownership": "A customer role on an owned resource: the ownership policy is attached automatically."
+      "ownership": "A customer role on an owned resource: the ownership policy is attached automatically.",
+      "heldTogether": "{share}% of this role’s holders also hold “{role}”. Together the two roles combine both sides of {id} ({rule}); the record-level check still refuses the second action."
     },
     "error": {
       "scope": "Allow at least one scope type.",
@@ -999,7 +1000,9 @@
     "contractEnd": "Contract ends"
   },
   "scope": {
-    "everywhere": "Everywhere"
+    "everywhere": "Everywhere",
+    "orgUnit": "Own unit (follows the person)",
+    "sector": "Whole sector"
   },
   "approvals": {
     "title": "Approvals",
@@ -1723,7 +1726,9 @@
     "scope": {
       "region": "Regions",
       "regionHint": "Only the regions you tick",
-      "everywhereHint": "Every region; raises the risk to high"
+      "everywhereHint": "Every region; raises the risk to high",
+      "orgUnitHint": "The default. Covers the person’s own unit and moves with them if they change unit.",
+      "sectorHint": "Every region, only for records of this domain."
     },
     "scopeValue": "Regions",
     "start": "Start date",
@@ -1747,7 +1752,9 @@
       "endMissing": "End date is not set",
       "endBeforeStart": "End date is before the start date",
       "endAfterCutover": "End date is after the planned Saviynt date ({date})",
-      "endOk": "End date set: {date}"
+      "endOk": "End date set: {date}",
+      "scopeOrgUnit": "Scope: the person’s own unit, which follows them when they move.",
+      "scopeSector": "Scope: the whole sector, every region of this domain."
     },
     "review": "Risk and approval",
     "risk": "Risk",
@@ -3256,5 +3263,16 @@
       "lead": "One list of every change to assignments and registrations, with who made it and who approved it.",
       "none": "No changes yet."
     }
+  },
+  "moveHolders": {
+    "button": "Move holders",
+    "title": "Move the holders of “{role}”",
+    "lead": "{count} people hold this role. Choose the role they should hold instead. Saviynt makes the change; when nobody holds this role, you can retire it.",
+    "target": "Move them to",
+    "pick": "Choose a role",
+    "lose": "They would lose: {permissions}",
+    "noLoss": "They keep every permission they have now.",
+    "send": "Send to Saviynt",
+    "sent": "Request sent to Saviynt to move {count} people to {role}."
   }
 }

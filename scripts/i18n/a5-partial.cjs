@@ -283,4 +283,22 @@ module.exports = [
 ['controls.col.what','Change','التغيير'],
 ['controls.col.subject','About','يخص'],
 ['controls.col.by','Made by','أجراه'],
+// Scope types (FR-AZ-03, AS-ASG-02)
+['scope.orgUnit','Own unit (follows the person)','وحدته (تتبع الشخص)'],
+['scope.sector','Whole sector','القطاع كله'],
+['interim.scope.orgUnitHint','The default. Covers the person’s own unit and moves with them if they change unit.','الافتراضي. يغطي وحدة الشخص وينتقل معه إذا غيّر وحدته.'],
+['interim.scope.sectorHint','Every region, only for records of this domain.','كل المناطق، لسجلات هذا النطاق فقط.'],
+['interim.check.scopeOrgUnit','Scope: the person’s own unit, which follows them when they move.','النطاق: وحدة الشخص، وتتبعه إذا انتقل.'],
+['interim.check.scopeSector','Scope: the whole sector, every region of this domain.','النطاق: القطاع كله، كل مناطق هذا النطاق.'],
+['builder.check.heldTogether','{share}% of this role’s holders also hold “{role}”. Together the two roles combine both sides of {id} ({rule}); the record-level check still refuses the second action.','{share}% من حاملي هذا الدور يحملون أيضًا «{role}». معًا يجمع الدوران طرفي {id} ({rule})، ويبقى فحص السجل يرفض الإجراء الثاني.'],
+// Move holders before retiring (AS-ROL-07)
+['moveHolders.button','Move holders','انقل الحاملين'],
+['moveHolders.title','Move the holders of “{role}”','نقل حاملي «{role}»'],
+['moveHolders.lead','{count} people hold this role. Choose the role they should hold instead. Saviynt makes the change; when nobody holds this role, you can retire it.','يحمل هذا الدور {count} أشخاص. اختر الدور الذي يحملونه بدلًا منه. يُجري Saviynt التغيير، وعندما لا يحمله أحد يمكنك إيقافه.'],
+['moveHolders.target','Move them to','انقلهم إلى'],
+['moveHolders.pick','Choose a role','اختر دورًا'],
+['moveHolders.lose','They would lose: {permissions}','سيفقدون: {permissions}'],
+['moveHolders.noLoss','They keep every permission they have now.','يحتفظون بكل صلاحياتهم الحالية.'],
+['moveHolders.send','Send to Saviynt','أرسل إلى Saviynt'],
+['moveHolders.sent','Request sent to Saviynt to move {count} people to {role}.','أُرسل طلب إلى Saviynt لنقل {count} أشخاص إلى {role}.'],
 ];

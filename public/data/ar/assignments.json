@@ -4,10 +4,8 @@
     "personId": "p-omar",
     "roleId": "r-ah-officer",
     "scope": {
-      "kind": "region",
-      "regions": [
-        "al-ain"
-      ]
+      "kind": "org-unit",
+      "regions": []
     },
     "source": "saviynt",
     "start": "2026-03-01",

@@ -3,6 +3,8 @@ import { ApprovalKind } from '../../../core/data/enums/approval-kind.enum';
 import { Domain } from '../../../core/data/enums/domain.enum';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import { approvalPath } from '../../../core/data/services/approval-path.service';
+import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
+import { heldTogetherConflicts } from '../utils/held-together.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { IconName, UiBadge, UiInlineAlert, UiKeyValue, UiSection, UiTone } from '../../../shared/ui';
 import { ROLE_OWNERSHIP_POLICY_ID } from '../constants/role-ownership-policy.constants';
@@ -14,6 +16,8 @@ export function RoleChecksPanel({ role, analysis, holders }: RoleChecksPanelProp
   const { t, local } = useI18n();
   const { stepLabel } = useApprovalText();
   const sep = t('common.listSeparator');
+  const { data, roles, sel } = useAccessStore();
+  const together = heldTogetherConflicts(role, analysis.keys, data, roles, sel.rolePermissions);
   const path = approvalPath({
     kind: ApprovalKind.RoleChange,
     subjectId: role.id,
@@ -58,6 +62,11 @@ export function RoleChecksPanel({ role, analysis, holders }: RoleChecksPanelProp
           {c.policies.length
             ? t('builder.check.sameRecordPolicy', { id: c.rule.id, rule: local(c.rule.name), policies: c.policies.join(sep) })
             : t('builder.check.sameRecord', { id: c.rule.id, rule: local(c.rule.name) })}
+        </UiInlineAlert>
+      ))}
+      {together.map((x) => (
+        <UiInlineAlert key={`${x.other.id}-${x.rule.id}`} tone={UiTone.Warning} icon={IconName.Users}>
+          {t('builder.check.heldTogether', { role: local(x.other.name), share: Math.round(x.share * 100), id: x.rule.id, rule: local(x.rule.name) })}
         </UiInlineAlert>
       ))}
       {analysis.sameHolder.length === 0 && analysis.sameRecord.length === 0 && <UiInlineAlert tone={UiTone.Success}>{t('builder.check.noConflicts')}</UiInlineAlert>}

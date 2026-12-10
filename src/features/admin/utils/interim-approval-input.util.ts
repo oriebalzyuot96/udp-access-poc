@@ -14,7 +14,11 @@ export function interimApprovalInput(draft: InterimDraft): SubmitApprovalInput {
   const where =
     scope.kind === ScopeKind.Everywhere
       ? { en: 'everywhere', ar: 'جميع المناطق' }
-      : { en: scope.regions.map((r) => INTERIM_REGION_TEXT[r].en).join(', '), ar: scope.regions.map((r) => INTERIM_REGION_TEXT[r].ar).join('، ') };
+      : scope.kind === ScopeKind.OrgUnit
+        ? { en: 'own unit (follows the person)', ar: 'وحدته (تتبع الشخص)' }
+        : scope.kind === ScopeKind.Sector
+          ? { en: 'whole sector', ar: 'القطاع كله' }
+          : { en: scope.regions.map((r) => INTERIM_REGION_TEXT[r].en).join(', '), ar: scope.regions.map((r) => INTERIM_REGION_TEXT[r].ar).join('، ') };
   return {
     kind: ApprovalKind.InterimAssignment,
     subjectId: person.id,

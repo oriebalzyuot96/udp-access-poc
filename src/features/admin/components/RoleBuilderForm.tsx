@@ -277,11 +277,13 @@ export function RoleBuilderForm() {
                 <legend>{t('builder.scopeTypes')}</legend>
                 {editable ? (
                   <>
+                    <UiCheckbox label={t('scope.orgUnit')} checked={draft.scopeTypes.includes(ScopeKind.OrgUnit)} onChange={(on) => toggleScope(ScopeKind.OrgUnit, on)} />
                     <UiCheckbox label={t('builder.scope.region')} checked={draft.scopeTypes.includes(ScopeKind.Region)} onChange={(on) => toggleScope(ScopeKind.Region, on)} />
+                    <UiCheckbox label={t('scope.sector')} checked={draft.scopeTypes.includes(ScopeKind.Sector)} onChange={(on) => toggleScope(ScopeKind.Sector, on)} />
                     <UiCheckbox label={t('builder.scope.everywhere')} checked={draft.scopeTypes.includes(ScopeKind.Everywhere)} onChange={(on) => toggleScope(ScopeKind.Everywhere, on)} />
                   </>
                 ) : (
-                  <p>{draft.scopeTypes.map((s) => t(s === ScopeKind.Everywhere ? 'builder.scope.everywhere' : 'builder.scope.region')).join(t('common.listSeparator')) || '—'}</p>
+                  <p>{draft.scopeTypes.map((s) => t(s === ScopeKind.Everywhere ? 'builder.scope.everywhere' : s === ScopeKind.OrgUnit ? 'scope.orgUnit' : s === ScopeKind.Sector ? 'scope.sector' : 'builder.scope.region')).join(t('common.listSeparator')) || '—'}</p>
                 )}
                 {tried && draft.scopeTypes.length === 0 && <UiInlineAlert tone={UiTone.Danger} live>{t('builder.error.scope')}</UiInlineAlert>}
               </fieldset>

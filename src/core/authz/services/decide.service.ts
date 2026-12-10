@@ -86,7 +86,7 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   }
 
   // 5. Scope (the same grant as step 4)
-  const inScope = including.filter((g) => scopeCovers(g.scope, record.region));
+  const inScope = including.filter((g) => scopeCovers(g.scope, record.region, { personRegion: person.region, sameSector: !!resource && resource.domain === g.role.domain }));
   if (stopped()) skip(DecisionStep.Scope);
   else if (!including.length) push(DecisionStep.Scope, StepResult.Skipped);
   else if (inScope.length) push(DecisionStep.Scope, StepResult.Pass, null, [...inScope.map((g) => g.id), record.region]);

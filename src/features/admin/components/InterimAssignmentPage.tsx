@@ -93,7 +93,7 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
 
   const offered = roles.filter((r) => r.domain === domain.domain && r.population === UserPopulation.Staff && r.status === RoleStatus.Published);
   const [roleId, setRoleId] = useState('');
-  const [scopeKind, setScopeKind] = useState<ScopeKind>(ScopeKind.Region);
+  const [scopeKind, setScopeKind] = useState<ScopeKind>(ScopeKind.OrgUnit);
   const [regions, setRegions] = useState<Region[]>(person.region ? [person.region] : []);
   const [start, setStart] = useState(sel.today);
   const [end, setEnd] = useState('');
@@ -118,8 +118,8 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
         },
         {
           id: InterimCheckId.ScopeType,
-          ok: scopeKind === ScopeKind.Everywhere || regions.length > 0,
-          text: t(scopeKind === ScopeKind.Everywhere ? 'interim.check.scopeEverywhere' : regions.length ? 'interim.check.scopeRegion' : 'interim.check.scopeMissing'),
+          ok: scopeKind !== ScopeKind.Region || regions.length > 0,
+          text: t(scopeKind === ScopeKind.Everywhere ? 'interim.check.scopeEverywhere' : scopeKind === ScopeKind.OrgUnit ? 'interim.check.scopeOrgUnit' : scopeKind === ScopeKind.Sector ? 'interim.check.scopeSector' : regions.length ? 'interim.check.scopeRegion' : 'interim.check.scopeMissing'),
         },
         {
           id: InterimCheckId.Conflicts,
@@ -158,7 +158,7 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
         person,
         role,
         domain,
-        scope: { kind: scopeKind, regions: scopeKind === ScopeKind.Everywhere ? [] : regions },
+        scope: { kind: scopeKind, regions: scopeKind === ScopeKind.Region ? regions : [] },
         start,
         end,
         justification: justification.trim(),
@@ -194,7 +194,9 @@ function InterimForm({ person, domain }: { person: Person; domain: SaviyntDomain
               value={scopeKind}
               onChange={setScopeKind}
               options={[
+                { value: ScopeKind.OrgUnit, label: t('scope.orgUnit'), hint: t('interim.scope.orgUnitHint') },
                 { value: ScopeKind.Region, label: t('interim.scope.region'), hint: t('interim.scope.regionHint') },
+                { value: ScopeKind.Sector, label: t('scope.sector'), hint: t('interim.scope.sectorHint') },
                 { value: ScopeKind.Everywhere, label: t('scope.everywhere'), hint: t('interim.scope.everywhereHint') },
               ]}
             />

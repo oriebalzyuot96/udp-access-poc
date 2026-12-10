@@ -1,10 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { ActionType } from '../../../core/authz/enums/action-type.enum';
 import { PageKey } from '../../../core/authz/enums/page-key.enum';
-import { DOMAIN_LABEL, REGION_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
+import { DOMAIN_LABEL, SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
 import { usePermission } from '../../../core/authz/hooks/use-permission.hook';
-import { ScopeKind } from '../../../core/data/enums/scope-kind.enum';
 import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
@@ -28,6 +27,7 @@ import { PersonIdentityCard } from './PersonIdentityCard';
 import { PersonProfileSources } from './PersonProfileSources';
 import { PersonLifecycle } from './PersonLifecycle';
 import { PersonNoAccess } from './PersonNoAccess';
+import { scopeText as scopeWords } from '../utils/scope-text.util';
 
 const STATUS_ORDER = [PeopleAccessStatus.NoAccess, PeopleAccessStatus.Active, PeopleAccessStatus.Expiring, PeopleAccessStatus.Suspended];
 
@@ -121,7 +121,7 @@ export function PersonPage() {
           local(person.title),
           person.orgUnit ? local(person.orgUnit) : '',
           local(sel.findRole(a.roleId)?.name ?? { en: a.roleId, ar: a.roleId }),
-          a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(' / '),
+          scopeWords(a.scope, t, ' / '),
           t(SOURCE_LABEL[a.source]),
           formatDate(a.start),
           a.end ? formatDate(a.end) : t('person.noEnd'),

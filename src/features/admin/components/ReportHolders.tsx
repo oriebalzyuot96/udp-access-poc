@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { SOURCE_LABEL, REGION_LABEL } from '../../../core/authz/constants/labels.constants';
+import { SOURCE_LABEL } from '../../../core/authz/constants/labels.constants';
 import { useAdminScope } from '../../../core/authz/hooks/use-admin-scope.hook';
-import { ScopeKind } from '../../../core/data/enums/scope-kind.enum';
 import { RoleStatus } from '../../../core/data/enums/role-status.enum';
 import type { Assignment } from '../../../core/data/interfaces/assignment.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
@@ -9,6 +8,7 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { IconName, UiDropdown, UiSection, UiTag } from '../../../shared/ui';
 import { DataTable } from '../../layout/components/DataTable';
 import type { ReportHolderRow } from '../interfaces/report-holder-row.interface';
+import { scopeText as scopeWords } from '../utils/scope-text.util';
 
 /**
  * AS-AC-12 / AC-UM-13: an auditor asks who can perform one action. Every holder is listed with the scope, the role it
@@ -30,7 +30,7 @@ export function ReportHolders({ canExport }: { canExport: boolean }) {
       return [{ id: a.id, assignment: a, person: local(person.name), role: local(role.name) }];
     });
   const scopeText = (a: Assignment): string =>
-    a.scope.kind === ScopeKind.Everywhere ? t('scope.everywhere') : a.scope.regions.map((r) => t(REGION_LABEL[r])).join(t('common.listSeparator'));
+    scopeWords(a.scope, t, t('common.listSeparator'));
   const approver = (a: Assignment): string => {
     if (!a.approvedBy) return t('reports.holders.byRule');
     const p = sel.findPerson(a.approvedBy);
