@@ -3,8 +3,8 @@
  * through a change request with maker-checker approval, and published in the bundle.
  */
 export const UDP_APPS_MAPPING: { value: string; roleId: string; version: number }[] = [
-  { value: 'training', roleId: 'r-app-training', version: 1 },
-  { value: 'supplier-dashboard', roleId: 'r-app-supplier', version: 1 },
-  { value: 'self-inspection', roleId: 'r-app-self-inspector', version: 1 },
-  { value: 'scime', roleId: 'r-app-scime', version: 1 },
+  { value: 'learning-hub', roleId: 'r-app-learning-hub', version: 1 },
+  { value: 'smart-subsidy-feed', roleId: 'r-app-subsidy-feed', version: 1 },
+  { value: 'cfms', roleId: 'r-app-cfms', version: 1 },
+  { value: 'zadna-rating', roleId: 'r-app-zadna', version: 1 },
 ];

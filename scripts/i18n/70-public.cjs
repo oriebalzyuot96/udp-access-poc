@@ -6,7 +6,7 @@ module.exports = [
 // ---------- DGE (Microsoft Entra ID) simulation ----------
 
 // ---------- Local account: identifier, password, one-time code ----------
-['account.lead','Use the details of your Training, Supplier dashboard or Self-inspector account.','استخدم بيانات حسابك في تطبيق التدريب أو لوحة الموردين أو الفحص الذاتي.'],
+["account.lead","Use the details of your Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating account.","استخدم بيانات حسابك في Learning Hub (منصة التدريب) أو منصة موردي الأعلاف المدعومة (Smart Subsidy Feed) أو نظام إدارة الأعلاف المركبة (CFMS) أو ZADNA Rating (تقييم زادنا)."],
 ['account.identifier','Username, e-mail or mobile number','اسم المستخدم أو البريد الإلكتروني أو رقم الجوال'],
 ['account.identifierHint','For example name@example.com or 0501234567','مثال: name@example.com أو 0501234567'],
 ['account.next','Next','التالي'],
@@ -70,7 +70,7 @@ module.exports = [
 ['link.proof.uaePass','UAE PASS: confirm on your phone','UAE PASS: أكّد من هاتفك'],
 ['link.proof.uaePassWith','UAE PASS ({level}): confirm on your phone','UAE PASS ‏({level}): أكّد من هاتفك'],
 ['link.local.text','Linking needs both identities in the same session. Start by signing in with your existing account.','يتطلب الربط إثبات الهويتين في الجلسة نفسها. ابدأ بالدخول بحسابك الحالي.'],
-['link.local.notLocal','You are signed in with UAE PASS. Linking is for accounts of the Training, Supplier dashboard and Self-inspector applications: sign out, then sign in with that account.','أنت داخل عبر UAE PASS. الربط مخصص لحسابات تطبيق التدريب ولوحة الموردين والفحص الذاتي: سجّل الخروج ثم ادخل بذلك الحساب.'],
+["link.local.notLocal","You are signed in with UAE PASS. Linking is for accounts of Learning Hub, Smart Subsidy Feed, CFMS and ZADNA Rating: sign out, then sign in with that account.","أنت داخل عبر UAE PASS. الربط مخصص لحسابات Learning Hub (منصة التدريب) ومنصة موردي الأعلاف المدعومة (Smart Subsidy Feed) ونظام إدارة الأعلاف المركبة (CFMS) وZADNA Rating (تقييم زادنا): سجّل الخروج ثم ادخل بذلك الحساب."],
 ['link.local.signIn','Sign in with my existing account','الدخول بحسابي الحالي'],
 ['link.identify.submit','Continue with UAE PASS','المتابعة عبر UAE PASS'],
 ['link.identify.note','Use your own UAE PASS account. A link is made only when both accounts are the same person.','استخدم حساب UAE PASS الخاص بك. لا يتم الربط إلا إذا كان الحسابان لشخص واحد.'],

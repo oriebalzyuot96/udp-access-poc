@@ -1,32 +1,32 @@
 {
   "apps": [
     {
-      "udpApps": "training",
-      "name": "تطبيق التدريب",
+      "udpApps": "learning-hub",
+      "name": "Learning Hub (منصة التدريب)",
       "migrationFrom": "2026-10-01",
       "oldSignInClosed": "2026-11-02",
       "accounts": 1240,
       "moved": 1102
     },
     {
-      "udpApps": "supplier-dashboard",
-      "name": "لوحة الموردين",
+      "udpApps": "smart-subsidy-feed",
+      "name": "منصة موردي الأعلاف المدعومة (Smart Subsidy Feed)",
       "migrationFrom": "2026-12-01",
       "oldSignInClosed": "2027-01-20",
       "accounts": 380,
       "moved": 146
     },
     {
-      "udpApps": "self-inspection",
-      "name": "تطبيق الفحص الذاتي",
+      "udpApps": "cfms",
+      "name": "نظام إدارة الأعلاف المركبة (CFMS)",
       "migrationFrom": "2027-01-05",
       "oldSignInClosed": "2027-02-15",
       "accounts": 910,
       "moved": 0
     },
     {
-      "udpApps": "scime",
-      "name": "SCIME",
+      "udpApps": "zadna-rating",
+      "name": "ZADNA Rating (تقييم زادنا)",
       "migrationFrom": "2027-02-01",
       "oldSignInClosed": "2027-03-01",
       "accounts": 220,

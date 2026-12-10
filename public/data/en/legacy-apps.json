@@ -1,32 +1,32 @@
 {
   "apps": [
     {
-      "udpApps": "training",
-      "name": "Training application",
+      "udpApps": "learning-hub",
+      "name": "Learning Hub (ONTP)",
       "migrationFrom": "2026-10-01",
       "oldSignInClosed": "2026-11-02",
       "accounts": 1240,
       "moved": 1102
     },
     {
-      "udpApps": "supplier-dashboard",
-      "name": "Supplier dashboard",
+      "udpApps": "smart-subsidy-feed",
+      "name": "Smart Subsidy Feed (supplier portal)",
       "migrationFrom": "2026-12-01",
       "oldSignInClosed": "2027-01-20",
       "accounts": 380,
       "moved": 146
     },
     {
-      "udpApps": "self-inspection",
-      "name": "Self-inspector app",
+      "udpApps": "cfms",
+      "name": "Complex Feed Management System (CFMS)",
       "migrationFrom": "2027-01-05",
       "oldSignInClosed": "2027-02-15",
       "accounts": 910,
       "moved": 0
     },
     {
-      "udpApps": "scime",
-      "name": "SCIME",
+      "udpApps": "zadna-rating",
+      "name": "ZADNA Rating",
       "migrationFrom": "2027-02-01",
       "oldSignInClosed": "2027-03-01",
       "accounts": 220,

@@ -519,7 +519,7 @@ export const MOCK_ROUTES: MockRoute[] = [
     },
   },
 
-  // ---------- Existing users of the four public applications (SRS-SS-IAMAUTH 5.14, FRS UC-14) ----------
+  // ---------- Existing users of the four public applications (FRS-UDP-UM V1.0 section 3, application table, UM-OP-26; FRS UC-14) ----------
 
   {
     method: HttpMethod.Post,

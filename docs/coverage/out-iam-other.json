@@ -231,7 +231,7 @@
     "id": "Q-LOC-04",
     "status": "info",
     "where": "",
-    "note": "سؤال مفتوح عن نطاق SCIME وأدوار التطبيقات."
+    "note": "سؤال مفتوح في SRS-SS-IAMAUTH عن نطاق SCIME وأدوار التطبيقات؛ FRS-UDP-UM V1.0 القسم 3 لا تذكر SCIME، فتتبع البوابتان قائمتها (Learning Hub، موردو الأعلاف، CFMS، تقييم زادنا) ويؤكد نطاقها ADAFSA (UM-OP-26)."
   },
   {
     "id": "NFR-01",
