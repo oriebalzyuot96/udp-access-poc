@@ -2,7 +2,7 @@
 module.exports = [
 ['roleStatus.submitted','In approval','قيد الاعتماد'],
 
-['approvals.lead2','Every item that needs your approval in Access Management. Staff role requests are approved in Saviynt, not here.','كل عنصر يحتاج اعتمادك في إدارة الوصول. تُعتمد طلبات أدوار الموظفين في Saviynt وليس هنا.'],
+["approvals.lead2","Every item that needs your approval in Access Management. Staff role requests are approved in the identity governance system, not here.","كل عنصر يحتاج اعتمادك في إدارة الوصول. تُعتمد طلبات أدوار الموظفين في نظام إدارة الهويات وليس هنا."],
 ['approvals.tabs','Approval lists','قوائم الاعتماد'],
 ['approvals.tab.forMe','Waiting for me ({count})','بانتظاري ({count})'],
 ['approvals.tab.mine','Submitted by me ({count})','قدّمتُها ({count})'],
@@ -80,10 +80,10 @@ module.exports = [
 ['approval.check.noFields','Reveals no protected field','لا يكشف أي حقل محمي'],
 ['approval.check.infoSec','Information Security approval is part of the path','اعتماد أمن المعلومات جزء من المسار'],
 ['approval.check.shared','Shared reads from other domains: {keys}','قراءات مشتركة من نطاقات أخرى: {keys}'],
-['approval.effect.role-change','The role is published in the policy bundle and sent to Saviynt as an entitlement.','يُنشر الدور في حزمة السياسات ويُرسَل إلى Saviynt كاستحقاق.'],
+["approval.effect.role-change","The role is published in the policy bundle and sent to the identity governance system as an entitlement.","يُنشر الدور في حزمة السياسات ويُرسَل إلى نظام إدارة الهويات كاستحقاق."],
 ['approval.effect.interim-assignment','The assignment goes into the policy bundle and ends on its end date.','يدخل الإسناد حزمة السياسات وينتهي في تاريخ انتهائه.'],
 ['approval.effect.policy','The policy is published in the bundle and reaches every service within 5 minutes.','تُنشر السياسة في الحزمة وتصل إلى كل الخدمات خلال 5 دقائق.'],
-['approval.effect.birthright-rule','Published to Saviynt as a birthright policy; Saviynt provisions the assignments.','تُنشر في Saviynt كسياسة حق تلقائي، ويتولى Saviynt إنشاء الإسنادات.'],
+["approval.effect.birthright-rule","Published to the identity governance system as a birthright policy; the identity governance system provisions the assignments.","تُنشر في نظام إدارة الهويات كسياسة حق تلقائي، ويتولى نظام إدارة الهويات إنشاء الإسنادات."],
 ['approval.effect.registration','The new service version becomes ready.','يصبح إصدار الخدمة الجديد جاهزًا.'],
 ['approval.effect.aggregated-operation','The operation becomes available and is reviewed yearly.','تصبح العملية متاحة وتُراجَع سنويًا.'],
 ['approval.effect.portal-group','The portal group changes in the policy bundle.','تتغيّر مجموعة البوابة في حزمة السياسات.'],

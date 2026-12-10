@@ -188,7 +188,7 @@
         "label": "Not in the portal’s access group",
         "outcome": {
           "tone": "danger",
-          "text": "Signing in to DGE is not enough: the portal also needs membership of its access group, provisioned by Saviynt (FR-GOV-06)."
+          "text": "Signing in to DGE is not enough: the portal also needs membership of its access group, provisioned by the identity governance system (FR-GOV-06)."
         },
         "steps": [
           {
@@ -210,7 +210,7 @@
             "from": "entra",
             "to": "user",
             "kind": "fail",
-            "text": "Not a member: DGE refuses the sign-in to this portal. Saviynt adds the group only with an approved request."
+            "text": "Not a member: DGE refuses the sign-in to this portal. The identity governance system adds the group only with an approved request."
           }
         ]
       }
@@ -671,7 +671,7 @@
         "label": "Silent renewal",
         "outcome": {
           "tone": "success",
-          "text": "The person keeps working; roles changed in Saviynt apply at this renewal."
+          "text": "The person keeps working; roles changed in the identity governance system apply at this renewal."
         },
         "steps": [
           {
@@ -966,7 +966,7 @@
             "from": "saviynt",
             "to": "ias",
             "kind": "check",
-            "text": "Saviynt sends the removal to UDP straight away.",
+            "text": "The identity governance system sends the removal to UDP straight away.",
             "data": {
               "sla": "5 min"
             }
@@ -1001,7 +1001,7 @@
             "from": "saviynt",
             "to": "approver",
             "kind": "wait",
-            "text": "Saviynt escalates it to the Licensing domain owner with a 10-day deadline.",
+            "text": "The identity governance system escalates it to the Licensing domain owner with a 10-day deadline.",
             "data": {
               "escalatedTo": "domain owner",
               "deadline": "10 days"
@@ -1046,7 +1046,7 @@
             "from": "hr",
             "to": "saviynt",
             "kind": "ok",
-            "text": "Clearance granted: Saviynt creates the DGE account with the contract end date.",
+            "text": "Clearance granted: The identity governance system creates the DGE account with the contract end date.",
             "data": {
               "clearance": "granted",
               "end": "2027-06-30"
@@ -1073,7 +1073,7 @@
     "group": "governance",
     "srs": "SRS-SS-IAMAUTH 4.2 · 5.2",
     "icon": "layers",
-    "title": "Role governance with DGE through Saviynt",
+    "title": "Role governance with DGE through the identity governance system",
     "summary": "Declare, define, approve, publish, assign, enforce, reconcile.",
     "variants": [
       {
@@ -1081,7 +1081,7 @@
         "label": "The full loop",
         "outcome": {
           "tone": "success",
-          "text": "No software release needed: the role is live once Saviynt provisions it."
+          "text": "No software release needed: the role is live once the identity governance system provisions it."
         },
         "steps": [
           {
@@ -1116,19 +1116,19 @@
             "from": "saviynt",
             "to": "ias",
             "kind": "ok",
-            "text": "Request, approval and certification run in Saviynt; the assignment is provisioned."
+            "text": "Request, approval and certification run in the identity governance system; the assignment is provisioned."
           },
           {
             "from": "authz",
             "to": "saviynt",
             "kind": "check",
-            "text": "Nightly: every assignment must be backed by Saviynt; any that is not is suspended. Last-use dates go back for access reviews."
+            "text": "Nightly: every assignment must be backed by the identity governance system; any that is not is suspended. Last-use dates go back for access reviews."
           }
         ]
       },
       {
         "id": "unbacked",
-        "label": "Assignment not in Saviynt",
+        "label": "Assignment not in the identity governance system",
         "outcome": {
           "tone": "danger",
           "text": "Never effective; the nightly check confirms and reports it (AC-UM-21)."
@@ -1144,7 +1144,7 @@
             "from": "authz",
             "to": "saviynt",
             "kind": "fail",
-            "text": "Cut-over: the reconciliation finds no matching Saviynt record."
+            "text": "Cut-over: the reconciliation finds no matching identity governance record."
           },
           {
             "from": "authz",
@@ -1743,7 +1743,7 @@
             "from": "admin",
             "to": "infosec",
             "kind": "info",
-            "text": "Saviynt and the Authorization Service are unavailable beyond the agreed time; requests emergency access."
+            "text": "The identity governance system and the Authorization Service are unavailable beyond the agreed time; requests emergency access."
           },
           {
             "from": "infosec",
@@ -1759,7 +1759,7 @@
                   "p-fatima",
                   "p-khalid"
                 ],
-                "reason": "Saviynt and the Authorization Service are down"
+                "reason": "The identity governance system and the Authorization Service are down"
               }
             }
           },
@@ -1798,7 +1798,7 @@
         "label": "End date reached",
         "outcome": {
           "tone": "info",
-          "text": "Access ends automatically unless the sponsor extends it in Saviynt."
+          "text": "Access ends automatically unless the sponsor extends it in the identity governance system."
         },
         "steps": [
           {
@@ -1853,7 +1853,7 @@
             "from": "saviynt",
             "to": "manager",
             "kind": "wait",
-            "text": "Saviynt asks Khalid to hand the sponsorship to another staff member."
+            "text": "The identity governance system asks Khalid to hand the sponsorship to another staff member."
           },
           {
             "from": "manager",
@@ -2187,7 +2187,7 @@
             "from": "hr",
             "to": "saviynt",
             "kind": "info",
-            "text": "Omar leaves; Saviynt removes his assignments."
+            "text": "Omar leaves; the identity governance system removes his assignments."
           },
           {
             "from": "job",

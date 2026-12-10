@@ -29,7 +29,7 @@ export function interimApprovalInput(draft: InterimDraft): SubmitApprovalInput {
     changes: [
       { en: `Role ${role.name.en}, version ${role.version}`, ar: `الدور ${role.name.ar}، الإصدار ${role.version}` },
       { en: `Scope: ${where.en}`, ar: `النطاق: ${where.ar}` },
-      { en: `From ${day(draft.start)} to ${day(draft.end)} (Saviynt from ${day(draft.domain.date)})`, ar: `من ${day(draft.start)} إلى ${day(draft.end)} (Saviynt من ${day(draft.domain.date)})` },
+      { en: `From ${day(draft.start)} to ${day(draft.end)} (identity governance from ${day(draft.domain.date)})`, ar: `من ${day(draft.start)} إلى ${day(draft.end)} (نظام إدارة الهويات من ${day(draft.domain.date)})` },
       { en: `Justification: ${draft.justification}`, ar: `المبرر: ${draft.justification}` },
     ],
     checks: Object.values(InterimCheckId).map((id) => ({ id, ok: true, text: INTERIM_CHECK_TEXT[id] })),

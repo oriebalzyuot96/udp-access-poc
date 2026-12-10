@@ -358,7 +358,7 @@
     "decidedBy": null,
     "changes": [
       "Role AH Officer, scope Al Ain, until 31.01.2027",
-      "At cut-over it is loaded into Saviynt as existing access"
+      "At cut-over it is loaded into the identity governance system as existing access"
     ],
     "steps": [
       {
@@ -394,7 +394,7 @@
       {
         "id": "saviynt",
         "ok": true,
-        "text": "At cut-over it is loaded into Saviynt as existing access"
+        "text": "At cut-over it is loaded into the identity governance system as existing access"
       }
     ],
     "peopleAffected": 1,

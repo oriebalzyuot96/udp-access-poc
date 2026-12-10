@@ -5,7 +5,7 @@ module.exports = [
 ['person.restoreAccess','Restore access','استعادة الوصول'],
 ['person.suspendTitle','Suspend the access of {name}?','تعليق وصول {name}؟'],
 ['person.restoreTitle','Restore the access of {name}?','استعادة وصول {name}؟'],
-['person.suspendLead','Every running assignment is suspended at once and grants nothing until it is restored (UM-FR-011). Saviynt keeps the assignments.','تُعلَّق كل الإسنادات السارية فورًا ولا تمنح شيئًا حتى تُستعاد (UM-FR-011). تبقى الإسنادات في Saviynt.'],
+["person.suspendLead","Every running assignment is suspended at once and grants nothing until it is restored (UM-FR-011). The identity governance system keeps the assignments.","تُعلَّق كل الإسنادات السارية فورًا ولا تمنح شيئًا حتى تُستعاد (UM-FR-011). تبقى الإسنادات في نظام إدارة الهويات."],
 ['person.restoreLead','The assignments suspended here work again; those that ended meanwhile stay ended.','تعمل الإسنادات المعلّقة هنا من جديد، وما انتهى منها في الأثناء يبقى منتهيًا.'],
 ['person.suspendReason','Reason','السبب'],
 ['person.suspendReasonPlaceholder','For example: security investigation, ticket SEC-2291','مثال: تحقيق أمني، التذكرة SEC-2291'],

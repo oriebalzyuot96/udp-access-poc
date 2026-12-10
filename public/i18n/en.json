@@ -31,7 +31,7 @@
     "roles": "Roles",
     "simulator": "Access simulator",
     "delegations": "Delegations",
-    "saviynt": "Saviynt",
+    "saviynt": "Identity governance",
     "portal": "My records",
     "waitingCount": "{count} waiting",
     "scenarios": "SRS flows",
@@ -48,24 +48,24 @@
     "udpAccess": "Access to the UDP"
   },
   "saviynt": {
-    "title": "Saviynt connector",
-    "lead": "Staff role assignments come from DGE Saviynt, the system of record.",
-    "note": "Simulated: there is no real connection to Saviynt. Staff roles are requested, approved and reviewed in Saviynt; UDP only receives the result.",
+    "title": "Identity governance connector",
+    "lead": "Staff role assignments come from the DGE identity governance system, the system of record.",
+    "note": "Simulated: there is no real connection to the identity governance system. Staff roles are requested, approved and reviewed in the identity governance system; UDP only receives the result.",
     "syncNow": "Sync now",
     "reconcileNow": "Run reconciliation",
-    "synced": "Synced: no new changes in Saviynt",
-    "reconciled": "Reconciliation done: UDP matches Saviynt",
-    "stats": "Saviynt in numbers",
+    "synced": "Synced: no new changes in the identity governance system",
+    "reconciled": "Reconciliation done: UDP matches the identity governance system",
+    "stats": "The identity governance system in numbers",
     "stat": {
-      "live": "Domains live on Saviynt",
-      "assignments": "Assignments from Saviynt",
+      "live": "Domains live on the identity governance system",
+      "assignments": "Assignments from the identity governance system",
       "findings": "Differences last night"
     },
     "connector": "Connector",
     "system": "System",
     "method": "Method",
     "direction": "Direction",
-    "directionValue": "Saviynt to the Authorization Service, one way",
+    "directionValue": "The identity governance system to the Authorization Service, one way",
     "schedule": "Sync",
     "scheduleValue": "Every {minutes} minutes",
     "reconcile": "Reconciliation",
@@ -73,18 +73,18 @@
     "lastSync": "Last sync",
     "lastReconcile": "Last reconciliation",
     "domains": "Domains",
-    "domainsLead": "Interim mode is switched on per domain only while Saviynt is not live for it.",
+    "domainsLead": "Interim mode is switched on per domain only while the identity governance system is not live for it.",
     "mode": {
-      "saviynt": "Saviynt live",
+      "saviynt": "The identity governance system live",
       "interim": "Interim"
     },
     "liveSince": "Live since {date}",
-    "cutover": "Cut-over to Saviynt on {date}",
+    "cutover": "Cut-over to the identity governance system on {date}",
     "findings": "Differences found",
-    "findingsLead": "Every night UDP is compared with Saviynt, and Saviynt wins.",
-    "noFindings": "UDP matches Saviynt.",
+    "findingsLead": "Every night UDP is compared with the identity governance system, and the identity governance system wins.",
+    "noFindings": "UDP matches the identity governance system.",
     "finding": {
-      "notInSaviynt": "Not held in Saviynt",
+      "notInSaviynt": "Not held in the identity governance system",
       "added": "Missing in UDP"
     },
     "outcome": {
@@ -103,14 +103,14 @@
       "action": "Action taken",
       "followUp": "Follow-up"
     },
-    "findingsFoot": "Each line links to the person, the Saviynt record and the audit entries.",
+    "findingsFoot": "Each line links to the person, the identity governance record and the audit entries.",
     "published": "Published {date}",
     "waiting": "Waiting for a second approver",
     "runs": "Recent runs",
     "recon": {
       "title": "Last nightly reconciliation",
-      "lead": "UDP compared with Saviynt; Saviynt wins.",
-      "lastRun": "Last run: {date}, compared with Saviynt",
+      "lead": "UDP compared with the identity governance system; the identity governance system wins.",
+      "lastRun": "Last run: {date}, compared with the identity governance system",
       "counts": "Reconciliation counts",
       "matched": "Matched",
       "suspended": "Suspended",
@@ -466,7 +466,7 @@
     "wireframe": "Wireframe",
     "wireframes": "Wireframes",
     "steps": "steps",
-    "saviynt": "Saviynt",
+    "saviynt": "Identity governance",
     "birthright": "Birthright",
     "interim": "Interim",
     "emergency": "Emergency"
@@ -780,7 +780,7 @@
       "delegations": "Active delegations",
       "submitted": "Submitted by me",
       "registration": "Registration alerts",
-      "notInSaviynt": "Staff not held in Saviynt",
+      "notInSaviynt": "Staff not held in the identity governance system",
       "expiring": "Assignments expiring soon"
     },
     "waitingForYou": "Waiting for you",
@@ -826,7 +826,7 @@
   "noAccess": {
     "title": "You have no access to UDP yet",
     "lead": "Your DGE account is active, but you hold no UDP role.",
-    "body": "UDP roles are requested and approved in Saviynt. Once a role is approved, or a birthright role is given for your designation, this page changes to your home page.",
+    "body": "UDP roles are requested and approved in the identity governance system. Once a role is approved, or a birthright role is given for your designation, this page changes to your home page.",
     "switch": "Sign in as someone else",
     "you": "You",
     "roles": "Your roles",
@@ -835,10 +835,10 @@
     "none": "None",
     "source": "Identity source",
     "howTitle": "How to get access",
-    "how": "You or your manager ask for it in Saviynt, where UDP is already chosen; the domain owner approves it.",
-    "request": "Request access in Saviynt",
+    "how": "You or your manager ask for it in the identity governance system, where UDP is already chosen; the domain owner approves it.",
+    "request": "Request access in the identity governance system",
     "contactDesk": "Contact the service desk",
-    "saviyntOpened": "Simulated: Saviynt opens in a new tab with UDP already chosen.",
+    "saviyntOpened": "Simulated: The identity governance system opens in a new tab with UDP already chosen.",
     "deskContacted": "Simulated: a service desk ticket is opened for your UDP access.",
     "changes": "No other page or menu is shown until an assignment becomes active."
   },
@@ -891,31 +891,31 @@
       "ended": "Ended"
     },
     "suspend": {
-      "notHeldInSaviynt": "Not held in Saviynt at the nightly check",
+      "notHeldInSaviynt": "Not held in the identity governance system at the nightly check",
       "formerUnit": "Limited to the former unit after a change of position",
-      "unmatchedAtCutover": "Not matched in Saviynt at the cut-over",
+      "unmatchedAtCutover": "Not matched in the identity governance system at the cut-over",
       "byAdministrator": "Suspended by an administrator"
     },
     "nightlyCheck": "Nightly check {date}",
-    "requestInSaviynt": "Request in Saviynt",
-    "openInSaviynt": "Open in Saviynt",
-    "openInSaviyntShort": "Saviynt",
-    "saviyntRequested": "Simulated: Saviynt opens a request for {name}, with UDP already chosen.",
-    "saviyntOpened": "Simulated: Saviynt opens {name}.",
+    "requestInSaviynt": "Request in the identity governance system",
+    "openInSaviynt": "Open in the identity governance system",
+    "openInSaviyntShort": "Identity governance",
+    "saviyntRequested": "Simulated: The identity governance system opens a request for {name}, with UDP already chosen.",
+    "saviyntOpened": "Simulated: The identity governance system opens {name}.",
     "simulateRole": "Simulate a role",
     "explain": "Explain in the simulator",
     "explainShort": "Explain",
     "proposeInterim": "Propose interim assignment",
     "exported": "The access summary was exported.",
     "birthright": "Expected birthright role",
-    "birthrightLead": "From the designation. It shows as pending until Saviynt applies it.",
+    "birthrightLead": "From the designation. It shows as pending until the identity governance system applies it.",
     "birthrightNone": "No birthright rule covers this designation.",
-    "birthrightPending": "Pending: Saviynt applies it",
+    "birthrightPending": "Pending: The identity governance system applies it",
     "birthrightRuleWaiting": "Rule not yet approved",
     "interim": "Interim mode",
-    "interimOn": "Interim mode is on for {domain} until Saviynt takes over on {date}. A domain admin may propose an interim assignment; a second admin approves it.",
-    "saviyntOnly": "No role can be assigned here: access comes only from Saviynt and birthright rules.",
-    "readOnly": "Read-only: staff assignments are changed in Saviynt and UDP reflects the result.",
+    "interimOn": "Interim mode is on for {domain} until the identity governance system takes over on {date}. A domain admin may propose an interim assignment; a second admin approves it.",
+    "saviyntOnly": "No role can be assigned here: access comes only from the identity governance system and birthright rules.",
+    "readOnly": "Read-only: staff assignments are changed in the identity governance system and UDP reflects the result.",
     "readOnlyInterim": "Interim mode is on for this domain: new assignments go through the interim form and a second admin.",
     "hiddenOther": "{count} assignments in domains you do not administer are not shown.",
     "version": "v{version}",
@@ -945,7 +945,7 @@
     "restoreAccess": "Restore access",
     "suspendTitle": "Suspend the access of {name}?",
     "restoreTitle": "Restore the access of {name}?",
-    "suspendLead": "Every running assignment is suspended at once and grants nothing until it is restored (UM-FR-011). Saviynt keeps the assignments.",
+    "suspendLead": "Every running assignment is suspended at once and grants nothing until it is restored (UM-FR-011). The identity governance system keeps the assignments.",
     "restoreLead": "The assignments suspended here work again; those that ended meanwhile stay ended.",
     "suspendReason": "Reason",
     "suspendReasonPlaceholder": "For example: security investigation, ticket SEC-2291",
@@ -976,7 +976,7 @@
     },
     "by": "by {name}",
     "risk": "{level} risk",
-    "lead2": "Every item that needs your approval in Access Management. Staff role requests are approved in Saviynt, not here.",
+    "lead2": "Every item that needs your approval in Access Management. Staff role requests are approved in the identity governance system, not here.",
     "tabs": "Approval lists",
     "tab": {
       "forMe": "Waiting for me ({count})",
@@ -1117,10 +1117,10 @@
       "retire": "Retire “{name}”: nobody holds it"
     },
     "effect": {
-      "role-change": "The role is published in the policy bundle and sent to Saviynt as an entitlement.",
+      "role-change": "The role is published in the policy bundle and sent to the identity governance system as an entitlement.",
       "interim-assignment": "The assignment goes into the policy bundle and ends on its end date.",
       "policy": "The policy is published in the bundle and reaches every service within 5 minutes.",
-      "birthright-rule": "Published to Saviynt as a birthright policy; Saviynt provisions the assignments.",
+      "birthright-rule": "Published to the identity governance system as a birthright policy; the identity governance system provisions the assignments.",
       "registration": "The new service version becomes ready.",
       "aggregated-operation": "The operation becomes available and is reviewed yearly.",
       "portal-group": "The portal group changes in the policy bundle.",
@@ -1660,12 +1660,12 @@
     "lead": "Propose a role in {domain} for {name}.",
     "refusedTitle": "Interim assignment is not available",
     "refused": {
-      "noDomain": "You administer no domain where interim mode is on. Staff roles are requested in Saviynt.",
-      "saviynt": "Saviynt is live for {domain}: roles are requested and approved there, not in UDP.",
-      "cutover": "{domain} has reached its cut-over to Saviynt: the interim form is closed."
+      "noDomain": "You administer no domain where interim mode is on. Staff roles are requested in the identity governance system.",
+      "saviynt": "The identity governance system is live for {domain}: roles are requested and approved there, not in UDP.",
+      "cutover": "{domain} has reached its cut-over to the identity governance system: the interim form is closed."
     },
     "backToPerson": "Back to the person",
-    "modeNote": "Interim mode is on for {domain} until {date}. On that date the assignment moves to Saviynt or ends.",
+    "modeNote": "Interim mode is on for {domain} until {date}. On that date the assignment moves to the identity governance system or ends.",
     "form": "The assignment",
     "role": "Role and version",
     "chooseRole": "Choose a role",
@@ -1681,9 +1681,9 @@
     "scopeValue": "Regions",
     "start": "Start date",
     "end": "End date (required)",
-    "endHint": "No later than {date}, the planned Saviynt date for the domain.",
+    "endHint": "No later than {date}, the planned identity governance date for the domain.",
     "justification": "Justification",
-    "justificationHint": "Why the person needs the role before Saviynt is live.",
+    "justificationHint": "Why the person needs the role before the identity governance system is live.",
     "justificationRequired": "Give a justification.",
     "checks": "Automatic checks",
     "checksWaiting": "Choose a role to run the checks.",
@@ -1699,7 +1699,7 @@
       "alreadyHeld": "The person already holds this role",
       "endMissing": "End date is not set",
       "endBeforeStart": "End date is before the start date",
-      "endAfterCutover": "End date is after the planned Saviynt date ({date})",
+      "endAfterCutover": "End date is after the planned identity governance date ({date})",
       "endOk": "End date set: {date}",
       "scopeOrgUnit": "Scope: the person’s own unit, which follows them when they move.",
       "scopeSector": "Scope: the whole sector, every region of this domain."
@@ -2080,8 +2080,8 @@
   },
   "birthright": {
     "title": "Birthright rules",
-    "lead": "Which designations get which roles by default, the effect of each rule, and its approval and publication to Saviynt.",
-    "note": "Birthright assignments are not edited one by one, here or in People. A different need for one person is raised as a request in Saviynt.",
+    "lead": "Which designations get which roles by default, the effect of each rule, and its approval and publication to the identity governance system.",
+    "note": "Birthright assignments are not edited one by one, here or in People. A different need for one person is raised as a request in the identity governance system.",
     "new": "New rule",
     "rules": "Rules",
     "empty": "No birthright rule in your domains yet.",
@@ -2128,7 +2128,7 @@
     "otherAdmin": "Another administrator of the domain",
     "readOnly": "A published rule is read-only. A change creates a new version that goes through approval again.",
     "retiring": "This version retires the rule: once approved, it grants nothing and its roles are removed unless another rule or an approved request gives them.",
-    "interim": "Interim mode is on in this domain: an approved rule is applied by this service as Interim assignments until the cut-over to Saviynt.",
+    "interim": "Interim mode is on in this domain: an approved rule is applied by this service as Interim assignments until the cut-over to the identity governance system.",
     "submit": "Submit for approval",
     "submitted": "Sent for approval: a second administrator of the domain must approve. You cannot approve your own rule.",
     "submittedInfoSec": "Sent for approval: a second administrator of the domain and Information Security (high-risk role) must approve. You cannot approve your own rule.",
@@ -2137,15 +2137,15 @@
     "changed": "Version {version} created as a draft.",
     "retire": "Retire",
     "retireSent": "Retirement sent for approval as version {version}.",
-    "published": "Approved by everyone needed: published to Saviynt as a birthright policy.",
+    "published": "Approved by everyone needed: published to the identity governance system as a birthright policy.",
     "retiredDone": "Approved: the rule is retired.",
     "people": "People affected ({count})",
     "peopleTitle": "People the rule applies to",
     "peopleEmpty": "Nobody holds this designation in this unit today.",
     "simulate": "Simulate for {name}",
-    "policy": "Saviynt policy",
-    "policyTitle": "Saviynt birthright policy",
-    "policyLead": "Simulated: what UDP publishes to Saviynt for this rule.",
+    "policy": "Identity governance policy",
+    "policyTitle": "Identity governance birthright policy",
+    "policyLead": "Simulated: what UDP publishes to the identity governance system for this rule.",
     "effect": "Effect today",
     "effectLead": "Who would gain or lose each role if this version were approved today, and any conflict with roles they hold.",
     "covered": "People covered",
@@ -2172,7 +2172,7 @@
   },
   "reports": {
     "title": "Reports and reconciliation",
-    "lead": "Who can do what, how UDP compares with Saviynt, dormant access, denials and the audit log, within your domains.",
+    "lead": "Who can do what, how UDP compares with the identity governance system, dormant access, denials and the audit log, within your domains.",
     "leadDelegations": "The delegations in force for establishments.",
     "readOnly": "Reports are read-only. Use the links to open a person, a role or a decision.",
     "tab": {
@@ -2211,7 +2211,7 @@
       "noUnit": "No unit"
     },
     "reconcile": {
-      "note": "Every night UDP is compared with Saviynt: what Saviynt does not hold is suspended and what is missing is restored. In a domain in cut-over the differences are only reported."
+      "note": "Every night UDP is compared with the identity governance system: what the identity governance system does not hold is suspended and what is missing is restored. In a domain in cut-over the differences are only reported."
     },
     "dormant": {
       "note": "Assignments in force that have not been used for {days} days or more, or never since they started.",
@@ -2519,7 +2519,7 @@
   },
   "ph": {
     "approvalComment": "Explain your decision for the person who submitted it",
-    "interimJustification": "Why this person needs the role until Saviynt takes over",
+    "interimJustification": "Why this person needs the role until the identity governance system takes over",
     "policyValue": "For example: 30",
     "policyNameEn": "For example: Vets sign in their own region only",
     "policyNameAr": "مثال: يوقّع الأطباء البيطريون في منطقتهم فقط",
@@ -2840,7 +2840,7 @@
     }
   },
   "controls": {
-    "sample": "Sample exceptions, refusals and campaigns: Saviynt is not connected in this proof of concept.",
+    "sample": "Sample exceptions, refusals and campaigns: The identity governance system is not connected in this proof of concept.",
     "rules": {
       "title": "Conflict rules and exceptions",
       "lead": "Each rule has an owner and a version. An exception names the person, the reason, who approved it and when it ends."
@@ -2860,7 +2860,7 @@
       "at": "When",
       "requested": "Role requested",
       "held": "Role held",
-      "ref": "Saviynt request",
+      "ref": "Identity governance request",
       "campaign": "Campaign",
       "reviewer": "Reviewer",
       "due": "Due",
@@ -2870,12 +2870,12 @@
     },
     "version": "v{v}, approved {date}",
     "refusals": {
-      "title": "Requests Saviynt refused for a conflict",
-      "lead": "Saviynt refuses a role that conflicts with one the person holds. The decision service also refuses the second action on the same record and records it."
+      "title": "Requests the identity governance system refused for a conflict",
+      "lead": "The identity governance system refuses a role that conflicts with one the person holds. The decision service also refuses the second action on the same record and records it."
     },
     "campaigns": {
       "title": "Access review campaigns",
-      "lead": "Saviynt runs the reviews. Each reviewer keeps or removes each assignment; removals go back to Saviynt."
+      "lead": "The identity governance system runs the reviews. Each reviewer keeps or removes each assignment; removals go back to the identity governance system."
     },
     "results": "{kept} kept, {removed} removed, {open} open of {total}",
     "done": "Done",
@@ -2937,7 +2937,7 @@
     "reject": "Reject",
     "supplier": {
       "title": "Supplier engineers",
-      "lead": "Access only on approved evidence and a named sponsor, linked to an assignment. It ends on the assignment end date. The sponsor extends it through Saviynt; nothing renews on its own.",
+      "lead": "Access only on approved evidence and a named sponsor, linked to an assignment. It ends on the assignment end date. The sponsor extends it through the identity governance system; nothing renews on its own.",
       "active": "Active",
       "ended": "Ended on the end date",
       "missingEvent": "If the end event is missing or late, the offboarding response is still to be defined (FRS UC-08)."
@@ -3044,9 +3044,9 @@
     "propagated": "Sample: applied in every service"
   },
   "saviyntSim": {
-    "title": "Saviynt (simulated)",
-    "lead": "Staff roles for UDP are requested and approved here, in Saviynt, not in UDP.",
-    "note": "A stand-in for Saviynt, which is not part of this demonstration. Nothing sent from this tab changes the data of the demonstration.",
+    "title": "The identity governance system (simulated)",
+    "lead": "Staff roles for UDP are requested and approved here, in the identity governance system, not in UDP.",
+    "note": "A stand-in for the identity governance system, which is not part of this demonstration. Nothing sent from this tab changes the data of the demonstration.",
     "request": {
       "title": "New access request"
     },
@@ -3059,22 +3059,22 @@
     "preselected": "Chosen by UDP",
     "for": "Requested for",
     "rolePick": "Choose a UDP role",
-    "approvalBy": "Approval: {name}, the domain owner, after Saviynt checks for conflicting roles.",
+    "approvalBy": "Approval: {name}, the domain owner, after the identity governance system checks for conflicting roles.",
     "submit": "Submit request",
     "error": {
       "role": "Choose the role you need."
     },
     "sent": {
       "title": "Request {ref} sent",
-      "next": "When it is approved, Saviynt sends the assignment to UDP and the role works within minutes. Your UDP page then becomes the normal home."
+      "next": "When it is approved, the identity governance system sends the assignment to UDP and the role works within minutes. Your UDP page then becomes the normal home."
     },
     "approver": "Approver",
     "approverDomain": "Domain owner, {domain}",
     "state": "Status",
     "waiting": "Waiting for approval",
     "person": {
-      "title": "UDP access of {name} in Saviynt",
-      "lead": "Saviynt is the system of record for staff assignments; UDP shows them read-only.",
+      "title": "UDP access of {name} in the identity governance system",
+      "lead": "The identity governance system is the system of record for staff assignments; UDP shows them read-only.",
       "request": "Request another role"
     }
   }

@@ -1,7 +1,7 @@
 {
   "connector": {
-    "system": "DGE Saviynt",
-    "method": "Saviynt REST connector",
+    "system": "نظام إدارة الهويات في DGE",
+    "method": "واجهة REST لنظام إدارة الهويات",
     "syncEveryMinutes": 15,
     "reconcileAt": "02:00",
     "lastSync": "2026-12-09T07:45:00+04:00",

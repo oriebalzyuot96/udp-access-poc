@@ -1,7 +1,7 @@
 // Placeholders: example text inside empty fields. English-only fields get English examples, Arabic-only fields Arabic.
 module.exports = [
 ['ph.approvalComment','Explain your decision for the person who submitted it','اشرح قرارك لمن قدّم الطلب'],
-['ph.interimJustification','Why this person needs the role until Saviynt takes over','لماذا يحتاج هذا الشخص الدور حتى يتولّاه Saviynt'],
+["ph.interimJustification","Why this person needs the role until the identity governance system takes over","لماذا يحتاج هذا الشخص الدور حتى يتولّاه نظام إدارة الهويات"],
 ['ph.policyValue','For example: 30','مثال: 30'],
 ['ph.policyNameEn','For example: Vets sign in their own region only','For example: Vets sign in their own region only'],
 ['ph.policyNameAr','مثال: يوقّع الأطباء البيطريون في منطقتهم فقط','مثال: يوقّع الأطباء البيطريون في منطقتهم فقط'],

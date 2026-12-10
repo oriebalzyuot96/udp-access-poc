@@ -66,7 +66,7 @@ export function birthrightApprovalInput(
     ],
     peopleAffected: gains + loses,
     summary: published
-      ? { en: `Published to Saviynt as a birthright policy, replacing version ${published.version}; Saviynt provisions the changes.`, ar: `تُنشر في Saviynt كسياسة حق تلقائي بدلًا من الإصدار ${published.version}، ويتولى Saviynt تنفيذ التغييرات.` }
+      ? { en: `Published to the identity governance system as a birthright policy, replacing version ${published.version}; the identity governance system provisions the changes.`, ar: `تُنشر في نظام إدارة الهويات كسياسة حق تلقائي بدلًا من الإصدار ${published.version}، ويتولى نظام إدارة الهويات تنفيذ التغييرات.` }
       : null,
   };
 }

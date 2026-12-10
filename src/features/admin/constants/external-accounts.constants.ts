@@ -8,6 +8,6 @@ export const PARTNER_REGISTRATIONS: { id: string; company: string; email: string
 ];
 
 export const SUPPLIER_ENGINEERS: { id: string; name: string; supplier: string; sponsorId: string; assignment: string; evidence: string; end: string }[] = [
-  { id: 'SE-101', name: 'Daniel Ortiz', supplier: 'Gulf Systems Integration', sponsorId: 'p-noura', assignment: 'PO-2026-0441 · Saviynt connector', evidence: 'Clearance CL-7781', end: '2026-12-31' },
+  { id: 'SE-101', name: 'Daniel Ortiz', supplier: 'Gulf Systems Integration', sponsorId: 'p-noura', assignment: 'PO-2026-0441 · identity governance connector', evidence: 'Clearance CL-7781', end: '2026-12-31' },
   { id: 'SE-102', name: 'Priya Raman', supplier: 'Gulf Systems Integration', sponsorId: 'p-noura', assignment: 'PO-2026-0398 · data migration', evidence: 'Clearance CL-7702', end: '2026-12-05' },
 ];
