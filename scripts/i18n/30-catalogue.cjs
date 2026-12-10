@@ -84,7 +84,7 @@ module.exports = [
 ['resource.mask.full','Fully masked','مخفي بالكامل'],
 ['resource.mask.last4','Last 4 digits shown','تظهر آخر 4 أرقام'],
 
-['tasks.title','Business tasks','المهام التشغيلية'],
+['tasks.title','Business tasks','المهام التجارية'],
 ['tasks.lead','Each task a user performs, every permission its screens need across domains, and where it is used.','كل مهمة يؤديها المستخدم، وكل صلاحية تحتاجها شاشاتها عبر النطاقات، وأين تُستخدم.'],
 ['tasks.note','Read-only. Tasks come only from registration by the portal backend (or the service) that offers them.','للعرض فقط. لا تأتي المهام إلا من تسجيل الواجهة الخلفية للبوابة (أو الخدمة) التي تقدمها.'],
 ['tasks.status.active','Active','نشطة'],
@@ -103,7 +103,7 @@ module.exports = [
 ['tasks.requestedAt','asked {date}','طُلب في {date}'],
 
 ['task.lead','A task as the user sees it, with every permission its screens or commands need.','مهمة كما يراها المستخدم، مع كل صلاحية تحتاجها شاشاتها أو أوامرها.'],
-['task.back','Business tasks','المهام التشغيلية'],
+['task.back','Business tasks','المهام التجارية'],
 ['task.viewManifest','Open the manifest','فتح البيان'],
 ['task.about','Task','المهمة'],
 ['task.source.bff','Portal backend (BFF)','الواجهة الخلفية للبوابة (BFF)'],

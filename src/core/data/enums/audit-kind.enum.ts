@@ -1,7 +1,6 @@
 export enum AuditKind {
   SignIn = 'SignIn',
   AccessDecisionDenied = 'AccessDecision.Denied',
-  AccessDecisionAllowed = 'AccessDecision.Allowed',
   /** FRS-UDP-UM V1.0 UM-FR-068: kept apart from a refusal; an invalid or insufficient token is an authentication failure. */
   AuthenticationFailed = 'Authentication.Failed',
   /** UM-FR-068, BR-UM-16: the decision could not be made in time; recorded as an unavailability, not as an absence of right. */
@@ -20,7 +19,6 @@ export enum AuditKind {
   ApprovalChangesRequested = 'Approval.ChangesRequested',
   ApprovalWithdrawn = 'Approval.Withdrawn',
   AccessSuspended = 'Access.Suspended',
-  PortalAction = 'Portal.Action',
   DataRequest = 'Data.Request',
   ProfileChanged = 'Profile.Changed',
   RepresentativeChanged = 'Establishment.RepresentativeChanged',

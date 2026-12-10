@@ -131,17 +131,6 @@
       "reason": "policy_unavailable",
       "count": 9,
       "personId": null
-    },
-    {
-      "id": "dn-11",
-      "date": "2026-12-03",
-      "domain": "ah",
-      "name": "سجل المزارع",
-      "portal": "admin",
-      "step": 9,
-      "reason": "field_masked",
-      "count": 3,
-      "personId": "p-hamad"
     }
   ]
 }

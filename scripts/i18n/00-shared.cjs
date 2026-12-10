@@ -1,6 +1,6 @@
 module.exports = [
 ['view.export','Export','تصدير'],
-['nav.tasks','Business tasks','المهام التشغيلية'],
+['nav.tasks','Business tasks','المهام التجارية'],
 ['nav.policies','Policies','السياسات'],
 ['nav.birthright','Birthright rules','قواعد الأدوار التلقائية'],
 ['nav.portalGroups','Portal groups','مجموعات البوابات'],
