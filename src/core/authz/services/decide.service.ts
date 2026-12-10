@@ -4,9 +4,11 @@ import { Exposure } from '../../data/enums/exposure.enum';
 import { OwnerKind } from '../../data/enums/owner-kind.enum';
 import { Portal } from '../../data/enums/portal.enum';
 import { ReasonCode } from '../../data/enums/reason-code.enum';
+import { ScopeKind } from '../../data/enums/scope-kind.enum';
 import { StepResult } from '../../data/enums/step-result.enum';
 import { UserPopulation } from '../../data/enums/user-population.enum';
 import type { ProtectedField } from '../../data/interfaces/protected-field.interface';
+import type { Role } from '../../data/interfaces/role.interface';
 import { scopeCovers } from '../../data/services/access.selectors';
 import { DecideMode } from '../enums/decide-mode.enum';
 import type { DecisionInput } from '../interfaces/decision-input.interface';
@@ -78,19 +80,27 @@ export function decide(input: DecisionInput, ctx: DecisionContext): Decision {
   const grants = grantsOf(person, ctx, delegatedRoleId);
   const including = grants.filter((g) => rolePermissions(g.role).includes(permissionKey));
   let nearestRole: string | null = null;
+  let nearest: Role | null = null;
   if (stopped()) skip(DecisionStep.Grant);
   else if (including.length) push(DecisionStep.Grant, StepResult.Pass, null, including.map((g) => g.id));
   else {
     // AS-DEC-12: no grant includes the permission, so name the roles that do and are open to the person's population.
     const candidates = rolesIncluding(permissionKey, person.population, ctx);
-    nearestRole = candidates[0]?.id ?? null;
+    nearest = candidates[0] ?? null;
+    nearestRole = nearest?.id ?? null;
     push(DecisionStep.Grant, StepResult.Fail, ReasonCode.MissingPermission, candidates.map((r) => r.id));
   }
 
   // 5. Scope (the same grant as step 4)
   const inScope = including.filter((g) => scopeCovers(g.scope, record.region, { personRegion: person.region, sameSector: !!resource && resource.domain === g.role.domain }));
   if (stopped()) skip(DecisionStep.Scope);
-  else if (!including.length) push(DecisionStep.Scope, StepResult.Skipped);
+  else if (!including.length && nearest) {
+    // Explain mode runs every step even after a failure (AS-DEC-11): with no grant to test, the scope is checked on the
+    // nearest role at its default scope, so fixing the role does not end in an unannounced scope denial.
+    const kind = nearest.scopeTypes[0] ?? ScopeKind.OrgUnit;
+    const covers = scopeCovers({ kind, regions: kind === ScopeKind.Region && person.region ? [person.region] : [] }, record.region, { personRegion: person.region, sameSector: !!resource && resource.domain === nearest.domain });
+    push(DecisionStep.Scope, covers ? StepResult.Pass : StepResult.Fail, covers ? null : ReasonCode.OutOfScope, [`nearest:${nearest.id}`, `scope:${kind}`, record.region]);
+  } else if (!including.length) push(DecisionStep.Scope, StepResult.Skipped);
   else if (inScope.length) push(DecisionStep.Scope, StepResult.Pass, null, [...inScope.map((g) => g.id), record.region]);
   else {
     // AS-DEC-12: the nearest grant includes the permission but fails scope.
