@@ -18,6 +18,13 @@ import '../styles/delegations.scss';
 import type { DelegationCase } from '../interfaces/delegation-case.interface';
 import type { DelegationFilters } from '../interfaces/delegation-filters.interface';
 import { DelegationWhatTheySee } from './DelegationWhatTheySee';
+import { DelegationCapacities } from './DelegationCapacities';
+import { DelegationNightly } from './DelegationNightly';
+import { DelegationAuditTrail } from './DelegationAuditTrail';
+import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
+import { DelegationStatus as EndedStatus } from '../../../core/data/enums/delegation-status.enum';
+import { StoreAction } from '../../../core/data/enums/store-action.enum';
+import { useSession } from '../../../core/session/providers/SessionProvider';
 
 const NO_FILTERS: DelegationFilters = { establishmentId: '', personId: '', status: '' };
 
@@ -27,13 +34,22 @@ const NO_FILTERS: DelegationFilters = { establishmentId: '', personId: '', statu
  */
 export function DelegationsPage() {
   const { t, local, formatDate } = useI18n();
-  const { data, sel } = useAccessStore();
+  const { data, sel, dispatch } = useAccessStore();
+  const { person: me } = useSession();
+  const [ended, setEnded] = useState<Set<string>>(new Set());
   const { can } = usePermission();
   const { notify } = useToast();
   const [filters, setFilters] = useState<DelegationFilters>(NO_FILTERS);
   const [open, setOpen] = useState<DelegationCase | null>(null);
 
-  const all = data.delegations as DelegationCase[];
+  const all = (data.delegations as DelegationCase[]).map((d) => (ended.has(d.id) ? { ...d, status: EndedStatus.Ended } : d));
+  const endDelegation = (id: string): void => {
+    const d = all.find((x) => x.id === id);
+    if (!d || !me) return;
+    setEnded((x) => new Set(x).add(id));
+    dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind: AuditKind.DelegationEnded, actorId: me.id, subject: d.caseRef ?? d.id, detail: local(d.capacity), actedFor: d.establishmentId, roleUsed: d.roleId } });
+    notify(t('nightly.endedNow'), UiTone.Success);
+  };
   const rows = all.filter(
     (d) =>
       (!filters.establishmentId || d.establishmentId === filters.establishmentId) &&
@@ -119,6 +135,10 @@ export function DelegationsPage() {
           },
         ]}
       />
+
+      <DelegationNightly ended={ended} onEnd={endDelegation} />
+      <DelegationCapacities />
+      <DelegationAuditTrail />
 
       <UiDialog
         open={open !== null}

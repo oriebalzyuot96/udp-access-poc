@@ -68,5 +68,25 @@
     "status": "ended",
     "validUntil": "2026-11-15",
     "caseRef": "DLG-2026-0151"
+  },
+  {
+    "id": "d-8",
+    "personId": "p-sara",
+    "establishmentId": "est-04",
+    "capacity": "Tenant",
+    "roleId": "r-est-farm-manager",
+    "status": "active",
+    "validUntil": "2027-05-31",
+    "caseRef": "DLG-2026-0301"
+  },
+  {
+    "id": "d-9",
+    "personId": "p-yousef",
+    "establishmentId": "est-01",
+    "capacity": "Co-owner",
+    "roleId": "r-est-signatory",
+    "status": "active",
+    "validUntil": "2029-12-31",
+    "caseRef": "DLG-2026-0315"
   }
 ]

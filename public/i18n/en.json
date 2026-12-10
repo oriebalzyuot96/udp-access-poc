@@ -1108,7 +1108,8 @@
       "share-request": "Share request",
       "task-change": "Task change",
       "app-mapping": "Application role mapping",
-      "privileged-activation": "Privileged activation"
+      "privileged-activation": "Privileged activation",
+      "capacityMapping": "Capacity mapping"
     },
     "status": {
       "changes-requested": "Changes requested",
@@ -1168,7 +1169,8 @@
       "share-request": "The task is accepted; roles may include it.",
       "task-change": "The new BFF version becomes ready.",
       "app-mapping": "The new mapping goes into the next policy bundle; users of the application get the new role at their next sign-in.",
-      "privileged-activation": "On approval the admin role is active on the admin account for the hours asked, then ends by itself."
+      "privileged-activation": "On approval the admin role is active on the admin account for the hours asked, then ends by itself.",
+      "capacityMapping": "Delegates with this capacity get the new platform role from the next bundle."
     },
     "event": {
       "submitted": "Submitted",
@@ -3081,5 +3083,68 @@
     "notSame": "Not the same person",
     "mergedNow": "The two accounts are now one.",
     "keptApartNow": "Kept as two accounts."
+  },
+  "capacity": {
+    "title": "Capacities and the role each gives",
+    "lead": "The Delegation service records who a person is at an establishment. This service only maps each capacity to a platform role. A change waits for a second person to approve it.",
+    "col": {
+      "capacity": "Capacity",
+      "role": "Platform role",
+      "dated": "End date",
+      "change": "Change"
+    },
+    "dated": {
+      "yes": "Required: access ends on that date",
+      "no": "Not needed: lasts while the ownership lasts"
+    },
+    "owner": "Owner",
+    "coOwner": "Co-owner",
+    "officer": "Establishment officer",
+    "signatory": "Authorised signatory",
+    "agent": "Agent",
+    "tenant": "Tenant",
+    "farmManager": "Farm manager",
+    "farmWorker": "Farm worker",
+    "waiting": "Change waiting for approval",
+    "propose": "Propose a change",
+    "dialogTitle": "Change the role of “{capacity}”",
+    "dialogLead": "The change goes to the approvals list. It applies only after a second person approves it.",
+    "send": "Send for approval",
+    "proposed": "Change {id} sent for approval."
+  },
+  "nightly": {
+    "title": "Last night’s comparison with the Delegation service",
+    "lead": "Each night this service compares its delegations with the Delegation service. Where the service no longer holds one, it is ended here too.",
+    "sample": "Sample differences: the Delegation service is not connected in this proof of concept.",
+    "col": {
+      "who": "Person and establishment",
+      "here": "Here",
+      "service": "Delegation service",
+      "action": "Action"
+    },
+    "here": {
+      "active": "Active",
+      "ended": "Ended"
+    },
+    "says": {
+      "ended": "Ended on {date}",
+      "otherRole": "Different capacity since {date}",
+      "missing": "Not found on {date}"
+    },
+    "end": "End it here",
+    "done": "Ended and recorded",
+    "endedNow": "The delegation is ended and recorded in the audit log."
+  },
+  "dlgAudit": {
+    "title": "Actions taken for establishments",
+    "lead": "Every action taken for an establishment records both the person and the establishment.",
+    "none": "No actions for establishments yet.",
+    "col": {
+      "at": "When",
+      "person": "Person",
+      "est": "Establishment",
+      "what": "Action",
+      "role": "Role used"
+    }
   }
 }

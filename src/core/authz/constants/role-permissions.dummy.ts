@@ -20,7 +20,7 @@ export const ROLE_PERMISSIONS: Record<AdminRole, UserPagePermission[]> = {
     page(P.AdminPolicies, A.Create, A.Edit, A.Retire),
     page(P.AdminServices, A.Reconcile, A.Export),
     page(P.AdminTasks, A.Export),
-    page(P.AdminDelegations, A.Export),
+    page(P.AdminDelegations, A.Export, A.Edit, A.Reconcile),
     page(P.AdminPortalGroups, A.Edit, A.Export),
     page(P.AdminReports, A.Export, A.Reconcile),
     page(P.AdminSimulator, A.Simulate),

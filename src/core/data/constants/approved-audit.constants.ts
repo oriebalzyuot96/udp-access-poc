@@ -14,4 +14,5 @@ export const APPROVED_AUDIT: Record<ApprovalKind, AuditKind> = {
   [ApprovalKind.TaskChange]: AuditKind.TaskPublished,
   [ApprovalKind.AppMapping]: AuditKind.AppMappingChanged,
   [ApprovalKind.PrivilegedActivation]: AuditKind.PrivilegedActivated,
+  [ApprovalKind.CapacityMapping]: AuditKind.CapacityMappingChanged,
 };

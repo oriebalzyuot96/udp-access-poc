@@ -49,5 +49,8 @@ export enum AuditKind {
   DataClassesApproved = 'DataClasses.Approved',
   /** UM-FR-056 / FR-LOC-02: two application accounts merged into one, or kept apart, after review. */
   AccountsMerged = 'Account.Merged',
+  /** AS-DLG-08: the nightly comparison with the Delegation service ended a delegation it no longer holds. */
+  DelegationEnded = 'Delegation.Ended',
+  CapacityMappingChanged = 'CapacityMapping.Changed',
   AccountsKeptApart = 'Account.KeptApart',
 }

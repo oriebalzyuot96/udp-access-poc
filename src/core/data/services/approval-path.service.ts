@@ -52,6 +52,8 @@ export function approvalPath(input: SubmitApprovalInput): StepSpec[] {
       return [step(ApproverKind.DomainOwner, input.domain)];
     case ApprovalKind.TaskChange:
       return [...owners.map((d) => step(ApproverKind.DomainAdmin, d)), ...infoSec];
+    case ApprovalKind.CapacityMapping:
+      // AS-DLG-09: a capacity → role change is checked by a second person, Information Security.
     case ApprovalKind.AppMapping:
       // AS-APP-02: maker-checker; the platform admin proposes, Information Security checks before it goes in the bundle.
       return [step(ApproverKind.InfoSec)];

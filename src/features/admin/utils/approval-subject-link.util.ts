@@ -23,6 +23,8 @@ export function approvalSubjectLink(approval: Approval): string | null {
       return RoutePath.Services;
     case ApprovalKind.AppMapping:
       return RoutePath.Roles;
+    case ApprovalKind.CapacityMapping:
+      return RoutePath.Delegations;
     case ApprovalKind.PrivilegedActivation:
       return RoutePath.AdminHome;
     case ApprovalKind.InterimAssignment:

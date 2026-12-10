@@ -14,4 +14,6 @@ export enum ApprovalKind {
   AppMapping = 'app-mapping',
   /** A time-limited activation of an admin role (FR-WF-06, UC-11). */
   PrivilegedActivation = 'privileged-activation',
+  /** A change to the capacity → platform role mapping of establishment delegates (AS-DLG-09). */
+  CapacityMapping = 'capacity-mapping',
 }
