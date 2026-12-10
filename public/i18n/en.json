@@ -2880,5 +2880,100 @@
     "markReviewed": "Mark reviewed",
     "reviewed": "Reviewed",
     "aid": "Not a wireframe of the SRS: it shows FR-WF-06 and BR-12, which the real system does in DGE privileged access"
+  },
+  "lc": {
+    "title": "Identity events from DGE and Saviynt",
+    "lead": "Play an event that reaches the UDP for this person, and see what changes and when.",
+    "aid": "A demonstration: in production these events come from DGE Entra ID and Saviynt; nobody plays them by hand.",
+    "event": "Event",
+    "kind": {
+      "joiner": "Joins ADAFSA",
+      "mover": "Changes region",
+      "leaver": "Leaves ADAFSA",
+      "removed": "Saviynt removes a role",
+      "granted": "Saviynt approves a requested role",
+      "cutover": "Cut-over to Saviynt"
+    },
+    "hint": {
+      "joiner": "DGE creates the account. The birthright rule for the designation and unit gives the base role at once, so the person signs in and sees their workspace without asking for anything.",
+      "mover": "DGE sends the new region. Roles limited to the old region are suspended first and flagged for review in Saviynt; roles that cover every region move with the person.",
+      "leaver": "DGE disables the account. Normally at the end of the last working day; an urgent leaver is cut off at once. Sessions end, assignments end and scheduled jobs the person owns stop.",
+      "removed": "The role is removed in Saviynt. The UDP receives it within an hour (the nightly check also catches it), and the next request that needed the role is refused.",
+      "granted": "The person asked for a role in Saviynt and it was approved. Saviynt holds the role as an entitlement with the details below; the UDP receives the assignment within an hour.",
+      "cutover": "The domain moves from the interim model to Saviynt."
+    },
+    "toRegion": "New region",
+    "urgency": {
+      "_": "When",
+      "normal": "End of the last working day",
+      "urgent": "Urgent: now"
+    },
+    "assignment": "Assignment",
+    "role": "Role",
+    "entitlement": {
+      "name": "Entitlement in Saviynt",
+      "owner": "Owner",
+      "conflicts": "Cannot be held with",
+      "noConflicts": "No conflicting role"
+    },
+    "play": "Play the event",
+    "tryNext": "Try the next request in the simulator",
+    "played": "{event}: played for {name}.",
+    "none": "No event played for this person yet.",
+    "by": "by {name}",
+    "left": "{name} has left ADAFSA: the account is disabled and nothing more can be played.",
+    "endOfDay": "end of the working day, {date}",
+    "step": {
+      "joinerAccount": "DGE creates the account and the UDP reads it.",
+      "joinerBirthright": "The birthright rule gives “{role}”, with no request and no approval.",
+      "joinerSees": "At the first sign-in the person sees the pages and records of that role.",
+      "moverSent": "DGE sends the new region: {region}.",
+      "moverSuspended": "{count} assignment(s) limited to {region} suspended and flagged for review in Saviynt.",
+      "moverOrder": "The old roles stop before any new one starts, so the person never holds two conflicting roles at once.",
+      "moverMoved": "{count} assignment(s) covering every region move with the person.",
+      "moverRecords": "Records of {region} are no longer visible to the person.",
+      "moverReview": "The manager reviews the suspended roles in Saviynt.",
+      "leaverUrgent": "Urgent leaver: access is cut off at once.",
+      "leaverNormal": "Leaver: access ends at the end of the last working day.",
+      "leaverDisabled": "The account is disabled in DGE Entra ID.",
+      "leaverSessions": "Every open session ends; the next token refresh is refused.",
+      "leaverEnded": "{count} assignment(s) ended by Saviynt.",
+      "leaverJobs": "Scheduled jobs and reports the person owns stop.",
+      "removed": "“{role}” is removed in Saviynt.",
+      "reachesUdp": "The change reaches the UDP within an hour (the nightly check also catches it).",
+      "removedRefused": "The next request that needed the role is refused, even in an open session.",
+      "grantedApproved": "“{role}” is approved in Saviynt by {name}.",
+      "grantedUse": "The person can use the role with no new sign-in."
+    }
+  },
+  "cutover": {
+    "title": "Cut-over from the interim model to Saviynt",
+    "lead": "When a domain goes live in Saviynt, its interim assignments move across.",
+    "aid": "A demonstration of the cut-over; in production it runs once per domain on the agreed date.",
+    "domain": "Domain and planned date",
+    "run": "Run the cut-over",
+    "done": "{domain} now uses Saviynt.",
+    "states": "The three states of a domain",
+    "state": {
+      "interim": "Interim model",
+      "transition": "Transition: the interim form closes, assignments are matched",
+      "saviynt": "Saviynt only"
+    },
+    "before": "Before the cut-over: interim assignments of the domain and what will happen to each.",
+    "after": "After the cut-over: the interim form is closed and each assignment is settled.",
+    "table": "Interim assignments of the domain",
+    "empty": "No interim assignment in this domain.",
+    "col": {
+      "id": "Assignment",
+      "person": "Person",
+      "role": "Role",
+      "result": "Result"
+    },
+    "willMatch": "Saviynt holds it under the same id: it will carry on with no gap.",
+    "willSuspend": "No match in Saviynt: it will be suspended.",
+    "matched": "Carries on",
+    "matchedText": "Now from Saviynt, same id, with no gap in access.",
+    "suspended": "Suspended",
+    "suspendedText": "The approver ({approver}) and the manager are told, and a Saviynt request is opened. It ends on {date} unless approved within ten working days."
   }
 }

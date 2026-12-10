@@ -19,4 +19,6 @@ export enum StoreAction {
   /** An authorised administrator suspends a person’s access, or restores it (UM-FR-011). */
   SuspendPerson = 'suspend-person',
   RestorePerson = 'restore-person',
+  /** Plays an identity or assignment event from DGE or Saviynt (see LifecycleKind). */
+  Lifecycle = 'lifecycle',
 }

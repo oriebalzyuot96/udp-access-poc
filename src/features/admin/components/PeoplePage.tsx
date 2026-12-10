@@ -26,6 +26,7 @@ import { PersonAccessTabs } from './PersonAccessTabs';
 import { PersonActions } from './PersonActions';
 import { PersonIdentityCard } from './PersonIdentityCard';
 import { PersonProfileSources } from './PersonProfileSources';
+import { PersonLifecycle } from './PersonLifecycle';
 import { PersonNoAccess } from './PersonNoAccess';
 
 const STATUS_ORDER = [PeopleAccessStatus.NoAccess, PeopleAccessStatus.Active, PeopleAccessStatus.Expiring, PeopleAccessStatus.Suspended];
@@ -139,6 +140,7 @@ export function PersonPage() {
       <PageSplit>
         <PersonIdentityCard row={row} />
         {noAccess ? <PersonNoAccess {...props} /> : <PersonAccessTabs {...props} />}
+        <PersonLifecycle person={person} />
         <PersonProfileSources />
       </PageSplit>
     </Page>

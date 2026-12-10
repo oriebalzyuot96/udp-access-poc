@@ -3,6 +3,7 @@ import type { Role } from '../interfaces/role.interface';
 import type { Approval } from '../interfaces/approval.interface';
 import type { AuditEvent } from '../interfaces/audit-event.interface';
 import type { Person } from '../interfaces/person.interface';
+import type { LifecycleEvent } from '../interfaces/lifecycle-event.interface';
 
 export type Action =
   | { type: StoreAction.Load; roles: Role[]; approvals: Approval[] }
@@ -17,4 +18,5 @@ export type Action =
   | { type: StoreAction.RetireRole; approval: Approval }
   | { type: StoreAction.Audit; event: Omit<AuditEvent, 'id'> }
   | { type: StoreAction.SuspendPerson; personId: string; actorId: string; at: string; reason: string }
-  | { type: StoreAction.RestorePerson; personId: string; actorId: string; at: string };
+  | { type: StoreAction.RestorePerson; personId: string; actorId: string; at: string }
+  | { type: StoreAction.Lifecycle; event: Omit<LifecycleEvent, 'id'> };

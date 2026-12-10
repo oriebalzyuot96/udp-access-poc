@@ -27,4 +27,22 @@ export enum AuditKind {
   AccessRestored = 'Access.Restored',
   /** FR-CH-04: a request outside a portal’s group. */
   SecurityChannel = 'Security.ChannelViolation',
+  /** Identity events from DGE and assignment events from Saviynt (UC-05 to UC-07, AS-ASG-09 to 11). */
+  IdentityJoined = 'Identity.Joined',
+  IdentityMoved = 'Identity.Moved',
+  IdentityLeft = 'Identity.Left',
+  AssignmentRemoved = 'Assignment.RemovedInSaviynt',
+  AssignmentGranted = 'Assignment.GrantedInSaviynt',
+  SaviyntCutover = 'Saviynt.Cutover',
+  /** AS-AUD-01: each kind of approved item writes its own event, not only the generic approval step. */
+  InterimAssignmentApproved = 'Assignment.InterimApproved',
+  PolicyPublished = 'Policy.Published',
+  BirthrightRulePublished = 'BirthrightRule.Published',
+  RegistrationPublished = 'Registration.Published',
+  CompositePublished = 'CompositeOperation.Published',
+  PortalGroupChanged = 'PortalGroup.Changed',
+  ShareApproved = 'Share.Approved',
+  TaskPublished = 'Task.Published',
+  AppMappingChanged = 'AppMapping.Changed',
+  PrivilegedActivated = 'Privileged.Activated',
 }
