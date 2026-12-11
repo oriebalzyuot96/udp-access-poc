@@ -9,7 +9,7 @@ export enum AuditKind {
   RoleApproved = 'Role.Approved',
   RoleRejected = 'Role.Rejected',
   RolePublished = 'Role.Published',
-  /** Every use of the access simulator is logged (SRS-SS-AUTHZ B.6.15). */
+  /** Every use of the simulator is logged (SRS-SS-AUTHZ B.6.15). */
   SimulatorUsed = 'Simulator.Used',
   RoleDraftSaved = 'Role.DraftSaved',
   RoleVersionStarted = 'Role.VersionStarted',

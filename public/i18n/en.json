@@ -29,7 +29,7 @@
     "approvals": "Approvals",
     "services": "Services and permissions",
     "roles": "Roles",
-    "simulator": "Access simulator",
+    "simulator": "Simulator",
     "delegations": "Delegations",
     "saviynt": "Identity governance",
     "portal": "My records",
@@ -1221,7 +1221,7 @@
     "customer": "Customers"
   },
   "simulator": {
-    "title": "Access simulator",
+    "title": "Simulator",
     "lead": "Explain why a person can or cannot do an action on a record, and what would change the answer. It changes nothing.",
     "request": "Request",
     "person": "Person",

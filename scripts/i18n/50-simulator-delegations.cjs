@@ -1,4 +1,4 @@
-// Access simulator (B-15, B-16), Delegations (B-17) and the user-message catalogue (AS-DEC-15, FRS-UDP-UM 12).
+// Simulator (B-15, B-16), Delegations (B-17) and the user-message catalogue (AS-DEC-15, FRS-UDP-UM 12).
 module.exports = [
 // msg.*: what a person is told. Never a permission key, rule id, reason code or trace.
 ['msg.staff.token','Your session has ended. Sign in again.','انتهت جلستك. سجّل الدخول مرة أخرى.'],
